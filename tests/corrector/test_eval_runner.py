@@ -74,6 +74,20 @@ def test_false_alarm_on_clean_sentence(runner) -> None:
     assert "50.0%" in runner.summary(report)
 
 
+def test_spain_form_presented_as_error_is_a_false_correction(runner) -> None:
+    from app.corrector.service import CorrectionResult
+
+    case = runner.Case(
+        phrase="Ayer cogí el autobús.", contexte="", nivel="A2.2",
+        expected=[{"original": "cogí", "correction": "tomé", "category": "variante_espana"}],
+    )
+    report = runner.Report(model="m", languagetool=True)
+    runner.score_case(case, CorrectionResult(errors=[item("cogí", "galicismo")]), report)
+    runner.score_case(case, CorrectionResult(errors=[item("cogí", "variante_espana")]), report)
+    assert report.total.tp == 1 and report.total.predicted == 2
+    assert report.total.found == 1 and report.total.expected == 2
+
+
 def test_gpu_lock_is_exclusive(runner, tmp_path, monkeypatch) -> None:
     path = tmp_path / ".manager" / "gpu.lock"
     lock = runner.GpuLock(path)

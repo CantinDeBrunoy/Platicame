@@ -7,9 +7,10 @@ Usage (Ollama et LanguageTool lancés) :
 
 Règles de comptage :
 - une erreur affichée en direct (`CorrectionResult.errors`) est un vrai positif si son
-  `original` chevauche, dans la phrase, celui d'une erreur attendue ; sinon c'est une fausse
-  correction. La catégorie n'entre pas dans ce critère (elle est mesurée à part, « catégorie
-  juste ») : une erreur bien située mais mal rangée n'apprend pas de faute à l'élève ;
+  `original` chevauche, dans la phrase, celui d'une erreur attendue, et si toutes deux sont
+  des notes `variante_espana` ou toutes deux de vraies fautes ; sinon c'est une fausse
+  correction (présenter « coche » comme une faute en apprend une à l'élève). Au-delà, la
+  catégorie n'entre pas dans ce critère : elle est mesurée à part (« catégorie juste ») ;
 - une erreur attendue est trouvée si au moins une erreur affichée la chevauche ;
 - les corrections « douteuses » (non affichées en direct) sont comptées à part ;
 - fausse alerte : phrase sans erreur attendue sur laquelle au moins une carte s'affiche.
@@ -185,11 +186,17 @@ def score_case(case: Case, result: CorrectionResult, report: Report) -> dict:
     predictions = []
     for item in result.errors:
         span = find_fragment(item.original, case.phrase)
-        hits = [i for i, s in enumerate(expected_spans) if overlaps(span, s)]
+        category = item.category.value
+        is_note = category == ErrorCategory.VARIANTE_ESPANA
+        # Une forme d'Espagne présentée comme une faute (ou l'inverse) est une fausse correction.
+        hits = [
+            i for i, s in enumerate(expected_spans)
+            if overlaps(span, s)
+            and (case.expected[i]["category"] == ErrorCategory.VARIANTE_ESPANA) == is_note
+        ]
         correct = bool(hits)
         for i in hits:
             found[i] = True
-        category = item.category.value
         report.total.predicted += 1
         report.by_category[category].predicted += 1
         if correct:
