@@ -105,6 +105,20 @@ def unload_model(base_url: str, model: str) -> None:
         print(f"  (déchargement du modèle impossible : {exc})")
 
 
+class NoThinkOllamaClient(OllamaClient):
+    """Client Ollama qui désactive la « réflexion » des modèles qui en ont une (qwen3).
+
+    Avec une sortie JSON forcée, qwen3:14b ignore la consigne `/no_think` et réfléchit
+    longuement : environ 670 s par appel au lieu d'environ 60 s avec `think: false`. Le client
+    commun (app/llm/ollama.py, hors du périmètre de T04) n'envoie pas encore ce paramètre.
+    """
+
+    def _payload(self, *args, **kwargs):
+        payload = super()._payload(*args, **kwargs)
+        payload["think"] = False
+        return payload
+
+
 # ---------------------------------------------------------------------------
 # Chargement d'un cas
 # ---------------------------------------------------------------------------
@@ -210,7 +224,8 @@ async def main_async(args: argparse.Namespace) -> int:
     print(f"Verrou : {lock_path if not args.no_lock else 'désactivé'}")
 
     results = []
-    async with OllamaClient(settings.ollama_url, timeout_s=args.timeout) as client:
+    client_class = OllamaClient if args.think else NoThinkOllamaClient
+    async with client_class(settings.ollama_url, timeout_s=args.timeout) as client:
         for path in files:
             print(f"\n{path.name}")
             with gpu_lock(lock_path, enabled=not args.no_lock):
@@ -246,6 +261,7 @@ async def main_async(args: argparse.Namespace) -> int:
     out = RESULTS_DIR / f"{model.replace(':', '_').replace('/', '_')}.json"
     summary = {
         "model": model,
+        "think": args.think,
         "date": datetime.now().isoformat(timespec="seconds"),
         "runs": args.runs,
         "accuracy": round(accuracy, 3),
@@ -267,6 +283,7 @@ def main() -> None:
     parser.add_argument("--runs", type=int, default=3, help="passages par transcription")
     parser.add_argument("--only", nargs="*", help="noms de fichiers sans .json")
     parser.add_argument("--timeout", type=float, default=600.0, help="délai par appel (s)")
+    parser.add_argument("--think", action="store_true", help="laisser le modèle réfléchir")
     parser.add_argument("--no-lock", action="store_true", help="ne pas prendre le verrou")
     sys.exit(asyncio.run(main_async(parser.parse_args())))
 
