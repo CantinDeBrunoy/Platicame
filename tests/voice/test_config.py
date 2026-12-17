@@ -53,7 +53,7 @@ def test_vad_silence_never_exceeds_max_silence() -> None:
 
 
 def test_patience_scale() -> None:
-    assert patience_for_level("A2", 2.0) == TurnPatience(vad_stop_secs=0.8, max_silence_secs=3.0)
+    assert patience_for_level("A2", 2.0) == TurnPatience(vad_stop_secs=0.7, max_silence_secs=3.0)
     with pytest.raises(ValueError):
         patience_for_level("A2", 0)
 

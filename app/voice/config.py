@@ -56,6 +56,7 @@ class VoiceSettings(BaseSettings):
     kokoro_voice: str = "em_alex"
     # Code espeak-ng : « es-419 » = espagnol d'Amérique latine (seseo, pas de « θ »).
     kokoro_lang: str = "es-419"
+    kokoro_threads: int = Field(default=4, ge=1)
     piper_voice: str = "es_MX-claude-high"
     tts_use_cuda: bool = False
 
@@ -94,10 +95,10 @@ class TurnPatience:
 
 # Table par niveau CECR : (silence avant consultation de Smart Turn, silence maximal).
 _PATIENCE_TABLE: dict[CefrLevel, tuple[float, float]] = {
-    "A1": (0.5, 1.8),
-    "A2": (0.4, 1.5),
-    "B1": (0.3, 1.2),
-    "B2": (0.25, 0.9),
+    "A1": (0.45, 1.8),
+    "A2": (0.35, 1.5),
+    "B1": (0.25, 1.2),
+    "B2": (0.2, 0.9),
     "C1": (0.2, 0.6),
     "C2": (0.2, 0.5),
 }

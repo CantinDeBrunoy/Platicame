@@ -56,11 +56,15 @@ def load_whisper(voice: VoiceSettings):
             if voice.whisper_device == "cuda":
                 add_cuda_dll_dirs()
             logger.info(f"Chargement de Whisper {key}…")
-            _whisper_cache[key] = WhisperModel(
+            model = WhisperModel(
                 voice.whisper_model,
                 device=voice.whisper_device,
                 compute_type=voice.whisper_compute_type,
             )
+            # Préchauffage : la première transcription sur GPU prend ≈ 3 s, les suivantes 0,3 s.
+            segments, _ = model.transcribe(np.zeros(16000, dtype=np.float32), language="es")
+            list(segments)
+            _whisper_cache[key] = model
         return _whisper_cache[key]
 
 
@@ -84,7 +88,18 @@ def load_kokoro(voice: VoiceSettings):
                     "Fichiers de Kokoro absents : " + ", ".join(map(str, missing))
                 )
             logger.info(f"Chargement de Kokoro depuis {model_path.parent}…")
-            _kokoro_cache[key] = Kokoro(str(model_path), str(voices_path))
+            import onnxruntime as ort
+
+            # Threads limités et sans attente active : sinon onnxruntime occupe tous les
+            # cœurs entre deux phrases et ralentit Whisper et la boucle temps réel.
+            options = ort.SessionOptions()
+            options.intra_op_num_threads = voice.kokoro_threads
+            options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+            options.add_session_config_entry("session.inter_op.allow_spinning", "0")
+            session = ort.InferenceSession(
+                str(model_path), sess_options=options, providers=["CPUExecutionProvider"]
+            )
+            _kokoro_cache[key] = Kokoro.from_session(session, str(voices_path))
         return _kokoro_cache[key]
 
 
@@ -128,6 +143,7 @@ class PlaticameWhisperSTT(WhisperSTTService):
                 beam_size=voice.whisper_beam_size,
                 initial_prompt=voice.whisper_initial_prompt,
                 condition_on_previous_text=False,
+                without_timestamps=True,
                 vad_filter=False,
             )
             return list(segments)
