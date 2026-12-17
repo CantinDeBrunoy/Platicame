@@ -137,3 +137,60 @@ def test_key_identifies_same_error_or_word():
 def test_card_dates_are_utc_objects():
     card = vocab_card()
     assert card.due.tzinfo == UTC
+
+
+# -- Validation du JSON chargé (card_state corrompu) ------------------------------
+
+
+def _reviewed_card_data() -> dict:
+    """JSON d'une carte passée en état review."""
+    card = error_card()
+    at = NOW
+    for _ in range(3):
+        card = answer(card, True, at)
+        at = card.due
+    assert card.state == "review"
+    return json.loads(card.to_json())
+
+
+def test_unknown_version_is_refused():
+    data = json.loads(vocab_card().to_json())
+    data["version"] = 2
+    with pytest.raises(ValidationError, match="version"):
+        SrsCard.from_json(json.dumps(data))
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"stability": None},  # review sans stabilité
+        {"stability": None, "difficulty": None},  # review sans état FSRS
+        {"difficulty": None},  # stabilité sans difficulté
+        {"step": -5},
+        {"state": "relearning", "step": None},
+        {"step": 0},  # step renseigné en review
+        {"stability": -1},
+        {"stability": 0},
+        {"difficulty": 0.5},
+        {"difficulty": 11},
+    ],
+)
+def test_inconsistent_fsrs_state_is_refused_at_load(changes):
+    data = _reviewed_card_data()
+    data.update(changes)
+    with pytest.raises(ValidationError):
+        SrsCard.from_json(json.dumps(data))
+
+
+def test_learning_card_with_negative_step_is_refused():
+    data = json.loads(vocab_card().to_json())
+    data["step"] = -1
+    with pytest.raises(ValidationError):
+        SrsCard.from_json(json.dumps(data))
+
+
+def test_valid_states_still_load():
+    SrsCard.from_json(json.dumps(_reviewed_card_data()))
+    fresh = json.loads(vocab_card().to_json())
+    assert (fresh["state"], fresh["stability"], fresh["step"]) == ("learning", None, 0)
+    SrsCard.from_json(json.dumps(fresh))

@@ -20,12 +20,15 @@ from pydantic import (
     ConfigDict,
     Field,
     field_validator,
+    model_validator,
 )
 
 from app.shared.types import CorrectorError, ErrorCategory, ErrorItem, VocabItem
 
-# Version du format JSON des cartes, pour pouvoir migrer plus tard.
+# Version du format JSON des cartes, pour pouvoir migrer plus tard. Une version inconnue
+# est refusée au chargement (ValidationError).
 CARD_FORMAT_VERSION = 1
+CardFormatVersion = Literal[1]
 
 # Catégories qui ne créent jamais de carte : les formes d'Espagne ne sont pas des erreurs.
 EXCLUDED_CATEGORIES: frozenset[ErrorCategory] = frozenset({ErrorCategory.VARIANTE_ESPANA})
@@ -89,7 +92,7 @@ class SrsCard(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    version: int = CARD_FORMAT_VERSION
+    version: CardFormatVersion = CARD_FORMAT_VERSION
     id: str | None = None
     content: CardContent
     created_at: UtcDatetime
@@ -106,6 +109,31 @@ class SrsCard(BaseModel):
     reps: int = Field(default=0, ge=0)
     lapses: int = Field(default=0, ge=0)
     occurrences: int = Field(default=1, ge=1)
+
+    @model_validator(mode="after")
+    def _check_fsrs_state(self) -> "SrsCard":
+        """Refuse un état FSRS incohérent dès le chargement, au lieu de planter dans schedule.
+
+        - stabilité et difficulté sont toutes deux absentes (carte neuve, état learning
+          seulement) ou toutes deux présentes ;
+        - step ≥ 0 en learning et relearning, None en review ;
+        - stabilité > 0, difficulté entre 1 et 10.
+        """
+        fresh = self.stability is None and self.difficulty is None
+        if fresh and self.state != "learning":
+            raise ValueError(f"état {self.state} sans stabilité ni difficulté")
+        if not fresh and (self.stability is None or self.difficulty is None):
+            raise ValueError("stabilité et difficulté doivent être renseignées ensemble")
+        if self.state == "review":
+            if self.step is not None:
+                raise ValueError("step doit valoir None en état review")
+        elif self.step is None or self.step < 0:
+            raise ValueError(f"step doit être un entier ≥ 0 en état {self.state}")
+        if self.stability is not None and not self.stability > 0:
+            raise ValueError("la stabilité doit être strictement positive")
+        if self.difficulty is not None and not 1 <= self.difficulty <= 10:
+            raise ValueError("la difficulté doit être comprise entre 1 et 10")
+        return self
 
     # -- Sérialisation -----------------------------------------------------
 
