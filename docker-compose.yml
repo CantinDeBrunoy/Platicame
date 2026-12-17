@@ -1,0 +1,11 @@
+# Services annexes de Platícame. Lancement : docker compose up -d languagetool
+services:
+  languagetool:
+    image: erikvl87/languagetool
+    ports:
+      - "8010:8010"
+    environment:
+      # Mémoire de la JVM : suffisant pour l'espagnol seul.
+      Java_Xms: 512m
+      Java_Xmx: 1g
+    restart: unless-stopped

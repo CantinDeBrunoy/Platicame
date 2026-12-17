@@ -16,3 +16,6 @@ models/
 
 # Environnement
 .env
+
+# Paquet Python installé en mode éditable
+*.egg-info/
