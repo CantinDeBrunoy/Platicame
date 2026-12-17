@@ -1,6 +1,7 @@
 """Tests de la base : schéma, migrations, catalogue et fonctions d'accès."""
 
 import json
+import logging
 import sqlite3
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
@@ -10,10 +11,10 @@ import pytest
 
 from app.db import repository as repo
 from app.db.catalog import SCENARIOS, SKILLS_TREE
-from app.db.connection import connect
+from app.db.connection import connect, forget_initialized
 from app.db.demo import seed_demo
 from app.db.models import AppSettingsUpdate, OnboardingRequest, ReportCard
-from app.db.schema import SCHEMA_VERSION, current_version, migrate
+from app.db.schema import MIGRATIONS, SCHEMA_VERSION, current_version, migrate
 from app.shared.types import (
     ErrorCategory,
     ErrorItem,
@@ -250,10 +251,15 @@ def test_reviews_due_and_answer(conn: sqlite3.Connection) -> None:
 
 def test_review_linked_to_error_has_category(conn: sqlite3.Connection) -> None:
     repo.save_session_report(conn, report("s1", NOW, errors=[error("e1")]), now=NOW)
-    repo.create_review(conn, "error", "Soy cansada.", "Estoy cansada.", error_id="e1", now=NOW)
+    repo.create_review(
+        conn, "error", "Soy cansada.", "Estoy cansada.", error_id="e1", error_session_id="s1",
+        now=NOW,
+    )
     item = repo.list_due_reviews(conn, now=NOW)[0]
     assert item.category == ErrorCategory.SER_ESTAR
     assert item.session_id == "s1"
+    with pytest.raises(ValueError):
+        repo.create_review(conn, "error", "x", "y", error_id="e1", now=NOW)
 
 
 def test_memories_order(conn: sqlite3.Connection) -> None:
@@ -305,3 +311,107 @@ def test_seed_demo(conn: sqlite3.Connection) -> None:
     assert profile.name == "Camille"
     assert profile.streak_days == 4
     assert profile.placement_done
+
+
+# ---------------------------------------------------------------------------
+# Corrections après relecture : doublons, transactions, migration v2, initialisation unique
+# ---------------------------------------------------------------------------
+
+
+def test_same_error_id_in_two_sessions(conn: sqlite3.Connection) -> None:
+    repo.save_session_report(conn, report("s1", NOW, errors=[error("e1")]), now=NOW)
+    later = NOW + timedelta(days=1)
+    other = error("e1", "Pienso de ti.")
+    repo.save_session_report(conn, report("s2", later, errors=[other]), now=later)
+    assert [e.original for e in repo.list_errors(conn, "s1")] == ["Soy cansada."]
+    assert [e.original for e in repo.list_errors(conn, "s2")] == ["Pienso de ti."]
+    # Chaque révision désigne la bonne erreur.
+    repo.create_review(conn, "error", "a", "b", error_id="e1", error_session_id="s2", now=NOW)
+    assert repo.list_due_reviews(conn, now=NOW)[0].session_id == "s2"
+
+
+def test_duplicate_error_logs_only_when_content_differs(
+    conn: sqlite3.Connection, caplog: pytest.LogCaptureFixture
+) -> None:
+    repo.create_session(conn, "free", session_id="s1", now=NOW)
+    caplog.set_level(logging.WARNING, logger="app.db.repository")
+    assert repo.add_errors(conn, "s1", [error("e1")], now=NOW) == 1
+    assert repo.add_errors(conn, "s1", [error("e1")], now=NOW) == 0  # même contenu : silence
+    assert caplog.records == []
+    assert repo.add_errors(conn, "s1", [error("e1", "Otra frase.")], now=NOW) == 0
+    assert len(caplog.records) == 1
+    assert "e1" in caplog.records[0].getMessage()
+    assert repo.list_errors(conn, "s1")[0].original == "Soy cansada."  # la première reste
+
+
+def test_onboarding_is_atomic(conn: sqlite3.Connection, monkeypatch) -> None:
+    def broken(*args, **kwargs):
+        raise RuntimeError("panne pendant l'écriture des paramètres")
+
+    monkeypatch.setattr(repo, "_write_settings", broken)
+    with pytest.raises(RuntimeError):
+        repo.save_onboarding(conn, OnboardingRequest(name="Ana"), now=NOW)
+    assert repo.get_profile_row(conn) is None
+
+
+def test_session_report_is_atomic(conn: sqlite3.Connection, monkeypatch) -> None:
+    def broken(*args, **kwargs):
+        raise RuntimeError("panne pendant l'écriture du vocabulaire")
+
+    monkeypatch.setattr(repo, "_insert_vocab", broken)
+    vocab = [VocabItem(word="chévere", translation_fr="génial", example="¡Qué chévere!")]
+    with pytest.raises(RuntimeError):
+        repo.save_session_report(conn, report("s1", NOW, errors=[error("e1")], vocab=vocab))
+    assert repo.get_session(conn, "s1") is None
+    assert conn.execute("SELECT COUNT(*) FROM errors").fetchone()[0] == 0
+
+
+def test_migration_v1_to_v2_keeps_data(tmp_path: Path) -> None:
+    path = tmp_path / "v1.db"
+    raw = sqlite3.connect(path)
+    raw.executescript(f"BEGIN;\n{MIGRATIONS[0]}\nPRAGMA user_version = 1;\nCOMMIT;")
+    stamp = repo.to_iso(NOW)
+    raw.execute(
+        "INSERT INTO sessions (id, date, mode, created_at, updated_at) VALUES ('s1', ?, 'free',"
+        " ?, ?)", (stamp, stamp, stamp),
+    )
+    raw.execute(
+        "INSERT INTO errors (id, session_id, category, original, correction, explanation_fr,"
+        " severity, turn_index, normalized, created_at) VALUES ('e1', 's1', 'ser_estar',"
+        " 'Soy cansada.', 'Estoy cansada.', 'x', 2, 1, 'soy cansada', ?)", (stamp,),
+    )
+    raw.execute(
+        "INSERT INTO reviews (id, kind, error_id, front, back, due_at, created_at)"
+        " VALUES ('r1', 'error', 'e1', 'a', 'b', ?, ?)", (stamp, stamp),
+    )
+    raw.commit()
+    raw.close()
+
+    forget_initialized()
+    conn = connect(path)
+    try:
+        assert current_version(conn) == SCHEMA_VERSION
+        review = repo.get_review(conn, "r1")
+        assert (review["error_session_id"], review["error_id"]) == ("s1", "e1")
+        assert repo.list_due_reviews(conn, now=NOW)[0].category == ErrorCategory.SER_ESTAR
+        assert conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1
+        # Les cascades fonctionnent sur les tables reconstruites.
+        conn.execute("DELETE FROM sessions WHERE id = 's1'")
+        assert conn.execute("SELECT COUNT(*) FROM reviews").fetchone()[0] == 0
+    finally:
+        conn.close()
+
+
+def test_initialization_happens_once_per_file(tmp_path: Path, monkeypatch) -> None:
+    import app.db.connection as connection
+
+    calls = []
+    real_migrate = connection.migrate
+    monkeypatch.setattr(connection, "migrate", lambda c: calls.append(1) or real_migrate(c))
+    path = tmp_path / "once.db"
+    for _ in range(3):
+        connect(path).close()
+    assert len(calls) == 1
+    path.unlink()  # fichier supprimé : il est recréé et réinitialisé
+    connect(path).close()
+    assert len(calls) == 2

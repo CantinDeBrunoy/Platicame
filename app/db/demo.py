@@ -271,7 +271,7 @@ def seed_demo(conn: sqlite3.Connection, *, now: datetime | None = None) -> dict[
 
     # Dix appels sur trois semaines ; les quatre derniers jours consécutifs (série en cours).
     days_ago = [21, 19, 16, 13, 11, 9, 3, 2, 1, 0]
-    error_ids: list[ErrorItem] = []
+    session_errors: list[tuple[str, ErrorItem]] = []  # (session, erreur)
     for index, ((mode, scenario_id, mission_text, comment), ago) in enumerate(
         zip(_CALLS, days_ago, strict=True)
     ):
@@ -279,7 +279,7 @@ def seed_demo(conn: sqlite3.Connection, *, now: datetime | None = None) -> dict[
         session_id = f"s_demo_call_{index + 1:02d}"
         skills = _skills(11.5 + index * 0.3, "B1", index)
         errors = _errors_for(session_id, index)
-        error_ids.extend(errors)
+        session_errors.extend((session_id, e) for e in errors)
         vocab = [
             VocabItem(word=w, translation_fr=t, example=e)
             for w, t, e in (_VOCAB[(index + k) % len(_VOCAB)] for k in range(2))
@@ -325,14 +325,15 @@ def seed_demo(conn: sqlite3.Connection, *, now: datetime | None = None) -> dict[
     # Révisions : une carte par erreur distincte, une par mot ; certaines dues aujourd'hui.
     seen: set[str] = set()
     reviews = 0
-    for k, error in enumerate(error_ids):
+    for k, (error_session_id, error) in enumerate(session_errors):
         if error.original in seen or error.category == ErrorCategory.VARIANTE_ESPANA:
             continue
         seen.add(error.original)
         due = moment - timedelta(hours=1) if k % 2 == 0 else moment + timedelta(days=k % 5 + 1)
         repo.create_review(
             conn, "error", error.original, error.correction, hint_fr=error.explanation_fr,
-            error_id=error.id, card_state={"reps": k % 4, "interval_days": k % 4 * 2},
+            error_id=error.id, error_session_id=error_session_id,
+            card_state={"reps": k % 4, "interval_days": k % 4 * 2},
             due_at=due, now=moment - timedelta(days=10),
         )
         reviews += 1

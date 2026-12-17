@@ -5,7 +5,7 @@ celles qui dépendent de l'heure, un paramètre `now` optionnel (UTC) pour les t
 
 Utilisateurs prévus :
 - l'API REST (T02) ;
-- le correcteur (T03) : `add_errors` ;
+- le correcteur (T03) : `add_errors` (id unique par session) ;
 - les notes (T04) : `save_session_report`, `save_exam_report`, `set_profile_level`,
   `save_report_card`, `update_skill_node`, `set_daily_mission` ;
 - la voix (T05) : `create_session`, `end_session` ;
@@ -14,6 +14,7 @@ Utilisateurs prévus :
 """
 
 import json
+import logging
 import re
 import sqlite3
 import unicodedata
@@ -56,6 +57,8 @@ from app.shared.types import (
 CEFR_LEVELS: tuple[CefrLevel, ...] = get_args(CefrLevel)
 SKILL_IDS: tuple[SkillId, ...] = get_args(SkillId)
 DEFAULT_LEVEL = "A1.1"
+
+logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
@@ -112,7 +115,7 @@ def save_onboarding(
     conn: sqlite3.Connection, request: OnboardingRequest, *, now: datetime | None = None
 ) -> OnboardingResponse:
     """Enregistre les choix de l'onboarding dans le profil et reporte accent et voix dans les
-    paramètres."""
+    paramètres, en une seule transaction."""
     moment = _now(now)
     with conn:
         _ensure_profile(conn, moment)
@@ -128,8 +131,8 @@ def save_onboarding(
                 to_iso(moment),
             ),
         )
-    update = AppSettingsUpdate(accent=request.accent, voice=request.voice or None)
-    update_settings(conn, update)
+        update = AppSettingsUpdate(accent=request.accent, voice=request.voice or None)
+        _write_settings(conn, update)
     return OnboardingResponse(
         name=request.name.strip(),
         accent=request.accent,
@@ -307,6 +310,12 @@ def get_app_settings(conn: sqlite3.Connection) -> AppSettings:
 
 def update_settings(conn: sqlite3.Connection, update: AppSettingsUpdate) -> AppSettings:
     """Applique une mise à jour partielle des paramètres et renvoie l'ensemble à jour."""
+    with conn:
+        return _write_settings(conn, update)
+
+
+def _write_settings(conn: sqlite3.Connection, update: AppSettingsUpdate) -> AppSettings:
+    """Écrit une mise à jour partielle des paramètres, dans la transaction en cours."""
     changes = {
         key: value
         for key, value in update.model_dump(exclude_unset=True, by_alias=False).items()
@@ -314,12 +323,11 @@ def update_settings(conn: sqlite3.Connection, update: AppSettingsUpdate) -> AppS
     }
     merged = get_app_settings(conn).model_dump(by_alias=False) | changes
     settings = AppSettings.model_validate(merged)  # revalide l'ensemble avant d'écrire
-    with conn:
-        conn.executemany(
-            "INSERT INTO settings (key, value_json) VALUES (?, ?)"
-            " ON CONFLICT (key) DO UPDATE SET value_json = excluded.value_json",
-            [(key, json.dumps(getattr(settings, key))) for key in changes],
-        )
+    conn.executemany(
+        "INSERT INTO settings (key, value_json) VALUES (?, ?)"
+        " ON CONFLICT (key) DO UPDATE SET value_json = excluded.value_json",
+        [(key, json.dumps(getattr(settings, key))) for key in changes],
+    )
     return settings
 
 
@@ -426,18 +434,20 @@ def _upsert_session_report(
 def save_session_report(
     conn: sqlite3.Connection, report: SessionReport, *, now: datetime | None = None
 ) -> None:
-    """Enregistre le bilan d'un appel, avec ses erreurs et son vocabulaire (sans doublons)."""
+    """Enregistre le bilan d'un appel, avec ses erreurs et son vocabulaire (sans doublons), en
+    une seule transaction : tout ou rien."""
     moment = _now(now)
     with conn:
         _upsert_session_report(conn, report, {}, to_iso(moment))
-    add_errors(conn, report.session_id, report.all_errors, now=moment)
-    add_vocab(conn, report.new_vocab, session_id=report.session_id, now=moment)
+        _insert_errors(conn, report.session_id, report.all_errors, to_iso(moment))
+        _insert_vocab(conn, report.new_vocab, report.session_id, to_iso(moment))
 
 
 def save_exam_report(
     conn: sqlite3.Connection, report: ExamReport, *, now: datetime | None = None
 ) -> None:
-    """Enregistre le bulletin d'un examen (table exams) et son résumé de session."""
+    """Enregistre le bulletin d'un examen (table exams), son résumé de session, ses erreurs et
+    son vocabulaire, en une seule transaction."""
     moment = _now(now)
     with conn:
         _upsert_session_report(conn, report, {"exam_type": report.exam_type}, to_iso(moment))
@@ -458,8 +468,8 @@ def save_exam_report(
                 report.model_dump_json(),
             ),
         )
-    add_errors(conn, report.session_id, report.all_errors, now=moment)
-    add_vocab(conn, report.new_vocab, session_id=report.session_id, now=moment)
+        _insert_errors(conn, report.session_id, report.all_errors, to_iso(moment))
+        _insert_vocab(conn, report.new_vocab, report.session_id, to_iso(moment))
 
 
 def _summarize(report: SessionReport) -> SessionReport:
@@ -522,38 +532,67 @@ def add_errors(
     *,
     now: datetime | None = None,
 ) -> int:
-    """Ajoute des erreurs à une session ; ignore celles dont l'id existe déjà. Renvoie le nombre
-    d'erreurs ajoutées. `occurrences` compte les erreurs identiques déjà commises (+1)."""
-    stamp = to_iso(_now(now))
-    added = 0
+    """Ajoute des erreurs à une session et renvoie le nombre d'erreurs ajoutées.
+
+    Un id d'erreur n'est unique qu'au sein de sa session : « e1 » peut exister dans deux
+    sessions. Si le couple (session, id) existe déjà, l'erreur n'est pas réécrite :
+    - contenu identique (le correcteur l'a enregistrée pendant l'appel, puis le bilan la
+      renvoie) : ignorée sans bruit ;
+    - contenu différent (vrai doublon d'id) : la première est conservée et un avertissement
+      est journalisé.
+    `occurrences` compte les erreurs identiques déjà commises, toutes sessions confondues (+1).
+    """
     with conn:
-        for item in items:
-            if conn.execute("SELECT 1 FROM errors WHERE id = ?", (item.id,)).fetchone():
-                continue
-            normalized = normalize_text(item.original)
-            previous = conn.execute(
-                "SELECT COUNT(*) FROM errors WHERE category = ? AND normalized = ?",
-                (item.category.value, normalized),
-            ).fetchone()[0]
-            conn.execute(
-                "INSERT INTO errors (id, session_id, category, original, correction,"
-                " explanation_fr, severity, turn_index, normalized, occurrences, created_at)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (
+        return _insert_errors(conn, session_id, items, to_iso(_now(now)))
+
+
+_ERROR_CONTENT = ("original", "correction", "explanation_fr", "category", "severity", "turn_index")
+
+
+def _insert_errors(
+    conn: sqlite3.Connection, session_id: str, items: Iterable[ErrorItem], stamp: str
+) -> int:
+    """Insère des erreurs dans la transaction en cours (voir add_errors)."""
+    added = 0
+    for item in items:
+        existing = conn.execute(
+            "SELECT * FROM errors WHERE session_id = ? AND id = ?", (session_id, item.id)
+        ).fetchone()
+        if existing is not None:
+            new = (item.original, item.correction, item.explanation_fr, item.category.value,
+                   item.severity, item.turn_index)
+            if tuple(existing[key] for key in _ERROR_CONTENT) != new:
+                logger.warning(
+                    "Erreur %r déjà enregistrée pour la session %r avec un autre contenu :"
+                    " la première est conservée, la nouvelle est ignorée.",
                     item.id,
                     session_id,
-                    item.category.value,
-                    item.original,
-                    item.correction,
-                    item.explanation_fr,
-                    item.severity,
-                    item.turn_index,
-                    normalized,
-                    previous + 1,
-                    stamp,
-                ),
-            )
-            added += 1
+                )
+            continue
+        normalized = normalize_text(item.original)
+        previous = conn.execute(
+            "SELECT COUNT(*) FROM errors WHERE category = ? AND normalized = ?",
+            (item.category.value, normalized),
+        ).fetchone()[0]
+        conn.execute(
+            "INSERT INTO errors (id, session_id, category, original, correction,"
+            " explanation_fr, severity, turn_index, normalized, occurrences, created_at)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                item.id,
+                session_id,
+                item.category.value,
+                item.original,
+                item.correction,
+                item.explanation_fr,
+                item.severity,
+                item.turn_index,
+                normalized,
+                previous + 1,
+                stamp,
+            ),
+        )
+        added += 1
     return added
 
 
@@ -597,18 +636,21 @@ def add_vocab(
     now: datetime | None = None,
 ) -> int:
     """Ajoute du vocabulaire (un mot déjà connu est ignoré). Renvoie le nombre de mots ajoutés."""
-    stamp = to_iso(_now(now))
     with conn:
-        before = conn.total_changes
-        conn.executemany(
-            "INSERT OR IGNORE INTO vocab (word, translation_fr, example, audio_url, session_id,"
-            " created_at) VALUES (?, ?, ?, ?, ?, ?)",
-            [
-                (v.word, v.translation_fr, v.example, v.audio_url, session_id, stamp)
-                for v in items
-            ],
-        )
-        return conn.total_changes - before
+        return _insert_vocab(conn, items, session_id, to_iso(_now(now)))
+
+
+def _insert_vocab(
+    conn: sqlite3.Connection, items: Iterable[VocabItem], session_id: str | None, stamp: str
+) -> int:
+    """Insère du vocabulaire dans la transaction en cours (voir add_vocab)."""
+    before = conn.total_changes
+    conn.executemany(
+        "INSERT OR IGNORE INTO vocab (word, translation_fr, example, audio_url, session_id,"
+        " created_at) VALUES (?, ?, ?, ?, ?, ?)",
+        [(v.word, v.translation_fr, v.example, v.audio_url, session_id, stamp) for v in items],
+    )
+    return conn.total_changes - before
 
 
 def get_vocab_id(conn: sqlite3.Connection, word: str) -> int | None:
@@ -630,21 +672,28 @@ def create_review(
     *,
     hint_fr: str | None = None,
     error_id: str | None = None,
+    error_session_id: str | None = None,
     vocab_id: int | None = None,
     card_state: dict[str, Any] | None = None,
     due_at: datetime | None = None,
     now: datetime | None = None,
 ) -> str:
-    """Crée une carte de révision et renvoie son id. Par défaut, elle est due tout de suite."""
+    """Crée une carte de révision et renvoie son id. Par défaut, elle est due tout de suite.
+
+    Une carte liée à une erreur la désigne par le couple (`error_session_id`, `error_id`),
+    l'id d'une erreur n'étant unique qu'au sein de sa session."""
+    if (error_id is None) != (error_session_id is None):
+        raise ValueError("error_id et error_session_id vont ensemble.")
     moment = _now(now)
     review_id = new_id("r")
     with conn:
         conn.execute(
-            "INSERT INTO reviews (id, kind, error_id, vocab_id, front, back, hint_fr, card_state,"
-            " due_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO reviews (id, kind, error_session_id, error_id, vocab_id, front, back,"
+            " hint_fr, card_state, due_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 review_id,
                 kind,
+                error_session_id,
                 error_id,
                 vocab_id,
                 front,
@@ -665,7 +714,8 @@ def get_review(conn: sqlite3.Connection, review_id: str) -> sqlite3.Row | None:
 
 _REVIEW_SELECT = (
     "SELECT r.*, e.category AS category, COALESCE(e.session_id, v.session_id) AS session_id"
-    " FROM reviews r LEFT JOIN errors e ON e.id = r.error_id"
+    " FROM reviews r LEFT JOIN errors e"
+    " ON e.session_id = r.error_session_id AND e.id = r.error_id"
     " LEFT JOIN vocab v ON v.id = r.vocab_id"
 )
 

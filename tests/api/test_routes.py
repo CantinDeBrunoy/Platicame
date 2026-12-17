@@ -82,6 +82,17 @@ def test_database_is_created_on_startup(client: TestClient, db_path: Path) -> No
     assert db_path.exists()
 
 
+def test_requests_do_not_rerun_migrations(client: TestClient, monkeypatch) -> None:
+    import app.db.connection as connection
+
+    calls = []
+    monkeypatch.setattr(connection, "migrate", lambda conn: calls.append(1))
+    monkeypatch.setattr(connection, "ensure_catalog", lambda conn: calls.append(1))
+    for route in ("/api/profile", "/api/scenarios", "/api/settings"):
+        assert client.get(route).status_code == 200
+    assert calls == []
+
+
 # ---------------------------------------------------------------------------
 # Profil et onboarding
 # ---------------------------------------------------------------------------
@@ -418,3 +429,9 @@ def test_models_bad_ollama_reply(client: TestClient, reply: httpx.Response) -> N
     response = client.get("/api/models")
     assert response.status_code == 200
     assert response.json() == []
+
+
+def test_optional_fields_are_omitted_when_none(client: TestClient) -> None:
+    voice = client.get("/api/voices").json()[0]
+    assert "sampleUrl" not in voice
+    assert validate(Voice, voice).sample_url is None
