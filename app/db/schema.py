@@ -157,7 +157,66 @@ CREATE TABLE report_cards (
 CREATE INDEX idx_report_cards_period ON report_cards (period, start_date);
 """
 
-MIGRATIONS: list[str] = [_V1]
+# v2 : l'id d'une erreur n'est unique qu'au sein de sa session (le correcteur numérote « e1 »,
+# « e2 »… à chaque appel). Clé primaire (session_id, id) ; les révisions pointent vers une
+# erreur par ce couple. Reconstruction des deux tables (méthode recommandée par SQLite).
+_V2 = """
+CREATE TABLE errors_v2 (
+    id              TEXT    NOT NULL,
+    session_id      TEXT    NOT NULL REFERENCES sessions (id) ON DELETE CASCADE,
+    category        TEXT    NOT NULL,
+    original        TEXT    NOT NULL,
+    correction      TEXT    NOT NULL,
+    explanation_fr  TEXT    NOT NULL,
+    severity        INTEGER NOT NULL CHECK (severity IN (1, 2, 3)),
+    turn_index      INTEGER NOT NULL,
+    normalized      TEXT    NOT NULL,
+    occurrences     INTEGER NOT NULL DEFAULT 1,
+    created_at      TEXT    NOT NULL,
+    PRIMARY KEY (session_id, id)
+);
+INSERT INTO errors_v2 (id, session_id, category, original, correction, explanation_fr, severity,
+                       turn_index, normalized, occurrences, created_at)
+    SELECT id, session_id, category, original, correction, explanation_fr, severity,
+           turn_index, normalized, occurrences, created_at
+    FROM errors;
+
+CREATE TABLE reviews_v2 (
+    id                  TEXT PRIMARY KEY,
+    kind                TEXT NOT NULL CHECK (kind IN ('error', 'vocab')),
+    error_session_id    TEXT,
+    error_id            TEXT,
+    vocab_id            INTEGER REFERENCES vocab (id) ON DELETE CASCADE,
+    front               TEXT NOT NULL,
+    back                TEXT NOT NULL,
+    hint_fr             TEXT,
+    card_state          TEXT NOT NULL DEFAULT '{}',   -- état de révision espacée en JSON
+    due_at              TEXT NOT NULL,
+    last_reviewed_at    TEXT,
+    last_knew           INTEGER,
+    created_at          TEXT NOT NULL,
+    CHECK ((error_id IS NULL) = (error_session_id IS NULL)),
+    FOREIGN KEY (error_session_id, error_id) REFERENCES errors (session_id, id)
+        ON DELETE CASCADE
+);
+INSERT INTO reviews_v2 (id, kind, error_session_id, error_id, vocab_id, front, back, hint_fr,
+                        card_state, due_at, last_reviewed_at, last_knew, created_at)
+    SELECT r.id, r.kind, e.session_id, CASE WHEN e.id IS NULL THEN NULL ELSE r.error_id END,
+           r.vocab_id, r.front, r.back, r.hint_fr, r.card_state, r.due_at,
+           r.last_reviewed_at, r.last_knew, r.created_at
+    FROM reviews r LEFT JOIN errors e ON e.id = r.error_id;
+
+DROP TABLE reviews;
+DROP TABLE errors;
+ALTER TABLE errors_v2 RENAME TO errors;
+ALTER TABLE reviews_v2 RENAME TO reviews;
+CREATE INDEX idx_errors_category ON errors (category);
+CREATE INDEX idx_errors_normalized ON errors (category, normalized);
+CREATE INDEX idx_reviews_due ON reviews (due_at);
+CREATE INDEX idx_reviews_error ON reviews (error_session_id, error_id);
+"""
+
+MIGRATIONS: list[str] = [_V1, _V2]
 SCHEMA_VERSION = len(MIGRATIONS)
 
 
@@ -173,9 +232,25 @@ def migrate(conn: sqlite3.Connection) -> int:
         raise RuntimeError(
             f"Base en version {version}, plus récente que le code (version {SCHEMA_VERSION})."
         )
-    for index in range(version, SCHEMA_VERSION):
-        # executescript valide la transaction en cours ; chaque migration est donc atomique
-        # avec la mise à jour de user_version grâce à BEGIN/COMMIT explicites.
-        script = f"BEGIN;\n{MIGRATIONS[index]}\nPRAGMA user_version = {index + 1};\nCOMMIT;"
-        conn.executescript(script)
+    if version == SCHEMA_VERSION:
+        return version
+    # Les reconstructions de tables (DROP puis RENAME) exigent des clés étrangères désactivées,
+    # sinon DROP TABLE déclencherait les ON DELETE CASCADE. Le PRAGMA est sans effet dans une
+    # transaction : on le règle avant, et on vérifie l'intégrité avant de valider.
+    foreign_keys = conn.execute("PRAGMA foreign_keys").fetchone()[0]
+    conn.commit()
+    conn.execute("PRAGMA foreign_keys = OFF")
+    try:
+        for index in range(version, SCHEMA_VERSION):
+            # executescript valide la transaction en cours ; BEGIN/COMMIT explicites rendent
+            # chaque migration atomique avec la mise à jour de user_version.
+            script = f"BEGIN;\n{MIGRATIONS[index]}\nPRAGMA user_version = {index + 1};\n"
+            conn.executescript(script)
+            problems = conn.execute("PRAGMA foreign_key_check").fetchall()
+            if problems:
+                conn.rollback()
+                raise RuntimeError(f"Migration {index + 1} : clés étrangères cassées {problems}")
+            conn.commit()
+    finally:
+        conn.execute(f"PRAGMA foreign_keys = {'ON' if foreign_keys else 'OFF'}")
     return current_version(conn)
