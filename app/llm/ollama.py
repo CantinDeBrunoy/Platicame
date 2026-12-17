@@ -28,6 +28,34 @@ class LLMError(RuntimeError):
     """Erreur lors d'un appel au LLM (réseau, HTTP, réponse invalide)."""
 
 
+_MAX_ERROR_BODY_CHARS = 500
+
+
+def _describe_http_error(exc: httpx.HTTPError) -> str:
+    """Message d'une erreur httpx, avec le corps de la réponse d'Ollama s'il est disponible.
+
+    Ollama explique ses erreurs dans le corps (ex. {"error": "model 'x' not found"}) : sans lui,
+    on n'aurait que « 404 Not Found ». Le corps est ignoré s'il n'a pas été lu (flux).
+    """
+    message = str(exc)
+    response = exc.response if isinstance(exc, httpx.HTTPStatusError) else None
+    if response is None:
+        return message
+    try:
+        body = response.text.strip()
+    except httpx.ResponseNotRead:
+        return message
+    try:
+        parsed = json.loads(body)
+    except ValueError:
+        parsed = None
+    if isinstance(parsed, dict) and "error" in parsed:
+        body = str(parsed["error"])
+    if len(body) > _MAX_ERROR_BODY_CHARS:
+        body = body[:_MAX_ERROR_BODY_CHARS] + "…"
+    return f"{message} — réponse d'Ollama : {body}" if body else message
+
+
 class LLMClient(Protocol):
     """Interface commune au client Ollama et au FakeLLM."""
 
@@ -132,9 +160,11 @@ class OllamaClient:
             response.raise_for_status()
             data = response.json()
         except httpx.HTTPError as exc:
-            raise LLMError(f"Appel à Ollama échoué : {exc}") from exc
+            raise LLMError(f"Appel à Ollama échoué : {_describe_http_error(exc)}") from exc
         except ValueError as exc:
             raise LLMError(f"Réponse d'Ollama illisible : {exc}") from exc
+        if not isinstance(data, dict):
+            raise LLMError(f"Réponse d'Ollama inattendue (objet JSON attendu) : {data!r:.200}")
         if "error" in data:
             raise LLMError(f"Ollama a renvoyé une erreur : {data['error']}")
         return data
@@ -161,12 +191,18 @@ class OllamaClient:
         payload = self._payload(messages, model=model, options=options, stream=True)
         try:
             async with self._client.stream("POST", "/api/chat", json=payload) as response:
+                if response.is_error:
+                    await response.aread()  # sans lecture, le corps de l'erreur serait perdu
                 response.raise_for_status()
                 # Ollama renvoie du NDJSON : un objet JSON par ligne.
                 async for line in response.aiter_lines():
                     if not line.strip():
                         continue
                     chunk = json.loads(line)
+                    if not isinstance(chunk, dict):
+                        raise LLMError(
+                            f"Flux d'Ollama inattendu (objet JSON attendu) : {chunk!r:.200}"
+                        )
                     if "error" in chunk:
                         raise LLMError(f"Ollama a renvoyé une erreur : {chunk['error']}")
                     content = chunk.get("message", {}).get("content", "")
@@ -175,7 +211,7 @@ class OllamaClient:
                     if chunk.get("done"):
                         break
         except httpx.HTTPError as exc:
-            raise LLMError(f"Appel à Ollama échoué : {exc}") from exc
+            raise LLMError(f"Appel à Ollama échoué : {_describe_http_error(exc)}") from exc
         except ValueError as exc:
             raise LLMError(f"Flux d'Ollama illisible : {exc}") from exc
 

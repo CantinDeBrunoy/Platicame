@@ -109,3 +109,67 @@ def test_render_real_tutor_prompt() -> None:
     names = template_variables(template)
     assert {"nombre", "nivel", "acento", "modo_correccion", "tiempo_restante"} <= set(names)
     assert "{{" not in render(template, **dict.fromkeys(names, "x"))
+
+
+@pytest.mark.parametrize(
+    ("template", "leftover"),
+    [
+        ("Hola {{}}", "{{}}"),
+        ("Hola {{ x y }}", "{{ x y }}"),
+        ("Hola {{bad-name}}", "{{bad-name}}"),
+        ("Hola {{ }}", "{{ }}"),
+    ],
+)
+def test_render_rejects_malformed_placeholders(template: str, leftover: str) -> None:
+    with pytest.raises(MissingVariableError) as exc:
+        render(template, x="1", y="2")
+    assert leftover in exc.value.missing
+    assert leftover in str(exc.value)
+
+
+def test_render_reports_malformed_and_missing_together() -> None:
+    with pytest.raises(MissingVariableError) as exc:
+        render("{{a}} {{}} {{b}} {{}}", a="ok")
+    assert exc.value.missing == ["{{}}", "b"]
+
+
+def test_render_keeps_single_braces() -> None:
+    assert render('{"k": {"n": {{n}}}} { x }', n=1) == '{"k": {"n": 1}} { x }'
+
+
+def test_load_block_rejects_ambiguous_heading(tmp_path: Path) -> None:
+    (tmp_path / "x.md").write_text(
+        "## Doble\n```\nuno\n```\n## Otro\n```\notro\n```\n## Doble\n```\ndos\n```\n"
+        "## Único\n```\nsolo\n```\n### Sub\n```\na\n```\n## Padre\n### Sub\n```\nb\n```\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(PromptError, match="ambigu"):
+        load_block("x.md", "Doble", prompts_dir=tmp_path)
+    # Deux titres identiques à des niveaux différents ne sont pas ambigus : le premier gagne.
+    assert load_block("x.md", "Único", prompts_dir=tmp_path) == "solo"
+
+
+def test_load_block_ambiguity_ignores_titles_inside_code(tmp_path: Path) -> None:
+    (tmp_path / "x.md").write_text(
+        "## A\n```\n## B\n```\n## B\n```\nbloc B\n```\n", encoding="utf-8"
+    )
+    assert load_block("x.md", "B", prompts_dir=tmp_path) == "bloc B"
+
+
+def test_load_block_tilde_and_long_fences(tmp_path: Path) -> None:
+    (tmp_path / "x.md").write_text(
+        "## Tilde\n~~~\n# pas un titre\n```\nbloc\n~~~\n"
+        "## Quatre\n````text\n```\ninterne\n```\n# pas un titre non plus\n````\n"
+        "## Mixte\n~~~\nlu\n```\nencore\n~~~\n"
+        "## Court\n````\nlu\n```\n## Suite\n````\n",
+        encoding="utf-8",
+    )
+    assert load_block("x.md", "Tilde", prompts_dir=tmp_path) == "# pas un titre\n```\nbloc"
+    assert load_block("x.md", "Quatre", prompts_dir=tmp_path) == (
+        "```\ninterne\n```\n# pas un titre non plus"
+    )
+    assert load_block("x.md", "Mixte", prompts_dir=tmp_path) == "lu\n```\nencore"
+    # Un ``` ne ferme pas un bloc ouvert par 4 accents graves : « ## Suite » reste dans le bloc.
+    assert load_block("x.md", "Court", prompts_dir=tmp_path) == "lu\n```\n## Suite"
+    with pytest.raises(PromptError, match="introuvable"):
+        load_block("x.md", "Suite", prompts_dir=tmp_path)
