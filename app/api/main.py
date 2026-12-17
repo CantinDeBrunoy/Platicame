@@ -12,14 +12,15 @@ from fastapi import FastAPI
 
 from app.api.routes import learning, profile, sessions, settings
 from app.config import get_settings
-from app.db.connection import connect
+from app.db.connection import initialize
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Crée (ou met à jour) la base au démarrage, avec les réglages éventuellement remplacés."""
+    """Crée (ou met à jour) la base une fois au démarrage, avec les réglages éventuellement
+    remplacés. Les requêtes ne font ensuite qu'ouvrir une connexion."""
     settings_factory = app.dependency_overrides.get(get_settings, get_settings)
-    connect(settings_factory().db_path).close()
+    initialize(settings_factory().db_path)
     yield
 
 

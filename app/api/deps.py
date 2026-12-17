@@ -15,7 +15,8 @@ from app.db.connection import connect
 
 
 def get_db(settings: Annotated[Settings, Depends(get_settings)]) -> Iterator[sqlite3.Connection]:
-    """Connexion à la base pour la durée d'une requête. La base est créée au premier appel."""
+    """Connexion à la base pour la durée d'une requête. Les migrations ont déjà été faites au
+    démarrage (ou à la première ouverture dans ce processus) : rien n'est relancé ici."""
     conn = connect(settings.db_path)
     try:
         yield conn
