@@ -24,11 +24,11 @@ class Settings(BaseSettings):
     ollama_url: str = "http://localhost:11434"
     ollama_timeout_s: float = 120.0
 
-    # Modèle par rôle. Valeurs provisoires : à ajuster après la mise au point du tuteur.
-    model_tutor: str = "qwen2.5:7b"
-    model_corrector: str = "qwen2.5:14b"
-    model_evaluator: str = "qwen2.5:14b"
-    model_examiner: str = "qwen2.5:7b"
+    # Modèle par rôle. Valeurs par défaut ; surchargeables par variable d'environnement.
+    model_tutor: str = "gemma3:12b"
+    model_corrector: str = "gemma3:12b"
+    model_evaluator: str = "qwen3:14b"
+    model_examiner: str = "gemma3:12b"
 
     # LanguageTool (service Docker, voir docker-compose.yml)
     languagetool_url: str = "http://localhost:8010"
