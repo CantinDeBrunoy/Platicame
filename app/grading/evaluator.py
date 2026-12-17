@@ -138,11 +138,13 @@ def format_history(history: Sequence[Mapping[SkillId, float]]) -> str:
 
 def build_messages(ctx: EvaluationContext) -> list[ChatMessage]:
     """Messages envoyés à l'évaluateur : prompt système rempli (+ bloc examen), puis consigne."""
+    placement = ctx.session_type == "examen_placement"
     system = render(
         load_block(PROMPT_FILE, HEADING_SYSTEM),
         tipo_sesion=ctx.session_type,
-        nivel_objetivo=ctx.target_level,
-        nivel_actual=ctx.current_level,
+        # Au placement, il n'y a pas encore de niveau : c'est ce que l'examen doit trouver.
+        nivel_objetivo="no aplica (examen de placement)" if placement else ctx.target_level,
+        nivel_actual="desconocido (examen de placement)" if placement else ctx.current_level,
         historial=format_history(ctx.history),
         transcripcion=format_transcript(ctx.transcript, ctx.sections),
         errores=format_errors(ctx.errors),

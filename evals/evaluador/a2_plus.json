@@ -1,0 +1,218 @@
+{
+ "tipo_sesion": "conversacion",
+ "nivel_objetivo": "A2.2",
+ "nivel_actual": "A2.2",
+ "historial": [],
+ "mision": null,
+ "transcripcion": [
+  {
+   "speaker": "teacher",
+   "text": "¡Hola! ¿Qué tal tu semana?",
+   "start": 0.6,
+   "end": 2.6
+  },
+  {
+   "speaker": "user",
+   "text": "Hola, Profe. Mi semana fue bastante tranquila. Trabajé mucho, pero el jueves salí con unos amigos a un bar nuevo en el centro.",
+   "confianza": 0.79,
+   "start": 4.0,
+   "end": 22.4
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué bien! ¿Y qué tal el bar?",
+   "start": 23.0,
+   "end": 25.8
+  },
+  {
+   "speaker": "user",
+   "text": "Era muy bonito, con música en vivo. Tomamos cerveza y hablamos mucho. Pero era un poco caro para mí.",
+   "confianza": 0.78,
+   "start": 27.2,
+   "end": 42.4
+  },
+  {
+   "speaker": "teacher",
+   "text": "Ah, ¿sí? ¿Cuánto costaba una cerveza?",
+   "start": 43.0,
+   "end": 45.4
+  },
+  {
+   "speaker": "user",
+   "text": "Costaba ocho euros, es mucho. En Francia los bares son caros. ¿En México es más barato?",
+   "confianza": 0.77,
+   "start": 46.8,
+   "end": 59.6
+  },
+  {
+   "speaker": "teacher",
+   "text": "Sí, en general es más barato. Oye, me contaste que te gusta viajar. ¿Cuál fue tu último viaje?",
+   "start": 60.2,
+   "end": 67.4
+  },
+  {
+   "speaker": "user",
+   "text": "Mi último viaje fue en España, en Barcelona, el verano pasado. Fui con mi novia por una semana.",
+   "confianza": 0.81,
+   "start": 68.8,
+   "end": 83.2
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y qué hicieron allá?",
+   "start": 83.8,
+   "end": 85.4
+  },
+  {
+   "speaker": "user",
+   "text": "Visitamos muchos monumentos, por ejemplo la Sagrada Familia. Hacía mucho calor, entonces íbamos a la playa cada tarde. Un día, mi novia perdía su teléfono en la playa.",
+   "confianza": 0.8,
+   "start": 86.8,
+   "end": 109.2
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡No! ¿Y lo encontraron?",
+   "start": 109.8,
+   "end": 111.4
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, por suerte. Un señor lo encontró y lo dio a la policía. Estábamos muy contentos.",
+   "confianza": 0.79,
+   "start": 112.8,
+   "end": 125.6
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué suerte! ¿Y qué te pareció la comida?",
+   "start": 126.2,
+   "end": 129.4
+  },
+  {
+   "speaker": "user",
+   "text": "La comida era deliciosa. Comí paella y tapas. Pero yo prefiero la comida mexicana, me encanta los tacos.",
+   "confianza": 0.78,
+   "start": 130.8,
+   "end": 145.2
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Eso me gusta escuchar! ¿Has probado los tacos al pastor?",
+   "start": 145.8,
+   "end": 149.8
+  },
+  {
+   "speaker": "user",
+   "text": "No, nunca he probado. ¿Qué es exactamente?",
+   "confianza": 0.77,
+   "start": 151.2,
+   "end": 156.8
+  },
+  {
+   "speaker": "teacher",
+   "text": "Son tacos de cerdo marinado, con piña. Son típicos de la Ciudad de México.",
+   "start": 157.4,
+   "end": 163.0
+  },
+  {
+   "speaker": "user",
+   "text": "Ah, suena muy rico. Quiero ir a México por probar la comida auténtica. Tal vez el próximo año.",
+   "confianza": 0.81,
+   "start": 164.4,
+   "end": 178.8
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Ojalá! ¿Y qué ciudades te gustaría visitar?",
+   "start": 179.4,
+   "end": 182.2
+  },
+  {
+   "speaker": "user",
+   "text": "Me gustaría visitar Oaxaca porque mi amiga dice que es muy bonita y la gente es muy amable. También la Ciudad de México, claro.",
+   "confianza": 0.8,
+   "start": 183.6,
+   "end": 202.8
+  },
+  {
+   "speaker": "teacher",
+   "text": "Muy buena elección. Bueno, se nos acabó el tiempo. ¡Muy bien hoy!",
+   "start": 203.4,
+   "end": 208.2
+  },
+  {
+   "speaker": "user",
+   "text": "Gracias, Profe, hasta la próxima.",
+   "confianza": 0.79,
+   "start": 209.6,
+   "end": 213.6
+  }
+ ],
+ "errores": [
+  {
+   "id": "e1",
+   "original": "fue en España",
+   "correction": "fue a España",
+   "explanationFr": "Avec un déplacement : « ir a », donc « mi viaje fue a España ».",
+   "category": "preposiciones",
+   "severity": 1,
+   "turnIndex": 7
+  },
+  {
+   "id": "e2",
+   "original": "perdía su teléfono",
+   "correction": "perdió su teléfono",
+   "explanationFr": "Action ponctuelle dans le récit : prétérit « perdió ».",
+   "category": "preterito_imperfecto",
+   "severity": 2,
+   "turnIndex": 9
+  },
+  {
+   "id": "e3",
+   "original": "lo dio a la policía",
+   "correction": "se lo dio a la policía",
+   "explanationFr": "« le » devient « se » devant « lo » : « se lo dio ».",
+   "category": "pronombres",
+   "severity": 1,
+   "turnIndex": 11
+  },
+  {
+   "id": "e4",
+   "original": "me encanta los tacos",
+   "correction": "me encantan los tacos",
+   "explanationFr": "« encantar » s'accorde avec « los tacos ».",
+   "category": "gustar",
+   "severity": 2,
+   "turnIndex": 13
+  },
+  {
+   "id": "e5",
+   "original": "nunca he probado",
+   "correction": "nunca los he probado",
+   "explanationFr": "Il faut reprendre l'objet : « nunca los he probado ».",
+   "category": "pronombres",
+   "severity": 1,
+   "turnIndex": 15
+  },
+  {
+   "id": "e6",
+   "original": "por probar",
+   "correction": "para probar",
+   "explanationFr": "But : « para + infinitif ».",
+   "category": "por_para",
+   "severity": 2,
+   "turnIndex": 17
+  }
+ ],
+ "metricas": {},
+ "notas_referencia": {
+  "listening": 13,
+  "fluency": 12,
+  "grammar": 11.5,
+  "vocabulary": 12,
+  "pronunciation": 12,
+  "interaction": 13
+ },
+ "tolerancia": 2.0
+}

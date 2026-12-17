@@ -1,0 +1,227 @@
+{
+ "tipo_sesion": "conversacion",
+ "nivel_objetivo": "B1.2",
+ "nivel_actual": "B1.2",
+ "historial": [],
+ "mision": null,
+ "transcripcion": [
+  {
+   "speaker": "teacher",
+   "text": "¡Hola! ¿Qué tal tu fin de semana?",
+   "start": 0.6,
+   "end": 3.4
+  },
+  {
+   "speaker": "user",
+   "text": "¡Hola! Pues muy bien, gracias. El sábado cogí el coche y fui a la montaña con unos amigos. Hicimos una ruta de senderismo de quince kilómetros.",
+   "confianza": 0.86,
+   "start": 4.4,
+   "end": 20.0
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Quince kilómetros! ¿Y cómo estuvo?",
+   "start": 20.6,
+   "end": 22.6
+  },
+  {
+   "speaker": "user",
+   "text": "Fue increíble, aunque al final estábamos agotados. El paisaje era precioso, con lagos y bosques. Lo malo es que se me olvidó el móvil en casa, así que no pude sacar fotos.",
+   "confianza": 0.85,
+   "start": 23.6,
+   "end": 42.8
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué lástima! ¿Y tus amigos no tomaron fotos?",
+   "start": 43.4,
+   "end": 46.6
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, sí, ellos sacaron muchas. Me las van a mandar por correo. Bueno, ¿y vosotros, en México, hacéis mucho senderismo?",
+   "confianza": 0.84,
+   "start": 47.6,
+   "end": 59.6
+  },
+  {
+   "speaker": "teacher",
+   "text": "Sí, mucha gente va a caminar al Nevado de Toluca o al Ajusco. Oye, ¿y hoy qué hiciste?",
+   "start": 60.2,
+   "end": 67.4
+  },
+  {
+   "speaker": "user",
+   "text": "Hoy he ido a la oficina por la mañana y he tenido tres reuniones seguidas. Después he comido con un compañero en un restaurante japonés.",
+   "confianza": 0.88,
+   "start": 68.4,
+   "end": 83.4
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y qué tal la comida japonesa?",
+   "start": 84.0,
+   "end": 86.4
+  },
+  {
+   "speaker": "user",
+   "text": "Estaba buenísima. Yo pedí un ramen y él un plato de sushi. Lo que más me gusta es que siempre hay mucha gente, entonces sabes que la comida es fresca.",
+   "confianza": 0.87,
+   "start": 87.4,
+   "end": 105.4
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y si tuvieras que elegir una sola cocina para el resto de tu vida?",
+   "start": 106.0,
+   "end": 111.6
+  },
+  {
+   "speaker": "user",
+   "text": "¡Qué pregunta tan difícil! Creo que elegiría la cocina mexicana, porque es muy variada. Pero si pudiera, añadiría el queso francés, claro, no podría vivir sin queso.",
+   "confianza": 0.86,
+   "start": 112.6,
+   "end": 128.8
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Típico de un francés! ¿Y cocinas tú?",
+   "start": 129.4,
+   "end": 132.2
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, me encanta cocinar. Ayer preparé unas enchiladas verdes por primera vez. Fue un poco difícil hacer la salsa, porque no encontraba los tomatillos en el supermercado y tuve que ir en una tienda especializada.",
+   "confianza": 0.85,
+   "start": 133.2,
+   "end": 154.2
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué bien que encontraste tomatillos! ¿Y te quedaron ricas?",
+   "start": 154.8,
+   "end": 158.4
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, bastante. Mis amigos dijeron que estaban muy ricas, pero creo que eran demasiado picantes para ellos. La próxima vez pondré menos chile.",
+   "confianza": 0.84,
+   "start": 159.4,
+   "end": 173.2
+  },
+  {
+   "speaker": "teacher",
+   "text": "Jaja, buena idea. ¿Y qué planes tienes para las vacaciones de diciembre?",
+   "start": 173.8,
+   "end": 178.6
+  },
+  {
+   "speaker": "user",
+   "text": "Todavía no estoy seguro. Mi novia quiere que vamos a Colombia, pero yo prefiero quedarme en Francia con mi familia para Navidad. Vale, ya veremos.",
+   "confianza": 0.88,
+   "start": 179.6,
+   "end": 194.6
+  },
+  {
+   "speaker": "teacher",
+   "text": "Colombia en diciembre es muy lindo, hay mucha fiesta. ¿Ya conoces Colombia?",
+   "start": 195.2,
+   "end": 200.0
+  },
+  {
+   "speaker": "user",
+   "text": "No, nunca he estado allí. Me dijeron que Cartagena es preciosa y que la gente es muy simpática. Si al final vamos, os mandaré fotos... bueno, te mandaré fotos a ti.",
+   "confianza": 0.87,
+   "start": 202.0,
+   "end": 221.8
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Claro que sí! Bueno, ¡excelente conversación!",
+   "start": 222.4,
+   "end": 224.8
+  },
+  {
+   "speaker": "user",
+   "text": "Gracias, ha sido un placer. ¡Hasta la próxima!",
+   "confianza": 0.86,
+   "start": 225.8,
+   "end": 230.6
+  }
+ ],
+ "errores": [
+  {
+   "id": "e1",
+   "original": "cogí el coche",
+   "correction": "tomé el carro",
+   "explanationFr": "En Amérique latine : « tomar el carro » (« coger » est vulgaire dans plusieurs pays).",
+   "category": "variante_espana",
+   "severity": 1,
+   "turnIndex": 1
+  },
+  {
+   "id": "e2",
+   "original": "el móvil",
+   "correction": "el celular",
+   "explanationFr": "En Amérique latine : « el celular ».",
+   "category": "variante_espana",
+   "severity": 1,
+   "turnIndex": 3
+  },
+  {
+   "id": "e3",
+   "original": "vosotros, en México, hacéis",
+   "correction": "ustedes, en México, hacen",
+   "explanationFr": "En Amérique latine : « ustedes » (+ 3e personne du pluriel).",
+   "category": "variante_espana",
+   "severity": 1,
+   "turnIndex": 5
+  },
+  {
+   "id": "e4",
+   "original": "Hoy he ido a la oficina",
+   "correction": "Hoy fui a la oficina",
+   "explanationFr": "En Amérique latine, le prétérit s'emploie aussi pour aujourd'hui : « hoy fui ».",
+   "category": "variante_espana",
+   "severity": 1,
+   "turnIndex": 7
+  },
+  {
+   "id": "e5",
+   "original": "ir en una tienda",
+   "correction": "ir a una tienda",
+   "explanationFr": "Déplacement : « ir a ».",
+   "category": "preposiciones",
+   "severity": 1,
+   "turnIndex": 13
+  },
+  {
+   "id": "e6",
+   "original": "quiere que vamos",
+   "correction": "quiere que vayamos",
+   "explanationFr": "Après « querer que » : subjonctif « vayamos ».",
+   "category": "subjuntivo",
+   "severity": 2,
+   "turnIndex": 17
+  },
+  {
+   "id": "e7",
+   "original": "Vale, ya veremos",
+   "correction": "Bueno, ya veremos",
+   "explanationFr": "« Vale » est typique d'Espagne ; en Amérique latine : « bueno », « ok », « dale ».",
+   "category": "variante_espana",
+   "severity": 1,
+   "turnIndex": 17
+  }
+ ],
+ "metricas": {},
+ "notas_referencia": {
+  "listening": 14,
+  "fluency": 14,
+  "grammar": 13.5,
+  "vocabulary": 14,
+  "pronunciation": 13,
+  "interaction": 14.5
+ },
+ "tolerancia": 2.0
+}

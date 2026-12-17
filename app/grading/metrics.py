@@ -304,7 +304,7 @@ _FRENCH_WORDS = frozenset(
     "oui mais quoi comment alors ben bah euh voilà très aussi être avoir ça qu d l n "
     "ce cette ces mon ton notre votre leur leurs qui mot dire sais suis ai fait veux peux "
     "chose choses beaucoup comme parce donc enfin hier aujourd hui demain bien peut faut "
-    "jamais toujours rien ici après avant chez sans sous".split()
+    "jamais toujours rien ici après avant chez sans sous on dit petit petite fatigué".split()
 )
 _FRENCH_CHARS = frozenset("àâçèêëîïôûùüœæ")
 

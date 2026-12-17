@@ -1,0 +1,184 @@
+{
+ "tipo_sesion": "conversacion",
+ "nivel_objetivo": "B2.1",
+ "nivel_actual": "B2.1",
+ "historial": [
+  {
+   "listening": 14.5,
+   "fluency": 14.5,
+   "grammar": 14,
+   "vocabulary": 15,
+   "pronunciation": 13,
+   "interaction": 14.5
+  }
+ ],
+ "mision": null,
+ "transcripcion": [
+  {
+   "speaker": "teacher",
+   "text": "¡Hola, Cantin! Hoy te propongo un tema: las redes sociales. ¿Crees que nos hacen más felices o más infelices?",
+   "start": 0.6,
+   "end": 8.2
+  },
+  {
+   "speaker": "user",
+   "text": "Buena pregunta. Yo diría que depende mucho del uso que se les dé. Por un lado, permiten mantener el contacto con gente que vive lejos, lo cual es genial; por otro lado, creo que fomentan la comparación constante, y eso puede generar mucha ansiedad, sobre todo en los adolescentes.",
+   "confianza": 0.9,
+   "start": 9.0,
+   "end": 33.9
+  },
+  {
+   "speaker": "teacher",
+   "text": "Interesante. ¿Tú has sentido esa presión alguna vez?",
+   "start": 34.5,
+   "end": 37.7
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, la verdad es que sí. Hace unos años pasaba horas en Instagram mirando las vacaciones de los demás y me sentía fatal, como si mi vida fuera aburrida. Así que decidí borrar la aplicación del celular y desde entonces me siento mucho más tranquilo.",
+   "confianza": 0.89,
+   "start": 38.5,
+   "end": 61.4
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y no extrañas nada?",
+   "start": 62.0,
+   "end": 63.6
+  },
+  {
+   "speaker": "user",
+   "text": "A veces me pierdo algunas noticias de mis amigos, es cierto. Pero si algo es realmente importante, me lo cuentan directamente. Además, ahora leo mucho más; el año pasado leí casi veinte libros, cosa que antes era impensable.",
+   "confianza": 0.88,
+   "start": 64.4,
+   "end": 83.7
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Veinte libros! Oye, y sobre la inteligencia artificial, ¿qué opinas? Hay quien dice que va a reemplazar muchos trabajos.",
+   "start": 84.3,
+   "end": 91.9
+  },
+  {
+   "speaker": "user",
+   "text": "Es un tema que me preocupa bastante, la verdad. No creo que la inteligencia artificial vaya a reemplazar todos los trabajos, pero sí que va a transformar muchos. Lo que me inquieta es que los gobiernos no están preparados para regularla. Si hubieran actuado antes, tendríamos reglas más claras hoy.",
+   "confianza": 0.92,
+   "start": 92.7,
+   "end": 118.1
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y en tu trabajo ya la usan?",
+   "start": 118.7,
+   "end": 121.5
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, la usamos para escribir código más rápido. Es muy eficaz, aunque hay que revisar todo lo que propone, porque a veces se equivoca de manera muy convincente. Mi jefe quería que la usáramos para todo, pero le expliqué que no era una buena idea por razones de seguridad.",
+   "confianza": 0.91,
+   "start": 122.3,
+   "end": 147.3
+  },
+  {
+   "speaker": "teacher",
+   "text": "Muy sensato. ¿Y crees que deberían enseñar a usar la IA en las escuelas?",
+   "start": 147.9,
+   "end": 153.5
+  },
+  {
+   "speaker": "user",
+   "text": "Sin duda. Me parece fundamental que los alumnos aprendan a usarla de forma crítica, igual que aprendimos a buscar información en internet. Prohibirla sería absurdo; sería como prohibir las calculadoras hace cuarenta años. Pero los profesores necesitan formación por eso.",
+   "confianza": 0.9,
+   "start": 154.3,
+   "end": 174.6
+  },
+  {
+   "speaker": "teacher",
+   "text": "Buen punto. Cambiando de tema, ¿qué harías si un día ganaras la lotería?",
+   "start": 175.2,
+   "end": 180.4
+  },
+  {
+   "speaker": "user",
+   "text": "Ay, siempre sueño con eso. Primero, dejaría de trabajar unos meses y recorrería América Latina con calma, sin prisas. Luego, me gustaría invertir en algún proyecto social, por ejemplo una escuela en una zona rural. Y claro, le compraría una casa a mis padres.",
+   "confianza": 0.89,
+   "start": 181.2,
+   "end": 203.6
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué generoso! ¿Por qué América Latina?",
+   "start": 204.2,
+   "end": 206.6
+  },
+  {
+   "speaker": "user",
+   "text": "Porque me fascina su diversidad. En el mismo continente tienes desiertos, selvas, glaciares... y una mezcla cultural increíble. Además, desde que empecé a aprender español, tengo ganas de conocer los países donde se habla de verdad, no solo a través de los libros. Cuando era chico, ya soñaba con ir a Perú para ver Machu Picchu.",
+   "confianza": 0.88,
+   "start": 208.2,
+   "end": 237.8
+  },
+  {
+   "speaker": "teacher",
+   "text": "Me encanta. Bueno, para terminar, ¿qué consejo le darías a alguien que empieza a aprender español?",
+   "start": 238.4,
+   "end": 244.8
+  },
+  {
+   "speaker": "user",
+   "text": "Le diría que no tenga miedo de equivocarse y que hable lo más posible, aunque sea con errores. Y que escuche pódcasts o música en español todos los días, porque eso ayuda muchísimo a acostumbrar el oído. Ah, y que no se preocupe si al principio no entiende nada, es completamente normal.",
+   "confianza": 0.92,
+   "start": 245.6,
+   "end": 272.1
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Excelentes consejos! Fue una conversación muy rica.",
+   "start": 272.7,
+   "end": 275.5
+  },
+  {
+   "speaker": "user",
+   "text": "Gracias a ti, Profe. Me encantó el tema. ¿La próxima vez podemos hablar de política? Me interesa saber cómo funciona el sistema en México.",
+   "confianza": 0.91,
+   "start": 276.3,
+   "end": 288.5
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Claro! Lo preparamos para la próxima.",
+   "start": 289.1,
+   "end": 291.5
+  }
+ ],
+ "errores": [
+  {
+   "id": "e1",
+   "original": "formación por eso",
+   "correction": "formación para eso",
+   "explanationFr": "But : « para eso ».",
+   "category": "por_para",
+   "severity": 1,
+   "turnIndex": 11
+  },
+  {
+   "id": "e2",
+   "original": "le compraría una casa a mis padres",
+   "correction": "les compraría una casa a mis padres",
+   "explanationFr": "« a mis padres » est pluriel : « les ».",
+   "category": "pronombres",
+   "severity": 1,
+   "turnIndex": 13
+  }
+ ],
+ "metricas": {},
+ "notas_referencia": {
+  "listening": 15,
+  "fluency": 15.5,
+  "grammar": 15,
+  "vocabulary": 15.5,
+  "pronunciation": 13.5,
+  "interaction": 15
+ },
+ "tolerancia": 2.0
+}
