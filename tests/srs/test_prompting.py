@@ -60,3 +60,14 @@ def test_repasos_lists_targets():
 def test_repasos_deduplicates_and_handles_empty():
     assert repasos([vocab_card("plata"), vocab_card("plata")]) == "«plata»"
     assert repasos([]) == NO_REVIEWS
+
+
+def test_recurrent_errors_counts_card_occurrences():
+    # Une seule carte ser/estar commise 5 fois pèse plus que deux cartes por/para.
+    ser_estar = error_card(ErrorCategory.SER_ESTAR).model_copy(update={"occurrences": 5})
+    por_para = [error_card(ErrorCategory.POR_PARA, "por todo"),
+                error_card(ErrorCategory.POR_PARA, "por eso")]
+    assert recurrent_errors([*por_para, ser_estar]) == "ser/estar, por/para"
+    # Une carte unique commise 2 fois atteint le seuil min_count=2.
+    gustar = error_card(ErrorCategory.GUSTAR).model_copy(update={"occurrences": 2})
+    assert recurrent_errors([gustar]) == "verbos como gustar"

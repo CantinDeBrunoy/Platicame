@@ -58,7 +58,13 @@ def _count(error_stats: ErrorStats) -> Counter[ErrorCategory]:
     if isinstance(error_stats, Mapping):
         raw = list(error_stats.items())
     else:
-        raw = [(item.category, 1) for item in error_stats if item.category is not None]
+        # Une SrsCard compte pour ses occurrences (erreur commise plusieurs fois) ;
+        # un ErrorItem ou un CorrectorError compte pour une.
+        raw = [
+            (item.category, getattr(item, "occurrences", 1))
+            for item in error_stats
+            if item.category is not None
+        ]
     counts: Counter[ErrorCategory] = Counter()
     for category, count in raw:
         try:
@@ -73,7 +79,7 @@ def recurrent_errors(error_stats: ErrorStats, top_n: int = 3, min_count: int = 2
 
     `error_stats` est soit un dictionnaire catégorie → nombre d'erreurs (codes de
     ErrorCategory ou chaînes équivalentes), soit une liste d'objets ayant un attribut
-    `category` (ErrorItem, CorrectorError, SrsCard…), comptés un par un.
+    `category` (ErrorItem, CorrectorError : un chacun ; SrsCard : son nombre d'occurrences).
 
     On garde les `top_n` catégories les plus fréquentes commises au moins `min_count` fois,
     sans variante_espana ni otro. Égalité : ordre de la liste partagée des catégories.
