@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Données locales et modèles
+data/*.db
+models/
+*.wav
+*.onnx
+
+# Environnement
+.env
