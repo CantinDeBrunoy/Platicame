@@ -1,0 +1,82 @@
+## Correcteur — gemma3:12b (avec LanguageTool)
+
+- Phrases : 129 (32 sans erreur) ; échecs du LLM : 0
+- **Précision : 0.98** (58/59 cartes justes)
+- **Rappel : 0.59** (60/101 erreurs trouvées)
+- **Fausses alertes sur les phrases correctes : 0.0%** (0/32)
+- Catégorie juste parmi les cartes justes : 25/58
+- Corrections douteuses (écartées par la revérification LanguageTool) : 0
+- **Latence moyenne : 4.65 s** par phrase (médiane 3.86 s, max 79.49 s ; dont LanguageTool 216 ms en moyenne)
+
+| Catégorie | Précision | Cartes | Rappel | Attendues | Douteuses |
+|---|---|---|---|---|---|
+| ser_estar |  1.00 | 4/4 |  0.40 | 2/5 | 0 |
+| por_para |   -   | 0/0 |  0.75 | 3/4 | 0 |
+| preterito_imperfecto |  1.00 | 7/7 |  0.80 | 4/5 | 0 |
+| preterito_perfecto |  1.00 | 3/3 |  1.00 | 4/4 | 0 |
+| subjuntivo |  1.00 | 7/7 |  0.67 | 4/6 | 0 |
+| condicional |   -   | 0/0 |  0.75 | 3/4 | 0 |
+| conjugacion |  1.00 | 3/3 |  0.80 | 4/5 | 0 |
+| concordancia |  1.00 | 4/4 |  1.00 | 5/5 | 0 |
+| articulos |  1.00 | 3/3 |  0.25 | 1/4 | 0 |
+| preposiciones |  1.00 | 5/5 |  0.40 | 2/5 | 0 |
+| pronombres |  1.00 | 3/3 |  0.50 | 2/4 | 0 |
+| gustar |  1.00 | 2/2 |  0.75 | 3/4 | 0 |
+| imperativo |   -   | 0/0 |  0.50 | 2/4 | 0 |
+| orden_palabras |  1.00 | 2/2 |  0.67 | 2/3 | 0 |
+| falsos_amigos |  1.00 | 5/5 |  0.50 | 2/4 | 0 |
+| galicismo |  1.00 | 5/5 |  0.50 | 3/6 | 0 |
+| lexico_impreciso |  0.80 | 4/5 |  0.33 | 1/3 | 0 |
+| registro |   -   | 0/0 |  0.67 | 2/3 | 0 |
+| uso_frances |  1.00 | 1/1 |  0.50 | 2/4 | 0 |
+| variante_espana |   -   | 0/0 |  0.38 | 6/16 | 0 |
+| otro |   -   | 0/0 |  1.00 | 3/3 | 0 |
+| **total** |  0.98 | 58/59 |  0.59 | 60/101 | 0 |
+
+### Fausses corrections
+
+- « Esta mañana he ido al gimnasio con un amigo y estoy muerto. » : « estoy muerto » → « estoy muy cansado » (lexico_impreciso)
+
+### Erreurs manquées
+
+- « Mi ordenador es muy viejo y va muy lento. » : « ordenador » (variante_espana)
+- « Vale, entonces nos vemos a las ocho delante del cine. » : « Vale » (variante_espana)
+- « Perdí mi móvil en el metro y no lo encontré. » : « móvil » (variante_espana)
+- « Quiero comprarme un coche nuevo, pero es muy caro. » : « coche » (variante_espana)
+- « Alquilé un piso pequeño cerca de la universidad. » : « piso » (variante_espana)
+- « Tengo que conducir dos horas para ir al trabajo. » : « conducir » (variante_espana)
+- « Fuimos a la playa y bebimos zumo de naranja. » : « zumo » (variante_espana)
+- « Mis amigos son muy majos, te van a caer bien. » : « majos » (variante_espana)
+- « Vale, pero tenéis que traer algo de beber. » : « Vale » (variante_espana)
+- « Vale, pero tenéis que traer algo de beber. » : « tenéis » (variante_espana)
+- « Hoy soy muy nervioso porque tengo una entrevista de trabajo. » : « soy muy nervioso » (ser_estar)
+- « Mi hermana es embarazada de seis meses. » : « es embarazada » (ser_estar)
+- « La reunión está en la sala tres a las diez. » : « está en la sala » (ser_estar)
+- « Estudio español por poder trabajar en México. » : « por poder » (por_para)
+- « Cuando fui pequeño, vivía en un pueblo cerca de Grenoble. » : « Cuando fui pequeño » (preterito_imperfecto)
+- « No pienso que es una buena solución. » : « no pienso que es » (subjuntivo)
+- « Te llamo en cuanto llego a casa. » : « en cuanto llego » (subjuntivo)
+- « Ayer me dijo que vendrá hoy, pero no vino. » : « que vendrá » (condicional)
+- « Ellos no podieron venir a la reunión. » : « podieron » (conjugacion)
+- « Mi hermano es un médico en un hospital de Lille. » : « es un médico » (articulos)
+- « Me duele mi cabeza desde esta mañana. » : « Me duele mi cabeza » (articulos)
+- « El próximo año quiero ser un traductor. » : « ser un traductor » (articulos)
+- « Pienso mucho de mi familia cuando estoy lejos. » : « Pienso mucho de » (preposiciones)
+- « Visité mis abuelos el fin de semana. » : « Visité mis abuelos » (preposiciones)
+- « Soñé de ti anoche. » : « Soñé de ti » (preposiciones)
+- « Me levanto a las siete y ducho rápido. » : « y ducho » (pronombres)
+- « Compré un regalo para mi mamá y voy a darle mañana. » : « voy a darle » (pronombres)
+- « Yo encanto viajar. » : « Yo encanto » (gustar)
+- « No hablas tan rápido, por favor, no entiendo. » : « No hablas » (imperativo)
+- « Profe, repetes la pregunta, por favor. » : « repetes » (imperativo)
+- « Es una película muy buena, la mejor que he jamás visto. » : « he jamás visto » (orden_palabras)
+- « Quiero quitar mi trabajo porque no me gusta. » : « quitar mi trabajo » (falsos_amigos)
+- « Mis parientes viven en Burdeos, mi papá es profesor y mi mamá es enfermera. » : « Mis parientes » (falsos_amigos)
+- « Ahora estoy en tren de preparar la cena. » : « estoy en tren de preparar » (galicismo)
+- « Me hice mal en la rodilla jugando fútbol. » : « Me hice mal en la rodilla » (galicismo)
+- « Al nivel de la comida, prefiero la comida peruana. » : « Al nivel de la comida » (galicismo)
+- « Voy a hacer una carta a mi abuela para su cumpleaños. » : « hacer una carta » (lexico_impreciso)
+- « Te voy a decir una historia muy divertida. » : « decir una historia » (lexico_impreciso)
+- « Estimado Diego, le agradezco su amable invitación, con gusto asistiré. » : « Estimado Diego, le agradezco su amable invitación » (registro)
+- « Mi hermano trabaja como plombier en Lyon. » : « plombier » (uso_frances)
+- « Tengo que ir al pressing para recoger mi chaqueta. » : « pressing » (uso_frances)
