@@ -6,7 +6,7 @@ définie ici, sur la même base `ApiModel` (clés JSON en camelCase). À intégr
 par le manager si l'interface générée par GPT s'y branche telle quelle.
 """
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import Field
 
@@ -16,8 +16,14 @@ from app.shared.types import (
     ErrorCategory,
     ExamType,
     SkillScore,
-    _optional,
 )
+
+
+def _optional(**kwargs: Any) -> Any:
+    """Champ optionnel au sens TypeScript (`champ?: T`) : absent du JSON quand il vaut None.
+    Équivalent local de la fonction privée des types partagés."""
+    return Field(default=None, exclude_if=lambda value: value is None, **kwargs)
+
 
 # ---------------------------------------------------------------------------
 # Profil et onboarding
