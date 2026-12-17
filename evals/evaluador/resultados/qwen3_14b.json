@@ -1,0 +1,71 @@
+{
+ "model": "qwen3:14b",
+ "date": "2026-12-18T00:33:22",
+ "runs": 1,
+ "accuracy": 1.0,
+ "within": 6,
+ "total": 6,
+ "max_spread": 0.0,
+ "failed_passes": 0,
+ "cases": [
+  {
+   "file": "b1.json",
+   "reference": {
+    "listening": 13,
+    "fluency": 12.5,
+    "grammar": 11,
+    "vocabulary": 12.5,
+    "pronunciation": 12,
+    "interaction": 13
+   },
+   "reference_average": 12.325,
+   "tolerance": 2.0,
+   "expected_level": null,
+   "passes": [
+    {
+     "grades": {
+      "listening": 12.5,
+      "fluency": 13.5,
+      "grammar": 11.5,
+      "vocabulary": 14.0,
+      "pronunciation": 12.0,
+      "interaction": 13.5
+     },
+     "levels": {
+      "listening": "A2.1",
+      "fluency": "B1.2",
+      "grammar": "B1.1",
+      "vocabulary": "B1.2",
+      "pronunciation": "B1.1",
+      "interaction": "B1.2"
+     },
+     "average": 12.825,
+     "global_level": "B1.1",
+     "seconds": 671.8,
+     "sections": {},
+     "comment": "Tu conversación fue clara y coherente, con una buena capacidad de expresión. Sin embargo, debes trabajar en el uso del subjuntivo y en la precisión de los tiempos verbales. Por ejemplo, dijiste 'es importante que vemos' en lugar de 'veamos' y 'estaba enviando' en lugar de 'envió'.",
+     "justifications": {
+      "listening": "No se evaluó la comprensión oral en esta sesión de conversación. La nota se mantiene cercana a la media histórica de 12.2.",
+      "fluency": "El alumno habló con fluidez (87.4 palabras/minuto) y mantuvo enunciados de longitud media (24.7 palabras). No hubo pausas largas ni uso de francés. La nota supera ligeramente la media histórica de 11.8.",
+      "grammar": "Se cometieron 2.57 errores por 100 palabras, principalmente en subjuntivo (e1, e6) y preterito imperfecto (e2, e4). Aunque se intentaron estructuras complejas, los errores afectaron la precisión. La nota está cerca de la media histórica de 10.8.",
+      "vocabulary": "Diversidad léxica alta (0.835). Uso de expresiones latinoamericanas como 'ahorita' y 'chévere'. Solo se detectaron galicismos leves (e3, e7) que no afectaron la comprensión. La nota supera la media histórica de 12.0.",
+      "pronunciation": "No se detectaron errores claros de pronunciación. La nota se mantiene en el rango recomendado (8-16) basada en la confianza media de Whisper (0.821).",
+      "interaction": "El alumno respondió a todas las preguntas con detalle, mantuvo la conversación viva y usó expresiones como 'me gustaría' y 'después de eso'. La nota supera ligeramente la media histórica de 12.8."
+     }
+    }
+   ],
+   "failed_passes": 0,
+   "within": 6,
+   "total": 6,
+   "spread": {
+    "listening": 0.0,
+    "fluency": 0.0,
+    "grammar": 0.0,
+    "vocabulary": 0.0,
+    "pronunciation": 0.0,
+    "interaction": 0.0
+   },
+   "max_spread": 0.0
+  }
+ ]
+}
