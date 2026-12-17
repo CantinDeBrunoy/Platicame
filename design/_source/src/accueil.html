@@ -1,0 +1,163 @@
+<style>
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.s7{grid-column:span 7} .s5{grid-column:span 5} .s6{grid-column:span 6}
+.stack{display:flex;flex-direction:column;gap:20px}
+.hero{background:#8F3B1E;border-color:#8F3B1E;color:#FBF7F0;padding:30px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;border:38px solid rgba(251,247,240,.07)}
+.hero .eyebrow{color:#F6E0D5}
+.hero-quote{font-family:var(--font-display);font-size:26px;font-weight:600;line-height:1.25;max-width:460px}
+.hero-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.call-btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 28px 0 22px;border-radius:999px;border:0;background:#FBF7F0;color:#8F3B1E;font-family:var(--font-display);font-weight:800;font-size:20px;cursor:pointer}
+.call-btn .ph{width:38px;height:38px;border-radius:50%;background:#B4502D;color:#fff;display:flex;align-items:center;justify-content:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;font-weight:600;color:#F6E0D5}
+.select{appearance:none;min-height:48px;padding:0 42px 0 16px;border-radius:14px;border:1px solid rgba(251,247,240,.35);background:rgba(251,247,240,.1);color:#FBF7F0;font-weight:600;min-width:220px}
+.select option{color:#2A1F1A}
+.sel-wrap{position:relative;display:block}
+.sel-wrap .i{position:absolute;right:14px;top:50%;margin-top:-8px;pointer-events:none;color:#FBF7F0}
+.hero-meta{font-size:13.5px;color:#F6E0D5;position:relative;z-index:1}
+.level{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.level-top{display:flex;align-items:center;gap:16px}
+.level-top .muted{font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.kpi .i{color:var(--terracotta)}
+.kpi b{font-family:var(--font-display);font-size:22px;display:block;line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--text-2)}
+.prog-label{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);margin-bottom:6px}
+.skills-card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:center}
+.radar{width:100%;height:auto;display:block}
+.sk-list{display:flex;flex-direction:column;gap:2px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sk:last-child{border-bottom:0}
+.sk .lv{min-width:34px;height:22px;font-size:12px;padding:0 6px}
+.small-head{display:flex;align-items:center;gap:10px}
+.small-head .i{color:var(--terracotta)}
+.mission p{font-size:15.5px;margin:4px 0 14px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-2)}
+.big-num{font-family:var(--font-display);font-size:44px;font-weight:800;line-height:1}
+.rev-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.last{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.last-info{flex:1;min-width:180px}
+.conds{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.conds li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.conds .mk{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.conds .ok .mk{background:var(--agave-100);color:var(--agave)}
+.conds .ko .mk{background:var(--sable-200);color:var(--text-3)}
+.conds .ko{color:var(--text-2)}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-2);background:var(--bg);padding:4px 10px;border-radius:99px}
+@container app (max-width:1100px){
+  .s7,.s5,.s6{grid-column:span 12}
+}
+@container app (max-width:760px){
+  .dash{gap:14px}
+  .stack{gap:14px}
+  .hero{padding:22px}
+  .hero-quote{font-size:21px}
+  .call-btn{width:100%;justify-content:center}
+  .field,.select,.sel-wrap{width:100%}
+  .skills-card{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<div class="shell">
+  [[nav:Accueil]]
+  <main class="main">
+    <div class="main-inner">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Jeudi 17 décembre</p>
+          <h1>¡Hola, Camille!</h1>
+        </div>
+      </header>
+
+      <div class="dash">
+        <section class="card hero s7" aria-label="Appeler Profe">
+          <p class="eyebrow">Profe est disponible</p>
+          <p class="hero-quote es">« ¿Qué onda, Camille? ¿Platicamos un rato de tu viaje a Oaxaca? »</p>
+          <div class="hero-row">
+            <button class="call-btn" type="button"><span class="ph">[[i:phone]]</span>Appeler Profe</button>
+            <div class="field">
+              <label for="mode">Mode de l'appel</label>
+              <span class="sel-wrap"><select class="select" id="mode">
+                <option>Conversation libre</option>
+                <option>Jeu de rôle</option>
+                <option>Débat</option>
+                <option>Révision ciblée</option>
+              </select>[[i:chev-down:i-sm]]</span>
+            </div>
+          </div>
+          <p class="hero-meta">Objectif du jour : 20 min · appelle aujourd'hui pour garder ta série</p>
+        </section>
+
+        <section class="card level s5" aria-label="Ton niveau">
+          <div class="level-top">
+            <span class="lv lv-B1 lv-xl">B1.1</span>
+            <div>
+              <h2>Niveau global</h2>
+              <p class="muted">Seuil — tu racontes, tu donnes ton avis</p>
+            </div>
+          </div>
+          <div>
+            <div class="prog-label"><span>Vers B1.2</span><span class="num">62 %</span></div>
+            <div class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Progression vers B1.2"><span style="width:62%"></span></div>
+          </div>
+          <div class="kpis">
+            <div class="kpi">[[i:flame:i-lg]]<div><b class="num">9</b><span>jours d'affilée</span></div></div>
+            <div class="kpi">[[i:spark:i-lg]]<div><b class="num">2 340</b><span>points d'XP</span></div></div>
+          </div>
+        </section>
+
+        <section class="card s7" aria-label="Compétences">
+          <div class="card-head" style="flex-wrap:wrap"><h2>Tes 6 compétences</h2><span class="faint" style="font-size:13px">notes sur 20 · pointillés : 12, niveau maîtrisé</span></div>
+          <div class="skills-card">
+            [[radar]]
+            <ul class="sk-list">
+              <li class="sk"><span>Compréhension orale</span><span class="lv lv-B1">B1</span><span class="g g-vert">13,5</span><span class="tr tr-up" aria-label="en hausse">[[i:up]]</span></li>
+              <li class="sk"><span>Aisance à l'oral</span><span class="lv lv-B1">B1</span><span class="g g-orange">11,2</span><span class="tr tr-up" aria-label="en hausse">[[i:up]]</span></li>
+              <li class="sk"><span>Grammaire</span><span class="lv lv-A2">A2</span><span class="g g-orange">10,4</span><span class="tr tr-flat" aria-label="stable">[[i:flat]]</span></li>
+              <li class="sk"><span>Vocabulaire</span><span class="lv lv-B1">B1</span><span class="g g-vert">12,8</span><span class="tr tr-up" aria-label="en hausse">[[i:up]]</span></li>
+              <li class="sk"><span>Prononciation</span><span class="lv lv-B1">B1</span><span class="g g-vert">12,1</span><span class="tr tr-down" aria-label="en baisse">[[i:down]]</span></li>
+              <li class="sk"><span>Interaction</span><span class="lv lv-B1">B1</span><span class="g g-vert">14,2</span><span class="tr tr-up" aria-label="en hausse">[[i:up]]</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="stack s5">
+          <section class="card mission" aria-label="Mission du jour">
+            <div class="small-head">[[i:target]]<h3>Mission du jour</h3><span class="status" style="margin-left:auto">À faire</span></div>
+            <p>Utilise 3 fois le subjonctif pendant un appel <span class="muted es">(ojalá…, quiero que…, es importante que…)</span>.</p>
+            <div class="bar bar-maiz"><span style="width:0%"></span></div>
+          </section>
+          <section class="card" aria-label="Révisions à faire">
+            <div class="small-head">[[i:cards]]<h3>Révisions à faire</h3></div>
+            <div class="rev-row" style="margin-top:12px">
+              <div><span class="big-num num">14</span> <span class="muted">éléments dus aujourd'hui</span></div>
+              <a class="btn btn-agave" href="#">Réviser</a>
+            </div>
+          </section>
+        </div>
+
+        <section class="card s6" aria-label="Dernier appel">
+          <div class="card-head"><h2>Dernier appel</h2><a href="#" style="font-weight:600;font-size:14px">Voir le bilan</a></div>
+          <div class="last">
+            <span class="g g-vert g-xl num">13,4<small>/20</small></span>
+            <div class="last-info">
+              <p style="font-weight:600">Conversation libre · niveau visé <span class="lv lv-B1" style="height:22px;min-width:0;font-size:12px">B1.1</span></p>
+              <p class="muted" style="font-size:14px">Mercredi 16 décembre · 12 min 40 · +120 XP</p>
+              <p class="muted" style="font-size:14px;margin-top:6px">« Bel appel : tu racontes ton voyage avec aisance. Attention à <i>ser / estar</i>. »</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card s6" aria-label="Prochain examen de passage">
+          <div class="card-head"><h2>Prochain examen <span class="lv lv-B2">B2</span></h2><span class="lock">[[i:lock:i-sm]]Verrouillé</span></div>
+          <ul class="conds">
+            <li class="ok"><span class="mk">[[i:check:i-sm]]</span><span>Examen de départ passé</span></li>
+            <li class="ko"><span class="mk">[[i:x:i-sm]]</span><span>Moyenne d'au moins 14/20 sur les 5 derniers appels — <b class="num">12,2</b> actuellement</span></li>
+            <li class="ko"><span class="mk">[[i:x:i-sm]]</span><span>Compétences du niveau B1 validées — <b class="num">5 sur 8</b></span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>

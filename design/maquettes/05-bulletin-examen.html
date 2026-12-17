@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platícame — Bulletin d'examen</title>
+<style>
+body{margin:0}
+/* ===== Platícame — système visuel des maquettes ===== */
+.app{
+  --sable-50:#FBF7F0; --sable-100:#F4ECDF; --sable-200:#E8DBC6; --sable-300:#D6C3A6;
+  --encre:#2A1F1A; --encre-2:#66544A; --encre-3:#8A7A6E;
+  --terracotta:#B4502D; --terracotta-700:#8F3B1E; --terracotta-100:#F6E0D5;
+  --agave:#2F6E55; --agave-700:#1F5F3F; --agave-100:#DCEBE2;
+  --maiz:#E3AE2F; --maiz-100:#FAEBC4;
+  --turquesa:#1A6E75; --turquesa-100:#D7ECEC;
+  --rojo:#C0281F;
+  --bg:var(--sable-100); --surface:var(--sable-50); --raised:#FFFFFF; --line:var(--sable-200);
+  --text:var(--encre); --text-2:var(--encre-2); --text-3:var(--encre-3);
+  --accent:var(--terracotta); --on-accent:#FFFFFF;
+  --mark-bg:#F9D9C9; --mark-text:#7A2E14;
+  --font-display:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --font-text:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r-sm:8px; --r-md:14px; --r-lg:22px;
+  container-type:inline-size; container-name:app;
+  box-sizing:border-box; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:var(--font-text); font-size:15px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.app.theme-noche{
+  --bg:#17120F; --surface:#211A16; --raised:#2E2520; --line:#43372F;
+  --text:#F4EADD; --text-2:#BFAE9F; --text-3:#9E8D80;
+  --accent:#E27A52; --on-accent:#1A120E;
+  --agave:#7BC09B; --maiz:#F0C44E; --turquesa:#6FC3C8;
+  --mark-bg:#5A2A18; --mark-text:#FFD9C7;
+}
+.app *,.app *::before,.app *::after{box-sizing:border-box}
+:where(.app) :is(h1,h2,h3,h4,p,ul,ol,figure){margin:0}
+:where(.app) :is(ul,ol){padding:0;list-style:none}
+:where(.app) :is(h1,h2,h3,.display){font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+:where(.app) h1{font-size:30px} :where(.app) h2{font-size:20px} :where(.app) h3{font-size:16px}
+:where(.app) a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+:where(.app) :is(button,select,input){font:inherit;color:inherit}
+.app .muted{color:var(--text-2)} .app .faint{color:var(--text-3)}
+.app .es{font-style:normal}
+.app .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.app .num{font-variant-numeric:tabular-nums}
+.i{width:20px;height:20px;flex:none;display:block}
+.i-sm{width:16px;height:16px}
+.i-lg{width:26px;height:26px}
+
+/* ----- Boutons ----- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--raised);color:var(--text);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-agave{background:var(--agave);border-color:var(--agave);color:#fff}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text-2)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px}
+.app.theme-noche .btn-agave{color:#10241A}
+
+/* ----- Cartes ----- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-head h2,.card-head h3{display:flex;align-items:center;gap:8px}
+
+/* ----- Niveaux CECR (même code couleur partout) ----- */
+.lv{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 9px;border-radius:7px;font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:.02em;color:#fff;white-space:nowrap}
+.lv-A1{background:#D9A441;color:#2A1F1A} .lv-A2{background:#C27A2C;color:#2A1F1A}
+.lv-B1{background:#B4502D} .lv-B2{background:#8A4466}
+.lv-C1{background:#1E7380} .lv-C2{background:#2E4A7A}
+.lv-xl{height:auto;min-width:0;padding:10px 16px;font-size:34px;border-radius:14px;line-height:1}
+
+/* ----- Notes sur 20 ----- */
+.g{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px;border-radius:7px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-rouge{background:#FBE3E0;color:#A3211A}
+.g-orange{background:#FCEBD7;color:#9A5410}
+.g-vert{background:#E1F0E5;color:#2F7148}
+.g-top{background:#1F5F3F;color:#fff}
+.g-top .i{width:13px;height:13px}
+.g-xl{height:auto;padding:10px 16px;font-family:var(--font-display);font-size:44px;border-radius:16px;line-height:1}
+.g-xl small{font-size:20px;font-weight:600;opacity:.75;margin-left:2px}
+.app.theme-noche .g-rouge{background:#4A1E1A;color:#FFB4AB}
+.app.theme-noche .g-orange{background:#47301A;color:#FFC98F}
+.app.theme-noche .g-vert{background:#1E3A2A;color:#9AD9B0}
+.app.theme-noche .g-top{background:#9AD9B0;color:#10241A}
+
+/* ----- Tendances ----- */
+.tr{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:600}
+.tr .i{width:15px;height:15px}
+.tr-up{color:#2F7148} .tr-down{color:#A3211A} .tr-flat{color:var(--text-3)}
+.app.theme-noche .tr-up{color:#9AD9B0} .app.theme-noche .tr-down{color:#FFB4AB}
+
+/* ----- Barres ----- */
+.bar{height:8px;border-radius:99px;background:var(--sable-200);overflow:hidden}
+.app.theme-noche .bar{background:#43372F}
+.bar > span{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar-agave > span{background:var(--agave)}
+.bar-maiz > span{background:var(--maiz)}
+
+/* ----- Étiquettes ----- */
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;background:var(--sable-200);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap}
+.chip-cat{background:var(--turquesa-100);color:#155A60}
+.app.theme-noche .chip{background:#3A2F28;color:var(--text)}
+.app.theme-noche .chip-cat{background:#163D40;color:#A9E0E3}
+.sev{display:inline-flex;gap:3px;align-items:center}
+.sev i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.sev i.on{background:var(--accent)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--agave);display:inline-block}
+
+/* ----- Surlignage d'erreur ----- */
+.err{background:var(--mark-bg);color:var(--mark-text);border-radius:4px;padding:0 3px;text-decoration:underline wavy;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+.fix{color:var(--agave);font-weight:600}
+
+/* ----- Coquille : barre latérale / barre du bas ----- */
+.shell{display:flex;min-height:100vh}
+.side{width:244px;flex:none;padding:24px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px;background:var(--surface)}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:-.02em;padding:0 10px;color:var(--text)}
+.wordmark b{color:var(--accent);font-weight:800}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;color:var(--text-2);text-decoration:none;font-weight:500}
+.nav a[aria-current="page"]{background:var(--terracotta-100);color:var(--terracotta-700);font-weight:700}
+.l-short{display:none}
+.nav .count{margin-left:auto;min-width:24px;height:22px;padding:0 7px;border-radius:99px;background:var(--maiz);color:#2A1F1A;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--bg)}
+.avatar-me{width:36px;height:36px;border-radius:50%;background:var(--agave);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.main{flex:1;min-width:0;padding:32px 40px 48px}
+.main-inner{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@container app (max-width:760px){
+  .shell{flex-direction:column}
+  .side{width:auto;order:2;position:sticky;bottom:0;z-index:5;flex-direction:row;padding:6px 4px;gap:0;border-right:0;border-top:1px solid var(--line)}
+  .side .wordmark,.side .side-foot{display:none}
+  .nav{flex-direction:row;flex:1;justify-content:space-around;gap:0}
+  .nav a{flex-direction:column;gap:2px;min-height:52px;min-width:52px;padding:6px 4px;font-size:10.5px;border-radius:10px;position:relative;justify-content:center;text-align:center;line-height:1.15}
+  .nav a[aria-current="page"]{background:transparent;color:var(--terracotta)}
+  .l-full{display:none} .l-short{display:inline}
+  .nav .count{position:absolute;top:2px;right:2px;margin:0;min-width:18px;height:17px;font-size:10.5px;padding:0 5px}
+  .main{padding:20px 16px 28px}
+  :where(.app) h1{font-size:25px}
+  .card{padding:18px;border-radius:18px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .app *,.app *::before,.app *::after{animation:none !important;transition:none !important}
+}
+
+/* ----- écran ----- */
+
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none}
+.back .i{transform:rotate(180deg)}
+.res{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+.result{background:var(--encre);border-color:var(--encre);color:#F4EADD;display:flex;flex-direction:column;gap:18px}
+.result .eyebrow{color:#BFAE9F}
+.result-main{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.result .lv-xl{font-size:56px;padding:14px 20px;border-radius:18px}
+.result-main p{font-size:15px;color:#E5D8C8;max-width:280px}
+.result-stats{display:flex;gap:26px;flex-wrap:wrap;font-size:13.5px;color:#BFAE9F;padding-top:16px;border-top:1px solid #43372F}
+.result-stats b{display:block;font-family:var(--font-display);font-size:22px;color:#F4EADD}
+.comment blockquote{margin:0;font-size:16.5px;line-height:1.6}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lvt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--bg)}
+.lvt .name{flex:1;font-size:14.5px;font-weight:500}
+.secs{display:flex;flex-direction:column}
+.sec{display:grid;grid-template-columns:44px 170px auto minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec .n{width:36px;height:36px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-2)}
+.sec b{font-size:15.5px}
+.sec .sub{display:block;font-size:12.5px;color:var(--text-2)}
+.sec p{font-size:14.5px;color:var(--text-2)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pts li{display:flex;gap:10px;padding:7px 0;font-size:15px}
+.pts .i{flex:none;margin-top:2px}
+.pts.plus .i{color:var(--agave)} .pts.work .i{color:var(--terracotta)}
+.plan{counter-reset:p}
+.plan li{display:flex;gap:12px;padding:8px 0;font-size:15px;align-items:flex-start}
+.plan li::before{counter-increment:p;content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:var(--maiz-100);color:#6B4A0A;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+@container app (max-width:1100px){
+  .res{grid-template-columns:minmax(0,1fr)}
+  .three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .three .planc{grid-column:1 / -1}
+  .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container app (max-width:760px){
+  .res,.three{gap:14px}
+  .three{grid-template-columns:minmax(0,1fr)}
+  .three .planc{grid-column:auto}
+  .levels{grid-template-columns:minmax(0,1fr)}
+  .sec{grid-template-columns:36px minmax(0,1fr) auto;gap:6px 12px}
+  .sec p{grid-column:2 / -1}
+  .result .lv-xl{font-size:44px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="shell">
+  <aside class="side"><div class="wordmark">Plat<b>í</b>came</div><nav class="nav" aria-label="Navigation principale"><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="l-full">Accueil</span><span class="l-short">Accueil</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg><span class="l-full">Parcours</span><span class="l-short">Parcours</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg><span class="l-full">Révisions</span><span class="l-short">Révisions</span><span class="count" aria-label="14 à réviser">14</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="l-full">Scénarios</span><span class="l-short">Scénarios</span></a><a href="#" aria-current="page"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><span class="l-full">Carnet de notes</span><span class="l-short">Carnet</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="l-full">Paramètres</span><span class="l-short">Réglages</span></a></nav><div class="side-foot"><div class="avatar-me" aria-hidden="true">C</div><div><div style="font-weight:600">Camille</div><div class="faint" style="font-size:13px">B1.1 · Latino neutre</div></div></div></aside>
+  <main class="main">
+    <div class="main-inner">
+      <header class="page-head">
+        <div>
+          <a class="back" href="#"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Carnet de notes · Examens</a>
+          <h1 style="margin-top:10px">Bulletin d'examen</h1>
+          <p class="muted" style="margin-top:6px">Examen de départ · mardi 8 décembre 2026</p>
+        </div>
+        <a class="btn" href="#"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Exporter</a>
+      </header>
+
+      <div class="res">
+        <section class="card result" aria-label="Résultat">
+          <p class="eyebrow">Niveau obtenu</p>
+          <div class="result-main">
+            <span class="lv lv-B1 lv-xl">B1.1</span>
+            <p>Niveau seuil : tu te débrouilles dans la plupart des situations d'un voyage et tu racontes une expérience.</p>
+          </div>
+          <div class="result-stats">
+            <div><b class="num">12,1<span style="font-size:14px;color:#BFAE9F">/20</span></b>note globale</div>
+            <div><b class="num">21 min</b>durée</div>
+            <div><b class="num">5 / 5</b>épreuves passées</div>
+          </div>
+        </section>
+        <section class="card comment" aria-label="Commentaire de Profe">
+          <p class="eyebrow" style="margin-bottom:12px">Commentaire de Profe</p>
+          <blockquote>Tu as un vrai B1 à l'oral : tu comprends l'essentiel, même avec un accent colombien, et tu tiens une conversation sans te décourager. Ce qui te retient encore au niveau B1.1, c'est la grammaire du passé et du subjonctif. Avec des appels réguliers, le B1.2 est à portée de main d'ici quelques semaines.</blockquote>
+        </section>
+      </div>
+
+      <section class="card" aria-label="Niveau par compétence">
+        <div class="card-head"><h2>Niveau par compétence</h2></div>
+        <div class="levels">
+          <div class="lvt"><span class="name">Compréhension orale</span><span class="lv lv-B1">B1</span><span class="g g-vert">13,0</span></div>
+          <div class="lvt"><span class="name">Aisance à l'oral</span><span class="lv lv-B1">B1</span><span class="g g-orange">11,5</span></div>
+          <div class="lvt"><span class="name">Grammaire</span><span class="lv lv-A2">A2</span><span class="g g-orange">11,0</span></div>
+          <div class="lvt"><span class="name">Vocabulaire</span><span class="lv lv-B1">B1</span><span class="g g-vert">12,5</span></div>
+          <div class="lvt"><span class="name">Prononciation</span><span class="lv lv-B1">B1</span><span class="g g-vert">12,0</span></div>
+          <div class="lvt"><span class="name">Interaction</span><span class="lv lv-B1">B1</span><span class="g g-vert">13,0</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Notes par épreuve">
+        <div class="card-head"><h2>Notes par épreuve</h2></div>
+        <div class="secs">
+          <div class="sec"><span class="n">1</span><b class="es">Charla<span class="sub">Conversation libre</span></b><span class="g g-vert">13,5</span><p>Se présente avec aisance, phrases variées ; quelques hésitations sur les temps du passé.</p></div>
+          <div class="sec"><span class="n">2</span><b class="es">Comprensión<span class="sub">Message vocal de Medellín</span></b><span class="g g-vert">13,0</span><p>Comprend l'essentiel ; manque parfois les détails chiffrés (heures, prix).</p></div>
+          <div class="sec"><span class="n">3</span><b class="es">Gramática<span class="sub">Transformations à l'oral</span></b><span class="g g-orange">10,0</span><p>Présent et passé simple corrects ; subjonctif et <i>ser / estar</i> encore fragiles.</p></div>
+          <div class="sec"><span class="n">4</span><b class="es">Juego de rol<span class="sub">Réserver une chambre à Cusco</span></b><span class="g g-vert">12,5</span><p>Tâche réussie ; registre parfois trop familier avec la réceptionniste.</p></div>
+          <div class="sec"><span class="n">5</span><b class="es">Opinión<span class="sub">Le télétravail</span></b><span class="g g-orange">11,5</span><p>Défend un avis clair, mais avec peu de connecteurs (<i>sin embargo, por eso</i>).</p></div>
+        </div>
+      </section>
+
+      <div class="three">
+        <section class="card" aria-label="Points forts">
+          <h2 style="margin-bottom:10px">Points forts</h2>
+          <ul class="pts plus">
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Bonne compréhension globale, même à vitesse naturelle</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Ose parler et relance l'échange</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Prononciation claire, <i>r</i> roulé en progrès</span></li>
+          </ul>
+        </section>
+        <section class="card" aria-label="Points à travailler">
+          <h2 style="margin-bottom:10px">Points à travailler</h2>
+          <ul class="pts work">
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><i>Ser / estar</i> et les états passagers</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Passé simple au lieu du passé composé</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Subjonctif après les verbes de volonté</span></li>
+          </ul>
+        </section>
+        <section class="card planc" aria-label="Plan de travail recommandé">
+          <h2 style="margin-bottom:10px">Plan de travail</h2>
+          <ol class="plan">
+            <li>Trois appels libres par semaine, 15 minutes</li>
+            <li>Révision ciblée <i>ser / estar</i> deux fois cette semaine</li>
+            <li>Jeu de rôle « Taxi à Bogotá » pour le registre</li>
+            <li>Mission : raconter un souvenir au passé</li>
+          </ol>
+          <a class="btn btn-primary" href="#" style="margin-top:12px"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Commencer par un appel</a>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</body>
+</html>

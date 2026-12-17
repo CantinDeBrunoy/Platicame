@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platícame — Bulletin du mois</title>
+<style>
+body{margin:0}
+/* ===== Platícame — système visuel des maquettes ===== */
+.app{
+  --sable-50:#FBF7F0; --sable-100:#F4ECDF; --sable-200:#E8DBC6; --sable-300:#D6C3A6;
+  --encre:#2A1F1A; --encre-2:#66544A; --encre-3:#8A7A6E;
+  --terracotta:#B4502D; --terracotta-700:#8F3B1E; --terracotta-100:#F6E0D5;
+  --agave:#2F6E55; --agave-700:#1F5F3F; --agave-100:#DCEBE2;
+  --maiz:#E3AE2F; --maiz-100:#FAEBC4;
+  --turquesa:#1A6E75; --turquesa-100:#D7ECEC;
+  --rojo:#C0281F;
+  --bg:var(--sable-100); --surface:var(--sable-50); --raised:#FFFFFF; --line:var(--sable-200);
+  --text:var(--encre); --text-2:var(--encre-2); --text-3:var(--encre-3);
+  --accent:var(--terracotta); --on-accent:#FFFFFF;
+  --mark-bg:#F9D9C9; --mark-text:#7A2E14;
+  --font-display:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --font-text:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r-sm:8px; --r-md:14px; --r-lg:22px;
+  container-type:inline-size; container-name:app;
+  box-sizing:border-box; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:var(--font-text); font-size:15px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.app.theme-noche{
+  --bg:#17120F; --surface:#211A16; --raised:#2E2520; --line:#43372F;
+  --text:#F4EADD; --text-2:#BFAE9F; --text-3:#9E8D80;
+  --accent:#E27A52; --on-accent:#1A120E;
+  --agave:#7BC09B; --maiz:#F0C44E; --turquesa:#6FC3C8;
+  --mark-bg:#5A2A18; --mark-text:#FFD9C7;
+}
+.app *,.app *::before,.app *::after{box-sizing:border-box}
+:where(.app) :is(h1,h2,h3,h4,p,ul,ol,figure){margin:0}
+:where(.app) :is(ul,ol){padding:0;list-style:none}
+:where(.app) :is(h1,h2,h3,.display){font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+:where(.app) h1{font-size:30px} :where(.app) h2{font-size:20px} :where(.app) h3{font-size:16px}
+:where(.app) a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+:where(.app) :is(button,select,input){font:inherit;color:inherit}
+.app .muted{color:var(--text-2)} .app .faint{color:var(--text-3)}
+.app .es{font-style:normal}
+.app .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.app .num{font-variant-numeric:tabular-nums}
+.i{width:20px;height:20px;flex:none;display:block}
+.i-sm{width:16px;height:16px}
+.i-lg{width:26px;height:26px}
+
+/* ----- Boutons ----- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--raised);color:var(--text);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-agave{background:var(--agave);border-color:var(--agave);color:#fff}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text-2)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px}
+.app.theme-noche .btn-agave{color:#10241A}
+
+/* ----- Cartes ----- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-head h2,.card-head h3{display:flex;align-items:center;gap:8px}
+
+/* ----- Niveaux CECR (même code couleur partout) ----- */
+.lv{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 9px;border-radius:7px;font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:.02em;color:#fff;white-space:nowrap}
+.lv-A1{background:#D9A441;color:#2A1F1A} .lv-A2{background:#C27A2C;color:#2A1F1A}
+.lv-B1{background:#B4502D} .lv-B2{background:#8A4466}
+.lv-C1{background:#1E7380} .lv-C2{background:#2E4A7A}
+.lv-xl{height:auto;min-width:0;padding:10px 16px;font-size:34px;border-radius:14px;line-height:1}
+
+/* ----- Notes sur 20 ----- */
+.g{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px;border-radius:7px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-rouge{background:#FBE3E0;color:#A3211A}
+.g-orange{background:#FCEBD7;color:#9A5410}
+.g-vert{background:#E1F0E5;color:#2F7148}
+.g-top{background:#1F5F3F;color:#fff}
+.g-top .i{width:13px;height:13px}
+.g-xl{height:auto;padding:10px 16px;font-family:var(--font-display);font-size:44px;border-radius:16px;line-height:1}
+.g-xl small{font-size:20px;font-weight:600;opacity:.75;margin-left:2px}
+.app.theme-noche .g-rouge{background:#4A1E1A;color:#FFB4AB}
+.app.theme-noche .g-orange{background:#47301A;color:#FFC98F}
+.app.theme-noche .g-vert{background:#1E3A2A;color:#9AD9B0}
+.app.theme-noche .g-top{background:#9AD9B0;color:#10241A}
+
+/* ----- Tendances ----- */
+.tr{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:600}
+.tr .i{width:15px;height:15px}
+.tr-up{color:#2F7148} .tr-down{color:#A3211A} .tr-flat{color:var(--text-3)}
+.app.theme-noche .tr-up{color:#9AD9B0} .app.theme-noche .tr-down{color:#FFB4AB}
+
+/* ----- Barres ----- */
+.bar{height:8px;border-radius:99px;background:var(--sable-200);overflow:hidden}
+.app.theme-noche .bar{background:#43372F}
+.bar > span{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar-agave > span{background:var(--agave)}
+.bar-maiz > span{background:var(--maiz)}
+
+/* ----- Étiquettes ----- */
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;background:var(--sable-200);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap}
+.chip-cat{background:var(--turquesa-100);color:#155A60}
+.app.theme-noche .chip{background:#3A2F28;color:var(--text)}
+.app.theme-noche .chip-cat{background:#163D40;color:#A9E0E3}
+.sev{display:inline-flex;gap:3px;align-items:center}
+.sev i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.sev i.on{background:var(--accent)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--agave);display:inline-block}
+
+/* ----- Surlignage d'erreur ----- */
+.err{background:var(--mark-bg);color:var(--mark-text);border-radius:4px;padding:0 3px;text-decoration:underline wavy;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+.fix{color:var(--agave);font-weight:600}
+
+/* ----- Coquille : barre latérale / barre du bas ----- */
+.shell{display:flex;min-height:100vh}
+.side{width:244px;flex:none;padding:24px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px;background:var(--surface)}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:-.02em;padding:0 10px;color:var(--text)}
+.wordmark b{color:var(--accent);font-weight:800}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;color:var(--text-2);text-decoration:none;font-weight:500}
+.nav a[aria-current="page"]{background:var(--terracotta-100);color:var(--terracotta-700);font-weight:700}
+.l-short{display:none}
+.nav .count{margin-left:auto;min-width:24px;height:22px;padding:0 7px;border-radius:99px;background:var(--maiz);color:#2A1F1A;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--bg)}
+.avatar-me{width:36px;height:36px;border-radius:50%;background:var(--agave);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.main{flex:1;min-width:0;padding:32px 40px 48px}
+.main-inner{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@container app (max-width:760px){
+  .shell{flex-direction:column}
+  .side{width:auto;order:2;position:sticky;bottom:0;z-index:5;flex-direction:row;padding:6px 4px;gap:0;border-right:0;border-top:1px solid var(--line)}
+  .side .wordmark,.side .side-foot{display:none}
+  .nav{flex-direction:row;flex:1;justify-content:space-around;gap:0}
+  .nav a{flex-direction:column;gap:2px;min-height:52px;min-width:52px;padding:6px 4px;font-size:10.5px;border-radius:10px;position:relative;justify-content:center;text-align:center;line-height:1.15}
+  .nav a[aria-current="page"]{background:transparent;color:var(--terracotta)}
+  .l-full{display:none} .l-short{display:inline}
+  .nav .count{position:absolute;top:2px;right:2px;margin:0;min-width:18px;height:17px;font-size:10.5px;padding:0 5px}
+  .main{padding:20px 16px 28px}
+  :where(.app) h1{font-size:25px}
+  .card{padding:18px;border-radius:18px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .app *,.app *::before,.app *::after{animation:none !important;transition:none !important}
+}
+
+/* ----- écran ----- */
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:var(--text-2);text-decoration:none;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a[aria-current="page"]{color:var(--terracotta-700);border-bottom-color:var(--terracotta)}
+.bl{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--sable-200)}
+.seg button{min-height:40px;border:0;border-radius:10px;background:transparent;font-weight:600;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--raised);color:var(--text)}
+.blist{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.blist a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--text);border:1px solid transparent}
+.blist a[aria-current="true"]{background:var(--surface);border-color:var(--line)}
+.blist a span{font-size:13px;color:var(--text-2)}
+.blist p{font-size:13px;color:var(--text-3);padding:8px 14px}
+.paper{background:#FFFDF9;border:1px solid var(--line);border-radius:var(--r-lg);padding:36px 40px;display:flex;flex-direction:column;gap:26px}
+.paper-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:22px;border-bottom:2px solid var(--encre)}
+.paper-head h2{font-size:28px}
+.paper-head .who{font-size:14.5px;color:var(--text-2);margin-top:6px}
+.avg-box{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.avg-box .g-xl{font-size:40px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--text-2)}
+.stats b{display:block;font-family:var(--font-display);font-size:22px;color:var(--text)}
+.bt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:15px}
+.bt th,.bt td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.bt thead th{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-2);border-bottom:1px solid var(--encre)}
+.bt tbody th{font-weight:600}
+.bt .c{text-align:center}
+.bt tfoot th,.bt tfoot td{border-bottom:0;border-top:1px solid var(--encre);font-weight:700;font-size:16px}
+.appr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.appr h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-family:var(--font-text);font-weight:700;margin-bottom:10px}
+.appr-main{grid-column:1 / -1;background:var(--bg);border-radius:16px;padding:20px 22px}
+.appr-main p{font-size:16.5px;line-height:1.6}
+.pts li{display:flex;gap:10px;padding:6px 0;font-size:15px}
+.pts .i{flex:none;margin-top:2px}
+.pts.plus .i{color:var(--agave)} .pts.work .i{color:var(--terracotta)}
+.obj{display:flex;gap:14px;align-items:flex-start;border:1.5px dashed var(--sable-300);border-radius:16px;padding:16px 18px}
+.obj .i{color:var(--terracotta);margin-top:2px}
+@container app (max-width:980px){ .bl{grid-template-columns:minmax(0,1fr)} }
+@container app (max-width:760px){
+  .paper{padding:22px 18px;gap:20px}
+  .paper-head h2{font-size:23px}
+  .avg-box{align-items:flex-start}
+  .appr{grid-template-columns:minmax(0,1fr)}
+  .bt th,.bt td{padding:10px 6px;font-size:14px}
+  .bt .coef{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="shell">
+  <aside class="side"><div class="wordmark">Plat<b>í</b>came</div><nav class="nav" aria-label="Navigation principale"><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="l-full">Accueil</span><span class="l-short">Accueil</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg><span class="l-full">Parcours</span><span class="l-short">Parcours</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg><span class="l-full">Révisions</span><span class="l-short">Révisions</span><span class="count" aria-label="14 à réviser">14</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="l-full">Scénarios</span><span class="l-short">Scénarios</span></a><a href="#" aria-current="page"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><span class="l-full">Carnet de notes</span><span class="l-short">Carnet</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="l-full">Paramètres</span><span class="l-short">Réglages</span></a></nav><div class="side-foot"><div class="avatar-me" aria-hidden="true">C</div><div><div style="font-weight:600">Camille</div><div class="faint" style="font-size:13px">B1.1 · Latino neutre</div></div></div></aside>
+  <main class="main">
+    <div class="main-inner">
+      <header class="page-head">
+        <div><p class="eyebrow">Ton suivi</p><h1>Carnet de notes</h1></div>
+        <a class="btn" href="#"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Exporter le bulletin</a>
+      </header>
+      <nav class="tabs" aria-label="Sections du carnet">
+        <a href="#">Notes</a><a href="#">Progression</a><a href="#" aria-current="page">Bulletins</a><a href="#">Examens</a>
+      </nav>
+      <div class="bl">
+        <aside aria-label="Liste des bulletins">
+          <div class="seg" role="group" aria-label="Période"><button type="button" aria-pressed="true">Semaine</button><button type="button" aria-pressed="false">Mois</button></div>
+          <div class="blist">
+            <a href="#" aria-current="true">Semaine du 7 décembre<span>5 séances · moyenne 11,4</span></a>
+            <p>Le bulletin de la semaine du 14 décembre sera prêt dimanche soir.</p>
+          </div>
+        </aside>
+
+        <article class="paper" aria-label="Bulletin de la semaine du 7 décembre">
+          <header class="paper-head">
+            <div>
+              <p class="eyebrow">Bulletin hebdomadaire</p>
+              <h2>Semaine du 7 décembre</h2>
+              <p class="who">Camille · du 7 au 13 décembre 2026 · niveau <span class="lv lv-B1" style="height:22px;font-size:12px;min-width:0">B1.1</span></p>
+            </div>
+            <div class="avg-box"><span class="eyebrow">Moyenne générale</span><span class="g g-orange g-xl num">11,4<small>/20</small></span></div>
+          </header>
+          <div class="stats">
+            <div><b class="num">5</b>séances</div>
+            <div><b class="num">1 h 07</b>de conversation</div>
+            <div><b class="num">1</b>examen (départ)</div>
+          </div>
+          <table class="bt">
+            <thead>
+              <tr><th scope="col" style="width:38%">Compétence</th><th scope="col" class="c coef" style="width:12%">Coef.</th><th scope="col" class="c" style="width:18%">Moyenne</th><th scope="col" class="c" style="width:16%">Niveau</th><th scope="col" class="c" style="width:16%">Évolution</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Compréhension orale</th><td class="c coef">20 %</td><td class="c"><span class="g g-vert">12,8</span></td><td class="c"><span class="lv lv-B1">B1</span></td><td class="c"><span class="tr tr-up" aria-label="en hausse"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></td></tr>
+              <tr><th scope="row">Aisance à l'oral</th><td class="c coef">20 %</td><td class="c"><span class="g g-orange">10,4</span></td><td class="c"><span class="lv lv-B1">B1</span></td><td class="c"><span class="tr tr-up" aria-label="en hausse"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></td></tr>
+              <tr><th scope="row">Grammaire</th><td class="c coef">20 %</td><td class="c"><span class="g g-orange">9,4</span></td><td class="c"><span class="lv lv-A2">A2</span></td><td class="c"><span class="tr tr-flat" aria-label="stable"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></span></td></tr>
+              <tr><th scope="row">Vocabulaire</th><td class="c coef">15 %</td><td class="c"><span class="g g-vert">12,0</span></td><td class="c"><span class="lv lv-B1">B1</span></td><td class="c"><span class="tr tr-up" aria-label="en hausse"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></td></tr>
+              <tr><th scope="row">Prononciation</th><td class="c coef">10 %</td><td class="c"><span class="g g-orange">11,9</span></td><td class="c"><span class="lv lv-B1">B1</span></td><td class="c"><span class="tr tr-flat" aria-label="stable"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></span></td></tr>
+              <tr><th scope="row">Interaction</th><td class="c coef">15 %</td><td class="c"><span class="g g-vert">12,8</span></td><td class="c"><span class="lv lv-B1">B1</span></td><td class="c"><span class="tr tr-up" aria-label="en hausse"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Moyenne générale</th><td class="c coef">100 %</td><td class="c"><span class="g g-orange">11,4</span></td><td class="c"><span class="lv lv-B1">B1.1</span></td><td class="c"><br></td></tr>
+            </tfoot>
+          </table>
+          <section class="appr">
+            <div class="appr-main">
+              <h3>Appréciation générale de Profe</h3>
+              <p>Première semaine solide après l'examen de départ : tu comprends bien et tu oses parler, même quand la phrase est difficile. La grammaire freine encore l'aisance (concordance des temps, <i>ser / estar</i>). Des progrès nets entre lundi et dimanche : continue comme ça.</p>
+            </div>
+            <div>
+              <h3>Points forts</h3>
+              <ul class="pts plus">
+                <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Compréhension des accents mexicain et colombien</span></li>
+                <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Relance naturellement la conversation par des questions</span></li>
+                <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Vocabulaire du voyage et de la nourriture bien installé</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Axes de travail</h3>
+              <ul class="pts work">
+                <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><i>Ser / estar</i> avec les états passagers</span></li>
+                <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Passé simple plutôt que passé composé pour un moment daté</span></li>
+                <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Subjonctif après <i>querer que</i>, <i>ojalá</i></span></li>
+              </ul>
+            </div>
+            <div class="obj" style="grid-column:1 / -1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg><div><b>Objectif de la semaine prochaine</b><br><span class="muted">Atteindre 12/20 en grammaire, avec deux appels « révision ciblée » sur <i>ser / estar</i>.</span></div></div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</body>
+</html>

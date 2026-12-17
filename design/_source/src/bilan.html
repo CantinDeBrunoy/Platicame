@@ -1,0 +1,163 @@
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none}
+.back .i{transform:rotate(180deg)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--text-2);font-size:14.5px;margin-top:8px;align-items:center}
+.meta-row span{display:inline-flex;align-items:center;gap:6px}
+.top{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:20px}
+.grade-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.grade-card .g-xl{font-size:64px;padding:14px 20px}
+.grade-card .g-xl small{font-size:24px}
+.grade-legend{font-size:13px;color:var(--text-2)}
+.appre{position:relative}
+.appre blockquote{margin:0;font-size:17px;line-height:1.6}
+.appre .sig{margin-top:14px;font-size:13.5px;color:var(--text-2)}
+.xp{display:flex;flex-direction:column;gap:14px}
+.xp-num{font-family:var(--font-display);font-size:40px;font-weight:800;line-height:1;color:var(--terracotta)}
+.mission-ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--agave-100);color:#1F4D38;border-radius:14px;padding:12px}
+.mission-ok .i{flex:none;margin-top:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.skrows{display:flex;flex-direction:column;gap:14px}
+.skrow{display:grid;grid-template-columns:150px minmax(0,1fr) auto 64px;gap:12px;align-items:center;font-size:14.5px}
+.skbar{position:relative;height:10px;border-radius:99px;background:var(--sable-200)}
+.skbar > span{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.skbar .avg{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--encre);border-radius:2px}
+.fill-orange{background:#D9822B} .fill-vert{background:#3F8F5E} .fill-top{background:#1F5F3F}
+.skrow .tr{justify-content:flex-end;font-weight:500;color:var(--text-2)}
+.skrow .tr .i{color:#2F7148}
+.sk-legend{display:flex;gap:16px;font-size:12.5px;color:var(--text-2);margin-top:14px;align-items:center}
+.sk-legend i{display:inline-block;width:2px;height:12px;background:var(--encre);vertical-align:-2px;margin-right:6px}
+.errs{display:flex;flex-direction:column;gap:12px}
+.errc{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:var(--raised)}
+.errc-top{display:flex;align-items:center;gap:8px}
+.errc-top .btn{margin-left:auto}
+.errc p{font-size:15px}
+.errc .ex{font-size:13.5px;color:var(--text-2)}
+.vocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.voc{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--bg)}
+.play{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--terracotta);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.voc b{font-size:16px}
+.voc .tr-fr{font-size:13.5px;color:var(--text-2)}
+.voc .ex{font-size:14px;margin-top:4px}
+.transcript{display:flex;flex-direction:column;gap:2px}
+.tl{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.tl:last-child{border-bottom:0}
+.tl .who{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.tl.profe .who{color:var(--terracotta)} .tl.me .who{color:var(--agave)}
+.tl.profe p{color:var(--text-2)}
+.tip{position:relative;cursor:help}
+.tip-box{position:absolute;left:0;bottom:calc(100% + 10px);width:280px;background:var(--encre);color:#FBF7F0;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;z-index:2;text-decoration:none;box-shadow:0 8px 24px rgba(42,31,26,.25)}
+.tip-box b{color:#9AD9B0}
+.tip-box::after{content:"";position:absolute;left:22px;top:100%;border:7px solid transparent;border-top-color:var(--encre)}
+@container app (max-width:1100px){
+  .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .appre{grid-column:span 2;order:3}
+  .two{grid-template-columns:minmax(0,1fr)}
+}
+@container app (max-width:760px){
+  .top{grid-template-columns:minmax(0,1fr);gap:14px}
+  .appre{grid-column:auto;order:0}
+  .two{gap:14px}
+  .skrow{grid-template-columns:minmax(0,1fr) auto auto;row-gap:6px}
+  .skrow .skbar{grid-column:1 / -1;order:4}
+  .vocab{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .tip-box{width:240px}
+  .errc-top{flex-wrap:wrap}
+}
+</style>
+<div class="shell">
+  [[nav:Carnet de notes]]
+  <main class="main">
+    <div class="main-inner">
+      <header>
+        <a class="back" href="#">[[i:arrow:i-sm]]Carnet de notes</a>
+        <h1 style="margin-top:10px">Bilan de l'appel</h1>
+        <div class="meta-row">
+          <span>[[i:calendar:i-sm]]Mercredi 16 décembre 2026, 19 h 05</span>
+          <span>[[i:phone:i-sm]]Conversation libre</span>
+          <span>[[i:clock:i-sm]]12 min 40</span>
+          <span>Niveau visé <span class="lv lv-B1">B1.1</span></span>
+        </div>
+      </header>
+
+      <div class="top">
+        <section class="card grade-card" aria-label="Note globale">
+          <p class="eyebrow">Note de l'appel</p>
+          <span class="g g-vert g-xl num">13,4<small>/20</small></span>
+          <p class="grade-legend">Au-dessus de 12 : le niveau B1.1 est maîtrisé sur cet appel. Ta moyenne des 5 derniers appels passe à <b>12,2</b>.</p>
+        </section>
+        <section class="card appre" aria-label="Appréciation de Profe">
+          <p class="eyebrow" style="margin-bottom:12px">Appréciation de Profe</p>
+          <blockquote>Bel appel, Camille : tu racontes ton voyage avec aisance et tu relances bien la conversation. Les états passagers te jouent encore des tours (<i>ser / estar</i>), et le passé composé revient par réflexe français. Continue à oser le subjonctif : il commence à venir.</blockquote>
+          <p class="sig">— Profe, après l'appel</p>
+        </section>
+        <section class="card xp" aria-label="Points et mission">
+          <p class="eyebrow">Points gagnés</p>
+          <p class="xp-num num">+120 XP</p>
+          <div class="mission-ok">[[i:check]]<div><b>Mission réussie</b><br>Raconte un souvenir au passé (pretérito).</div></div>
+        </section>
+      </div>
+
+      <div class="two">
+        <section class="card" aria-label="Notes par compétence">
+          <div class="card-head"><h2>Notes par compétence</h2></div>
+          <div class="skrows">
+            <div class="skrow"><span>Compréhension orale</span><div class="skbar"><span class="fill-vert" style="width:70%"></span><i class="avg" style="left:67.5%"></i></div><span class="g g-vert">14,0</span><span class="tr">[[i:up]]+0,5</span></div>
+            <div class="skrow"><span>Aisance à l'oral</span><div class="skbar"><span class="fill-vert" style="width:65%"></span><i class="avg" style="left:56%"></i></div><span class="g g-vert">13,0</span><span class="tr">[[i:up]]+1,8</span></div>
+            <div class="skrow"><span>Grammaire</span><div class="skbar"><span class="fill-orange" style="width:55%"></span><i class="avg" style="left:52%"></i></div><span class="g g-orange">11,0</span><span class="tr">[[i:up]]+0,6</span></div>
+            <div class="skrow"><span>Vocabulaire</span><div class="skbar"><span class="fill-vert" style="width:70%"></span><i class="avg" style="left:64%"></i></div><span class="g g-vert">14,0</span><span class="tr">[[i:up]]+1,2</span></div>
+            <div class="skrow"><span>Prononciation</span><div class="skbar"><span class="fill-vert" style="width:60%"></span><i class="avg" style="left:60.5%"></i></div><span class="g g-vert">12,0</span><span class="tr tr-flat"><span style="display:inline-flex;color:var(--text-3)">[[i:flat]]</span>−0,1</span></div>
+            <div class="skrow"><span>Interaction</span><div class="skbar"><span class="fill-top" style="width:82.5%"></span><i class="avg" style="left:71%"></i></div><span class="g g-top">16,5 [[i:star]]</span><span class="tr">[[i:up]]+2,3</span></div>
+          </div>
+          <p class="sk-legend"><span><i></i>ta moyenne actuelle</span><span>Écart à droite : par rapport à cette moyenne</span></p>
+        </section>
+
+        <section class="card" aria-label="Top 3 des erreurs">
+          <div class="card-head"><h2>Top 3 des erreurs</h2><a href="#" style="font-size:14px;font-weight:600">Voir les 7 erreurs</a></div>
+          <div class="errs">
+            <article class="errc">
+              <div class="errc-top"><span class="chip chip-cat">ser / estar</span><span class="faint" style="font-size:12.5px">3 fois</span><button class="btn btn-sm" type="button">[[i:plus:i-sm]]Ajouter aux révisions</button></div>
+              <p class="es"><span class="err">Soy muy cansado</span> → <b class="fix">Estoy muy cansado</b></p>
+              <p class="ex">Fatigue, humeur, état passager : <b>estar</b>.</p>
+            </article>
+            <article class="errc">
+              <div class="errc-top"><span class="chip chip-cat">pretérito</span><span class="faint" style="font-size:12.5px">2 fois</span><button class="btn btn-sm" type="button">[[i:plus:i-sm]]Ajouter aux révisions</button></div>
+              <p class="es"><span class="err">He visitado</span> Monte Albán el sábado → <b class="fix">Visité</b></p>
+              <p class="ex">Action terminée et datée : en Amérique latine, passé simple.</p>
+            </article>
+            <article class="errc">
+              <div class="errc-top"><span class="chip chip-cat">subjuntivo</span><span class="faint" style="font-size:12.5px">1 fois</span><button class="btn btn-sm" type="button" disabled="disabled" style="opacity:.6">[[i:check:i-sm]]Déjà dans tes révisions</button></div>
+              <p class="es">Quería que mis amigos <span class="err">vienen</span> → <b class="fix">vinieran</b></p>
+              <p class="ex">Après <b>querer que</b> au passé : subjonctif imparfait.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" aria-label="Vocabulaire nouveau">
+        <div class="card-head"><h2>Vocabulaire nouveau</h2><span class="faint" style="font-size:13px">4 mots · ajoutés à tes révisions</span></div>
+        <div class="vocab">
+          <div class="voc"><button class="play" type="button" aria-label="Écouter « padre »">[[i:play:i-sm]]</button><div><b class="es">padre</b> <span class="tr-fr">— génial, super (Mexique)</span><p class="ex es">¡Qué padre tu viaje a Oaxaca!</p></div></div>
+          <div class="voc"><button class="play" type="button" aria-label="Écouter « platicar »">[[i:play:i-sm]]</button><div><b class="es">platicar</b> <span class="tr-fr">— discuter, bavarder</span><p class="ex es">¿Platicamos mañana un rato?</p></div></div>
+          <div class="voc"><button class="play" type="button" aria-label="Écouter « agarrar un camión »">[[i:play:i-sm]]</button><div><b class="es">agarrar un camión</b> <span class="tr-fr">— prendre le bus (Mexique)</span><p class="ex es">Agarramos un camión desde el centro.</p></div></div>
+          <div class="voc"><button class="play" type="button" aria-label="Écouter « los chapulines »">[[i:play:i-sm]]</button><div><b class="es">los chapulines</b> <span class="tr-fr">— sauterelles grillées</span><p class="ex es">Probé chapulines con limón y chile.</p></div></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Transcription annotée">
+        <div class="card-head"><h2>Transcription</h2><span class="faint" style="font-size:13px">survole une erreur pour voir la correction</span></div>
+        <div class="transcript">
+          <div class="tl profe"><span class="who">Profe</span><p class="es">¡Hola, Camille! ¿Cómo estás? ¿Qué tal tu fin de semana?</p></div>
+          <div class="tl me"><span class="who">Toi</span><p class="es">Hola, Profe. Bien, gracias. Fui a Oaxaca con mis amigos.</p></div>
+          <div class="tl profe"><span class="who">Profe</span><p class="es">¡Qué padre! ¿Y qué hicieron allá?</p></div>
+          <div class="tl me"><span class="who">Toi</span><p class="es"><span class="err tip">He visitado<span class="tip-box"><b>Visité</b> Monte Albán el sábado. Action terminée et datée : passé simple (pretérito).</span></span> Monte Albán el sábado y después comimos en el mercado.</p></div>
+          <div class="tl profe"><span class="who">Profe</span><p class="es">¡Ah, visitaste Monte Albán! ¿Y qué comieron? ¿Probaste los chapulines?</p></div>
+          <div class="tl me"><span class="who">Toi</span><p class="es">Sí, ¡son muy ricos! Pero <span class="err">soy muy cansado</span> ahora.</p></div>
+          <div class="tl profe"><span class="who">Profe</span><p class="es">Me imagino que estás cansado, ¡fue un viaje largo! ¿Cómo llegaron a Monte Albán?</p></div>
+          <div class="tl me"><span class="who">Toi</span><p class="es">Agarramos un camión desde el centro. Quería que mis amigos <span class="err">vienen</span> conmigo temprano, pero no querían.</p></div>
+        </div>
+        <p style="margin-top:12px"><a href="#" style="font-weight:600;font-size:14px">Afficher toute la transcription (38 répliques)</a></p>
+      </section>
+    </div>
+  </main>
+</div>

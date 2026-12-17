@@ -1,0 +1,131 @@
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none}
+.back .i{transform:rotate(180deg)}
+.res{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+.result{background:var(--encre);border-color:var(--encre);color:#F4EADD;display:flex;flex-direction:column;gap:18px}
+.result .eyebrow{color:#BFAE9F}
+.result-main{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.result .lv-xl{font-size:56px;padding:14px 20px;border-radius:18px}
+.result-main p{font-size:15px;color:#E5D8C8;max-width:280px}
+.result-stats{display:flex;gap:26px;flex-wrap:wrap;font-size:13.5px;color:#BFAE9F;padding-top:16px;border-top:1px solid #43372F}
+.result-stats b{display:block;font-family:var(--font-display);font-size:22px;color:#F4EADD}
+.comment blockquote{margin:0;font-size:16.5px;line-height:1.6}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lvt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--bg)}
+.lvt .name{flex:1;font-size:14.5px;font-weight:500}
+.secs{display:flex;flex-direction:column}
+.sec{display:grid;grid-template-columns:44px 170px auto minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec .n{width:36px;height:36px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-2)}
+.sec b{font-size:15.5px}
+.sec .sub{display:block;font-size:12.5px;color:var(--text-2)}
+.sec p{font-size:14.5px;color:var(--text-2)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pts li{display:flex;gap:10px;padding:7px 0;font-size:15px}
+.pts .i{flex:none;margin-top:2px}
+.pts.plus .i{color:var(--agave)} .pts.work .i{color:var(--terracotta)}
+.plan{counter-reset:p}
+.plan li{display:flex;gap:12px;padding:8px 0;font-size:15px;align-items:flex-start}
+.plan li::before{counter-increment:p;content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:var(--maiz-100);color:#6B4A0A;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+@container app (max-width:1100px){
+  .res{grid-template-columns:minmax(0,1fr)}
+  .three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .three .planc{grid-column:1 / -1}
+  .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container app (max-width:760px){
+  .res,.three{gap:14px}
+  .three{grid-template-columns:minmax(0,1fr)}
+  .three .planc{grid-column:auto}
+  .levels{grid-template-columns:minmax(0,1fr)}
+  .sec{grid-template-columns:36px minmax(0,1fr) auto;gap:6px 12px}
+  .sec p{grid-column:2 / -1}
+  .result .lv-xl{font-size:44px}
+}
+</style>
+<div class="shell">
+  [[nav:Carnet de notes]]
+  <main class="main">
+    <div class="main-inner">
+      <header class="page-head">
+        <div>
+          <a class="back" href="#">[[i:arrow:i-sm]]Carnet de notes · Examens</a>
+          <h1 style="margin-top:10px">Bulletin d'examen</h1>
+          <p class="muted" style="margin-top:6px">Examen de départ · mardi 8 décembre 2026</p>
+        </div>
+        <a class="btn" href="#">[[i:download:i-sm]]Exporter</a>
+      </header>
+
+      <div class="res">
+        <section class="card result" aria-label="Résultat">
+          <p class="eyebrow">Niveau obtenu</p>
+          <div class="result-main">
+            <span class="lv lv-B1 lv-xl">B1.1</span>
+            <p>Niveau seuil : tu te débrouilles dans la plupart des situations d'un voyage et tu racontes une expérience.</p>
+          </div>
+          <div class="result-stats">
+            <div><b class="num">12,1<span style="font-size:14px;color:#BFAE9F">/20</span></b>note globale</div>
+            <div><b class="num">21 min</b>durée</div>
+            <div><b class="num">5 / 5</b>épreuves passées</div>
+          </div>
+        </section>
+        <section class="card comment" aria-label="Commentaire de Profe">
+          <p class="eyebrow" style="margin-bottom:12px">Commentaire de Profe</p>
+          <blockquote>Tu as un vrai B1 à l'oral : tu comprends l'essentiel, même avec un accent colombien, et tu tiens une conversation sans te décourager. Ce qui te retient encore au niveau B1.1, c'est la grammaire du passé et du subjonctif. Avec des appels réguliers, le B1.2 est à portée de main d'ici quelques semaines.</blockquote>
+        </section>
+      </div>
+
+      <section class="card" aria-label="Niveau par compétence">
+        <div class="card-head"><h2>Niveau par compétence</h2></div>
+        <div class="levels">
+          <div class="lvt"><span class="name">Compréhension orale</span><span class="lv lv-B1">B1</span><span class="g g-vert">13,0</span></div>
+          <div class="lvt"><span class="name">Aisance à l'oral</span><span class="lv lv-B1">B1</span><span class="g g-orange">11,5</span></div>
+          <div class="lvt"><span class="name">Grammaire</span><span class="lv lv-A2">A2</span><span class="g g-orange">11,0</span></div>
+          <div class="lvt"><span class="name">Vocabulaire</span><span class="lv lv-B1">B1</span><span class="g g-vert">12,5</span></div>
+          <div class="lvt"><span class="name">Prononciation</span><span class="lv lv-B1">B1</span><span class="g g-vert">12,0</span></div>
+          <div class="lvt"><span class="name">Interaction</span><span class="lv lv-B1">B1</span><span class="g g-vert">13,0</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Notes par épreuve">
+        <div class="card-head"><h2>Notes par épreuve</h2></div>
+        <div class="secs">
+          <div class="sec"><span class="n">1</span><b class="es">Charla<span class="sub">Conversation libre</span></b><span class="g g-vert">13,5</span><p>Se présente avec aisance, phrases variées ; quelques hésitations sur les temps du passé.</p></div>
+          <div class="sec"><span class="n">2</span><b class="es">Comprensión<span class="sub">Message vocal de Medellín</span></b><span class="g g-vert">13,0</span><p>Comprend l'essentiel ; manque parfois les détails chiffrés (heures, prix).</p></div>
+          <div class="sec"><span class="n">3</span><b class="es">Gramática<span class="sub">Transformations à l'oral</span></b><span class="g g-orange">10,0</span><p>Présent et passé simple corrects ; subjonctif et <i>ser / estar</i> encore fragiles.</p></div>
+          <div class="sec"><span class="n">4</span><b class="es">Juego de rol<span class="sub">Réserver une chambre à Cusco</span></b><span class="g g-vert">12,5</span><p>Tâche réussie ; registre parfois trop familier avec la réceptionniste.</p></div>
+          <div class="sec"><span class="n">5</span><b class="es">Opinión<span class="sub">Le télétravail</span></b><span class="g g-orange">11,5</span><p>Défend un avis clair, mais avec peu de connecteurs (<i>sin embargo, por eso</i>).</p></div>
+        </div>
+      </section>
+
+      <div class="three">
+        <section class="card" aria-label="Points forts">
+          <h2 style="margin-bottom:10px">Points forts</h2>
+          <ul class="pts plus">
+            <li>[[i:check]]<span>Bonne compréhension globale, même à vitesse naturelle</span></li>
+            <li>[[i:check]]<span>Ose parler et relance l'échange</span></li>
+            <li>[[i:check]]<span>Prononciation claire, <i>r</i> roulé en progrès</span></li>
+          </ul>
+        </section>
+        <section class="card" aria-label="Points à travailler">
+          <h2 style="margin-bottom:10px">Points à travailler</h2>
+          <ul class="pts work">
+            <li>[[i:arrow]]<span><i>Ser / estar</i> et les états passagers</span></li>
+            <li>[[i:arrow]]<span>Passé simple au lieu du passé composé</span></li>
+            <li>[[i:arrow]]<span>Subjonctif après les verbes de volonté</span></li>
+          </ul>
+        </section>
+        <section class="card planc" aria-label="Plan de travail recommandé">
+          <h2 style="margin-bottom:10px">Plan de travail</h2>
+          <ol class="plan">
+            <li>Trois appels libres par semaine, 15 minutes</li>
+            <li>Révision ciblée <i>ser / estar</i> deux fois cette semaine</li>
+            <li>Jeu de rôle « Taxi à Bogotá » pour le registre</li>
+            <li>Mission : raconter un souvenir au passé</li>
+          </ol>
+          <a class="btn btn-primary" href="#" style="margin-top:12px">[[i:phone:i-sm]]Commencer par un appel</a>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
