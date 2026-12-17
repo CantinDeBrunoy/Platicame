@@ -1,0 +1,171 @@
+"""Configuration de la chaîne vocale : modèles, réglages de la détection de fin de tour.
+
+Ce module ne dépend pas de Pipecat : il se teste sans carte graphique.
+
+La « patience » est le temps que Profe laisse à l'élève avant de considérer qu'il a fini
+de parler. Elle dépend du niveau : un débutant cherche ses mots, un C1 enchaîne.
+Deux réglages la composent (voir TurnPatience) :
+- `vad_stop_secs` : silence minimal avant de consulter le modèle Smart Turn ;
+- `max_silence_secs` : silence au bout duquel le tour est clos même si Smart Turn juge la
+  phrase inachevée (la « patience » au sens du brief : environ 1,5 s en A2, 0,6 s en C1).
+"""
+
+import re
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from app.config import Settings, get_settings
+from app.shared.types import CefrLevel
+
+TtsEngine = Literal["kokoro", "piper"]
+
+# Modèle Whisper par défaut : large-v3-turbo converti pour CTranslate2 (≈ 1,6 Go).
+WHISPER_LARGE_V3_TURBO = "deepdml/faster-whisper-large-v3-turbo-ct2"
+
+_LEVEL_RE = re.compile(r"^(A1|A2|B1|B2|C1|C2)(?:\.(1|2))?$")
+
+
+class VoiceSettings(BaseSettings):
+    """Réglages de la voix. Chaque champ peut être surchargé par PLATICAME_VOICE_<NOM>."""
+
+    model_config = SettingsConfigDict(
+        env_prefix="PLATICAME_VOICE_",
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # Dossier des modèles téléchargés (Kokoro, Piper). Hors du dépôt.
+    models_dir: Path = Path.home() / ".cache" / "platicame"
+
+    # Parole → texte (faster-whisper)
+    whisper_model: str = WHISPER_LARGE_V3_TURBO
+    whisper_device: Literal["cuda", "cpu"] = "cuda"
+    whisper_compute_type: str = "int8"
+    whisper_beam_size: int = Field(default=1, ge=1)
+    # Phrase d'amorce : pousse Whisper vers un espagnol ponctué, sans traduire.
+    whisper_initial_prompt: str = "Hola, ¿qué tal? Bueno, te cuento lo que hice ayer."
+
+    # Texte → parole
+    tts_engine: TtsEngine = "kokoro"
+    kokoro_voice: str = "em_alex"
+    # Code espeak-ng : « es-419 » = espagnol d'Amérique latine (seseo, pas de « θ »).
+    kokoro_lang: str = "es-419"
+    piper_voice: str = "es_MX-claude-high"
+    tts_use_cuda: bool = False
+
+    # LLM du tuteur : None = Settings.model_tutor.
+    tutor_model: str | None = None
+    tutor_temperature: float = 0.7
+    tutor_max_tokens: int = Field(default=160, ge=16)
+    ollama_keep_alive: str = "30m"
+
+    # Détection de la voix (Silero)
+    vad_confidence: float = 0.7
+    vad_start_secs: float = 0.2
+    vad_min_volume: float = 0.6
+
+    # Multiplie toutes les patiences (1.0 = table par défaut, 1.3 = 30 % plus patient).
+    patience_scale: float = Field(default=1.0, gt=0)
+
+    # Serveur de test (scripts/run_voice.py)
+    host: str = "127.0.0.1"
+    port: int = 7860
+
+
+@lru_cache
+def get_voice_settings() -> VoiceSettings:
+    """Renvoie les réglages de la voix (instance unique, mise en cache)."""
+    return VoiceSettings()
+
+
+@dataclass(frozen=True)
+class TurnPatience:
+    """Patience de Profe à la fin d'une phrase de l'élève (en secondes)."""
+
+    vad_stop_secs: float
+    max_silence_secs: float
+
+
+# Table par niveau CECR : (silence avant consultation de Smart Turn, silence maximal).
+_PATIENCE_TABLE: dict[CefrLevel, tuple[float, float]] = {
+    "A1": (0.5, 1.8),
+    "A2": (0.4, 1.5),
+    "B1": (0.3, 1.2),
+    "B2": (0.25, 0.9),
+    "C1": (0.2, 0.6),
+    "C2": (0.2, 0.5),
+}
+
+# Vitesse de la voix par niveau (1.0 = normale).
+_SPEED_TABLE: dict[CefrLevel, float] = {
+    "A1": 0.85,
+    "A2": 0.9,
+    "B1": 0.95,
+    "B2": 1.0,
+    "C1": 1.0,
+    "C2": 1.0,
+}
+
+
+def parse_level(level: str) -> CefrLevel:
+    """Extrait le niveau CECR (« B1 ») d'un niveau ou d'un sous-niveau (« B1.2 »)."""
+    match = _LEVEL_RE.match(level.strip().upper())
+    if not match:
+        raise ValueError(f"Niveau CECR invalide : {level!r}")
+    return match.group(1)  # type: ignore[return-value]
+
+
+def patience_for_level(level: str, scale: float = 1.0) -> TurnPatience:
+    """Renvoie la patience adaptée au niveau (« A2 », « B1.1 »…), multipliée par `scale`."""
+    if scale <= 0:
+        raise ValueError("Le facteur de patience doit être positif.")
+    vad_stop, max_silence = _PATIENCE_TABLE[parse_level(level)]
+    return TurnPatience(
+        vad_stop_secs=round(vad_stop * scale, 3),
+        max_silence_secs=round(max(max_silence * scale, vad_stop * scale), 3),
+    )
+
+
+def speech_speed_for_level(level: str) -> float:
+    """Vitesse de la voix de Profe selon le niveau (plus lente pour les débutants)."""
+    return _SPEED_TABLE[parse_level(level)]
+
+
+@dataclass(frozen=True)
+class CallConfig:
+    """Tout ce qu'il faut pour monter un appel, calculé sans toucher au GPU."""
+
+    level: str
+    system_prompt: str
+    patience: TurnPatience
+    tts_speed: float
+    tutor_model: str
+    ollama_base_url: str
+    voice: VoiceSettings
+
+
+def build_call_config(
+    level: str,
+    system_prompt: str,
+    *,
+    voice: VoiceSettings | None = None,
+    settings: Settings | None = None,
+) -> CallConfig:
+    """Assemble la configuration d'un appel à partir du niveau et du prompt du tuteur."""
+    voice = voice or get_voice_settings()
+    settings = settings or get_settings()
+    return CallConfig(
+        level=level,
+        system_prompt=system_prompt,
+        patience=patience_for_level(level, voice.patience_scale),
+        tts_speed=speech_speed_for_level(level),
+        tutor_model=voice.tutor_model or settings.model_tutor,
+        ollama_base_url=settings.ollama_url.rstrip("/"),
+        voice=voice,
+    )
