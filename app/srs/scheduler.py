@@ -9,8 +9,18 @@ Notation :
 - écran Révisions : « je savais » → GOOD, « je ne savais pas » → AGAIN (`answer`) ;
 - pendant un appel : réutilisation correcte → GOOD, fautive → AGAIN, et pour une carte
   erreur le compteur d'occurrences augmente (`call_usage`).
+
+Nouvelle détection d'une erreur qui a déjà sa carte : quand le correcteur relève une erreur
+dont la clé (`card.key`) correspond à une carte existante, on ne crée pas de deuxième carte :
+on appelle `record_occurrence(card, now)` (équivalent de `call_usage(card, False, now)`),
+qui compte une occurrence de plus et ramène la carte en révision rapide.
+
+Horloge : si `now` est antérieur à la dernière révision (horloge déréglée, événements
+traités dans le désordre), on journalise un avertissement et on planifie comme si la
+révision avait lieu à l'instant de la dernière révision : `last_review` ne recule jamais.
 """
 
+import logging
 import math
 from collections.abc import Iterable
 from datetime import datetime, timedelta
@@ -19,6 +29,8 @@ from enum import IntEnum
 import fsrs
 
 from app.srs.cards import EXCLUDED_CATEGORIES, CardState, SrsCard, to_utc
+
+logger = logging.getLogger(__name__)
 
 # Nombre maximal d'éléments glissés dans un appel.
 MAX_CALL_ITEMS = 3
@@ -64,9 +76,17 @@ def _to_fsrs(card: SrsCard) -> fsrs.Card:
 def schedule(card: SrsCard, rating: Rating, now: datetime) -> SrsCard:
     """Applique une révision notée `rating` à l'instant `now` et renvoie la nouvelle carte.
 
-    La carte reçue n'est pas modifiée. `now` doit avoir un fuseau horaire.
+    La carte reçue n'est pas modifiée. `now` doit avoir un fuseau horaire. Si `now` précède
+    la dernière révision, on garde l'instant de la dernière révision (avertissement journalisé).
     """
     now = to_utc(now)
+    if card.last_review is not None and now < card.last_review:
+        logger.warning(
+            "révision datée du %s, avant la dernière révision (%s) : date ramenée à celle-ci",
+            now.isoformat(),
+            card.last_review.isoformat(),
+        )
+        now = card.last_review
     rating = Rating(rating)
     reviewed, _log = _SCHEDULER.review_card(_to_fsrs(card), fsrs.Rating(rating.value), now)
     lapsed = rating is Rating.AGAIN and card.state == "review"
@@ -99,6 +119,14 @@ def call_usage(card: SrsCard, correct: bool, now: datetime) -> SrsCard:
     if not correct and updated.kind == "error":
         updated = updated.model_copy(update={"occurrences": updated.occurrences + 1})
     return updated
+
+
+def record_occurrence(card: SrsCard, now: datetime) -> SrsCard:
+    """Enregistre une nouvelle détection d'une erreur qui a déjà sa carte (même `key`).
+
+    Équivaut à `call_usage(card, False, now)` : une occurrence de plus, notation AGAIN.
+    """
+    return call_usage(card, False, now)
 
 
 def _eligible(card: SrsCard) -> bool:

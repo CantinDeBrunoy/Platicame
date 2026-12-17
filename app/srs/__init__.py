@@ -7,6 +7,7 @@ Logique pure, sans base de données ni réseau. Usage type :
     card = SrsCard.from_json(state_json)
     card = answer(card, knew=True, now=now)       # écran Révisions
     card = call_usage(card, correct=False, now=now)  # réutilisation pendant un appel
+    card = record_occurrence(card, now)           # même erreur (même card.key) revue
     a_revoir = due(cards, now)
     pour_l_appel = pick_for_call(cards, now)      # 1 à 3 cartes
     repasos(pour_l_appel)                         # → {{repasos}}
@@ -30,6 +31,7 @@ from app.srs.scheduler import (
     due,
     pick_for_call,
     priority,
+    record_occurrence,
     schedule,
 )
 
@@ -47,6 +49,7 @@ __all__ = [
     "new_vocab_card",
     "pick_for_call",
     "priority",
+    "record_occurrence",
     "recurrent_errors",
     "repasos",
     "schedule",

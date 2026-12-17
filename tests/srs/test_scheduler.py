@@ -1,5 +1,6 @@
 """Tests de la planification FSRS, des révisions dues et du choix pour un appel."""
 
+import logging
 from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
@@ -14,6 +15,7 @@ from app.srs import (
     due,
     pick_for_call,
     priority,
+    record_occurrence,
     schedule,
 )
 from tests.srs.conftest import NOW, error_card, vocab_card
@@ -239,3 +241,31 @@ def test_pick_for_call_mixes_errors_and_vocab():
     picked = pick_for_call(cards, NOW)
     assert {c.kind for c in picked} == {"error", "vocab"}
     assert len(picked) == 3
+
+
+# -- Horloge en arrière et nouvelle détection ------------------------------------
+
+
+def test_review_before_last_review_does_not_move_it_back(caplog):
+    card = learned(vocab_card(), 3)
+    earlier = card.last_review - 2 * DAY
+    with caplog.at_level(logging.WARNING, logger="app.srs.scheduler"):
+        reviewed = answer(card, True, earlier)
+    assert "avant la dernière révision" in caplog.text
+    assert reviewed.last_review == card.last_review
+    assert reviewed == answer(card, True, card.last_review)
+
+
+def test_review_after_last_review_logs_nothing(caplog):
+    card = learned(vocab_card(), 2)
+    with caplog.at_level(logging.WARNING, logger="app.srs.scheduler"):
+        answer(card, True, card.due)
+    assert caplog.text == ""
+
+
+def test_record_occurrence_equals_failed_call_usage():
+    card = learned(error_card(), 3)
+    again = record_occurrence(card, card.due)
+    assert again == call_usage(card, False, card.due)
+    assert again.occurrences == 2
+    assert again.due - card.due <= timedelta(hours=1)
