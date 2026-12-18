@@ -1,0 +1,256 @@
+/* Personnage de Profe : la pose suit data-state sur un ancêtre
+   (listening, thinking, speaking, waiting_patiently). Couleurs : jetons --profe-*. */
+.pf-wall {
+  fill: var(--profe-wall);
+}
+.pf-floor {
+  fill: var(--profe-floor);
+}
+.pf-sky {
+  fill: var(--profe-sky);
+}
+.pf-sun {
+  fill: var(--profe-sun);
+}
+.pf-hill {
+  fill: var(--profe-hill);
+}
+.pf-plant {
+  fill: var(--profe-plant);
+}
+.pf-frame {
+  fill: var(--profe-frame);
+}
+.pf-frame-line {
+  fill: none;
+  stroke: var(--profe-frame);
+  stroke-width: 12;
+}
+.pf-shelf {
+  fill: var(--profe-shelf);
+}
+.pf-b1 {
+  fill: var(--profe-book-1);
+}
+.pf-b2 {
+  fill: var(--profe-book-2);
+}
+.pf-b3 {
+  fill: var(--profe-book-3);
+}
+.pf-b4 {
+  fill: var(--profe-book-4);
+}
+.pf-pot {
+  fill: var(--profe-pot);
+}
+.pf-sweater {
+  fill: var(--profe-sweater);
+}
+.pf-collar {
+  fill: var(--profe-collar);
+}
+.pf-neck {
+  fill: var(--profe-neck);
+}
+.pf-ear {
+  fill: var(--profe-ear);
+}
+.pf-skin {
+  fill: var(--profe-skin);
+}
+.pf-hair {
+  fill: var(--profe-hair);
+}
+.pf-glasses {
+  fill: var(--profe-lens);
+  stroke: var(--profe-hair);
+  stroke-width: 5;
+}
+.pf-bridge {
+  fill: none;
+  stroke: var(--profe-hair);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.pf-nose {
+  fill: none;
+  stroke: var(--profe-nose);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.pf-cheek {
+  fill: var(--profe-cheek);
+  opacity: 0.45;
+}
+.pf-mouth {
+  fill: var(--profe-mouth);
+}
+.pf-smile {
+  fill: none;
+  stroke: var(--profe-mouth);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.pf-thought {
+  fill: var(--profe-thought);
+}
+.pf-dot {
+  fill: var(--profe-thought-dot);
+}
+
+.profe .eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pf-blink 4.5s infinite;
+}
+@keyframes pf-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+.profe .look,
+.profe .brow {
+  transition: transform 0.3s;
+}
+.profe .head {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.3s;
+}
+.profe .body {
+  animation: pf-breath 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+@keyframes pf-breath {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.012);
+  }
+}
+.profe .mouth-talk,
+.profe .mouth-smile,
+.profe .mouth-o,
+.profe .think {
+  display: none;
+}
+
+/* écoute : tête penchée, hoche doucement, sourit */
+[data-state="listening"] .profe .head {
+  transform: rotate(-4deg);
+  animation: pf-nod 3s ease-in-out infinite;
+}
+@keyframes pf-nod {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(4px);
+  }
+}
+[data-state="listening"] .profe .mouth-smile {
+  display: block;
+}
+
+/* réfléchit : regard en l'air, sourcil levé, bouche en « o », bulle à trois points */
+[data-state="thinking"] .profe .look {
+  transform: translate(6px, -7px);
+}
+[data-state="thinking"] .profe .brow-r {
+  transform: translateY(-7px);
+}
+[data-state="thinking"] .profe .head {
+  transform: rotate(3deg);
+}
+[data-state="thinking"] .profe .mouth-o,
+[data-state="thinking"] .profe .think {
+  display: block;
+}
+.profe .think .td {
+  animation: pf-td 1.2s ease-in-out infinite;
+}
+.profe .think .td:nth-of-type(2) {
+  animation-delay: 0.2s;
+}
+.profe .think .td:nth-of-type(3) {
+  animation-delay: 0.4s;
+}
+@keyframes pf-td {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* parle : bouche qui bouge, tête qui balance */
+[data-state="speaking"] .profe .head {
+  animation: pf-bob 2.4s ease-in-out infinite;
+}
+@keyframes pf-bob {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.4deg) translateY(-2px);
+  }
+}
+[data-state="speaking"] .profe .mouth-talk {
+  display: block;
+}
+.profe .mouth-talk ellipse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pf-talk 0.32s ease-in-out infinite alternate;
+}
+@keyframes pf-talk {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* attend patiemment : sourire, sourcils détendus, respiration très lente */
+[data-state="waiting_patiently"] .profe .mouth-smile {
+  display: block;
+}
+[data-state="waiting_patiently"] .profe .brow {
+  transform: translateY(-3px);
+}
+[data-state="waiting_patiently"] .profe .head {
+  animation: pf-wait 5s ease-in-out infinite;
+}
+@keyframes pf-wait {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profe .eyes,
+  .profe .head,
+  .profe .body,
+  .profe .td,
+  .profe .mouth-talk ellipse {
+    animation: none !important;
+  }
+}
