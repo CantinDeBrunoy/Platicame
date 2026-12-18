@@ -143,11 +143,19 @@ def test_interaction_short_turns_with_help_bounds() -> None:
     # À la norme, ou sans aide : jamais.
     assert not short_help(norm, 3)
     assert not short_help(clearly_short - 0.1, 0)
-    # Visé B2 (norme 28) : 25 mots et deux répétitions plafonnent, une seule non.
-    b2_two = metrics(longitud_media_enunciado=25, repeticiones_pedidas=2)
+    # Visé B2 (norme 28) : 25 mots et deux aides plafonnent, une seule non.
+    b2_two = metrics(longitud_media_enunciado=25, ayudas_pedidas=2)
     assert "interaction_short_help" in caps_for(b2_two, level="B2")
-    b2_one = metrics(longitud_media_enunciado=25, repeticiones_pedidas=1)
-    assert caps_for(b2_one, level="B2") == {}
+    b2_one = metrics(longitud_media_enunciado=25, ayudas_pedidas=1)
+    assert "interaction_short_help" not in caps_for(b2_one, level="B2")
+
+
+def test_repeats_do_not_count_as_help_for_short_turns() -> None:
+    # Une aide + une répétition ne font pas « deux aides » : seules les aides comptent.
+    m = metrics(longitud_media_enunciado=17.5, ayudas_pedidas=1, repeticiones_pedidas=1)
+    assert caps_for(m, "A2.2") == {}
+    m = metrics(longitud_media_enunciado=17.5, repeticiones_pedidas=3)
+    assert "interaction_short_help" not in caps_for(m, "A2.2")
 
 
 def test_interaction_minimal_turns_bounds() -> None:
@@ -310,7 +318,8 @@ def realistic(name: str, edit: str, *, button: int = 0) -> tuple[SessionMetrics,
     """Indicateurs réels d'une transcription, après une modification d'un bon élève.
 
     `edit` : « help » (demande un mot dans une réplique), « repeat » (fait répéter une fois),
-    « no_entiendo » (« no entiendo por qué… » dans une réplique), « button » (bouton d'aide).
+    « no_entiendo » (« no entiendo por qué… » dans une réplique), « button » (bouton d'aide),
+    « help_and_repeat » (une aide dans une réplique, une répétition dans la suivante).
     """
     doc = json.loads((DATASET / f"{name}.json").read_text(encoding="utf-8"))
     rows = doc["transcripcion"]
@@ -322,6 +331,19 @@ def realistic(name: str, edit: str, *, button: int = 0) -> tuple[SessionMetrics,
         rows[i]["text"] = "Perdón, ¿puedes repetir? " + rows[i]["text"]
     elif edit == "no_entiendo":
         rows[i]["text"] += " No entiendo por qué la gente conduce tan rápido aquí."
+    elif edit == "help_and_repeat":
+        # Deux répliques courtes de plus, chacune suivie de la réponse du prof, insérées avant
+        # la 3e puis la 2e réponse de l'élève (de la fin vers le début, pour garder les index).
+        for at, ask, answer in (
+            (user_rows[2], "Perdón, ¿puedes repetir?", rows[user_rows[2] - 1]["text"]),
+            (user_rows[1], "Eh... ¿cómo se dice « gare »?", "Se dice «estación»."),
+        ):
+            t = rows[at - 1]["end"]
+            rows[at:at] = [
+                {"speaker": "user", "text": ask, "start": t + 1.0, "end": t + 4.0,
+                 "confianza": 0.8},
+                {"speaker": "teacher", "text": answer, "start": t + 4.5, "end": t + 6.0},
+            ]  # fmt: skip
     lines = [
         TimedLine(
             speaker=r["speaker"], text=r["text"], start=r.get("start"), end=r.get("end"),
@@ -346,6 +368,16 @@ def test_realistic_good_learner_asking_once_is_never_capped(name: str, edit: str
     assert triggered_caps(m, tuple(errors), level) == {}
     g = final_grades(output(15.0), m, errors=errors, level=level)
     assert g.grades == {s: 15.0 for s in SKILLS} and g.cap_reasons_fr() == []
+
+
+def test_realistic_a2_plus_with_one_help_and_one_repeat_is_never_capped() -> None:
+    m, errors, level = realistic("a2_plus", "help_and_repeat")
+    assert (m.ayudas_pedidas, m.repeticiones_pedidas) == (1, 1)
+    # 200 mots sur 13 répliques : 15,4 mots, sous la norme A2 (18) mais au-dessus de 85 %.
+    assert SHORT_TURN_RATIO * TURN_LENGTH_NORM["A2"] < m.longitud_media_enunciado < 18
+    assert triggered_caps(m, tuple(errors), level) == {}
+    g = final_grades(output(15.0), m, errors=errors, level=level)
+    assert g.grades == {s: 15.0 for s in SKILLS}
 
 
 # --- commentaire du bulletin -------------------------------------------------------------------

@@ -88,10 +88,6 @@ class CapContext:
         }
         return button + len(help_turns | french_turns)
 
-    @property
-    def needed_help(self) -> int:
-        """Fois où l'élève a eu besoin du professeur : aides + demandes de répétition."""
-        return self.metrics.ayudas_pedidas + self.metrics.repeticiones_pedidas
 
 
 @dataclass(frozen=True)
@@ -134,15 +130,20 @@ def _low_wpm(ctx: CapContext) -> bool:
 
 
 def _short_turns_with_help(ctx: CapContext) -> bool:
-    """Répliques sous la norme ET besoin du prof : deux aides ou plus, ou une seule aide avec
-    des répliques nettement courtes (< 85 % de la norme)."""
+    """Répliques sous la norme ET demandes d'aide (mot, traduction, bouton) : deux aides ou
+    plus, ou une seule aide avec des répliques nettement courtes (< 85 % de la norme).
+
+    Les répétitions ne comptent pas ici : elles ont leurs propres plafonds (listening_repeat,
+    interaction_repeat). Une aide + une répétition ne font donc pas « deux aides ».
+    """
     norm = _level_norm(TURN_LENGTH_NORM, ctx)
     if norm is None:
         return False
     length = ctx.metrics.longitud_media_enunciado
-    if length >= norm or ctx.needed_help == 0:
+    helps = ctx.metrics.ayudas_pedidas
+    if length >= norm or helps == 0:
         return False
-    return ctx.needed_help >= 2 or length < SHORT_TURN_RATIO * norm
+    return helps >= 2 or length < SHORT_TURN_RATIO * norm
 
 
 def _minimal_turns(ctx: CapContext) -> bool:
@@ -181,7 +182,7 @@ CAPS: tuple[Cap, ...] = (
     ),
     Cap(
         "interaction_short_help", "interaction", 10.0,
-        "Tes réponses étaient courtes pour ton niveau et tu as eu besoin de l'aide du prof.",
+        "Tes réponses étaient courtes pour ton niveau et tu as souvent demandé de l'aide.",
         _short_turns_with_help,
         needs_level=True,
     ),
