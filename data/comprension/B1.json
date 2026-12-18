@@ -16,7 +16,7 @@
     "preguntas": [
       {"tipo": "literal", "pregunta": "¿Qué tipo de comida sirve el restaurante de Ramiro?", "respuesta": "Comida peruana.", "claves": [["peru"]]},
       {"tipo": "secuencia", "pregunta": "¿Qué pasó después de que una estudiante publicó la foto?", "respuesta": "Llegaron muchos clientes: hay fila los sábados y Ramiro contrató a dos personas más.", "claves": [["fila"], ["=mas", "client"], ["mucha", "gente"], ["muchos", "client"], ["contrat"], ["lleno"], ["exito"]]},
-      {"tipo": "inferencia", "pregunta": "¿Por qué crees que antes llegaban menos clientes?", "respuesta": "Porque el menú era viejo o aburrido y los precios eran un poco altos.", "claves": [["menu"], ["precio"], ["=caro"], ["=caros"], ["=cara"], ["receta"], ["aburr"]]}
+      {"tipo": "inferencia", "pregunta": "¿Por qué crees que antes llegaban menos clientes?", "respuesta": "Porque el menú era viejo o aburrido y los precios eran un poco altos.", "claves": [["menu"], ["precio"], ["=caro"], ["=caros"], ["=cara"], ["carisim"], ["receta"], ["aburr"]]}
     ]
   }
 ]

@@ -5,8 +5,8 @@
     "texto": "El sábado pasado, Valentina fue al mercado de Coyoacán, en la Ciudad de México, con su abuelo. Querían comprar fruta y flores para el cumpleaños de su mamá. Primero compraron mangos y papayas. Después buscaron flores, pero las rosas estaban muy caras, así que compraron girasoles, las flores favoritas de su mamá. Al final comieron quesadillas en un puesto pequeño. Cuando llegaron a casa, la mamá de Valentina vio los girasoles y lloró de alegría. Dijo que fue el mejor regalo del año.",
     "preguntas": [
       {"tipo": "literal", "pregunta": "¿Con quién fue Valentina al mercado?", "respuesta": "Con su abuelo.", "claves": [["abuel"]]},
-      {"tipo": "causa", "pregunta": "¿Por qué no compraron rosas?", "respuesta": "Porque estaban muy caras.", "claves": [["=cara"], ["=caras"], ["=caro"], ["=caros"], ["precio"], ["cuest"], ["dinero"]]},
-      {"tipo": "inferencia", "pregunta": "¿Cómo se sintió la mamá cuando vio las flores?", "respuesta": "Muy feliz y emocionada: lloró de alegría.", "claves": [["feliz"], ["content"], ["alegr"], ["emocion"], ["llor"], ["gust"]]}
+      {"tipo": "causa", "pregunta": "¿Por qué no compraron rosas?", "respuesta": "Porque estaban muy caras.", "claves": [["=cara"], ["=caras"], ["=caro"], ["=caros"], ["carisim"], ["precio"], ["cuest"], ["costab"], ["dinero"]]},
+      {"tipo": "inferencia", "pregunta": "¿Cómo se sintió la mamá cuando vio las flores?", "respuesta": "Muy feliz y emocionada: lloró de alegría.", "claves": [["feliz"], ["content"], ["alegr"], ["emocion"], ["llor"], ["=le", "gustaron"], ["=le", "=gusto"], ["encant"]]}
     ]
   },
   {
@@ -16,7 +16,7 @@
     "preguntas": [
       {"tipo": "literal", "pregunta": "¿Dónde trabaja Diego?", "respuesta": "En un hotel de Cartagena.", "claves": [["hotel"]]},
       {"tipo": "causa", "pregunta": "¿Por qué llegó tarde el primer día?", "respuesta": "Porque había mucho tráfico.", "claves": [["trafic"], ["embotell"], ["trancon"]]},
-      {"tipo": "inferencia", "pregunta": "¿Qué piensa de Diego la familia de turistas?", "respuesta": "Que es muy amable; están agradecidos porque encontró sus maletas.", "claves": [["amabl"], ["agradec"], ["graci"], ["content"], ["simpatic"], ["=buena", "persona"], ["ayud"]]}
+      {"tipo": "inferencia", "pregunta": "¿Qué piensa de Diego la familia de turistas?", "respuesta": "Que es muy amable; están agradecidos porque encontró sus maletas.", "claves": [["amabl"], ["agradec"], ["=dan", "graci"], ["darle", "graci"], ["content"], ["simpatic"], ["=buena", "persona"], ["=es", "=bueno"], ["=muy", "=bueno"], ["ayud"]]}
     ]
   }
 ]
