@@ -66,7 +66,9 @@ def load_rgb(name: str) -> np.ndarray:
 
 
 def background_color(img: np.ndarray) -> np.ndarray:
-    border = np.concatenate([img[:20].reshape(-1, 3), img[:, :20].reshape(-1, 3), img[:, -20:].reshape(-1, 3)])
+    border = np.concatenate(
+        [img[:20].reshape(-1, 3), img[:, :20].reshape(-1, 3), img[:, -20:].reshape(-1, 3)]
+    )
     return np.median(border, axis=0)
 
 
@@ -93,7 +95,7 @@ def components(mask: np.ndarray) -> list[np.ndarray]:
     h, w = mask.shape
     lab = np.zeros(mask.shape, dtype=bool)
     out = []
-    for y, x in zip(*np.nonzero(mask)):
+    for y, x in zip(*np.nonzero(mask), strict=True):
         if lab[y, x]:
             continue
         q = deque([(y, x)])
@@ -126,10 +128,17 @@ def cutout(img: np.ndarray, bg: np.ndarray) -> np.ndarray:
     h, w, _ = img.shape
     dist = np.sqrt(((img - bg) ** 2).sum(axis=2))
     passable = dist < FLOOD_TOL
-    passable[CUT_Y:] = False  # le bas est coupé droit : on ne remonte pas par là (la chemise y touche)
-    seeds = [(0, x) for x in range(w)] + [(y, 0) for y in range(CUT_Y)] + [(y, w - 1) for y in range(CUT_Y)]
+    passable[CUT_Y:] = (
+        False  # le bas est coupé droit : on ne remonte pas par là (la chemise y touche)
+    )
+    seeds = (
+        [(0, x) for x in range(w)]
+        + [(y, 0) for y in range(CUT_Y)]
+        + [(y, w - 1) for y in range(CUT_Y)]
+    )
     bgmask = flood(passable, seeds)
-    # Poches de fond enfermées dans les boucles de cheveux : assez grandes et dans le haut de l'image.
+    # Poches de fond enfermées dans les boucles de cheveux : assez grandes,
+    # et dans le haut de l'image.
     for pts in components(passable & ~bgmask):
         if len(pts) >= HOLE_MIN_AREA and pts[:, 0].max() < HOLE_MAX_Y:
             bgmask[pts[:, 0], pts[:, 1]] = True
@@ -162,7 +171,8 @@ def cutout(img: np.ndarray, bg: np.ndarray) -> np.ndarray:
     alpha[band] = a_band[band]
 
     rgb = img.copy()
-    # Décontamination : sur le bord, la couleur est celle du trait, sans teinte du fond (pas de liseré clair).
+    # Décontamination : sur le bord, la couleur est celle du trait, sans teinte du fond
+    # (pas de liseré clair).
     rgb[band] = best_c[band]
     rgb[bgmask] = 0.0
     rgb[CUT_Y:] = 0.0
@@ -170,8 +180,13 @@ def cutout(img: np.ndarray, bg: np.ndarray) -> np.ndarray:
     return np.dstack([rgb, alpha * 255.0])
 
 
-def best_shift(base: np.ndarray, other: np.ndarray, exclude: list[tuple[int, int, int, int]]) -> tuple[int, int]:
-    """Décalage entier qui aligne `other` sur `base`, mesuré hors des zones du visage qui changent."""
+def best_shift(
+    base: np.ndarray, other: np.ndarray, exclude: list[tuple[int, int, int, int]]
+) -> tuple[int, int]:
+    """Décalage entier qui aligne `other` sur `base`.
+
+    Il est mesuré hors des zones du visage qui changent.
+    """
     g_base = base.mean(axis=2)
     g_other = other.mean(axis=2)
     weight = np.ones(g_base.shape, dtype=bool)
@@ -187,7 +202,9 @@ def best_shift(base: np.ndarray, other: np.ndarray, exclude: list[tuple[int, int
     return best[1], best[2]
 
 
-def face_mask(base: np.ndarray, var: np.ndarray, boxes: list[tuple[int, int, int, int]]) -> np.ndarray:
+def face_mask(
+    base: np.ndarray, var: np.ndarray, boxes: list[tuple[int, int, int, int]]
+) -> np.ndarray:
     """Masque adouci (0..1) de ce qui change vraiment dans les zones du visage."""
     diff = np.abs(var - base).max(axis=2)
     strong = np.zeros(diff.shape, dtype=bool)
@@ -204,7 +221,12 @@ def face_mask(base: np.ndarray, var: np.ndarray, boxes: list[tuple[int, int, int
     clip = np.zeros_like(m)
     for y0, y1, x0, x1 in boxes:
         clip[y0:y1, x0:x1] = 1.0
-    clip = np.asarray(Image.fromarray((clip * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6))) / 255.0
+    clip = (
+        np.asarray(
+            Image.fromarray((clip * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6))
+        )
+        / 255.0
+    )
     return np.clip(m * 1.15, 0, 1) * clip
 
 
@@ -213,10 +235,20 @@ def lens_interior(img: np.ndarray) -> np.ndarray:
     y0, y1, x0, x1 = LENS_BOX
     lum = img.mean(axis=2)[y0:y1, x0:x1]
     # La monture est épaissie de 2 px pour fermer les petites fuites (charnières, pont du nez).
-    light = np.asarray(Image.fromarray(((lum > 90) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))) > 127
+    light = (
+        np.asarray(
+            Image.fromarray(((lum > 90) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))
+        )
+        > 127
+    )
 
     def border(h: int, w: int) -> list[tuple[int, int]]:
-        return [(0, x) for x in range(w)] + [(h - 1, x) for x in range(w)] + [(y, 0) for y in range(h)] + [(y, w - 1) for y in range(h)]
+        return (
+            [(0, x) for x in range(w)]
+            + [(h - 1, x) for x in range(w)]
+            + [(y, 0) for y in range(h)]
+            + [(y, w - 1) for y in range(h)]
+        )
 
     h, w = light.shape
     inner = light & ~flood(light, border(h, w))
@@ -235,7 +267,11 @@ def lens_interior(img: np.ndarray) -> np.ndarray:
 def lens_mask(images: list[np.ndarray]) -> np.ndarray:
     """Masque adouci (0..1) de l'intérieur des verres, commun à toutes les images données."""
     inside = np.logical_and.reduce([lens_interior(im) for im in images])
-    im = Image.fromarray((inside * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(2))
+    im = (
+        Image.fromarray((inside * 255).astype(np.uint8))
+        .filter(ImageFilter.MinFilter(3))
+        .filter(ImageFilter.GaussianBlur(2))
+    )
     return np.asarray(im).astype(np.float32) / 255.0
 
 
@@ -312,15 +348,25 @@ def main() -> int:
         args.preview.mkdir(parents=True, exist_ok=True)
         w = WIDTHS[0]
         b = sized[w]["base"]
-        for bgname, color in (("clair", (243, 227, 204)), ("sombre", (74, 55, 44)), ("noir", (0, 0, 0))):
-            tiles = [composite([b], color)] + [composite([b, sized[w][k]], color) for k in ("blink", "talk", "wait", "think")]
+        for bgname, color in (
+            ("clair", (243, 227, 204)),
+            ("sombre", (74, 55, 44)),
+            ("noir", (0, 0, 0)),
+        ):
+            tiles = [composite([b], color)] + [
+                composite([b, sized[w][k]], color) for k in ("blink", "talk", "wait", "think")
+            ]
             tiles.append(composite([b, sized[w]["wait"], sized[w]["blink-wait"]], color))
             sheet = Image.new("RGB", (w * len(tiles), b.height))
             for i, t in enumerate(tiles):
                 sheet.paste(t, (i * w, 0))
             sheet.save(args.preview / f"planche-{bgname}.png")
         # Comparaison avec l'original, au même cadrage
-        orig = Image.fromarray(base.astype(np.uint8)).crop(box).resize(b.size, Image.Resampling.LANCZOS)
+        orig = (
+            Image.fromarray(base.astype(np.uint8))
+            .crop(box)
+            .resize(b.size, Image.Resampling.LANCZOS)
+        )
         pair = Image.new("RGB", (w * 2, b.height))
         pair.paste(orig, (0, 0))
         pair.paste(composite([b], (74, 55, 44)), (w, 0))
