@@ -136,3 +136,8 @@ def test_gpu_lock_being_released_is_waited_for(runner, tmp_path, monkeypatch) ->
     assert slept == [runner.LOCK_WAIT_S] and len(attempts) == 2
     assert path.exists()
     lock.release()
+
+
+def test_summary_warns_scores_are_optimistic(runner) -> None:
+    text = runner.summary(runner.Report(model="m", languagetool=True))
+    assert "Scores optimistes" in text

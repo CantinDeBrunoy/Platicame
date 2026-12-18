@@ -17,6 +17,9 @@ Règles de comptage :
 - fausse alerte « forme d'Espagne seule » : phrase dont toutes les erreurs attendues sont des
   `variante_espana`, sur laquelle au moins une carte de vraie faute s'affiche.
 
+Attention : le prompt v4 et le lexique des formes d'Espagne ont été réglés sur ce jeu de test ;
+ses scores sont donc optimistes (voir OPTIMISTIC_CAVEAT, repris dans chaque résumé).
+
 La carte graphique étant partagée, le script prend le verrou `<dépôt principal>/.manager/gpu.lock`
 (attente de 60 s s'il est pris), le rend au bout de 19 minutes d'affilée, puis le reprend.
 """
@@ -47,6 +50,12 @@ from app.shared.types import ErrorCategory  # noqa: E402
 DATASET = ROOT / "evals" / "corrector" / "dataset.jsonl"
 RESULTS_DIR = ROOT / "evals" / "corrector" / "results"
 TASK_ID = "T03"
+OPTIMISTIC_CAVEAT = (
+    "> **Scores optimistes.** Le prompt `prompts/05_corrector.md` (v4) et le lexique du "
+    "garde-fou des formes d'Espagne (`app/corrector/spain.py`) ont été réglés sur ce même jeu "
+    "de test : ces chiffres surestiment la qualité sur des phrases nouvelles. Une partie mise "
+    "de côté, jamais vue pendant les réglages, reste à créer."
+)
 LOCK_WAIT_S = 60
 LOCK_MAX_HOLD_S = 19 * 60
 
@@ -273,6 +282,8 @@ def summary(report: Report) -> str:
     lines = [
         f"## Correcteur — {report.model} "
         f"({'avec' if report.languagetool else 'sans'} LanguageTool)",
+        "",
+        OPTIMISTIC_CAVEAT,
         "",
         f"- Phrases : {len(report.details)} ({report.clean_sentences} sans erreur) ; "
         f"échecs du LLM : {report.llm_failures}",

@@ -1,5 +1,9 @@
 ## Correcteur — qwen3:14b (avec LanguageTool)
 
+> **Scores optimistes.** Le prompt `prompts/05_corrector.md` (v4) et le lexique du garde-fou des formes d'Espagne (`app/corrector/spain.py`) ont été réglés sur ce même jeu de test : ces chiffres surestiment la qualité sur des phrases nouvelles. Une partie mise de côté, jamais vue pendant les réglages, reste à créer.
+>
+> Chiffres mesurés avant l'ajout du garde-fou des formes d'Espagne : à relancer.
+
 - Phrases : 129 (32 sans erreur) ; échecs du LLM : 2
 - **Précision : 0.91** (62/68 cartes justes)
 - **Rappel : 0.59** (60/101 erreurs trouvées)
