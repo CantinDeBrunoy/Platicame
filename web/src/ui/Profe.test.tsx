@@ -3,11 +3,13 @@
 import { act, render } from "@testing-library/react";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProfeScene } from "./Profe";
 import { TIMING } from "./profeAssets";
 
 const ASSETS = join(process.cwd(), "src", "assets", "profe");
+const CSS = () => readFileSync(join(process.cwd(), "src", "styles", "profe.css"), "utf8");
+const PROFE_LAYERS = ["base", "think", "wait", "talk", "blink", "blink-wait"];
 
 function renderIn(state: string) {
   const utils = render(
@@ -62,7 +64,7 @@ describe("Profe", () => {
   it("affiche l'illustration et ses calques, sans texte pour les lecteurs d'écran", () => {
     const { container, layer } = renderIn("listening");
     expect(container.querySelector(".profe")).toHaveAttribute("aria-hidden", "true");
-    for (const name of ["base", "think", "wait", "talk", "blink"]) {
+    for (const name of PROFE_LAYERS) {
       expect(layer(name)).toHaveAttribute("alt", "");
       expect(layer(name).getAttribute("srcset")).toMatch(/360w.*720w/);
     }
@@ -125,6 +127,8 @@ describe("Profe", () => {
   it("continue de cligner quand les états s'enchaînent vite (le minuteur ne repart pas à zéro)", async () => {
     stubReducedMotion(false);
     vi.useFakeTimers();
+    // Tirage fixe (une échéance toutes les 4,2 s) : avec le hasard, le test échouait environ 1 fois sur 70.
+    vi.spyOn(Math, "random").mockReturnValue(0.4);
     const { figure, setState } = renderIn("listening");
     let blinks = 0;
     for (let i = 0; i < 15; i++) {
@@ -135,6 +139,7 @@ describe("Profe", () => {
       await setState("listening");
     }
     expect(blinks).toBeGreaterThanOrEqual(4);
+    vi.restoreAllMocks();
   });
 
   it("avec prefers-reduced-motion : ni bouche qui bat, ni clignement, ni mouvement CSS", async () => {
@@ -148,21 +153,152 @@ describe("Profe", () => {
     await setState("thinking");
     expect(layer("think")).toHaveClass("is-on");
 
-    const css = readFileSync(join(process.cwd(), "src", "styles", "profe.css"), "utf8");
+    const css = CSS();
     const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
     expect(reduced).toMatch(/\.pf-figure,\s*\.pf-nod,\s*\.pf-sway\s*\{\s*animation: none !important;/);
-    expect(reduced).toMatch(/\.pf-tilt\s*\{\s*transition: none;/);
   });
 
-  it("les images existent et pèsent moins de 600 Ko au total", () => {
-    const files = readdirSync(ASSETS).filter((f) => f.endsWith(".webp"));
-    for (const layer of ["base", "think", "wait", "talk", "blink"]) {
-      for (const w of [360, 720]) expect(files).toContain(`${layer}-${w}.webp`);
+  it("avec prefers-reduced-motion : pas d'inclinaison de 1,2° en réflexion (relecture T14)", () => {
+    const css = CSS();
+    expect(css).toMatch(/\[data-state="thinking"\] \.pf-tilt\s*\{\s*transform: rotate\(1\.2deg\);/);
+    const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+    // La règle neutralise aussi le sélecteur de la réflexion, qui a la même spécificité et vient après.
+    expect(reduced).toMatch(/\.pf-tilt,\s*\[data-state="thinking"\] \.pf-tilt\s*\{\s*transition: none;\s*transform: none;/);
+  });
+
+  it("en « attend », le clignement ne reprend que les paupières : pas les sourcils de l'écoute (relecture T14)", async () => {
+    stubReducedMotion(false);
+    vi.useFakeTimers();
+    const { figure, layer } = renderIn("waiting_patiently");
+    let seen = false;
+    for (let t = 0; t < 8000 && !seen; t += 10) {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      if (figure.dataset.blink === "closed") {
+        seen = true;
+        expect(layer("blink-wait")).toHaveClass("is-on");
+        expect(layer("blink")).not.toHaveClass("is-on");
+        expect(layer("wait")).toHaveClass("is-on");
+      }
     }
+    expect(seen).toBe(true);
+  });
+
+  it("en écoute, c'est le clignement complet (yeux et sourcils) qui sert", async () => {
+    stubReducedMotion(false);
+    vi.useFakeTimers();
+    const { figure, layer } = renderIn("listening");
+    let seen = false;
+    for (let t = 0; t < 8000 && !seen; t += 10) {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      if (figure.dataset.blink === "closed") {
+        seen = true;
+        expect(layer("blink")).toHaveClass("is-on");
+        expect(layer("blink-wait")).not.toHaveClass("is-on");
+      }
+    }
+    expect(seen).toBe(true);
+  });
+
+  it("les images de Profe existent et pèsent moins de 600 Ko au total", () => {
+    const files = PROFE_LAYERS.flatMap((layer) => [360, 720].map((w) => `${layer}-${w}.webp`));
+    const present = readdirSync(ASSETS);
+    for (const f of files) expect(present).toContain(f);
     const total = files.reduce((sum, f) => sum + statSync(join(ASSETS, f)).size, 0);
     expect(total).toBeLessThan(600 * 1024);
     // En-tête WebP (RIFF....WEBP)
     const head = readFileSync(join(ASSETS, "base-720.webp")).subarray(0, 12).toString("latin1");
     expect(head.startsWith("RIFF") && head.endsWith("WEBP")).toBe(true);
+  });
+});
+
+describe("le décor de Profe (images GPT)", () => {
+  afterEach(() => {
+    delete document.documentElement.dataset.theme;
+  });
+
+  const parts = (container: HTMLElement) => [...container.querySelectorAll(".pf-stage > *")].map((el) => (el as HTMLElement).dataset.part ?? el.className);
+
+  it("thème clair : le salon de jour, et la bande du bureau du jour", () => {
+    document.documentElement.dataset.theme = "sable";
+    const { container } = render(<ProfeScene />);
+    const decor = container.querySelector('[data-part="decor"]') as HTMLImageElement;
+    const desk = container.querySelector('[data-part="desk"]') as HTMLImageElement;
+    expect(decor.dataset.moment).toBe("day");
+    expect(decor.getAttribute("src")).toMatch(/decor-day-1536\.webp/);
+    expect(decor.getAttribute("srcset")).toMatch(/decor-day-768\.webp 768w, .*decor-day-1536\.webp 1536w/);
+    expect(desk.getAttribute("src")).toMatch(/desk-day-1536\.webp/);
+    expect(decor).toHaveAttribute("alt", "");
+  });
+
+  it("thème sombre (noche) : le salon du soir, et il suit un changement de thème en direct", async () => {
+    document.documentElement.dataset.theme = "noche";
+    const { container } = render(<ProfeScene />);
+    const src = (part: string) => container.querySelector(`[data-part="${part}"]`)?.getAttribute("src");
+    expect(src("decor")).toMatch(/decor-night-1536\.webp/);
+    expect(src("desk")).toMatch(/desk-night-1536\.webp/);
+
+    await act(async () => {
+      document.documentElement.dataset.theme = "sable";
+      await Promise.resolve();
+    });
+    expect(src("decor")).toMatch(/decor-day-1536\.webp/);
+    expect(src("desk")).toMatch(/desk-day-1536\.webp/);
+  });
+
+  it("l'examen (data-theme=noche sur l'écran, thème clair ailleurs) : le salon du soir", () => {
+    document.documentElement.dataset.theme = "sable";
+    const { container } = render(
+      <div data-theme="noche">
+        <div data-state="listening">
+          <ProfeScene />
+        </div>
+      </div>,
+    );
+    expect(container.querySelector('[data-part="decor"]')).toHaveAttribute("data-moment", "night");
+  });
+
+  it("la bande du bureau est au-dessus de Profe : décor, puis Profe, puis le bureau", () => {
+    const { container } = render(<ProfeScene />);
+    expect(parts(container)).toEqual(["decor", "pf-figure", "desk"]);
+    // Pas de z-index qui changerait l'ordre du document.
+    expect(CSS()).not.toMatch(/z-index/);
+    // Le salon SVG provisoire a disparu.
+    expect(container.querySelector("svg")).toBeNull();
+  });
+
+  it("dans une vignette ronde (.portrait), pas de décor : seulement Profe", () => {
+    const { container } = render(
+      <div className="portrait">
+        <ProfeScene />
+      </div>,
+    );
+    expect(parts(container)).toEqual(["pf-figure"]);
+    expect(container.querySelector("img[data-part]")).toBeNull();
+  });
+
+  it("les images du décor existent, en 1536 et 768 px, et pèsent moins de 700 Ko au total", () => {
+    const files = ["decor", "desk"].flatMap((part) =>
+      ["day", "night"].flatMap((moment) => [1536, 768].map((w) => `${part}-${moment}-${w}.webp`)),
+    );
+    const present = readdirSync(ASSETS);
+    for (const f of files) expect(present).toContain(f);
+    const total = files.reduce((sum, f) => sum + statSync(join(ASSETS, f)).size, 0);
+    expect(total).toBeLessThan(700 * 1024);
+    for (const f of files) {
+      const head = readFileSync(join(ASSETS, f)).subarray(0, 12).toString("latin1");
+      expect(head.startsWith("RIFF") && head.endsWith("WEBP")).toBe(true);
+    }
+    // La bande du bureau est un WebP avec transparence (bloc VP8X, drapeau alpha).
+    const desk = readFileSync(join(ASSETS, "desk-day-1536.webp"));
+    expect(desk.subarray(12, 16).toString("latin1")).toBe("VP8X");
+    expect(desk[20] & 0x10).toBe(0x10);
+  });
+
+  it("la bande du bureau occupe en CSS la même hauteur que dans l'image (144 px sur 1024)", () => {
+    expect(CSS()).toMatch(/\.pf-desk\s*\{\s*bottom: 0;\s*height: 14\.0625%;/);
   });
 });
