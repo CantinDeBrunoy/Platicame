@@ -163,10 +163,23 @@ async def run_case(
             print(f"  passage {n + 1} : ÉCHEC ({exc})")
             passes.append({"error": str(exc), "seconds": round(time.perf_counter() - started)})
             continue
-        grades = final_grades(output, ctx.metrics, ctx.history)
+        grades = final_grades(
+            output,
+            ctx.metrics,
+            ctx.history,
+            use_history=not ctx.is_exam,
+            errors=ctx.errors,
+            level=None if ctx.session_type == "examen_placement" else ctx.target_level,
+        )
         seconds = round(time.perf_counter() - started, 1)
         row = {
             "grades": grades.grades,
+            "llm_grades": grades.llm_grades,
+            "caps": {
+                skill: [c.cap_id for c in a.caps]
+                for skill, a in grades.adjustments.items()
+                if a.caps
+            },
             "levels": grades.levels,
             "average": grades.average,
             "global_level": global_level(grades.levels),
@@ -270,7 +283,10 @@ async def main_async(args: argparse.Namespace) -> int:
     print(f"Passages en échec : {failed}")
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    out = RESULTS_DIR / f"{model.replace(':', '_').replace('/', '_')}.json"
+    # Nom court : le chemin du dépôt est long et Windows refuse au-delà de 260 caractères
+    # (« qwen3_14b_inedito.json » a échoué). Le modèle est noté dans le fichier.
+    stem = args.suffix or model.replace(":", "_").replace("/", "_")
+    out = RESULTS_DIR / f"{stem}.json"
     summary = {
         "model": model,
         "think": args.think,
@@ -298,6 +314,9 @@ def main() -> None:
     parser.add_argument("--timeout", type=float, default=600.0, help="délai par appel (s)")
     parser.add_argument("--think", action="store_true", help="laisser le modèle réfléchir")
     parser.add_argument("--no-lock", action="store_true", help="ne pas prendre le verrou")
+    parser.add_argument(
+        "--suffix", help="nom du fichier de résultats (« inedito » → resultados/inedito.json)"
+    )
     sys.exit(asyncio.run(main_async(parser.parse_args())))
 
 

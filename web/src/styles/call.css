@@ -1,0 +1,371 @@
+/* Écran d'appel (direction Chaleur Humaine) : barre de commandes, scène, bulles, cartes de correction. */
+.pc {
+  font-family: var(--ff-call);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--call-bg);
+  color: var(--ink);
+}
+.pc h1,
+.pc h2 {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Boutons doux */
+.kb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 22px;
+  border: 1px solid var(--call-key-line);
+  border-radius: var(--r-md);
+  background: var(--call-key);
+  color: var(--ink);
+  font-family: var(--ff-call);
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: var(--sh-key);
+  transition:
+    transform 0.08s,
+    background 0.15s;
+  white-space: nowrap;
+}
+.kb:active {
+  transform: translateY(1px);
+}
+
+/* Barre de commandes groupée (micro, sous-titres, corrections) */
+.ctl {
+  display: flex;
+  align-items: stretch;
+  background: var(--call-key);
+  border: 1px solid var(--call-key-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-key);
+  overflow: hidden;
+}
+.ctl > .kb {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  min-height: 72px;
+}
+.ctl > .kb + .kb {
+  border-left: 1px solid var(--call-key-line);
+}
+.ctl > .kb:hover {
+  background: var(--sunken);
+}
+.ctl > .kb[aria-pressed="false"] {
+  color: var(--ink-3);
+}
+.kb-icon {
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: var(--r-md);
+}
+.kb-hang {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 22px;
+  border-radius: var(--r-lg);
+  min-height: 72px;
+  padding: 0 36px;
+}
+.kb-hang:hover {
+  background: var(--accent-strong);
+}
+.kb:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Touche du micro : l'onde verte bat doucement pendant que Profe écoute */
+.ctl > .mic-key[aria-pressed="true"] {
+  color: var(--danger);
+}
+[data-state="listening"] .mic-key svg {
+  animation: lvl 1.2s ease-in-out infinite;
+}
+[data-state="waiting_patiently"] .mic-key svg {
+  color: var(--highlight);
+}
+@keyframes lvl {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: var(--call-key);
+  border: 1px solid var(--call-key-line);
+  box-shadow: var(--sh-key);
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scène */
+.art {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--profe-wall);
+  box-shadow: var(--sh-scene);
+}
+.art > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.st-chip {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 99px;
+  background: var(--chip-dark);
+  color: var(--on-chip-dark);
+  font-weight: 700;
+  font-size: 15px;
+  backdrop-filter: blur(4px);
+}
+.st-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--accent-bright);
+}
+[data-state="listening"] .st-dot {
+  background: var(--success-line);
+}
+[data-state="waiting_patiently"] .st-dot {
+  background: var(--highlight);
+}
+[data-state="thinking"] .st-dot {
+  background: var(--info-soft);
+}
+
+.bub {
+  max-width: 640px;
+  background: var(--bubble);
+  border-radius: var(--r-lg);
+  padding: 14px 22px;
+  box-shadow: 0 6px 18px var(--bubble-shadow);
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 500;
+  margin: 0;
+}
+.bub small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 2px;
+}
+.bub.me {
+  align-self: flex-end;
+  background: var(--bubble-me);
+}
+.bub.me small {
+  color: var(--success-strong);
+}
+.bub .now {
+  background: var(--word-now);
+  border-radius: 6px;
+  padding: 0 3px;
+  box-shadow: inset 0 -3px 0 var(--word-now-line);
+}
+.bub .next {
+  color: var(--word-next);
+}
+.bub .err {
+  border-radius: 6px;
+  padding: 0 4px;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--success);
+  border-radius: 2px;
+  vertical-align: -3px;
+  margin-left: 2px;
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.patience {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--highlight-soft);
+  border-radius: 14px;
+  padding: 8px 14px;
+  align-self: flex-end;
+  margin: 0;
+}
+
+/* Cartes de correction */
+.cc {
+  background: var(--raised);
+  border: 1px solid var(--call-key-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-key);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cc.new {
+  border-color: var(--accent-bright);
+}
+.cc-cat {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--info-soft);
+  color: var(--info-ink);
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.cc p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.cc .o s {
+  text-decoration: none;
+  color: var(--mark-ink);
+  font-weight: 700;
+}
+
+/* Portrait d'examen */
+.portrait {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid var(--surface);
+  background: var(--profe-wall);
+}
+.portrait > svg {
+  position: absolute;
+  width: 160%;
+  height: 160%;
+  left: -30%;
+  top: -28%;
+}
+.portrait-rings {
+  position: relative;
+  padding: 14px;
+  border-radius: 50%;
+}
+.exam-portrait {
+  padding: 10px;
+}
+.exam-portrait .portrait {
+  width: 132px;
+  height: 132px;
+}
+.portrait-rings::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  opacity: 0;
+}
+[data-state="speaking"] .portrait-rings::before {
+  opacity: 1;
+  animation: ring 1.8s ease-in-out infinite;
+}
+[data-state="listening"] .portrait-rings::before {
+  opacity: 0.8;
+  border-color: var(--success);
+}
+@keyframes ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.7;
+  }
+}
+@media (max-width: 767px) {
+  .portrait {
+    width: 130px;
+    height: 130px;
+  }
+  .bub {
+    font-size: 17px;
+    padding: 12px 14px;
+    border-radius: 18px;
+  }
+  .kb.kb-bar {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 12px;
+    min-height: 60px;
+  }
+  .kb-hang.kb-bar {
+    font-family: var(--ff-call);
+    font-size: 12px;
+    border-radius: var(--r-md);
+  }
+  .cc {
+    padding: 10px 14px;
+    border-radius: 18px;
+  }
+  .cc p {
+    font-size: 15px;
+  }
+}

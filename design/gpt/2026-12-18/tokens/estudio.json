@@ -1,0 +1,10 @@
+{
+  "name": "Estudio",
+  "fonts": { "display": "Space Grotesk", "body": "IBM Plex Sans", "numeric": "IBM Plex Mono" },
+  "radius": { "sm": "2px", "md": "6px", "lg": "12px", "pill": "999px" },
+  "shadow": { "sm": "0 1px 3px rgba(28,29,27,.05)", "md": "0 5px 16px rgba(28,29,27,.07)", "lg": "0 14px 36px rgba(28,29,27,.10)" },
+  "light": { "bg": "#F4F2EC", "surface": "#FFFFFF", "surface2": "#E9E6DE", "text": "#1C1D1B", "text2": "#555A55", "border": "#CCCBC3", "accent": "#A63F22", "accentText": "#FFFFFF", "success": "#246747", "warning": "#815000", "danger": "#AD2934" },
+  "dark": { "bg": "#171817", "surface": "#222522", "surface2": "#30342F", "text": "#F5F3EC", "text2": "#C0C2B9", "border": "#50544D", "accent": "#F08A61", "accentText": "#26150F", "success": "#78C79A", "warning": "#F1C36A", "danger": "#F08080" },
+  "levels": { "A1": "#607FA5", "A2": "#4D8A9A", "B1": "#367E60", "B2": "#A8752D", "C1": "#B2543D", "C2": "#795A9A" },
+  "grades": { "low": "#AD2934", "mid": "#815000", "good": "#246747", "top": "#145638" }
+}

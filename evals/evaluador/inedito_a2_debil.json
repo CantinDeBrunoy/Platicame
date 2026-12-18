@@ -1,0 +1,242 @@
+{
+ "tipo_sesion": "conversacion",
+ "nivel_objetivo": "A2.1",
+ "nivel_actual": "A2.1",
+ "historial": [],
+ "mision": null,
+ "transcripcion": [
+  {
+   "speaker": "teacher",
+   "text": "¡Hola! ¿Cómo estás hoy?",
+   "start": 0.6,
+   "end": 2.2
+  },
+  {
+   "speaker": "user",
+   "text": "Hola. Estoy bien... un poco cansada. Yo trabajo mucho hoy.",
+   "confianza": 0.67,
+   "start": 6.5,
+   "end": 18.4
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Ah, sí? ¿Qué hiciste en el trabajo?",
+   "start": 19.0,
+   "end": 21.8
+  },
+  {
+   "speaker": "user",
+   "text": "Yo trabajo en un restaurante. Hoy hay muchas personas... muchos clientes. Yo llevo los platos a las mesas.",
+   "confianza": 0.66,
+   "start": 26.1,
+   "end": 46.6
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y te gusta tu trabajo?",
+   "start": 47.2,
+   "end": 49.2
+  },
+  {
+   "speaker": "user",
+   "text": "Sí... me gusta, pero es difícil. Mi jefe es muy... ¿cómo se dice « sévère »?",
+   "confianza": 0.65,
+   "start": 53.5,
+   "end": 73.0
+  },
+  {
+   "speaker": "teacher",
+   "text": "Se dice «estricto» o «exigente». ¿Por qué es estricto?",
+   "start": 73.6,
+   "end": 77.2
+  },
+  {
+   "speaker": "user",
+   "text": "Porque él quiere todo rápido. Si yo olvido una cosa, él está enojado. Ayer yo rompo dos vasos... ¡dos!",
+   "confianza": 0.69,
+   "start": 81.5,
+   "end": 103.1
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Uy! ¿Y qué te dijo tu jefe cuando rompiste los vasos?",
+   "start": 103.7,
+   "end": 108.1
+  },
+  {
+   "speaker": "user",
+   "text": "¿Qué... qué me dijo? Perdón, no entiendo bien. ¿Más despacio, por favor?",
+   "confianza": 0.68,
+   "start": 112.4,
+   "end": 126.5
+  },
+  {
+   "speaker": "teacher",
+   "text": "Claro. Tu jefe, ¿qué te dijo? ¿Estaba enojado?",
+   "start": 127.1,
+   "end": 130.3
+  },
+  {
+   "speaker": "user",
+   "text": "Ah. Sí, él dice: «¡Cuidado!». Pero no es grave. Yo pago los vasos... no, no. El restaurante paga.",
+   "confianza": 0.67,
+   "start": 134.6,
+   "end": 155.0
+  },
+  {
+   "speaker": "teacher",
+   "text": "Menos mal. ¿Y qué haces después del trabajo?",
+   "start": 155.6,
+   "end": 158.8
+  },
+  {
+   "speaker": "user",
+   "text": "Después yo voy a la casa en autobús. Yo como y yo miro la tele. A veces yo hablo con mi hermana en el téléphone.",
+   "confianza": 0.66,
+   "start": 160.7,
+   "end": 187.5
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Tu hermana vive lejos?",
+   "start": 188.1,
+   "end": 189.7
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, ella vive en Canadá, en Montreal. Ella es enfermera. Yo quiero visitar ella el próximo año.",
+   "confianza": 0.65,
+   "start": 191.6,
+   "end": 209.8
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué bien! ¿Ya conoces Canadá?",
+   "start": 210.4,
+   "end": 212.4
+  },
+  {
+   "speaker": "user",
+   "text": "No, nunca. Pero hace mucho frío allá... muy frío. Yo no gusta el frío.",
+   "confianza": 0.69,
+   "start": 216.7,
+   "end": 232.9
+  },
+  {
+   "speaker": "teacher",
+   "text": "Jaja, entonces ve en verano. Bueno, terminamos por hoy. ¡Descansa!",
+   "start": 233.5,
+   "end": 237.5
+  },
+  {
+   "speaker": "user",
+   "text": "Gracias. Hasta luego.",
+   "confianza": 0.68,
+   "start": 239.4,
+   "end": 242.7
+  }
+ ],
+ "errores": [
+  {
+   "id": "e1",
+   "original": "Yo trabajo mucho hoy",
+   "correction": "He trabajado mucho hoy",
+   "explanationFr": "Action passée dans une période pas finie (« hoy ») : passé composé.",
+   "category": "preterito_perfecto",
+   "severity": 2,
+   "turnIndex": 1
+  },
+  {
+   "id": "e2",
+   "original": "Hoy hay muchas personas",
+   "correction": "Hoy hubo muchas personas",
+   "explanationFr": "Au passé : « hubo ».",
+   "category": "conjugacion",
+   "severity": 2,
+   "turnIndex": 3
+  },
+  {
+   "id": "e3",
+   "original": "sévère",
+   "correction": "estricto",
+   "explanationFr": "Mot français : « estricto ».",
+   "category": "uso_frances",
+   "severity": 2,
+   "turnIndex": 5
+  },
+  {
+   "id": "e4",
+   "original": "Ayer yo rompo",
+   "correction": "Ayer rompí",
+   "explanationFr": "Action passée : prétérit « rompí ».",
+   "category": "conjugacion",
+   "severity": 2,
+   "turnIndex": 7
+  },
+  {
+   "id": "e5",
+   "original": "él dice",
+   "correction": "él dijo",
+   "explanationFr": "Au passé : « dijo ».",
+   "category": "conjugacion",
+   "severity": 2,
+   "turnIndex": 11
+  },
+  {
+   "id": "e6",
+   "original": "voy a la casa",
+   "correction": "voy a casa",
+   "explanationFr": "« Rentrer chez soi » : « ir a casa ».",
+   "category": "articulos",
+   "severity": 1,
+   "turnIndex": 13
+  },
+  {
+   "id": "e7",
+   "original": "en el téléphone",
+   "correction": "por teléfono",
+   "explanationFr": "Mot français : « por teléfono ».",
+   "category": "uso_frances",
+   "severity": 2,
+   "turnIndex": 13
+  },
+  {
+   "id": "e8",
+   "original": "visitar ella",
+   "correction": "visitarla",
+   "explanationFr": "Pronom complément : « visitarla ».",
+   "category": "pronombres",
+   "severity": 2,
+   "turnIndex": 15
+  },
+  {
+   "id": "e9",
+   "original": "muy frío",
+   "correction": "mucho frío",
+   "explanationFr": "« frío » est un nom ici : « mucho ».",
+   "category": "lexico_impreciso",
+   "severity": 1,
+   "turnIndex": 17
+  },
+  {
+   "id": "e10",
+   "original": "Yo no gusta el frío",
+   "correction": "No me gusta el frío",
+   "explanationFr": "Avec « gustar » : « no me gusta ».",
+   "category": "gustar",
+   "severity": 2,
+   "turnIndex": 17
+  }
+ ],
+ "metricas": {},
+ "notas_referencia": {
+  "listening": 10,
+  "fluency": 8.5,
+  "grammar": 8,
+  "vocabulary": 8.5,
+  "pronunciation": 10,
+  "interaction": 9
+ },
+ "tolerancia": 2.0,
+ "conjunto": "inedito"
+}

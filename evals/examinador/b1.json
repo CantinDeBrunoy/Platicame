@@ -1,0 +1,58 @@
+{
+  "id": "b1",
+  "descripcion": "Camille, enfermera francesa. B1 inicial: contrasta bien indefinido e imperfecto, usa conectores simples, intenta el subjuntivo con errores, galicismos ocasionales, se bloquea con las estructuras de C1.",
+  "tipo_examen": "placement",
+  "nivel_simulado": "B1.1",
+  "nivel_esperado": "B1.1",
+  "palabras_por_minuto": 85,
+  "pausa_sec": 3,
+  "historia": "b1_finca",
+  "respuestas": {
+    "charla": [
+      "Hola, buenos días. Me llamo Camille, soy de Nantes, en el oeste de Francia, pero ahora vivo en París.",
+      "Trabajo como enfermera en un hospital. Es un trabajo muy intenso, a veces hago turnos de noche, pero me gusta mucho ayudar a la gente.",
+      "En mi tiempo libre me gusta correr, leer novelas y también hago teatro con un grupo de amigos desde hace dos años.",
+      "Aprendo español porque viajé a México hace tres años y me encantó. Quiero volver y poder hablar con la gente sin problemas.",
+      "Mis últimas vacaciones fueron en Perú. Estuve dos semanas, visité Cusco y el Machu Picchu. Lo más difícil fue la altitud, me sentía muy cansada los primeros días.",
+      "El año que viene me gustaría hacer un voluntariado en un hospital en Guatemala, pero todavía no sé si voy a poder, depende de mi trabajo."
+    ],
+    "comprension": [
+      "En la finca de sus tíos, cerca de un pueblo en la zona del café, en Colombia.",
+      "Porque hubo una tormenta muy fuerte y el puente se rompió, entonces no podían ir al pueblo.",
+      "Creo que fue feliz porque estaba con toda su familia, jugaban juntos y no había internet, entonces hablaban más.",
+      "Sí, a mí también me pasó algo parecido. Una vez, en Bretaña, no teníamos electricidad durante dos días por una tormenta y fue muy divertido.",
+      "Pienso que hoy en día los niños pasan demasiado tiempo con el celular, y es una pena."
+    ],
+    "gramatica": [
+      "Cuando era pequeña vivía en un pueblo cerca del mar. Todos los veranos íbamos a la playa con mis abuelos. Un día, mi hermano se perdió en la playa y lo buscamos durante una hora.",
+      "Este año he viajado mucho por mi trabajo, he ido a Lyon y a Marsella para formaciones.",
+      "Le deseo que tenga mucho éxito y que sus compañeros sean simpáticos con él.",
+      "Si tuviera más tiempo, aprendería a tocar la guitarra. Siempre quise hacerlo, pero nunca tengo tiempo.",
+      "No me parece justo que las enfermeras ganan tan poco, porque trabajamos mucho.",
+      "Si me tocara la lotería, compraría una casa en el campo y ayudaría a mi familia. También viajaría por toda América Latina.",
+      "Hmm... si hubiera podido elegir... eh... yo habría estudiado... medicina, creo. Pero es difícil decir.",
+      "Bueno, yo le diría al cliente que lo siento mucho, pero que no es posible... eh... devolver el dinero, porque es la regla de la tienda.",
+      "Ayer comí con una amiga y después fuimos a ver una exposición de fotografía. Estaba muy interesante."
+    ],
+    "rol": [
+      "Buenas tardes. Mire, tengo un problema con mi habitación. El aire acondicionado no funciona y hace mucho calor.",
+      "Sí, ya lo intenté, pero no pasa nada. Además, la ducha no tiene agua caliente.",
+      "No, no puedo esperar hasta mañana. Pagué mucho por esta habitación y quiero dormir bien esta noche.",
+      "¿Y no tienen otra habitación disponible? Aunque sea más pequeña, no me importa.",
+      "Bueno, si no hay otra habitación, me gustaría tener un descuento, por lo menos.",
+      "Me parece bien. ¿Y el desayuno está incluido en el precio?",
+      "Perfecto. Entonces espero la llave de la nueva habitación en la recepción.",
+      "Muchas gracias por su ayuda, es muy amable."
+    ],
+    "opinion": [
+      "Yo creo que el teletrabajo tiene muchas ventajas. Por ejemplo, no pierdes tiempo en el transporte y puedes organizar tu día como quieres.",
+      "Pero también hay inconvenientes, porque a veces te sientes solo y es difícil separar el trabajo de la vida privada.",
+      "Para mí, en mi trabajo de enfermera es imposible, claro, pero para mi pareja que trabaja en informática es perfecto.",
+      "Es verdad que algunas personas trabajan menos en casa, pero pienso que depende de la persona. Si eres organizado, trabajas igual o más.",
+      "No estoy de acuerdo. Creo que las empresas tienen que confiar en sus empleados. Si no hay confianza, hay un problema más grande.",
+      "Bueno, tal vez la mejor solución es mezclar: dos o tres días en casa y los otros en la oficina.",
+      "Sí, entiendo su punto de vista, pero yo sigo pensando que el teletrabajo es positivo para la mayoría de la gente.",
+      "Gracias a usted. Fue un placer."
+    ]
+  }
+}

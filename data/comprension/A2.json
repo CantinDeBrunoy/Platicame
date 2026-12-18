@@ -1,0 +1,22 @@
+[
+  {
+    "id": "a2_mercado",
+    "nivel": "A2",
+    "texto": "El sábado pasado, Valentina fue al mercado de Coyoacán, en la Ciudad de México, con su abuelo. Querían comprar fruta y flores para el cumpleaños de su mamá. Primero compraron mangos y papayas. Después buscaron flores, pero las rosas estaban muy caras, así que compraron girasoles, las flores favoritas de su mamá. Al final comieron quesadillas en un puesto pequeño. Cuando llegaron a casa, la mamá de Valentina vio los girasoles y lloró de alegría. Dijo que fue el mejor regalo del año.",
+    "preguntas": [
+      {"tipo": "literal", "pregunta": "¿Con quién fue Valentina al mercado?", "respuesta": "Con su abuelo.", "claves": [["abuel"]]},
+      {"tipo": "causa", "pregunta": "¿Por qué no compraron rosas?", "respuesta": "Porque estaban muy caras.", "claves": [["=cara"], ["=caras"], ["=caro"], ["=caros"], ["carisim"], ["precio"], ["cuest"], ["costab"], ["dinero"]]},
+      {"tipo": "inferencia", "pregunta": "¿Cómo se sintió la mamá cuando vio las flores?", "respuesta": "Muy feliz y emocionada: lloró de alegría.", "claves": [["feliz"], ["content"], ["alegr"], ["emocion"], ["llor"], ["=le", "gustaron"], ["=le", "=gusto"], ["encant"]]}
+    ]
+  },
+  {
+    "id": "a2_hotel",
+    "nivel": "A2",
+    "texto": "Hace dos semanas, Diego empezó un trabajo nuevo en un hotel de Cartagena, en Colombia. El primer día se levantó muy temprano porque estaba nervioso. Tomó un taxi, pero había mucho tráfico y llegó diez minutos tarde. Su jefa, la señora Rojas, no se enojó. Le explicó las reglas del hotel y le presentó a sus compañeros. Por la tarde, Diego ayudó a una familia de turistas que perdió sus maletas. Encontró las maletas en el aeropuerto y la familia le dejó una nota muy bonita.",
+    "preguntas": [
+      {"tipo": "literal", "pregunta": "¿Dónde trabaja Diego?", "respuesta": "En un hotel de Cartagena.", "claves": [["hotel"]]},
+      {"tipo": "causa", "pregunta": "¿Por qué llegó tarde el primer día?", "respuesta": "Porque había mucho tráfico.", "claves": [["trafic"], ["embotell"], ["trancon"]]},
+      {"tipo": "inferencia", "pregunta": "¿Qué piensa de Diego la familia de turistas?", "respuesta": "Que es muy amable; están agradecidos porque encontró sus maletas.", "claves": [["amabl"], ["agradec"], ["=dan", "graci"], ["darle", "graci"], ["content"], ["simpatic"], ["=buena", "persona"], ["=es", "=bueno"], ["=muy", "=bueno"], ["ayud"]]}
+    ]
+  }
+]

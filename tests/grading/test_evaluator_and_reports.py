@@ -365,20 +365,20 @@ def test_placement_report_level_from_skill_levels() -> None:
 
 
 def test_level_up_exam_just_passed_and_failed() -> None:
-    metrics = compute_metrics(LINES, ERRORS)
+    metrics = compute_metrics(LINES, [])
     just = EvaluatorOutput.model_validate(output_json(12, exam=True))
-    passed = build_exam_report(exam_info("B2.1"), "level_up", "B1.2", just, metrics, LINES, ERRORS)
+    passed = build_exam_report(exam_info("B2.1"), "level_up", "B1.2", just, metrics, LINES, [])
     assert passed.passed is True and passed.result_level == "B2.1"
 
     below = EvaluatorOutput.model_validate(output_json(12, exam=True, overrides={"grammar": 11.5}))
-    failed = build_exam_report(exam_info("B2.1"), "level_up", "B1.2", below, metrics, LINES, ERRORS)
+    failed = build_exam_report(exam_info("B2.1"), "level_up", "B1.2", below, metrics, LINES, [])
     assert failed.grade20 == 11.9
     assert failed.passed is False and failed.result_level == "B1.2"
 
     one_low = EvaluatorOutput.model_validate(
         output_json(14, exam=True, overrides={"pronunciation": 7.5})
     )
-    low = build_exam_report(exam_info("B2.1"), "level_up", "B1.2", one_low, metrics, LINES, ERRORS)
+    low = build_exam_report(exam_info("B2.1"), "level_up", "B1.2", one_low, metrics, LINES, [])
     assert low.grade20 >= 12 and low.passed is False
 
 
@@ -494,10 +494,10 @@ def test_level_up_exam_with_one_insufficient_skill_is_not_passed() -> None:
     data = output_json(14, exam=True)
     data["competencias"][0]["datos_insuficientes"] = True  # listening
     out = EvaluatorOutput.model_validate(data)
-    metrics = compute_metrics(LINES, ERRORS)
+    metrics = compute_metrics(LINES, [])
     assert not metrics.datos_insuficientes
     report = build_exam_report(
-        exam_info("B2.1"), "level_up", "B1.2", out, metrics, LINES, ERRORS,
+        exam_info("B2.1"), "level_up", "B1.2", out, metrics, LINES, [],
         [{s: 4.0 for s in SKILLS}],
     )  # fmt: skip
     assert report.grade20 == 14.0  # la note du LLM est gardée, pas la moyenne historique
@@ -521,8 +521,8 @@ def test_incomplete_placement_takes_the_lowest_skill_level() -> None:
 def test_complete_exam_still_ignores_history_for_grades_but_keeps_trends() -> None:
     out = EvaluatorOutput.model_validate(output_json(13, exam=True))
     report = build_exam_report(
-        exam_info("B2.1"), "level_up", "B1.2", out, compute_metrics(LINES, ERRORS),
-        LINES, ERRORS, [{s: 10.0 for s in SKILLS}],
+        exam_info("B2.1"), "level_up", "B1.2", out, compute_metrics(LINES, []),
+        LINES, [], [{s: 10.0 for s in SKILLS}],
     )  # fmt: skip
     assert report.passed is True and report.result_level == "B2.1"
     assert all(s.trend == "up" for s in report.skills)
@@ -534,7 +534,7 @@ def test_pass_rule_uses_grades_rounded_to_half_points() -> None:
         output_json(13, exam=True, overrides={"pronunciation": 7.75})
     )
     report = build_exam_report(
-        exam_info("B2.1"), "level_up", "B1.2", out, compute_metrics(LINES, ERRORS), LINES, ERRORS
+        exam_info("B2.1"), "level_up", "B1.2", out, compute_metrics(LINES, []), LINES, []
     )
     assert {s.skill: s.grade20 for s in report.skills}["pronunciation"] == 8.0
     assert report.passed is True
@@ -543,6 +543,6 @@ def test_pass_rule_uses_grades_rounded_to_half_points() -> None:
         output_json(13, exam=True, overrides={"pronunciation": 7.7})
     )
     report = build_exam_report(
-        exam_info("B2.1"), "level_up", "B1.2", out, compute_metrics(LINES, ERRORS), LINES, ERRORS
+        exam_info("B2.1"), "level_up", "B1.2", out, compute_metrics(LINES, []), LINES, []
     )
     assert report.passed is False
