@@ -115,13 +115,11 @@ def phrase_variants(key: str) -> list[str]:
     return [v.strip() for v in phrase(key).split("|") if v.strip()]
 
 
-def judge_prompt(
-    *, level: str, section: ExamSectionId, question: str, answer: str, indicators: str
-) -> str:
-    """Prompt système du juge de l'escalier."""
+def judge_prompt(*, section: ExamSectionId, question: str, answer: str, indicators: str) -> str:
+    """Prompt système du juge de l'escalier (le niveau estimé courant n'y figure pas : le juge
+    ne doit pas s'y ancrer)."""
     return render(
         _block(HEADING_JUDGE),
-        nivel=level,
         seccion=section,
         pregunta=question,
         respuesta=answer,

@@ -233,13 +233,23 @@ class _PendingJudge:
 _MARKUP_RE = re.compile(r"[*#_`~>|\[\]{}]")
 _NON_BMP_RE = re.compile(r"[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0F]")
 _LABEL_RE = re.compile(r"^\s*(profe|examinador)\s*:\s*", re.IGNORECASE)
+_STAGE_RE = re.compile(r"\([^()]*\)")  # acotaciones : « (suena el teléfono) »
+_QUOTES = "\"“”«»"
 
 
 def clean_teacher_text(text: str) -> str:
-    """Retire ce qui ne se lit pas à voix haute (markdown, émojis, étiquette « Profe: »)."""
+    """Retire ce qui ne se lit pas à voix haute : markdown, émojis, étiquette « Profe: »,
+    acotaciones entre parenthèses (interdites par la règle 10 du prompt) et guillemets autour
+    de toute la réponse."""
+    text = _STAGE_RE.sub(" ", text)
     text = _LABEL_RE.sub("", text)
     text = _NON_BMP_RE.sub("", _MARKUP_RE.sub("", text))
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text).strip()
+    inner = text[1:-1]
+    if len(text) > 1 and text[0] in _QUOTES and text[-1] in _QUOTES:
+        if not any(q in inner for q in _QUOTES):  # « Hola » y « adiós » : on garde
+            text = inner.strip()
+    return text
 
 
 class ExamSession:

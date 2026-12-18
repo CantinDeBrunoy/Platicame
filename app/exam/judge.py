@@ -6,7 +6,15 @@ Deux étages :
    `por_debajo` ;
 2. sinon, un appel LLM court en JSON (prompt « Juge de l'escalier adaptatif » de
    `prompts/02_examinador.md`), avec quelques indicateurs calculés en code (temps verbaux,
-   part de français, demandes d'aide ou de répétition).
+   part de français, demandes d'aide ou de répétition). Le LLM ne connaît PAS le niveau estimé
+   courant (sinon il s'y ancre et répond presque toujours « au niveau ») : il donne le niveau
+   que montre la réplique, la quantité d'indices et s'il y a échec net. Le code en tire le
+   verdict (`verdict_from_output`) :
+   - `fracaso` → `por_debajo` ;
+   - `evidencia` « baja » → `sin_datos` ;
+   - niveau montré au-dessus du niveau estimé → `por_encima` ;
+   - niveau montré au moins `CLEAR_GAP` sous-niveaux en dessous → `por_debajo` ;
+   - sinon `al_nivel`.
 
 Le juge ne lève jamais d'exception : en cas d'erreur du LLM, il renvoie `sin_datos` (le
 niveau ne bouge pas) avec la raison.
@@ -17,13 +25,14 @@ import re
 from dataclasses import dataclass
 from typing import Any, Literal, Protocol
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.exam.prompt import judge_prompt
 from app.exam.staircase import Verdict
 from app.grading.metrics import TENSE_ORDER, detect_tenses, is_french_word, tokenize
+from app.grading.scoring import SUB_LEVELS, level_to_index
 from app.llm.ollama import LLMClient, LLMError
-from app.shared.types import ExamSectionId
+from app.shared.types import SUB_LEVEL_PATTERN, ExamSectionId
 
 MIN_WORDS_TO_JUDGE = 3
 FRENCH_RATIO_FAIL = 0.5
@@ -50,24 +59,42 @@ def asks_repeat(text: str) -> bool:
     return bool(_REPEAT_RE.search(text))
 
 
+CLEAR_GAP = 2  # sous-niveaux en dessous du niveau estimé pour compter un échec net
+
+
 class JudgeOutput(BaseModel):
     """Sortie JSON du juge (prompt « Juge de l'escalier adaptatif »)."""
 
-    veredicto: Literal["por_encima", "al_nivel", "por_debajo", "sin_datos"]
+    nivel_mostrado: str = Field(pattern=SUB_LEVEL_PATTERN)
+    evidencia: Literal["alta", "baja"]
+    fracaso: bool
     motivo: str = ""
 
 
 JUDGE_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
-        "veredicto": {
-            "type": "string",
-            "enum": ["por_encima", "al_nivel", "por_debajo", "sin_datos"],
-        },
+        "nivel_mostrado": {"type": "string", "enum": list(SUB_LEVELS)},
+        "evidencia": {"type": "string", "enum": ["alta", "baja"]},
+        "fracaso": {"type": "boolean"},
         "motivo": {"type": "string"},
     },
-    "required": ["veredicto", "motivo"],
+    "required": ["nivel_mostrado", "evidencia", "fracaso", "motivo"],
 }
+
+
+def verdict_from_output(output: JudgeOutput, level: str) -> Verdict:
+    """Verdict de l'escalier à partir de la sortie du juge et du niveau estimé courant."""
+    if output.fracaso:
+        return "por_debajo"
+    if output.evidencia == "baja":
+        return "sin_datos"
+    gap = level_to_index(output.nivel_mostrado) - level_to_index(level)
+    if gap > 0:
+        return "por_encima"
+    if gap <= -CLEAR_GAP:
+        return "por_debajo"
+    return "al_nivel"
 
 
 @dataclass(frozen=True)
@@ -86,6 +113,7 @@ class JudgeResult:
     verdict: Verdict
     reason: str
     source: str  # « codigo » (règle en code) ou « juez » (LLM)
+    shown_level: str | None = None  # niveau montré selon le juge LLM
 
 
 class Judge(Protocol):
@@ -143,7 +171,6 @@ class LlmJudge:
         if decided is not None:
             return decided
         system = judge_prompt(
-            level=request.level,
             section=request.section,
             question=request.question.strip() or "(sin pregunta)",
             answer=request.answer.strip(),
@@ -162,4 +189,10 @@ class LlmJudge:
             )
         except LLMError as exc:
             return JudgeResult("sin_datos", f"juge indisponible : {exc}"[:200], "juez")
-        return JudgeResult(output.veredicto, output.motivo.strip(), "juez")
+        verdict = verdict_from_output(output, request.level)
+        reason = f"{output.nivel_mostrado}, evidencia {output.evidencia}"
+        if output.fracaso:
+            reason += ", fracaso"
+        if output.motivo.strip():
+            reason += f" : {output.motivo.strip()}"
+        return JudgeResult(verdict, reason, "juez", output.nivel_mostrado)

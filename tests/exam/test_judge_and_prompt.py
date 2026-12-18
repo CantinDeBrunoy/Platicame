@@ -12,6 +12,7 @@ from app.exam.judge import (
     LlmJudge,
     code_verdict,
     indicators,
+    verdict_from_output,
 )
 from app.exam.prompt import (
     DEFAULT_ACCENT,
@@ -51,16 +52,38 @@ def test_indicators() -> None:
     assert indicators("No entiendo, ¿puede repetir?")["pide_repeticion"] is True
 
 
+def output(level: str, evidence: str = "alta", failure: bool = False) -> dict:
+    return {"nivel_mostrado": level, "evidencia": evidence, "fracaso": failure, "motivo": "m"}
+
+
+@pytest.mark.parametrize(
+    ("shown", "evidence", "failure", "expected"),
+    [
+        ("B1.2", "alta", False, "por_encima"),
+        ("C1.1", "alta", False, "por_encima"),  # un seul cran, même si le saut est grand
+        ("B1.1", "alta", False, "al_nivel"),
+        ("A2.2", "alta", False, "al_nivel"),  # un sous-niveau en dessous : pas d'échec net
+        ("A2.1", "alta", False, "por_debajo"),
+        ("C2.2", "baja", False, "sin_datos"),
+        ("C2.2", "alta", True, "por_debajo"),
+    ],
+)
+def test_verdict_from_output(shown, evidence, failure, expected) -> None:
+    out = JudgeOutput.model_validate(output(shown, evidence, failure))
+    assert verdict_from_output(out, "B1.1") == expected
+
+
 async def test_llm_judge_sends_schema_and_parses_verdict() -> None:
-    llm = FakeLLM([{"veredicto": "por_encima", "motivo": "usa bien el imperfecto"}])
+    llm = FakeLLM([output("B1.2")])
     judge = LlmJudge(llm, model="gemma3:12b", options={"num_ctx": 4096})
     result = await judge.judge(request("Ayer fui al cine con mi hermana y vimos una película"))
-    assert (result.verdict, result.source) == ("por_encima", "juez")
+    assert (result.verdict, result.source, result.shown_level) == ("por_encima", "juez", "B1.2")
     call = llm.calls[0]
     assert call["method"] == "chat_json" and call["model"] == "gemma3:12b"
     assert call["options"] == {"temperature": 0.0, "num_predict": 120, "num_ctx": 4096}
+    assert call["output_model"] is JudgeOutput
     system = call["messages"][0]["content"]
-    assert "Nivel que se está comprobando: B1.1" in system
+    assert "B1.1" not in system.split("Rasgos")[0]  # le niveau courant n'est pas donné
     assert "«Ayer fui al cine con mi hermana y vimos una película»" in system
     assert '"palabras": 11' in system
     assert "{{" not in system
@@ -76,8 +99,10 @@ async def test_llm_judge_skips_llm_for_code_verdicts_and_survives_errors() -> No
 
 
 def test_judge_schema_matches_output_model() -> None:
-    enum = JUDGE_SCHEMA["properties"]["veredicto"]["enum"]
-    assert set(enum) == set(get_args(JudgeOutput.model_fields["veredicto"].annotation))
+    assert set(JUDGE_SCHEMA["required"]) == set(JudgeOutput.model_fields)
+    assert len(JUDGE_SCHEMA["properties"]["nivel_mostrado"]["enum"]) == 12
+    with pytest.raises(ValueError):
+        JudgeOutput.model_validate(output("B3.1"))
 
 
 # --- escalier -------------------------------------------------------------------------------
@@ -153,7 +178,6 @@ def test_fixed_phrases_and_stage_directions() -> None:
 
 def test_judge_prompt_has_no_placeholder_left() -> None:
     prompt = judge_prompt(
-        level="A2.2",
         section="rol",
         question="¿Qué desea?",
         answer="Un café, por favor {{nombre}}",
@@ -161,5 +185,5 @@ def test_judge_prompt_has_no_placeholder_left() -> None:
     )
     # Les valeurs insérées ne sont pas réinterprétées : seul le texte de l'élève contient {{.
     assert prompt.count("{{") == 1
-    assert '"veredicto"' in prompt
+    assert '"nivel_mostrado"' in prompt
     assert len(SECTION_ORDER) == 5

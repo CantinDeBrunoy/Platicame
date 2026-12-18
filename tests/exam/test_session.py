@@ -358,3 +358,8 @@ async def test_llm_failure_gives_a_neutral_fallback() -> None:
 def test_clean_teacher_text() -> None:
     assert clean_teacher_text("Profe: **Hola** 😊  ¿qué tal?\n") == "Hola ¿qué tal?"
     assert clean_teacher_text("# Título\n- uno") == "Título - uno"
+    assert clean_teacher_text("(Suena el teléfono, con voz cálida) Buenas tardes, Alex.") == (
+        "Buenas tardes, Alex."
+    )
+    assert clean_teacher_text('"Mucho gusto. ¿De dónde eres?"') == "Mucho gusto. ¿De dónde eres?"
+    assert clean_teacher_text("«Hola» y «adiós»") == "«Hola» y «adiós»"
