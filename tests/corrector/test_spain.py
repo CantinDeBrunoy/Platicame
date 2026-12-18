@@ -43,6 +43,11 @@ def test_not_spain_words(word: str) -> None:
         ("Esta tarde he visto a Laura.", "he visto", "vi", "preterito_perfecto"),
         ("Hoy me ha contado que se casa.", "me ha contado", "me contó", "preterito_perfecto"),
         ("Hoy he comido muy bien.", "he comido", "comí", "preterito_perfecto"),
+        # « vosotros » cohérent (sans « ustedes ») : forme d'Espagne correcte.
+        ("Quiero que tengáis cuidado.", "tengáis", "tengan", "subjuntivo"),
+        ("Os digo la verdad.", "Os digo", "Les digo", "pronombres"),
+        ("Vale, nos vemos mañana.", "Vale", "Está bien", "otro"),
+        ("Tengo que conducir mucho.", "conducir", "manejar", "lexico_impreciso"),
     ],
 )
 def test_spain_forms_are_reclassified(sentence, original, correction, category) -> None:
@@ -73,6 +78,15 @@ def test_coger_note_mentions_vulgarity() -> None:
         # La correction n'est pas l'indefinido du même verbe.
         ("Esta mañana he ido al gimnasio.", "he ido", "voy"),
         ("Hoy he comido mucho.", "he comido", "he cenado"),
+        # Correction dans la même famille : accord ou conjugaison, vraie faute.
+        ("Las clases vale mucho.", "vale", "valen"),
+        # Mélange « ustedes » + forme de « vosotros » : vraie faute.
+        ("Ustedes sois muy amables.", "sois", "son"),
+        ("Ustedes sois muy amables.", "Ustedes sois", "Ustedes son"),
+        ("A ustedes os gusta el cine.", "os", "les"),
+        ("Ustedes quieren que tengáis cuidado.", "tengáis", "tengan"),
+        # Remplaçant qui n'est pas un équivalent latino-américain.
+        ("Mi coche es rojo.", "coche", "casa"),
         # Vraies fautes sans forme d'Espagne.
         ("Hoy soy muy nervioso.", "soy muy nervioso", "estoy muy nervioso"),
         ("Tengo seis hermanos.", "seis hermanos", "seis hermanas"),

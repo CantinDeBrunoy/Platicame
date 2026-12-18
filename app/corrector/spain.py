@@ -6,10 +6,13 @@ par lexique, les erreurs dont le SEUL changement porte sur une forme d'Espagne, 
 reclasse en `variante_espana`, gravité 1 (simple note, sans effet sur la note de l'élève).
 
 Prudence : on ne reclasse que si tous les mots changés de `original` sont des formes
-d'Espagne ; une erreur qui corrige aussi autre chose (« ordenador es roto » → « computadora
-está rota ») reste une vraie faute. Pour le passé composé, on ne reclasse que si la
-correction est l'indefinido du même verbe ET que la phrase ne contient aucun repère d'un
-moment révolu (« ayer he visto » reste une faute dans toutes les variantes).
+d'Espagne ET que la correction les remplace par leur équivalent d'Amérique latine (coche →
+carro). Restent de vraies fautes : une correction qui touche aussi autre chose (« ordenador es
+roto » → « computadora está rota »), une correction dans la même famille (« vale » → « valen »,
+accord), et pour « vosotros », un mélange avec « ustedes » dans la phrase (« ustedes sois »).
+Pour le passé composé, on ne reclasse que si la correction est l'indefinido du même verbe ET
+que la phrase ne contient aucun repère d'un moment révolu (« ayer he visto » reste une faute
+dans toutes les variantes).
 """
 
 import difflib
@@ -18,19 +21,36 @@ import re
 from app.corrector.filters import normalize, strip_accents
 from app.shared.types import CorrectorError, ErrorCategory
 
-# Mots d'Espagne (forme normalisée : minuscules, sans accents).
-SPAIN_WORDS: frozenset[str] = frozenset(
-    {
-        "vosotros", "vosotras", "os", "vuestro", "vuestra", "vuestros", "vuestras", "sois",
-        "ordenador", "ordenadores", "coche", "coches", "zumo", "zumos", "movil", "moviles",
-        "piso", "pisos", "vale", "gafas", "patata", "patatas", "billete", "billetes",
-        "majo", "maja", "majos", "majas", "guay", "chaval", "chavales", "chavala",
-    }
-)
-# Familles de verbes d'Espagne (forme normalisée) : coger, conducir, aparcar, enfadarse, molar.
-SPAIN_VERB_RE = re.compile(
-    r"^(?:co[gj][eioa]\w*|condu[cjz]\w*|apar(?:c|qu)\w*|enfad\w*|mol(?:a|an|o))$"
-)
+# Familles de formes d'Espagne (forme normalisée : minuscules, sans accents) : motif de la
+# forme d'Espagne, et motif de ses remplaçants d'Amérique latine.
+SPAIN_FAMILIES: dict[str, tuple[re.Pattern[str], re.Pattern[str]]] = {
+    name: (re.compile(rf"^(?:{spain})$"), re.compile(rf"^(?:{latam})$"))
+    for name, spain, latam in [
+        ("ordenador", r"ordenador(?:es)?", r"computador\w*"),
+        ("coche", r"coches?", r"carros?|autos?|automovil(?:es)?"),
+        ("zumo", r"zumos?", r"jugos?"),
+        ("movil", r"movil(?:es)?", r"celular(?:es)?"),
+        ("piso", r"pisos?", r"departamentos?|apartamentos?|depas?"),
+        ("vale", r"vale", r"esta|bien|bueno|ok|okey|dale|acuerdo|claro|sale|listo|perfecto"),
+        ("gafas", r"gafas", r"lentes|anteojos"),
+        ("patata", r"patatas?", r"papas?"),
+        ("billete", r"billetes?", r"boletos?|pasajes?"),
+        ("majo", r"maj[oa]s?", r"simpatic\w*|amables?|buena|onda|chid\w*|cheve\w*|agradables?"),
+        ("guay", r"guay", r"chid\w*|padre|padrisim\w*|cheve\w*|bacan\w*|genial\w*|buenisim\w*"),
+        ("chaval", r"chaval(?:es|a|as)?", r"chic[oa]s?|muchach\w*|chamac\w*|pib\w*|chav[oa]s?"),
+        ("coger", r"co[gj][eioa]\w*", r"tom\w*|agarr\w*"),
+        ("conducir", r"condu[cjz]\w*", r"manej\w*"),
+        ("aparcar", r"apar(?:c|qu)\w*", r"estacion\w*|parque\w*"),
+        ("enfadar", r"enfad\w*", r"enoj\w*"),
+        ("molar", r"mol(?:a|an|o)", r"gust\w*|encant\w*"),
+    ]
+}
+# « vosotros » : pronoms et possessifs (les verbes sont reconnus par leur terminaison).
+VOSOTROS_WORDS_RE = re.compile(r"^(?:vosotr[oa]s|os|vuestr[oa]s?|sois)$")
+# Remplaçants de « vosotros » : ustedes, pronoms de 3e personne, verbe en -n (3e pluriel).
+USTEDES_RE = re.compile(r"^(?:ustedes|les|los|las|se|sus?|suy[oa]s?|\w+n)$")
+VOSOTROS = "vosotros"
+
 # Terminaisons de « vosotros » : -áis, -éis, -ís (accentuées), ou -ais / -eis sans accent
 # (les accents se perdent à la transcription), sauf quelques mots courants.
 VOSOTROS_ACCENT_RE = re.compile(r"(?:áis|éis|ís)$")
@@ -84,10 +104,45 @@ def _is_vosotros_verb(word: str) -> bool:
     return bool(VOSOTROS_ACCENT_RE.search(folded) or VOSOTROS_PLAIN_RE.search(plain))
 
 
+def spain_family(word: str) -> str | None:
+    """Famille de la forme d'Espagne (« coche », « vosotros »…), ou None."""
+    plain = normalize(word)
+    if VOSOTROS_WORDS_RE.match(plain) or _is_vosotros_verb(word):
+        return VOSOTROS
+    for name, (spain, _latam) in SPAIN_FAMILIES.items():
+        if spain.match(plain):
+            return name
+    return None
+
+
 def is_spain_word(word: str) -> bool:
     """Vrai si le mot (tel qu'il est dans la phrase) est une forme d'Espagne."""
+    return spain_family(word) is not None
+
+
+def _is_latam_replacement(family: str, word: str) -> bool:
+    """Vrai si `word` est un équivalent d'Amérique latine d'un mot de la famille."""
     plain = normalize(word)
-    return plain in SPAIN_WORDS or bool(SPAIN_VERB_RE.match(plain)) or _is_vosotros_verb(word)
+    if family == VOSOTROS:
+        return bool(USTEDES_RE.match(plain))
+    return bool(SPAIN_FAMILIES[family][1].match(plain))
+
+
+def _is_spain_lexicon(removed: list[str], added: list[str], sentence: str) -> bool:
+    """Chaque mot changé est une forme d'Espagne, remplacée par son équivalent latino."""
+    families = [spain_family(w) for w in removed]
+    if None in families:
+        return False
+    # Rester dans la même famille (« vale » → « valen », « conduzo » → « conduzco ») est
+    # une correction de grammaire, pas de variante.
+    if any(is_spain_word(w) for w in added):
+        return False
+    for family in set(families):
+        if family == VOSOTROS and "ustedes" in normalize(sentence).split():
+            return False  # « ustedes sois » : mélange, vraie faute
+        if not any(_is_latam_replacement(family, w) for w in added):
+            return False
+    return True
 
 
 def _words(text: str) -> list[str]:
@@ -142,9 +197,7 @@ def spain_form_kind(error: CorrectorError, sentence: str) -> str | None:
     removed, added = _changed(error.original, error.correction)
     if not removed:
         return None
-    # La correction doit remplacer la forme d'Espagne par autre chose : « conduzo » →
-    # « conduzco » est une faute de conjugaison, pas une variante.
-    if all(is_spain_word(w) for w in removed) and not any(is_spain_word(w) for w in added):
+    if _is_spain_lexicon(removed, added, sentence):
         return "lexique"
     if _is_spain_perfect(removed, added, sentence):
         return "passé composé"
