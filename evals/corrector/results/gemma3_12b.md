@@ -1,19 +1,20 @@
 ## Correcteur — gemma3:12b (avec LanguageTool)
 
 - Phrases : 129 (32 sans erreur) ; échecs du LLM : 0
-- **Précision : 0.90** (56/62 cartes justes)
-- **Rappel : 0.55** (56/101 erreurs trouvées)
+- **Précision : 0.97** (60/62 cartes justes)
+- **Rappel : 0.59** (60/101 erreurs trouvées)
 - **Fausses alertes sur les phrases correctes : 0.0%** (0/32)
-- Catégorie juste parmi les cartes justes : 29/56
+- **Fausses alertes sur les phrases « forme d'Espagne seule » : 0.0%** (0/13 avec une vraie faute affichée)
+- Catégorie juste parmi les cartes justes : 33/60
 - Corrections douteuses (écartées par la revérification LanguageTool) : 0
-- **Latence moyenne : 3.32 s** par phrase (médiane 3.46 s, max 8.40 s ; dont LanguageTool 26 ms en moyenne)
+- **Latence moyenne : 3.39 s** par phrase (médiane 3.27 s, max 9.25 s ; dont LanguageTool 33 ms en moyenne)
 
 | Catégorie | Précision | Cartes | Rappel | Attendues | Douteuses |
 |---|---|---|---|---|---|
 | ser_estar |  1.00 | 3/3 |  0.40 | 2/5 | 0 |
 | por_para |   -   | 0/0 |  0.75 | 3/4 | 0 |
 | preterito_imperfecto |  0.83 | 5/6 |  0.60 | 3/5 | 0 |
-| preterito_perfecto |  0.67 | 4/6 |  1.00 | 4/4 | 0 |
+| preterito_perfecto |  1.00 | 4/4 |  1.00 | 4/4 | 0 |
 | subjuntivo |  1.00 | 7/7 |  0.67 | 4/6 | 0 |
 | condicional |  1.00 | 1/1 |  1.00 | 4/4 | 0 |
 | conjugacion |  1.00 | 3/3 |  0.80 | 4/5 | 0 |
@@ -25,29 +26,22 @@
 | imperativo |  1.00 | 1/1 |  0.50 | 2/4 | 0 |
 | orden_palabras |  0.67 | 2/3 |  0.67 | 2/3 | 0 |
 | falsos_amigos |  1.00 | 3/3 |  0.50 | 2/4 | 0 |
-| galicismo |  0.83 | 5/6 |  0.50 | 3/6 | 0 |
+| galicismo |  1.00 | 5/5 |  0.50 | 3/6 | 0 |
 | lexico_impreciso |  1.00 | 4/4 |  0.33 | 1/3 | 0 |
 | registro |   -   | 0/0 |  1.00 | 3/3 | 0 |
-| uso_frances |  0.75 | 3/4 |  0.50 | 2/4 | 0 |
-| variante_espana |   -   | 0/0 |  0.00 | 0/16 | 0 |
+| uso_frances |  1.00 | 3/3 |  0.50 | 2/4 | 0 |
+| variante_espana |  1.00 | 4/4 |  0.25 | 4/16 | 0 |
 | otro |   -   | 0/0 |  1.00 | 3/3 | 0 |
-| **total** |  0.90 | 56/62 |  0.55 | 56/101 | 0 |
+| **total** |  0.97 | 60/62 |  0.59 | 60/101 | 0 |
 
 ### Fausses corrections
 
-- « Ayer cogí el autobús para ir al centro. » : « Ayer cogí » → « Ayer tomé » (galicismo)
-- « ¿Vosotros vais a venir a la fiesta el sábado? » : « Vosotros vais a venir a la fiesta el sábado » → « ¿Ustedes van a venir a la fiesta el sábado? » (uso_frances)
-- « Esta mañana he ido al gimnasio con un amigo y estoy muerto. » : « Esta mañana he ido » → « Esta mañana fui » (preterito_perfecto)
-- « Esta tarde he visto a Laura en el centro y me ha contado que se casa. » : « Esta tarde he visto » → « Esta tarde vi » (preterito_perfecto)
 - « Ayer me dijo que vendrá hoy, pero no vino. » : « no vino » → « no venía » (preterito_imperfecto)
 - « Pues mira, güey, necesito el trabajo porque me interesa mucho el sector. » : « necesito el trabajo porque me interesa mucho el sector » → « necesito el trabajo porque el sector me interesa mucho » (orden_palabras)
 
 ### Erreurs manquées
 
-- « Ayer cogí el autobús para ir al centro. » : « cogí » (variante_espana)
 - « Mi ordenador es muy viejo y va muy lento. » : « ordenador » (variante_espana)
-- « ¿Vosotros vais a venir a la fiesta el sábado? » : « Vosotros vais » (variante_espana)
-- « Esta mañana he ido al gimnasio con un amigo y estoy muerto. » : « he ido » (variante_espana)
 - « Vale, entonces nos vemos a las ocho delante del cine. » : « Vale » (variante_espana)
 - « Perdí mi móvil en el metro y no lo encontré. » : « móvil » (variante_espana)
 - « Quiero comprarme un coche nuevo, pero es muy caro. » : « coche » (variante_espana)
@@ -57,7 +51,6 @@
 - « Mis amigos son muy majos, te van a caer bien. » : « majos » (variante_espana)
 - « Vale, pero tenéis que traer algo de beber. » : « Vale » (variante_espana)
 - « Vale, pero tenéis que traer algo de beber. » : « tenéis » (variante_espana)
-- « Esta tarde he visto a Laura en el centro y me ha contado que se casa. » : « he visto » (variante_espana)
 - « Esta tarde he visto a Laura en el centro y me ha contado que se casa. » : « me ha contado » (variante_espana)
 - « Mi ordenador es roto desde ayer. » : « ordenador » (variante_espana)
 - « Hoy soy muy nervioso porque tengo una entrevista de trabajo. » : « soy muy nervioso » (ser_estar)
