@@ -1,0 +1,22 @@
+[
+  {
+    "id": "b1_finca",
+    "nivel": "B1",
+    "texto": "Cuando Mariana era niña, pasaba todas las vacaciones en la finca de sus tíos, cerca de Salento, en la zona cafetera de Colombia. Allí no había internet y casi no había señal para el celular, así que jugaba todo el día con sus primos en el río. Un verano, una tormenta muy fuerte destruyó el puente que llevaba al pueblo y se quedaron una semana sin poder salir. Al principio todos estaban preocupados, pero su tío organizó juegos, cocinaron juntos y por las noches contaban historias. Hoy Mariana trabaja con computadoras todo el día, pero dice que esa semana fue la más feliz de su infancia.",
+    "preguntas": [
+      {"tipo": "literal", "pregunta": "¿Dónde pasaba Mariana las vacaciones cuando era niña?", "respuesta": "En la finca de sus tíos, cerca de Salento.", "claves": [["finca"], ["=tio"], ["=tios"], ["=tia"], ["=tias"], ["salento"], ["campo"]]},
+      {"tipo": "causa", "pregunta": "¿Por qué no pudieron salir durante una semana?", "respuesta": "Porque una tormenta destruyó el puente que llevaba al pueblo.", "claves": [["puente"], ["torment"], ["lluvi"]]},
+      {"tipo": "inferencia", "pregunta": "¿Por qué crees que esa semana fue la más feliz de su infancia?", "respuesta": "Porque estuvo con toda su familia, sin pantallas, haciendo cosas juntos.", "claves": [["famili"], ["junt"], ["=primos"], ["=primas"], ["jugab"], ["jugar"], ["jugaro"], ["contab", "histori"], ["internet"], ["celular"], ["tecnolog"], ["pantall"]]}
+    ]
+  },
+  {
+    "id": "b1_restaurante",
+    "nivel": "B1",
+    "texto": "Ramiro tiene un pequeño restaurante de comida peruana en Santiago de Chile. El año pasado decidió cambiar el menú porque cada vez llegaban menos clientes. Durante dos meses probó recetas nuevas con su hija Lucía, que estudia gastronomía. Lucía le propuso usar ingredientes del mercado del barrio y bajar un poco los precios. La primera semana nada cambió, y Ramiro pensó que había sido un error. Pero un día una estudiante publicó en internet una foto del ceviche con un comentario muy positivo. Desde entonces hay fila en la puerta todos los sábados, y Ramiro tuvo que contratar a dos personas más.",
+    "preguntas": [
+      {"tipo": "literal", "pregunta": "¿Qué tipo de comida sirve el restaurante de Ramiro?", "respuesta": "Comida peruana.", "claves": [["peru"]]},
+      {"tipo": "secuencia", "pregunta": "¿Qué pasó después de que una estudiante publicó la foto?", "respuesta": "Llegaron muchos clientes: hay fila los sábados y Ramiro contrató a dos personas más.", "claves": [["fila"], ["=mas", "client"], ["mucha", "gente"], ["muchos", "client"], ["contrat"], ["lleno"], ["exito"]]},
+      {"tipo": "inferencia", "pregunta": "¿Por qué crees que antes llegaban menos clientes?", "respuesta": "Porque el menú era viejo o aburrido y los precios eran un poco altos.", "claves": [["menu"], ["precio"], ["=caro"], ["=caros"], ["=cara"], ["receta"], ["aburr"]]}
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "id": "a2",
+  "descripcion": "Julien, contable francés. A2 inicial: frases cortas, presente y algún indefinido, errores de concordancia, alguna palabra en francés, no domina el subjuntivo ni el condicional.",
+  "tipo_examen": "placement",
+  "nivel_simulado": "A2.1",
+  "nivel_esperado": "A2.1",
+  "palabras_por_minuto": 55,
+  "pausa_sec": 4,
+  "historia": "a2_mercado",
+  "respuestas": {
+    "charla": [
+      "Hola, buenos días. Me llamo Julien. Soy francés, de Lyon.",
+      "Trabajo en una oficina, soy contable. Es un trabajo un poco aburrido pero está bien.",
+      "Me gusta mucho el fútbol y cocinar. Los fines de semana juego al fútbol con mis amigos.",
+      "Aprendo español porque mi novia es de Colombia y quiero hablar con su familia.",
+      "El verano pasado fui a Barcelona con mi novia. Visitamos la ciudad y comí mucho paella. Fue muy bien.",
+      "El año próximo voy a ir a Colombia para conocer la familia de mi novia. Estoy un poco nervioso."
+    ],
+    "comprension": [
+      "Con su abuelo.",
+      "Porque las rosas son muy caras.",
+      "Muy contenta, ella llora porque está feliz.",
+      "Sí, me gusta la historia. Es una historia bonita.",
+      "Yo también compro flores para mi madre, pero no muy a menudo."
+    ],
+    "gramatica": [
+      "Normalmente los domingos me levanto tarde, como con mi familia y después miro la tele.",
+      "El fin de semana pasado fui al cine con mi novia. Vimos una película americana. Después comimos en un restaurante italiano.",
+      "Mañana voy a trabajar, y por la noche voy a cocinar para mis amigos.",
+      "Lyon es más pequeño que París, pero es más tranquilo. La comida es mejor en Lyon, creo.",
+      "Cuando era niño... eh... yo vivo en un pueblo, jugaba en el jardín con mi hermano.",
+      "Eh... no sé... yo deseo... que él es feliz en su nuevo trabajo.",
+      "Si tengo mucho dinero, yo compro una casa grande cerca del mar.",
+      "No entiendo bien la pregunta. ¿Puede repetir, por favor?"
+    ],
+    "rol": [
+      "Buenos días. Quiero un café con leche, por favor, y... un croissant. ¿Cómo se dice croissant?",
+      "¿Cuánto cuesta?",
+      "Ah, es caro. ¿Tiene algo más barato?",
+      "Vale, entonces quiero un jugo de naranja y un pan dulce.",
+      "No, no tengo efectivo. ¿Puedo pagar con la tarjeta?",
+      "Perdón, no comprendo. Más despacio, por favor.",
+      "Ok, muchas gracias. Hasta luego."
+    ],
+    "opinion": [
+      "Yo prefiero la ciudad, porque hay muchas cosas para hacer, cines, restaurantes, tiendas.",
+      "En el campo es muy tranquilo, pero es aburrido para mí. No hay transporte.",
+      "Sí, la ciudad es cara, es verdad. Pero hay más trabajo en la ciudad.",
+      "Hmm... la contaminación es un problema, sí. Pero... je sais pas... yo prefiero la ciudad igual.",
+      "Quizás cuando soy viejo, voy a vivir en el campo. Ahora no.",
+      "Porque en el campo la vida es más lenta y es bueno para la salud.",
+      "Sí, gracias a usted."
+    ]
+  }
+}

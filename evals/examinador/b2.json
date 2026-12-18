@@ -1,0 +1,58 @@
+{
+  "id": "b2",
+  "descripcion": "Antoine, ingeniero agrónomo francés. B2 inicial: subjuntivo y condicional bien usados, conectores variados, argumenta y concede, léxico preciso con algún error menor; no usa expresiones idiomáticas de C2.",
+  "tipo_examen": "placement",
+  "nivel_simulado": "B2.1",
+  "nivel_esperado": "B2.1",
+  "palabras_por_minuto": 110,
+  "pausa_sec": 2,
+  "historia": "b2_surf",
+  "respuestas": {
+    "charla": [
+      "Buenos días. Me llamo Antoine, soy de Toulouse, aunque llevo unos diez años viviendo en Burdeos por mi trabajo.",
+      "Soy ingeniero agrónomo; trabajo en una cooperativa de viñedos y me ocupo sobre todo de temas de agua y de adaptación al cambio climático.",
+      "Me apasiona la fotografía de naturaleza, y los fines de semana suelo salir a caminar por la montaña, aunque últimamente no he tenido tanto tiempo como quisiera.",
+      "Empecé a estudiar español porque mi empresa tiene socios en Chile y en Argentina, y me di cuenta de que en las reuniones me perdía la mitad de las bromas.",
+      "En mis últimas vacaciones recorrí el norte de Argentina con unos amigos. Alquilamos un carro en Salta y fuimos hasta la Quebrada de Humahuaca; los paisajes eran impresionantes, aunque el camino de ripio nos dio bastantes sustos.",
+      "El año que viene, si todo sale bien, me gustaría pedir un traslado temporal a Chile, para trabajar directamente con nuestros socios y mejorar mi español de verdad."
+    ],
+    "comprension": [
+      "Trabajaba en un banco, en Quito, durante unos diez años.",
+      "Empezó a dar clases gratis a los niños del pueblo los domingos, y luego los padres, como estaban agradecidos, lo recomendaron a los turistas que se quedaban en sus hostales.",
+      "Para él lo más importante es la calidad de vida y hacer algo que le apasiona; aunque gana menos, se siente libre y feliz.",
+      "Me parece una decisión valiente, aunque no sé si yo me atrevería. Hay que tener ahorros o mucha confianza en uno mismo.",
+      "Creo que la historia muestra que a veces la generosidad termina siendo la mejor estrategia comercial, aunque no fuera esa la intención."
+    ],
+    "gramatica": [
+      "Si me tocara la lotería, probablemente dejaría de trabajar a tiempo completo y crearía una fundación para ayudar a los pequeños agricultores a adaptarse a la sequía.",
+      "No me parece justo que las decisiones importantes se tomen siempre sin consultar a los técnicos que conocen el terreno.",
+      "Busco un trabajo que me permita viajar más y en el que pueda tener más autonomía.",
+      "Si hubiera podido elegir otra vez, creo que habría estudiado biología marina; de niño me fascinaba el océano, pero en aquella época no me atreví.",
+      "Mi jefe me dijo que el proyecto se había retrasado y que tendríamos que presentar los resultados el mes siguiente.",
+      "Yo le diría al cliente que entiendo perfectamente su frustración y que lamento mucho la situación, pero que, lamentablemente, la política de la empresa no nos permite hacer reembolsos; sin embargo, le ofrecería un descuento en su próxima compra.",
+      "Cuando era adolescente pasaba los veranos trabajando en la vendimia; un año, una helada destruyó casi toda la cosecha y vi a mi tío llorar por primera vez.",
+      "Ojalá que mis colegas chilenos vengan a visitarnos en la época de la vendimia, así podrían ver cómo trabajamos.",
+      "Llevo tres años estudiando español, pero hasta hace poco no me había atrevido a hablarlo en público."
+    ],
+    "rol": [
+      "Buenas tardes. Le llamo por el departamento que vi en el anuncio. Me interesa mucho, pero quería hablar del precio, porque me parece un poco alto para la zona.",
+      "Entiendo que el departamento está bien ubicado, pero he visto otros parecidos en el mismo barrio por bastante menos. ¿No habría manera de bajar un poco la renta?",
+      "¿Y si firmara un contrato de dos años en lugar de uno? Así usted tendría la garantía de un inquilino estable.",
+      "Me parece razonable, aunque me preocupa lo que me dice del depósito. ¿Tres meses no es demasiado? Normalmente piden uno o dos.",
+      "Bueno, podríamos llegar a un acuerdo: yo acepto dos meses de depósito si usted se encarga de arreglar la calefacción antes de que me mude.",
+      "Perfecto. ¿Me lo podría confirmar por escrito, por favor? Prefiero que todo quede claro desde el principio.",
+      "Muchísimas gracias. Entonces quedamos en que paso el lunes a firmar y a recoger las llaves.",
+      "Igualmente, que tenga un buen día."
+    ],
+    "opinion": [
+      "Personalmente estoy a favor de limitar mucho los carros en el centro, aunque no sé si prohibirlos completamente sea la mejor solución.",
+      "Por un lado, se reduciría la contaminación y el ruido, y las calles serían más agradables para caminar. Por otro lado, hay gente que no tiene alternativa, sobre todo si vive en las afueras.",
+      "Es cierto que el comercio podría verse afectado al principio, pero los estudios en varias ciudades europeas muestran que a largo plazo los comercios ganan clientes, porque la gente pasea más.",
+      "Bueno, no estoy del todo de acuerdo. Si el transporte público no es suficiente, primero habría que invertir en él antes de prohibir nada; si no, los más perjudicados serían los trabajadores con menos recursos.",
+      "Le concedo que en ciudades como Ciudad de México las distancias son enormes, pero precisamente por eso hace falta una red de transporte más eficiente, no más carros.",
+      "Yo propondría una medida intermedia: zonas peatonales en el centro histórico, peajes urbanos en las horas pico y más carriles para bicicletas.",
+      "Puede ser que tenga razón en que sería impopular al principio, pero muchas medidas que hoy nos parecen normales también lo fueron en su momento.",
+      "Muchas gracias a usted, ha sido un placer."
+    ]
+  }
+}
