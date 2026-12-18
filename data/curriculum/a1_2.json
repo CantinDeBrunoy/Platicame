@@ -93,7 +93,7 @@
             "personality_fr": "Serveur expérimenté et formel, qui vouvoie les clients et défend fièrement sa viande.",
             "description_es": "mozo de una parrilla del barrio Güemes, en Córdoba, cuarenta años",
             "caracter_es": "atento y formal, trata a los clientes de usted, habla con la tonada cordobesa y está muy orgulloso de su carne",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Viernes en la noche en una parrilla de Córdoba. El cliente llega con una amiga vegetariana y Rodrigo, el mozo, les trae el menú.",
           "goal_es": "Pedir para dos: carne para el cliente, un plato vegetariano para su amiga, las bebidas y un postre.",
@@ -137,12 +137,12 @@
           "voice": "es-LA-neutral-1"
         },
         "situation_es": "Mediodía en la soda de doña Marta, en San José. El alumno almuerza con su familia, que está de visita en Costa Rica, y pide para todos porque nadie más habla español.",
-        "goal_es": "Pedir el almuerzo para toda la familia, explicar que su papá no puede comer picante, elegir un postre con frutas y pagar con propina.",
-        "complications_es": "El casado del día lleva una salsa un poco picante y hay que pedirlo sin salsa; la cuenta ya incluye el diez por ciento de servicio y doña Marta lo explica rápido.",
-        "target_words": ["el almuerzo", "el menú del día", "el pollo", "el arroz", "los frijoles / los porotos", "picante", "el postre", "la cuenta", "la propina"],
+        "goal_es": "Pedir el almuerzo para toda la familia, explicar que su papá no puede comer nada frito, elegir un postre con frutas y pagar con propina.",
+        "complications_es": "El casado del día lleva plátano maduro frito y papas fritas, y hay que pedirlo sin fritura, con más ensalada; la cuenta ya incluye el diez por ciento de servicio y doña Marta lo explica rápido.",
+        "target_words": ["el almuerzo", "el menú del día", "el pollo", "el arroz", "los frijoles / los porotos", "la ensalada", "el postre", "la cuenta", "la propina"],
         "objectives_es": [
           "Presentar a tu familia a doña Marta y pedir el almuerzo para todos",
-          "Explicar que a tu papá le duele el estómago y que no puede comer picante",
+          "Explicar que a tu papá le duele el estómago y que no puede comer nada frito",
           "Pedir una recomendación y elegir un postre con frutas",
           "Pedir la cuenta, entender qué incluye y dejar la propina"
         ]
@@ -187,7 +187,7 @@
         {"es": "abierto / abierta", "fr": "ouvert / ouverte"},
         {"es": "cerrado / cerrada", "fr": "fermé / fermée"},
         {"es": "abre / cierra", "fr": "ouvre / ferme", "core": true, "example": "La tienda abre a las ocho y cierra a las nueve."},
-        {"es": "¿a qué hora abre?", "fr": "à quelle heure ouvrez-vous ?", "core": true, "example": "¿A qué hora abre la panadería el domingo?"},
+        {"es": "¿a qué hora abre?", "fr": "à quelle heure ça ouvre ?", "core": true, "example": "¿A qué hora abre la panadería el domingo?"},
         {"es": "el horario", "fr": "les horaires", "core": true, "example": "¿Cuál es el horario del domingo?"},
         {"es": "¿qué hora es?", "fr": "quelle heure est-il ?"},
         {"es": "y media / y cuarto", "fr": "et demie / et quart"},
@@ -255,7 +255,7 @@
             "personality_fr": "Boulanger fatigué en fin de journée, pressé de fermer mais de bonne humeur.",
             "description_es": "panadero de una panadería del cerro Alegre, en Valparaíso, sesenta y cinco años",
             "caracter_es": "cansado al final del día, apurado por cerrar pero de buen humor; trata de usted a los clientes",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Son las ocho menos diez de la noche y la panadería cierra a las ocho. El alumno necesita pan para la once (la merienda de la tarde) de seis personas.",
           "goal_es": "Comprar pan para seis personas antes de que cierre la panadería y preguntar el horario de mañana.",
@@ -416,7 +416,7 @@
           "personality_fr": "Colocataire détendu et arrangeant, graphiste qui travaille à la maison.",
           "description_es": "compañero de departamento del alumno en Providencia, treinta años, diseñador gráfico, trabaja desde la casa",
           "caracter_es": "relajado, buena onda, tutea y usa algún chilenismo como «po» o «cachai»",
-          "voice": "es-MX-male-1"
+          "voice": "es-LA-neutral-1"
         },
         "situation_es": "Domingo en la noche, en el departamento de Providencia. La hermana del alumno llega mañana por una semana y Felipe quiere organizar la semana con él.",
         "goal_es": "Organizar la semana: los horarios de cada uno, quién hace las compras y qué cenan cada noche.",

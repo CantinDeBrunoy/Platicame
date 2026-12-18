@@ -17,6 +17,8 @@
 
 ## 2. Le parcours, de A1.1 à B2.2
 
+> Les prénoms des personnages ci-dessous sont ceux du sommaire validé. Après la relecture du 18/12/2026, les données (`data/curriculum/`) font foi : un personnage a une seule identité partout (Daniela, rola de 26-27 ans, infirmière), et deux personnes différentes ne partagent plus un prénom (renommages : Areli, Emilio, Mayra, Cristian, Arturo, Bruno, Gonzalo, Citlali, Lina…). Les voix nationales (es-MX, es-CO…) ne servent qu'aux personnages de leur pays ; les autres ont es-LA-neutral-1, en attendant des voix de leur pays.
+
 ### Vue d'ensemble
 
 | Sous-niveau | Unités | Projet |
@@ -76,7 +78,7 @@ Chaque unité donne, ci-dessous : l'objectif « je sais… », des exemples de m
 - **Grammaire** : ¿cuánto cuesta? / ¿cuánto cuestan?, quiero / quisiera, les démonstratifs (este, esta, estos), me gusta / me gustan, les quantités (un kilo de), l'accord des couleurs.
 - **Prérequis** : U02.
 - **Jeux de rôle** :
-  1. ★ Marché de Surquillo, Lima — Doña Rosa, vendeuse chaleureuse — acheter de quoi faire un ceviche (limones, cebolla roja, ají) (scénario `mercado-lima`).
+  1. ★ Marché de Surquillo, Lima — Doña Rosa, vendeuse chaleureuse — acheter de quoi faire un ceviche (limones, cebolla roja, ají) ; le poisson, elle t'envoie au puesto d'à côté (scénario `mercado-lima`).
   2. Marché de Paloquemao, Bogotá — Don Efraín, vendeur de fruits — goûter des fruits inconnus (lulo, granadilla, uchuva), dire si on aime, en acheter.
   3. Feria de quartier, Santiago — Marisol, vendeuse qui parle vite — acheter frutillas et paltas pour un pique-nique avec cinq mille pesos.
 - **Mission** : au marché de Coyoacán, à Ciudad de México, avec Lupita, ta voisine. Tu te présentes (U01), tu expliques que ta sœur arrive demain et qu'elle est malade (U02, U03), et tu achètes les fruits pour lui faire un jugo, avec deux cents pesos.
@@ -448,7 +450,7 @@ Chaque unité donne, ci-dessous : l'objectif « je sais… », des exemples de m
 - **Jeux de rôle** :
   1. Café, Asunción — Rocío, professeure bilingue — la place du guaraní dans la vie de tous les jours au Paraguay.
   2. Arepera, Ciudad de México — Daniel, Vénézuélien qui a ouvert son restaurant — son parcours et son regard sur son pays d'accueil.
-  3. Repas de famille, San Juan de Porto Rico — Abuela Rosa — l'identité portoricaine, l'espagnol et l'anglais.
+  3. Repas de famille, San Juan de Porto Rico — Abuela Nilda — l'identité portoricaine, l'espagnol et l'anglais.
 - **Mission** : une table ronde à Quito sur « les langues originaires à l'école » : une professeure kichwa, un parent d'élève et un élu. Tu argumentes en nuançant (U25), tu rapportes leurs positions (U27) et tu imagines d'autres choix (U29).
 
 #### U32 · L'imprévu et les démarches

@@ -245,16 +245,16 @@
           "duration_min": 8,
           "description_fr": "La cousine de ton ami te présente les invités : qui est qui ?",
           "character": {
-            "name": "Valeria",
+            "name": "Yazmín",
             "accent": "yucateco (Mérida)",
             "personality_fr": "Cousine de ton ami, drôle et un peu étourdie.",
             "description_es": "prima de tu amigo Luis, veintiocho años, maestra de primaria",
             "caracter_es": "divertida, un poco distraída, conoce a todo el mundo",
             "voice": "es-MX-female-1"
           },
-          "situation_es": "Fiesta de cumpleaños de tu amigo Luis en Mérida. Su prima Valeria te presenta a los invitados.",
+          "situation_es": "Fiesta de cumpleaños de tu amigo Luis en Mérida. Su prima Yazmín te presenta a los invitados.",
           "goal_es": "Entender quién es quién en la familia de Luis y describir a dos personas.",
-          "complications_es": "Hay tres invitados que se llaman José; Valeria se equivoca y dice que el tío es el abuelo.",
+          "complications_es": "Hay tres invitados que se llaman José; Yazmín se equivoca y dice que el tío es el abuelo.",
           "target_words": ["el tío / la tía", "el primo / la prima", "los abuelos", "alto / alta", "joven", "mayor", "cariñoso / cariñosa"]
         }
       ],
@@ -266,14 +266,14 @@
         "duration_min": 12,
         "description_fr": "La mère de ton amie sort l'album de famille ; des oncles arrivent en pleine soirée.",
         "character": {
-          "name": "Rosa Quispe",
+          "name": "Nélida Quispe",
           "accent": "arequipeño (Arequipa)",
           "personality_fr": "Mère de famille accueillante et bavarde, qui adore raconter l'histoire de chaque photo.",
           "description_es": "mamá de tu amiga Milagros, cincuenta y cinco años, enfermera",
           "caracter_es": "acogedora, conversadora, le encanta contar la historia de cada foto",
           "voice": "es-PE-female-1"
         },
-        "situation_es": "Noche en la casa de la familia Quispe, en Arequipa. Rosa, la mamá de tu amiga Milagros, saca un álbum de fotos; llegan unos tíos que no conoces.",
+        "situation_es": "Noche en la casa de la familia Quispe, en Arequipa. Nélida, la mamá de tu amiga Milagros, saca un álbum de fotos; llegan unos tíos que no conoces.",
         "goal_es": "Presentarse a los tíos, mostrar a tu familia en tu celular y describir a tres personas del álbum.",
         "complications_es": "Los tíos llegan en medio de la conversación y hay que presentarse otra vez; en una foto vieja nadie sabe quién es el niño.",
         "target_words": ["me llamo", "soy de", "la familia", "los papás", "tener … años", "mi / mis", "alto / alta", "el celular"],
@@ -281,7 +281,7 @@
           "Presentarte a los tíos que llegan: nombre, país y profesión",
           "Mostrar a tu familia en tu celular: cómo se llaman y cuántos años tienen",
           "Describir a tres personas del álbum: quién es y cómo es",
-          "Preguntarle a Rosa por su familia"
+          "Preguntarle a Nélida por su familia"
         ]
       }
     },
@@ -319,12 +319,12 @@
         {"es": "el dedo", "fr": "le doigt"},
         {"es": "el estómago", "fr": "l'estomac, le ventre", "core": true, "example": "Me duele el estómago desde la mañana."},
         {"es": "la panza", "fr": "le ventre (familier)"},
-        {"es": "la pierna", "fr": "la jambe", "core": true, "example": "Me duelen las piernas, caminé mucho."},
+        {"es": "la pierna", "fr": "la jambe", "core": true, "example": "Me duelen las piernas porque camino mucho."},
         {"es": "la rodilla", "fr": "le genou"},
         {"es": "el pie", "fr": "le pied"},
         {"es": "cansado / cansada", "fr": "fatigué / fatiguée", "core": true, "example": "Hoy estoy muy cansada."},
         {"es": "enfermo / enferma", "fr": "malade"},
-        {"es": "la gripa / la gripe", "fr": "la grippe, le rhume"},
+        {"es": "la gripa / la gripe", "fr": "la grippe, le rhume (la gripa en Colombie et au Mexique)"},
         {"es": "la fiebre", "fr": "la fièvre", "core": true, "example": "Mi hermano tiene fiebre."},
         {"es": "la tos", "fr": "la toux"},
         {"es": "la farmacia", "fr": "la pharmacie"},
@@ -424,7 +424,7 @@
           "Dar tu nombre, tu edad y tu nacionalidad para la ficha",
           "Decir con quién viajas: con amigos o con tu familia",
           "Describir dónde te duele y cómo te sientes",
-          "Repetir los consejos del doctor para comprobar que entendiste"
+          "Repetir los consejos del doctor para comprobar que entiendes"
         ]
       }
     },
@@ -454,21 +454,21 @@
         {"es": "el mango", "fr": "la mangue"},
         {"es": "la papaya", "fr": "la papaye"},
         {"es": "la piña", "fr": "l'ananas"},
-        {"es": "el plátano / el banano", "fr": "la banane"},
+        {"es": "el plátano / el banano", "fr": "la banane (plátano au Mexique, banano en Colombie et en Amérique centrale)"},
         {"es": "la naranja", "fr": "l'orange"},
         {"es": "el limón", "fr": "le citron vert", "core": true, "example": "Para el ceviche necesito diez limones."},
         {"es": "la manzana", "fr": "la pomme"},
-        {"es": "la fresa / la frutilla", "fr": "la fraise"},
+        {"es": "la fresa / la frutilla", "fr": "la fraise (frutilla au Chili, en Argentine, en Uruguay)"},
         {"es": "el durazno", "fr": "la pêche"},
         {"es": "la sandía", "fr": "la pastèque"},
-        {"es": "el aguacate / la palta", "fr": "l'avocat", "core": true, "example": "Este aguacate está muy maduro."},
+        {"es": "el aguacate / la palta", "fr": "l'avocat (palta au Pérou, au Chili, en Argentine)", "core": true, "example": "Este aguacate está muy maduro."},
         {"es": "la guayaba", "fr": "la goyave"},
         {"es": "el maracuyá", "fr": "le fruit de la passion"},
         {"es": "el tomate", "fr": "la tomate", "core": true, "example": "Quisiera un kilo de tomates, por favor."},
         {"es": "la cebolla", "fr": "l'oignon", "core": true, "example": "¿Tiene cebolla roja?"},
         {"es": "la papa", "fr": "la pomme de terre", "core": true, "example": "En Perú hay muchísimas papas diferentes."},
-        {"es": "el elote / el choclo", "fr": "l'épi de maïs"},
-        {"es": "el chile / el ají", "fr": "le piment"},
+        {"es": "el elote / el choclo", "fr": "l'épi de maïs (elote au Mexique, choclo au Pérou, au Chili, en Argentine)"},
+        {"es": "el chile / el ají", "fr": "le piment (chile au Mexique, ají au Pérou, en Colombie, au Chili)"},
         {"es": "un kilo", "fr": "un kilo", "core": true, "example": "Deme un kilo de mangos."},
         {"es": "medio kilo", "fr": "un demi-kilo"},
         {"es": "una docena", "fr": "une douzaine"},
@@ -498,13 +498,13 @@
             "name": "Doña Rosa",
             "accent": "limeño",
             "personality_fr": "Marchande chaleureuse qui appelle tout le monde « casero ».",
-            "description_es": "vendedora de frutas del mercado de Surquillo",
+            "description_es": "vendedora de frutas y verduras del mercado de Surquillo",
             "caracter_es": "cariñosa, paciente, recomienda frutas peruanas que el cliente no conoce",
             "voice": "es-PE-female-1"
           },
           "situation_es": "Mañana de sábado en el mercado. El cliente quiere preparar un ceviche.",
-          "goal_es": "Comprar limones, cebolla roja, ají y pescado, y preguntar los precios.",
-          "complications_es": "No hay pescado fresco hoy; Doña Rosa le ofrece probar lúcuma y chirimoya.",
+          "goal_es": "Comprar limones, cebolla roja y ají, preguntar los precios y saber dónde comprar el pescado.",
+          "complications_es": "Doña Rosa no vende pescado y manda al cliente al puesto de pescado de al lado; le ofrece probar lúcuma y chirimoya.",
           "target_words": ["el limón", "la cebolla", "el chile / el ají", "un kilo", "quisiera", "¿cuánto cuesta? / ¿cuánto cuestan?", "dulce"]
         },
         {
@@ -642,7 +642,7 @@
             "personality_fr": "Garçon de douze ans, curieux et gourmand.",
             "description_es": "hijo menor de la familia Andrade, doce años",
             "caracter_es": "curioso, goloso, solo quiere frutas dulces y hace muchas preguntas",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Sábado en el mercado de Santa Clara, en Quito, con Mateo, el hijo de doce años de la familia. Hay que comprar las frutas del desayuno.",
           "goal_es": "Comprar frutas para toda la familia, preguntar los precios y elegir lo que le gusta a cada uno.",
@@ -666,7 +666,7 @@
           "voice": "es-LA-neutral-1"
         },
         "situation_es": "Almuerzo del domingo en casa de los Andrade. Llegan los tíos y los primos, que quieren conocer al estudiante.",
-        "goal_es": "Presentarse otra vez, hablar de su familia, decir cómo se siente hoy y ofrecer el jugo que preparó.",
+        "goal_es": "Presentarse otra vez, hablar de su familia, decir cómo se siente hoy y ofrecer el jugo que prepara para todos.",
         "complications_es": "El tío Hernán hace preguntas en broma; una prima no come fruta y hay que proponerle otra cosa.",
         "target_words": ["me llamo", "la familia", "el tío / la tía", "me duele / me duelen", "me gusta / me gustan", "la fruta", "rico / rica"],
         "objectives_es": [

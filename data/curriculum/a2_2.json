@@ -84,16 +84,16 @@
           "duration_min": 8,
           "description_fr": "Tu racontes au guide ce que tu as déjà vu dans le désert pour qu'il te conseille la suite.",
           "character": {
-            "name": "Rodrigo",
+            "name": "Cristian",
             "accent": "chileno del norte (Calama)",
             "personality_fr": "Guide calme et passionné, qui connaît chaque recoin du désert et pose beaucoup de questions avant de conseiller.",
             "description_es": "guía de una agencia de excursiones de San Pedro de Atacama, treinta y cinco años, nació en Calama",
             "caracter_es": "tranquilo, apasionado por el desierto, pregunta mucho antes de recomendar algo",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Agencia de excursiones de la calle Caracoles, en San Pedro de Atacama. El viajero lleva tres días en el pueblo y quiere reservar una última excursión.",
-          "goal_es": "Contar lo que ya vio e hizo, dar sus impresiones y elegir con Rodrigo la mejor excursión para su último día.",
-          "complications_es": "Rodrigo recomienda los géiseres del Tatio, pero la salida es a las cuatro de la mañana y hace mucho frío; para las lagunas del altiplano pregunta si el viajero ya estuvo en la altura.",
+          "goal_es": "Contar lo que ya vio e hizo, dar sus impresiones y elegir con Cristian la mejor excursión para su último día.",
+          "complications_es": "Cristian recomienda los géiseres del Tatio, pero la salida es a las cuatro de la mañana y hace mucho frío; para las lagunas del altiplano pregunta si el viajero ya estuvo en la altura.",
           "target_words": ["el desierto", "el volcán", "el lago", "el paisaje", "la excursión", "subir", "impresionante", "conocer"]
         },
         {
@@ -208,7 +208,7 @@
             "personality_fr": "Ancien cheminot de 82 ans, nostalgique et bavard, qui boit son maté sur le même banc tous les après-midi.",
             "description_es": "jubilado de ochenta y dos años, trabajó cuarenta años en el ferrocarril, vive en el barrio Peñarol",
             "caracter_es": "nostálgico, conversador, habla con voseo: vos tenés, vos querés; toma mate y compara todo con antes",
-            "voice": "es-MX-male-1",
+            "voice": "es-LA-neutral-1",
             "voseo": true
           },
           "situation_es": "Una tarde de otoño en una plaza del barrio Peñarol, en Montevideo, un antiguo barrio de ferroviarios. Don Aurelio comparte el banco con el alumno y empieza a conversar.",
@@ -224,16 +224,16 @@
           "duration_min": 8,
           "description_fr": "Une institutrice prépare un exposé « les écoles du monde » et te demande comment était ton école.",
           "character": {
-            "name": "Daniela",
+            "name": "Mayra",
             "accent": "cuencano (Cuenca)",
             "personality_fr": "Institutrice douce et méthodique, qui prend des notes pour ses élèves.",
             "description_es": "maestra de cuarto grado en una escuela pública de Cuenca, veintinueve años",
             "caracter_es": "dulce, organizada, habla con el tono cantado de Cuenca y toma notas de todo",
             "voice": "es-LA-neutral-1"
           },
-          "situation_es": "Sala de profesores de una escuela de Cuenca. Daniela prepara una exposición para sus alumnos sobre «las escuelas del mundo» y entrevista al alumno.",
+          "situation_es": "Sala de profesores de una escuela de Cuenca. Mayra prepara una exposición para sus alumnos sobre «las escuelas del mundo» y entrevista al alumno.",
           "goal_es": "Describir cómo era su escuela: el edificio, los maestros, el horario, el recreo, y contar a qué jugaba con sus compañeros.",
-          "complications_es": "Daniela pregunta si en Francia los niños llevaban uniforme y por qué no había clases el miércoles; quiere un recuerdo divertido para contarlo a sus alumnos.",
+          "complications_es": "Mayra pregunta si en Francia los niños llevaban uniforme y por qué no había clases el miércoles; quiere un recuerdo divertido para contarlo a sus alumnos.",
           "target_words": ["la escuela", "el maestro / la maestra", "el recreo", "el uniforme", "la tarea", "el compañero de clase / la compañera de clase", "de niño / de niña"]
         },
         {
@@ -268,11 +268,11 @@
           "name": "Abuela Teodora",
           "accent": "arequipeño (Arequipa)",
           "personality_fr": "Grand-mère douce et nostalgique, ancienne couturière, qui adore comparer avec autrefois.",
-          "description_es": "abuela de la familia Quispe, mamá de Rosa, ochenta años, fue costurera",
+          "description_es": "abuela de la familia Quispe, mamá de Nélida, ochenta años, fue costurera",
           "caracter_es": "dulce, nostálgica, habla despacio y le encanta comparar todo con antes",
           "voice": "es-PE-female-1"
         },
-        "situation_es": "Nueva visita a la familia Quispe, en Arequipa. La abuela Teodora saca fotos de hace cuarenta años: la casa del barrio de San Lázaro, la familia y el colegio de Rosa.",
+        "situation_es": "Nueva visita a la familia Quispe, en Arequipa. La abuela Teodora saca fotos de hace cuarenta años: la casa del barrio de San Lázaro, la familia y el colegio de Nélida.",
         "goal_es": "Describir cómo era todo en las fotos, contar un recuerdo de su infancia y comparar su familia de antes con la de ahora.",
         "complications_es": "La abuela quiere saber cómo eran los veranos del alumno de niño y si era travieso; en una foto confunde a dos de sus nietos y hay que ayudarla con preguntas.",
         "target_words": ["la casa de los abuelos", "de niño / de niña", "antes", "ahora", "las vacaciones de verano", "acordarse de", "soler (solía)", "travieso / traviesa"],
@@ -319,7 +319,8 @@
         {"es": "¿te provoca?", "fr": "ça te dit ? (Colombie, Venezuela)"},
         {"es": "¿qué tal si…?", "fr": "et si… ?", "core": true, "example": "¿Qué tal si vamos al cine el domingo?"},
         {"es": "¿por qué no…?", "fr": "pourquoi ne pas… ?"},
-        {"es": "dale", "fr": "d'accord, ça marche", "core": true, "example": "—¿Vamos mañana a la playa? —¡Dale!"},
+        {"es": "dale", "fr": "d'accord, ça marche (Argentine, Uruguay, Colombie)", "core": true, "example": "—¿Vamos mañana a la playa? —¡Dale!"},
+        {"es": "sale / va", "fr": "d'accord, ça marche (Mexique)"},
         {"es": "con gusto", "fr": "avec plaisir"},
         {"es": "me encantaría", "fr": "j'adorerais, avec grand plaisir", "core": true, "example": "Me encantaría ir, muchas gracias."},
         {"es": "no puedo", "fr": "je ne peux pas"},
@@ -349,7 +350,7 @@
             "personality_fr": "Ami généreux et décontracté, professeur de sport, pour qui tout est toujours « tranquilo ».",
             "description_es": "amigo rosarino del alumno, treinta y un años, profesor de educación física",
             "caracter_es": "generoso, relajado, habla con voseo: vos tenés, vos querés; dice mucho «dale» y «traé lo que quieras»",
-            "voice": "es-MX-male-1",
+            "voice": "es-LA-neutral-1",
             "voseo": true
           },
           "situation_es": "Facundo llama al alumno para invitarlo a un asado el domingo en la casa de sus papás, en el barrio Fisherton, en Rosario.",
@@ -390,7 +391,7 @@
             "personality_fr": "Étudiant organisé mais nerveux, qui veut que tout soit parfait pour sa sœur.",
             "description_es": "hermano de tu amiga Paola, veinticuatro años, estudiante de ingeniería",
             "caracter_es": "organizado pero nervioso, quiere que todo salga perfecto y repite las cosas dos veces",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "El cumpleaños de Paola es el sábado. Josué llama al alumno para organizar una fiesta sorpresa en Ciudad de Guatemala.",
           "goal_es": "Decidir con Josué quién lleva qué (el pastel, las bebidas, la música), a qué hora llegan los invitados y dónde se juntan.",
@@ -404,25 +405,25 @@
         "country": "Mexique",
         "city": "Ciudad de México",
         "duration_min": 15,
-        "description_fr": "Avec Andrés, tu prépares la semaine de ton ami français : programme, transports, restaurants, vêtements, puis tu invites Andrés à dîner.",
+        "description_fr": "Avec Poncho, tu prépares la semaine de ton ami français : programme, transports, restaurants, vêtements, puis tu invites Poncho à dîner.",
         "character": {
-          "name": "Andrés",
+          "name": "Poncho",
           "accent": "chilango (Ciudad de México)",
           "personality_fr": "Ami bavard qui connaît toute la ville et propose mille plans à la fois.",
           "description_es": "amigo chilango del alumno, treinta y tres años, diseñador gráfico, vive en la colonia Narvarte",
           "caracter_es": "platicador, conoce toda la ciudad, propone mil planes y dice mucho «¿te late?»",
           "voice": "es-MX-male-1"
         },
-        "situation_es": "Tu amigo francés Julien llega a Ciudad de México el lunes por una semana. El alumno y Andrés preparan juntos el programa en un café de la Narvarte.",
-        "goal_es": "Organizar la semana de Julien día por día (horarios, transportes, restaurantes, ropa según el clima) e invitar a Andrés a cenar.",
-        "complications_es": "Andrés propone demasiados planes para un solo día; es temporada de lluvias y llueve todas las tardes, así que hay que cambiar el paseo a Xochimilco.",
+        "situation_es": "Tu amigo francés Julien llega a Ciudad de México el lunes por una semana. El alumno y Poncho preparan juntos el programa en un café de la Narvarte.",
+        "goal_es": "Organizar la semana de Julien día por día (horarios, transportes, restaurantes, ropa según el clima) e invitar a Poncho a cenar.",
+        "complications_es": "Poncho propone demasiados planes para un solo día; es temporada de lluvias y llueve todas las tardes, así que hay que cambiar el paseo a Xochimilco.",
         "target_words": ["el plan", "voy a…", "pienso…", "¿qué tal si…?", "¿te late?", "el paseo", "invitar", "me encantaría"],
         "objectives_es": [
           "Proponer el programa de cada día con sus horarios",
           "Elegir cómo moverse por la ciudad: metro, metrobús o taxi",
           "Elegir dos restaurantes y explicar por qué",
           "Decir qué ropa tiene que traer Julien según el clima",
-          "Invitar a Andrés a cenar y ponerte de acuerdo sobre el día y la hora"
+          "Invitar a Poncho a cenar y ponerte de acuerdo sobre el día y la hora"
         ]
       }
     },
@@ -482,7 +483,7 @@
           "country": "Mexique",
           "city": "Guadalajara",
           "duration_min": 10,
-          "description_fr": "Tu expliques tes symptômes à une médecin après un repas trop épicé.",
+          "description_fr": "Tu expliques tes symptômes à une médecin : tu as mal au ventre depuis hier.",
           "scenario_id": "medico-guadalajara",
           "character": {
             "name": "Dra. Hernández",
@@ -591,15 +592,15 @@
           "character": {
             "name": "Rocío",
             "accent": "chilango (Ciudad de México)",
-            "personality_fr": "Guichetière efficace et directe, qui parle vite quand il y a la queue.",
-            "description_es": "taquillera de una línea de autobuses en la Central de Autobuses del Norte, cuarenta y cinco años",
+            "personality_fr": "Guichetière efficace et directe, mutée de la TAPO à la Central del Norte, qui parle vite quand il y a la queue.",
+            "description_es": "taquillera de una línea de autobuses, cuarenta años; antes trabajaba en la Terminal TAPO y ahora trabaja en la Central de Autobuses del Norte",
             "caracter_es": "eficiente, directa, habla rápido cuando hay mucha gente en la fila",
             "voice": "es-MX-female-1"
           },
-          "situation_es": "Viernes por la mañana en la Central de Autobuses del Norte, en Ciudad de México. El alumno compra un boleto para Guadalajara; después le deja un audio a Ximena para avisarle a qué hora llega.",
+          "situation_es": "Viernes por la mañana en la Central de Autobuses del Norte, en Ciudad de México. Rocío, la taquillera, antes vendía boletos en la TAPO y ahora trabaja en la Central del Norte, de donde salen los autobuses a Guadalajara. El alumno compra un boleto para Guadalajara; después le deja un audio a Ximena para avisarle a qué hora llega.",
           "goal_es": "Comprar el boleto, elegir el horario y el asiento, y avisar a Ximena la hora de llegada y el plan para la noche.",
           "complications_es": "El autobús de las ocho está lleno y el siguiente llega a Guadalajara a las cinco y media de la tarde; Rocío pregunta cuántas maletas lleva y si quiere un seguro de viaje.",
-          "target_words": ["el viaje", "el equipaje", "voy a…", "el plan", "¿a qué hora nos vemos?", "pasado mañana", "dale"]
+          "target_words": ["el viaje", "el equipaje", "voy a…", "el plan", "¿a qué hora nos vemos?", "pasado mañana", "sale / va"]
         },
         {
           "id": "p-a2-2-guadalajara-escena2-chapalita",

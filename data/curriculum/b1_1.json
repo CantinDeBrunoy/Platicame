@@ -103,16 +103,16 @@
           "duration_min": 10,
           "description_fr": "Un ingénieur et toi comparez vos métiers, vos études et vos parcours.",
           "character": {
-            "name": "Rodrigo",
+            "name": "Arturo",
             "accent": "chilango (Ciudad de México)",
             "personality_fr": "Ingénieur sympathique et curieux, qui se plaint un peu de son boulot mais l'adore.",
             "description_es": "ingeniero civil de una constructora de Ciudad de México, treinta y ocho años",
             "caracter_es": "simpático, curioso, se queja un poco de su chamba pero le encanta, pregunta mucho por Francia",
             "voice": "es-MX-male-1"
           },
-          "situation_es": "Viernes por la noche en una cantina de la colonia Condesa, con compañeros de trabajo. Rodrigo, un ingeniero del equipo, platica con el alumno sobre sus carreras.",
-          "goal_es": "Contar su carrera y su experiencia, preguntar por la de Rodrigo y comparar el trabajo en Francia y en México.",
-          "complications_es": "Rodrigo usa mucho «la chamba» y pregunta cuánto se gana en Francia; quiere saber por qué el alumno renunció a su trabajo anterior.",
+          "situation_es": "Viernes por la noche en una cantina de la colonia Condesa, con compañeros de trabajo. Arturo, un ingeniero del equipo, platica con el alumno sobre sus carreras.",
+          "goal_es": "Contar su carrera y su experiencia, preguntar por la de Arturo y comparar el trabajo en Francia y en México.",
+          "complications_es": "Arturo usa mucho «la chamba» y pregunta cuánto se gana en Francia; quiere saber por qué el alumno renunció a su trabajo anterior.",
           "target_words": ["la carrera", "la maestría", "graduarse / recibirse", "la pasantía / la práctica", "renunciar", "ascender", "las horas extras", "la chamba / la pega / el laburo"]
         }
       ],
@@ -175,7 +175,7 @@
         {"es": "al final", "fr": "à la fin, finalement"},
         {"es": "me di cuenta de que", "fr": "je me suis rendu compte que", "core": true, "example": "En el taxi me di cuenta de que mi celular no estaba."},
         {"es": "¿y qué pasó?", "fr": "et qu'est-ce qui s'est passé ?", "core": true, "example": "¿Y qué pasó después? ¡Cuéntame!"},
-        {"es": "estaba + gerundio", "fr": "j'étais en train de", "core": true, "example": "Estaba caminando por el centro cuando me robaron el celular."},
+        {"es": "estaba + gerundio", "fr": "j'étais en train de", "core": true, "example": "Estaba cocinando cuando de repente se fue la luz."},
         {"es": "había + participio", "fr": "j'avais (plus-que-parfait)", "core": true, "example": "Cuando llegamos, el bus ya había salido."},
         {"es": "se me olvidó", "fr": "j'ai oublié", "core": true, "example": "Se me olvidó el pasaporte en el hotel."},
         {"es": "me asusté", "fr": "j'ai eu peur"},
@@ -217,11 +217,11 @@
         },
         {
           "id": "u18-rp2-seguro-panama",
-          "title_fr": "La déclaration de vol à l'assurance, à Panamá",
+          "title_fr": "La déclaration de perte à l'assurance, à Panamá",
           "country": "Panama",
           "city": "Ciudad de Panamá",
           "duration_min": 10,
-          "description_fr": "Tu racontes précisément le vol de ton celular pour la déclaration d'assurance.",
+          "description_fr": "Tu racontes précisément comment tu as oublié ton sac à dos dans un taxi, pour la déclaration d'assurance.",
           "character": {
             "name": "Gabriela",
             "accent": "panameño (Ciudad de Panamá)",
@@ -230,10 +230,10 @@
             "caracter_es": "profesional, precisa, escribe todo y pide la hora exacta de cada cosa; trata de usted",
             "voice": "es-LA-neutral-1"
           },
-          "situation_es": "Oficina de la aseguradora en Ciudad de Panamá. Ayer le robaron el celular al alumno en el Casco Viejo y necesita hacer la declaración para el seguro.",
-          "goal_es": "Contar con precisión qué estaba haciendo, cómo pasó el robo y qué hizo después.",
-          "complications_es": "Gabriela encuentra una contradicción en la hora y pide aclararla; pregunta si el alumno se dio cuenta enseguida o mucho después.",
-          "target_words": ["robar", "el ladrón / la ladrona", "estaba + gerundio", "mientras", "en ese momento", "me di cuenta de que", "entonces"]
+          "situation_es": "Oficina de la aseguradora en Ciudad de Panamá. Ayer, al volver de un paseo por el Casco Viejo, al alumno se le olvidó en un taxi la mochila con su cámara y sus lentes, y necesita hacer la declaración para el seguro.",
+          "goal_es": "Contar con precisión qué estaba haciendo, cómo y cuándo perdió la mochila y qué hizo después.",
+          "complications_es": "Gabriela encuentra una contradicción en la hora y pide aclararla; pregunta si el alumno se dio cuenta enseguida o mucho después, y si llamó a la empresa de taxis.",
+          "target_words": ["se me olvidó", "estaba + gerundio", "mientras", "en ese momento", "me di cuenta de que", "entonces", "por desgracia"]
         },
         {
           "id": "u18-rp3-radio-barranquilla",
@@ -266,14 +266,14 @@
         "character": {
           "name": "Daniela",
           "accent": "rolo (Bogotá)",
-          "personality_fr": "Colocataire chaleureuse et curieuse, qui rit facilement et veut tous les détails.",
-          "description_es": "compañera de departamento del alumno en Bogotá, veintiocho años, diseñadora",
-          "caracter_es": "cálida, curiosa, se ríe fácil y hace muchas preguntas",
+          "personality_fr": "Colocataire infirmière, chaleureuse et curieuse, qui rit facilement et veut tous les détails.",
+          "description_es": "compañera de apartamento del alumno en Bogotá, veintisiete años, enfermera con turnos en un hospital",
+          "caracter_es": "cálida, curiosa, se ríe fácil y hace muchas preguntas; hoy no tiene turno y está feliz de descansar",
           "voice": "es-CO-female-1"
         },
-        "situation_es": "Sobremesa del domingo en el departamento que el alumno comparte con Daniela, en Bogotá, con unos amigos de ella. Cada uno cuenta su peor viaje y ahora le toca al alumno.",
+        "situation_es": "Sobremesa del domingo en el apartamento que el alumno comparte con Daniela, en Bogotá, con unos amigos de ella del hospital. Cada uno cuenta su peor viaje y ahora le toca al alumno.",
         "goal_es": "Contar en detalle su viaje más desastroso (transportes, alojamiento, enfermedad) y responder a las preguntas de todos.",
-        "complications_es": "Los amigos interrumpen con preguntas y comentarios; Sergio, el otro compañero de departamento, no cree una parte de la historia y pide más detalles.",
+        "complications_es": "Los amigos interrumpen con preguntas y comentarios; Sergio, el otro compañero de apartamento, no cree una parte de la historia y pide más detalles.",
         "target_words": ["resulta que", "por desgracia", "se me olvidó", "perderse", "había + participio", "me di cuenta de que", "por suerte", "al final"],
         "objectives_es": [
           "Presentar el contexto: adónde ibas, con quién y cuál era el plan",
@@ -344,16 +344,16 @@
           "duration_min": 10,
           "description_fr": "L'animatrice lit le problème d'une auditrice et tu la conseilles en direct.",
           "character": {
-            "name": "Ana Paula",
+            "name": "Citlali",
             "accent": "chilango (Ciudad de México)",
             "personality_fr": "Animatrice sympathique et directe, qui lit les lettres avec beaucoup de drame et joue parfois l'avocate du diable.",
             "description_es": "conductora del pódcast de consejos «Consejos de sobremesa», treinta y seis años",
             "caracter_es": "simpática, directa, lee las cartas con mucho drama y a veces hace de abogada del diablo",
             "voice": "es-MX-female-1"
           },
-          "situation_es": "Grabación del pódcast en un estudio de la colonia Roma. Ana Paula lee la carta de Karla, de Querétaro: su mejor amiga le pidió dinero hace seis meses y no se lo devuelve.",
+          "situation_es": "Grabación del pódcast en un estudio de la colonia Roma. Citlali lee la carta de Karla, de Querétaro: su mejor amiga le pidió dinero hace seis meses y no se lo devuelve.",
           "goal_es": "Dar su opinión sobre el problema de Karla y darle consejos concretos.",
-          "complications_es": "Ana Paula no está de acuerdo con el primer consejo y pide argumentos; al final lee una segunda carta, más corta, y pide una respuesta rápida.",
+          "complications_es": "Citlali no está de acuerdo con el primer consejo y pide argumentos; al final lee una segunda carta, más corta, y pide una respuesta rápida.",
           "target_words": ["en mi opinión", "te recomiendo que", "te aconsejo que", "deberías", "lo mejor es", "es importante que", "ojalá", "el consejo"]
         },
         {
@@ -389,7 +389,7 @@
             "personality_fr": "Président de la copropriété, professeur retraité, formel et attaché aux règles.",
             "description_es": "presidente del comité de administración de un edificio en Ñuñoa, setenta años, profesor jubilado",
             "caracter_es": "formal, tradicional, trata a todos de usted y no le gusta cambiar de opinión",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Reunión de copropietarios de un edificio en Ñuñoa, en Santiago. Don Hernán propone prohibir las bicicletas en el hall de entrada.",
           "goal_es": "Dar su opinión, explicar por qué necesita guardar su bicicleta y proponer una solución aceptable para todos.",
@@ -408,11 +408,11 @@
           "name": "Sergio",
           "accent": "rolo (Bogotá)",
           "personality_fr": "Colocataire calme mais un peu désordonné, qui défend son point de vue avec humour.",
-          "description_es": "compañero de departamento del alumno en Bogotá, veinticinco años, estudiante de medicina con turnos de noche",
+          "description_es": "compañero de apartamento del alumno en Bogotá, veinticinco años, estudiante de medicina con turnos de noche",
           "caracter_es": "tranquilo pero un poco desordenado, defiende su punto de vista con humor",
           "voice": "es-CO-male-1"
         },
-        "situation_es": "Reunión de la casa en el departamento de Bogotá, con Daniela y Sergio. Hay tres problemas: la limpieza, los invitados de Sergio y las compras comunes.",
+        "situation_es": "Reunión de la casa en el apartamento de Bogotá, con Daniela y Sergio. Hay tres problemas: la limpieza, los invitados de Sergio y las compras comunes.",
         "goal_es": "Dar su opinión sobre cada problema, aconsejar a sus compañeros y llegar a nuevas reglas aceptadas por todos.",
         "complications_es": "Sergio y Daniela no están de acuerdo entre ellos y le piden al alumno que decida; Sergio propone una regla que no le conviene al alumno.",
         "target_words": ["la regla", "proponer", "en mi opinión", "estoy de acuerdo", "no creo que", "es importante que", "deberías", "llegar a un acuerdo"],
@@ -513,7 +513,7 @@
           },
           "situation_es": "Llamada al servicio al cliente de la empresa de internet. En la factura de este mes hay dos cargos iguales.",
           "goal_es": "Explicar el problema, conseguir el reembolso del cargo doble y un número de caso.",
-          "complications_es": "Jonathan propone un descuento en la próxima factura en vez del reembolso; necesita los datos del titular del contrato, que es el dueño del departamento.",
+          "complications_es": "Jonathan propone un descuento en la próxima factura en vez del reembolso; necesita los datos del titular del contrato, que es el dueño del apartamento.",
           "target_words": ["la factura", "el cargo", "cobrar de más", "el reembolso", "el número de caso", "el servicio al cliente", "¿podría…?", "solucionar"]
         },
         {
@@ -588,7 +588,7 @@
           "duration_min": 10,
           "description_fr": "Entretien final pour un poste de chef de projet : ton expérience, tes motivations et tes questions.",
           "character": {
-            "name": "Carlos Aliaga",
+            "name": "Gonzalo Aliaga",
             "accent": "limeño (Lima)",
             "personality_fr": "Directeur des opérations sérieux et courtois, qui écoute beaucoup et pose calmement des questions difficiles.",
             "description_es": "director de operaciones de una empresa de distribución en Lima, cincuenta y dos años",
@@ -597,7 +597,7 @@
           },
           "situation_es": "Entrevista final en la oficina de la empresa, en San Isidro, para un puesto de jefe de proyecto.",
           "goal_es": "Presentar su experiencia, explicar por qué quiere el puesto y hacer preguntas sobre el equipo y las condiciones.",
-          "complications_es": "Carlos pide un ejemplo de un problema que el alumno solucionó con su equipo; pregunta por qué quiere dejar su trabajo actual.",
+          "complications_es": "Gonzalo pide un ejemplo de un problema que el alumno solucionó con su equipo; pregunta por qué quiere dejar su trabajo actual.",
           "target_words": ["el puesto", "la experiencia", "llevar … + gerundio", "encargarse de", "el equipo", "el sueldo", "la empresa"]
         },
         {

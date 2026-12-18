@@ -126,14 +126,14 @@
         "duration_min": 12,
         "description_fr": "Avec ta colocataire, tu compares le bus et le covoiturage, tu achètes ton billet, puis ton ami Óscar te guide depuis la gare routière de Puebla.",
         "character": {
-          "name": "Daniela",
+          "name": "Areli",
           "accent": "chilango (Ciudad de México)",
           "personality_fr": "Colocataire pratique et économe, qui cherche toujours l'option la moins chère.",
           "description_es": "compañera de departamento del alumno en la colonia Del Valle, Ciudad de México, veintinueve años, arquitecta",
           "caracter_es": "práctica, ahorradora, tutea y siempre busca la opción más barata",
           "voice": "es-MX-female-1"
         },
-        "situation_es": "Sábado temprano en Ciudad de México. El alumno va a Puebla a ver a sus amigos y Daniela le ayuda a elegir cómo viajar; después llama a su amigo Óscar, que lo espera en Puebla.",
+        "situation_es": "Sábado temprano en Ciudad de México. El alumno va a Puebla a ver a sus amigos y Areli le ayuda a elegir cómo viajar; después llama a su amigo Óscar, que lo espera en Puebla.",
         "goal_es": "Comparar el autobús y el viaje compartido, comprar el boleto, avisar a Óscar de la hora de llegada y seguir sus indicaciones hasta su casa.",
         "complications_es": "El viaje compartido es más barato, pero sale a las seis de la mañana; en Puebla, Óscar explica muy rápido el camino desde la terminal CAPU.",
         "target_words": ["el bus", "el viaje compartido", "más rápido que / más barato que", "tardar", "el boleto / el pasaje", "la terminal", "la salida", "la llegada"],
@@ -204,7 +204,7 @@
           "duration_min": 8,
           "description_fr": "Ta réservation n'apparaît pas : tu dois obtenir une chambre pour ce soir, au même prix.",
           "character": {
-            "name": "Lupita",
+            "name": "Xóchitl",
             "accent": "oaxaqueño (Oaxaca)",
             "personality_fr": "Réceptionniste fatiguée en fin de service, polie mais peu patiente.",
             "description_es": "recepcionista de un hotel pequeño del centro de Oaxaca, veinticinco años, termina su turno a las once",
@@ -213,7 +213,7 @@
           },
           "situation_es": "Son casi las once de la noche en un hotel del centro de Oaxaca. El alumno llega con su maleta, pero su reservación no aparece en el sistema.",
           "goal_es": "Explicar la reservación (nombre, fechas, tipo de cuarto) y conseguir un cuarto para esta noche al mismo precio.",
-          "complications_es": "Solo queda un cuarto doble, más caro, en el tercer piso y sin elevador; Lupita quiere terminar su turno y propone hablar mañana con la gerente.",
+          "complications_es": "Solo queda un cuarto doble, más caro, en el tercer piso y sin elevador; Xóchitl quiere terminar su turno y propone hablar mañana con la gerente.",
           "target_words": ["la reservación", "el cuarto", "el primer piso / el segundo piso", "el elevador / el ascensor", "la cama", "el baño", "la llave"]
         },
         {
@@ -249,7 +249,7 @@
             "personality_fr": "Agent immobilier sympathique et vendeur, pour qui tout est « super ».",
             "description_es": "corredor de propiedades en Ñuñoa, Santiago, treinta y ocho años",
             "caracter_es": "simpático y vendedor, habla rápido, trata de usted a los clientes y dice que todo es «súper bueno»",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Visita de un departamento de dos dormitorios en Ñuñoa, Santiago. Ignacio, el corredor, se lo muestra al alumno.",
           "goal_es": "Hacer las preguntas importantes: el precio del arriendo, el depósito, el número de cuartos, en qué piso está y cómo es el barrio.",
@@ -325,7 +325,7 @@
         {"es": "los zapatos", "fr": "les chaussures"},
         {"es": "los tenis", "fr": "les baskets", "core": true, "example": "Busco unos tenis ligeros para caminar."},
         {"es": "la gorra", "fr": "la casquette"},
-        {"es": "el paraguas", "fr": "le parapluie", "core": true, "example": "No olvides el paraguas, va a llover."},
+        {"es": "el paraguas", "fr": "le parapluie", "core": true, "example": "Lleva el paraguas, va a llover."},
         {"es": "los lentes de sol", "fr": "les lunettes de soleil"},
         {"es": "abrigado / abrigada", "fr": "chaudement habillé, couvert"},
         {"es": "la talla", "fr": "la taille (d'un vêtement)", "core": true, "example": "¿Tiene esta camisa en una talla más grande?"},
@@ -370,7 +370,7 @@
             "personality_fr": "Vendeur de chaussures rapide et blagueur.",
             "description_es": "vendedor de zapatos en un centro comercial de Guayaquil, veinticuatro años",
             "caracter_es": "rápido y bromista, trata de usted a los clientes y llama «ñaño» a sus compañeros",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Mediodía de calor húmedo en un centro comercial de Guayaquil. El alumno busca unos tenis ligeros para caminar por el Malecón y entra en la tienda de Kevin.",
           "goal_es": "Explicar qué tenis busca, probarse dos pares, comprar uno y después cambiarlo por otro número.",
@@ -509,7 +509,7 @@
             "personality_fr": "Employé lent et méthodique, qui note tout sur un formulaire.",
             "description_es": "funcionario de la oficina de objetos perdidos del Metro de Santiago, sesenta años",
             "caracter_es": "lento y metódico, trata de usted, escribe todo en un formulario y hace muchas preguntas",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Lunes en la mañana, en la oficina de objetos perdidos del Metro de Santiago. El alumno perdió su mochila el sábado y no sabe dónde.",
           "goal_es": "Contar qué hizo el sábado, paso a paso y con las horas, para saber dónde perdió la mochila, y describirla.",
@@ -538,30 +538,30 @@
         }
       ],
       "mission": {
-        "id": "u12-mision-puebla-felipe",
+        "id": "u12-mision-puebla-emilio",
         "title_fr": "Raconter ton week-end à Puebla",
         "country": "Mexique",
         "city": "Ciudad de México",
         "duration_min": 12,
         "description_fr": "Le lundi, tu racontes à ton colocataire ton week-end à Puebla : le voyage, le logement, la météo, la valise et ce que vous avez mangé.",
         "character": {
-          "name": "Felipe",
-          "accent": "chileno (Santiago)",
-          "personality_fr": "Colocataire chilien détendu et curieux, graphiste installé à Ciudad de México.",
-          "description_es": "compañero de departamento del alumno y de Daniela en la colonia Del Valle, Ciudad de México, chileno, treinta años, diseñador gráfico",
-          "caracter_es": "relajado y curioso, tutea, usa algún chilenismo como «po» y hace muchas preguntas",
+          "name": "Emilio",
+          "accent": "chilango (Ciudad de México)",
+          "personality_fr": "Colocataire détendu et curieux, ingénieur, né et élevé à Ciudad de México.",
+          "description_es": "compañero de departamento del alumno y de Areli en la colonia Del Valle, Ciudad de México, chilango, treinta y un años, ingeniero",
+          "caracter_es": "relajado y curioso, tutea, usa expresiones chilangas como «¿qué onda?» o «qué padre» y hace muchas preguntas",
           "voice": "es-MX-male-1"
         },
-        "situation_es": "Lunes en la noche, en el departamento de la colonia Del Valle. Felipe no fue a Puebla y quiere saber todo del fin de semana del alumno.",
+        "situation_es": "Lunes en la noche, en el departamento de la colonia Del Valle. Emilio no fue a Puebla y quiere saber todo del fin de semana del alumno.",
         "goal_es": "Contar el fin de semana en Puebla en orden: el viaje, el lugar donde durmió, el clima, lo que olvidó en la maleta y lo que comió.",
-        "complications_es": "Felipe pide detalles: cuánto tardó el viaje y cuánto costó el hotel; también quiere saber si el alumno probó el mole poblano y los chiles en nogada.",
+        "complications_es": "Emilio pide detalles: cuánto tardó el viaje y cuánto costó el hotel; también quiere saber si el alumno probó el mole poblano y los chiles en nogada.",
         "target_words": ["el fin de semana", "el sábado pasado", "fui / fue", "hice / hizo", "tuve / estuve", "primero / después / luego", "más tarde", "al final"],
         "objectives_es": [
           "Contar cómo fuiste a Puebla y cuánto tardó el viaje",
           "Contar dónde dormiste y si te gustó el cuarto",
           "Contar qué tiempo hizo y qué olvidaste en la maleta",
           "Contar qué comiste y qué te gustó",
-          "Preguntarle a Felipe por su fin de semana"
+          "Preguntarle a Emilio por su fin de semana"
         ]
       }
     },

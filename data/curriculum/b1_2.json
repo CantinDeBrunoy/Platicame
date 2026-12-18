@@ -37,7 +37,7 @@
         {"es": "la olla", "fr": "la marmite, la casserole", "core": true, "example": "Pon los tamales de pie en la olla, con un poco de agua abajo."},
         {"es": "la sartén", "fr": "la poêle"},
         {"es": "el horno", "fr": "le four"},
-        {"es": "la estufa", "fr": "la cuisinière, les feux"},
+        {"es": "la estufa", "fr": "la cuisinière (Mexique, Colombie)"},
         {"es": "la licuadora", "fr": "le mixeur, le blender"},
         {"es": "una pizca", "fr": "une pincée"},
         {"es": "una taza", "fr": "une tasse (mesure)"},
@@ -131,7 +131,7 @@
           "personality_fr": "Colocataire plein de bonne volonté mais maladroit en cuisine, qui va toujours trop vite.",
           "description_es": "compañero de departamento del alumno en Providencia, veintiocho años, ingeniero informático",
           "caracter_es": "buena onda, con muchas ganas de ayudar pero torpe en la cocina, hace todo demasiado rápido y pregunta todo dos veces",
-          "voice": "es-MX-male-1"
+          "voice": "es-LA-neutral-1"
         },
         "situation_es": "Sábado en el departamento del alumno, en Providencia. Esta noche vienen seis amigos a cenar y Benjamín va a cocinar con él.",
         "goal_es": "Decidir el menú, organizar las compras, explicarle la receta a Benjamín y adaptar la cena para una invitada alérgica.",
@@ -171,7 +171,7 @@
         {"es": "el trancón / el embotellamiento", "fr": "l'embouteillage (trancón en Colombie)"},
         {"es": "el reciclaje", "fr": "le recyclage", "core": true, "example": "En mi edificio separamos la basura para el reciclaje."},
         {"es": "reciclar", "fr": "recycler"},
-        {"es": "la basura", "fr": "les déchets, les ordures", "core": true, "example": "Hace falta que pongan más botes de basura en el parque."},
+        {"es": "la basura", "fr": "les déchets, les ordures (el bote de basura : la poubelle, Mexique)", "core": true, "example": "Hace falta que pongan más botes de basura en el parque."},
         {"es": "el plástico", "fr": "le plastique"},
         {"es": "la sequía", "fr": "la sécheresse"},
         {"es": "las inundaciones", "fr": "les inondations"},
@@ -231,7 +231,7 @@
             "personality_fr": "Guide naturaliste passionné et patient, qui parle bas pour ne pas effrayer les animaux.",
             "description_es": "guía naturalista de la reserva de Monteverde, treinta y ocho años, biólogo de formación",
             "caracter_es": "apasionado, paciente, habla bajito en el sendero, trata a los visitantes de usted, como muchos ticos",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Caminata guiada por la reserva del bosque nuboso de Monteverde, al amanecer. Esteban explica cómo funciona el bosque y qué especies viven allí.",
           "goal_es": "Entender las explicaciones de Esteban, hacerle preguntas sobre las especies y el clima, y comparar con la naturaleza de su país.",
@@ -251,7 +251,7 @@
             "personality_fr": "Père de famille qui défend la voiture avec des arguments tirés de sa vie quotidienne, poli mais têtu.",
             "description_es": "padre de dos hijos, cuarenta y dos años, vive en Puente Alto y trabaja en Las Condes; va todos los días en auto",
             "caracter_es": "educado pero terco, da ejemplos de su vida diaria, se pone nervioso cuando le dan cifras",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Debate en un programa de radio de Santiago sobre el transporte en la ciudad. Joaquín defiende el auto: el metro va lleno en la hora punta, las micros se demoran y con niños el auto es más práctico. El alumno defiende el transporte público.",
           "goal_es": "Defender el transporte público con argumentos y propuestas, y responder a los ejemplos de Joaquín.",
@@ -334,7 +334,7 @@
         {"es": "aburrido / aburrida", "fr": "ennuyeux / ennuyeuse"},
         {"es": "buenísimo / buenísima", "fr": "excellent, vraiment très bon"},
         {"es": "me parece genial que", "fr": "je trouve génial que"},
-        {"es": "la entrada", "fr": "le billet, l'entrée (spectacle)", "core": true, "example": "Ya compré las entradas para el concierto del sábado."},
+        {"es": "la entrada / el boleto", "fr": "le billet, l'entrée d'un spectacle (boleto au Mexique)", "core": true, "example": "Ya compré las entradas para el concierto del sábado."},
         {"es": "la cartelera", "fr": "le programme des sorties (cinéma, théâtre)"},
         {"es": "el estreno", "fr": "la sortie (d'un film), la première"},
         {"es": "recomendar", "fr": "recommander", "core": true, "example": "Te recomiendo que la veas en versión original."}
@@ -353,7 +353,7 @@
             "personality_fr": "Cinéphile passionné aux avis très tranchés, qui adore débattre de chaque scène.",
             "description_es": "estudiante de cine, veintiséis años, organiza un cineclub en un bar de San Telmo",
             "caracter_es": "apasionado, de opiniones muy firmes, habla con voseo y rápido, usa palabras porteñas como «re» y «copado»",
-            "voice": "es-MX-male-1",
+            "voice": "es-LA-neutral-1",
             "voseo": true
           },
           "situation_es": "A la salida de un cineclub de San Telmo, donde el alumno y Lautaro acaban de ver una película argentina (por ejemplo, «Relatos salvajes»). Toman algo en el bar y comentan la película.",
@@ -389,7 +389,7 @@
           "duration_min": 10,
           "description_fr": "Tu cherches un livre à offrir à un ami qui apprend l'espagnol, avec l'aide d'une libraire.",
           "character": {
-            "name": "Valentina",
+            "name": "Angélica",
             "accent": "rolo (Bogotá)",
             "personality_fr": "Libraire cultivée et enthousiaste, qui veut toujours conseiller ses romans préférés.",
             "description_es": "librera de una librería independiente de Bogotá, treinta y un años, atiende el puesto de la librería en la Feria del Libro",
@@ -397,8 +397,8 @@
             "voice": "es-CO-female-1"
           },
           "situation_es": "Feria Internacional del Libro de Bogotá, un sábado lleno de gente. El alumno busca un libro para regalarle a su amigo Julien, que aprende español.",
-          "goal_es": "Describir los gustos de su amigo, entender de qué tratan los libros que le propone Valentina y elegir uno.",
-          "complications_es": "Valentina recomienda novelas muy largas y difíciles para un estudiante de español; el libro que el alumno quería está agotado en el puesto.",
+          "goal_es": "Describir los gustos de su amigo, entender de qué tratan los libros que le propone Angélica y elegir uno.",
+          "complications_es": "Angélica recomienda novelas muy largas y difíciles para un estudiante de español; el libro que el alumno quería está agotado en el puesto.",
           "target_words": ["la novela", "el autor / la autora", "se trata de", "recomendar", "aburrido / aburrida", "emocionante", "la librería", "la trama"]
         }
       ],
@@ -419,8 +419,8 @@
         },
         "situation_es": "Programa «Agenda cultural», en vivo, un viernes por la tarde. Fer invita al alumno a recomendar una película o una serie y después arman juntos el plan del fin de semana con la cartelera de Guadalajara.",
         "goal_es": "Recomendar una película o una serie, resumirla sin contar el final y organizar una salida cultural con amigos para el fin de semana.",
-        "complications_es": "Fer intenta varias veces que el alumno cuente el final; las entradas del concierto que eligió están agotadas y hay que proponer otro plan.",
-        "target_words": ["la película", "la serie", "la trama", "el personaje", "el final", "sin contar el final", "la cartelera", "la entrada", "recomendar"],
+        "complications_es": "Fer intenta varias veces que el alumno cuente el final; los boletos del concierto que eligió están agotados y hay que proponer otro plan.",
+        "target_words": ["la película", "la serie", "la trama", "el personaje", "el final", "sin contar el final", "la cartelera", "la entrada / el boleto", "recomendar"],
         "objectives_es": [
           "Recomendar una película o una serie y decir por qué vale la pena",
           "Resumir la trama en presente, sin contar el final",
@@ -494,7 +494,7 @@
             "personality_fr": "Animateur de radio survolté et drôle, qui pose des questions surprises et compte les secondes.",
             "description_es": "locutor de un programa matutino de una radio de Caracas, treinta y nueve años",
             "caracter_es": "muy animado, chistoso, habla rápido, cambia las reglas del juego para sorprender a los oyentes",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Programa de radio de la mañana en Caracas. El alumno llama para participar en el juego «¿Y si ganaras la lotería?» y Yorman lo entrevista en vivo.",
           "goal_es": "Contar con detalle qué haría con el dinero: para él, para su familia y para los demás, y responder rápido a las preguntas sorpresa.",
@@ -509,16 +509,16 @@
           "duration_min": 10,
           "description_fr": "Une coach te fait imaginer d'autres vies professionnelles possibles.",
           "character": {
-            "name": "Paula",
+            "name": "Tatiana",
             "accent": "rolo (Bogotá)",
             "personality_fr": "Coach professionnelle bienveillante mais exigeante, qui n'accepte pas les réponses vagues.",
             "description_es": "coach de carrera con consultorio en Chapinero, cuarenta y tres años, antes trabajó quince años en un banco",
             "caracter_es": "amable pero exigente, escucha mucho, no acepta respuestas vagas y pide siempre un ejemplo concreto",
             "voice": "es-CO-female-1"
           },
-          "situation_es": "Sesión de balance profesional en el consultorio de Paula, en Bogotá. El alumno no sabe si quiere seguir en su trabajo actual.",
+          "situation_es": "Sesión de balance profesional en el consultorio de Tatiana, en Bogotá. El alumno no sabe si quiere seguir en su trabajo actual.",
           "goal_es": "Imaginar tres vidas profesionales distintas y decir qué haría, qué le gustaría y qué le daría miedo en cada una.",
-          "complications_es": "Paula pregunta «¿y qué harías el primer día?» cada vez que la respuesta es vaga; propone un ejercicio: si el dinero no existiera, ¿qué harías?",
+          "complications_es": "Tatiana pregunta «¿y qué harías el primer día?» cada vez que la respuesta es vaga; propone un ejercicio: si el dinero no existiera, ¿qué harías?",
           "target_words": ["cambiar de vida", "la meta", "si pudiera", "arriesgarse", "el riesgo", "la estabilidad", "me da miedo", "independiente"]
         },
         {
@@ -534,7 +534,7 @@
             "personality_fr": "Ami rêveur et enthousiaste, presque décidé, qui voudrait surtout entendre que c'est une bonne idée.",
             "description_es": "amigo del alumno, treinta y seis años, trabaja en un banco de Asunción y quiere abrir un hostal en San Bernardino, junto al lago Ypacaraí",
             "caracter_es": "soñador, entusiasta, un poco impaciente, se defiende cuando le hacen preguntas difíciles",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Tarde de tereré en el patio de Iván, en Asunción. Iván cuenta que piensa dejar su trabajo en el banco para abrir un hostal en San Bernardino.",
           "goal_es": "Hacerle preguntas sobre el proyecto, ayudarlo a ver las ventajas y los riesgos, y darle consejos con «en tu lugar…».",
@@ -617,7 +617,7 @@
             "personality_fr": "Gardien très gentil et toujours détendu, qui promet de tout réparer « ahorita » sans jamais donner de date.",
             "description_es": "cuidador de la casa de voluntarios, sesenta y cinco años, vive en Sarapiquí desde siempre",
             "caracter_es": "amable, tranquilo, nunca tiene prisa, dice «con mucho gusto» y promete arreglar todo «ahorita» sin dar fecha",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Primera semana en la casa de voluntarios. Mónica está de viaje y le dijo al alumno que hablara con don Rigo: la ducha de su cuarto no tiene agua caliente y con la lluvia entra agua por la ventana. Además, el material para el taller de reciclaje del viernes no llegó.",
           "goal_es": "Explicar los dos problemas con claridad, proponer soluciones y conseguir una fecha concreta para cada una.",

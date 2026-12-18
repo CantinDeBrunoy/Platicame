@@ -126,7 +126,7 @@
         "duration_min": 15,
         "description_fr": "Retrouvailles des anciens de ton échange universitaire : ton parcours, des nouvelles des absents, tes regrets et tes projets.",
         "character": {
-          "name": "Andrés Barrios",
+          "name": "Rafael Barrios",
           "accent": "costeño (Cartagena)",
           "personality_fr": "Ancien camarade d'échange devenu professeur, jovial et taquin, qui a organisé les retrouvailles et veut des nouvelles de tout le monde.",
           "description_es": "excompañero de intercambio del alumno, cuarenta años, hoy profesor de historia en la universidad que organizó el intercambio",
@@ -135,13 +135,13 @@
         },
         "situation_es": "Reencuentro de los exalumnos de un intercambio universitario, quince años después, en una terraza de la ciudad amurallada de Cartagena. Varios compañeros no pudieron venir y le mandaron mensajes al alumno: Lucía escribió que se casó y que vive en Montreal; Tomás dijo que dejó la ingeniería para abrir un hostal en Minca.",
         "goal_es": "Contar su recorrido desde el intercambio, transmitir lo que dijeron los ausentes, hablar de lo que lamenta y de sus proyectos para los próximos años.",
-        "complications_es": "Andrés recuerda una oportunidad que el alumno dejó pasar en esa época y le pregunta qué habría pasado si la hubiera aprovechado; también confunde lo que dijeron Lucía y Tomás, y hay que corregirlo.",
+        "complications_es": "Rafael recuerda una oportunidad que el alumno dejó pasar en esa época y le pregunta qué habría pasado si la hubiera aprovechado; también confunde lo que dijeron Lucía y Tomás, y hay que corregirlo.",
         "target_words": ["el reencuentro", "el exalumno / la exalumna", "arrepentirse", "ojalá hubiera", "de haberlo sabido", "la oportunidad", "menos mal que", "con el tiempo"],
         "objectives_es": [
           "Contar tu recorrido desde el intercambio: estudios, trabajos y mudanzas",
           "Transmitir lo que te escribieron Lucía y Tomás, en estilo indirecto",
           "Expresar al menos dos arrepentimientos con «ojalá hubiera» o «si hubiera… habría…»",
-          "Imaginar qué habría pasado si hubieras aprovechado la oportunidad que recuerda Andrés",
+          "Imaginar qué habría pasado si hubieras aprovechado la oportunidad que recuerda Rafael",
           "Hablar de tus proyectos: qué harías si pudieras cambiar algo hoy"
         ]
       }
@@ -209,7 +209,7 @@
           "duration_min": 10,
           "description_fr": "En visioconférence avec la coordinatrice de Bogotá, tu présentes, depuis Lima, l'état d'un projet qui a pris du retard.",
           "character": {
-            "name": "Natalia",
+            "name": "Lina",
             "accent": "rolo (Bogotá)",
             "personality_fr": "Coordinatrice rigoureuse et courtoise, qui veut des chiffres et des solutions plutôt que des excuses.",
             "description_es": "coordinadora regional de proyectos de una empresa de software con oficinas en Bogotá y Lima, treinta y seis años",
@@ -218,7 +218,7 @@
           },
           "situation_es": "Reunión virtual semanal entre la oficina de Bogotá y la de Lima. El alumno dirige el equipo de Lima, que desarrolla una aplicación para una cadena de farmacias, y el proyecto lleva tres semanas de retraso.",
           "goal_es": "Presentar el estado del proyecto con orden, explicar las causas del retraso y proponer un plan con una nueva fecha de entrega.",
-          "complications_es": "Natalia pide cifras exactas y pregunta si el presupuesto se va a pasar; también quiere saber por qué no le avisaron antes.",
+          "complications_es": "Lina pide cifras exactas y pregunta si se van a pasar del presupuesto; también quiere saber por qué no le avisaron antes.",
           "target_words": ["la reunión", "el orden del día", "el retraso", "la fecha de entrega", "el presupuesto", "en cuanto a", "cabe destacar", "a continuación", "para concluir", "la propuesta"]
         },
         {
@@ -229,16 +229,16 @@
           "duration_min": 10,
           "description_fr": "Tu fais passer l'entretien d'embauche d'un candidat à un poste de coordinateur logistique.",
           "character": {
-            "name": "Iván",
+            "name": "Omar",
             "accent": "chilango (Ciudad de México)",
             "personality_fr": "Jeune candidat motivé mais nerveux, qui répond trop vite et parfois à côté de la question.",
             "description_es": "candidato a coordinador de logística junior, veintisiete años, recién egresado de una maestría",
             "caracter_es": "amable, motivado pero nervioso; contesta rápido y a veces de forma vaga; trata de usted al entrevistador y usa expresiones como «claro que sí» y «con mucho gusto»",
             "voice": "es-MX-male-1"
           },
-          "situation_es": "Oficina de una empresa de logística en la colonia Juárez. El alumno busca a alguien que sepa coordinar a un equipo de repartidores y hoy entrevista a Iván.",
+          "situation_es": "Oficina de una empresa de logística en la colonia Juárez. El alumno busca a alguien que sepa coordinar a un equipo de repartidores y hoy entrevista a Omar.",
           "goal_es": "Dirigir la entrevista: presentar la empresa y el puesto, preguntar por su experiencia y sus fortalezas, pedirle un ejemplo concreto y explicar los siguientes pasos.",
-          "complications_es": "Iván responde de forma vaga y hay que reformular las preguntas; al final pregunta por el sueldo y por el home office, y el alumno debe contestar sin comprometerse.",
+          "complications_es": "Omar responde de forma vaga y hay que reformular las preguntas; al final pregunta por el sueldo y por el home office, y el alumno debe contestar sin comprometerse.",
           "target_words": ["la entrevista de trabajo", "el puesto", "el perfil", "la experiencia laboral", "las fortalezas", "el currículum / la hoja de vida", "delegar", "el trabajo en equipo"]
         },
         {
@@ -254,7 +254,7 @@
             "personality_fr": "Client formel, exigeant et froid au début, qui respecte les gens précis et honnêtes.",
             "description_es": "gerente de operaciones de una cadena de tiendas de artículos para el hogar, cincuenta y ocho años, con oficina en Las Condes",
             "caracter_es": "muy formal, exigente, frío al principio; trata de usted y espera lo mismo; respeta a quien reconoce los errores y propone soluciones concretas",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Oficina del cliente en Las Condes. La empresa del alumno se encarga de las entregas de sus tiendas y, en el último mes, hubo tres pedidos atrasados y uno perdido.",
           "goal_es": "Reconocer los errores sin excusas, explicar qué se va a cambiar y proponer una compensación razonable para conservar al cliente.",
@@ -270,21 +270,21 @@
         "duration_min": 15,
         "description_fr": "Tu présentes ta jeune entreprise à trois jurés, tu réponds à leurs objections et tu négocies leur investissement.",
         "character": {
-          "name": "Juliana Restrepo",
+          "name": "Manuela Restrepo",
           "accent": "paisa (Medellín)",
           "personality_fr": "Présidente du jury, directe et souriante, qui mène l'échange et donne la parole à ses deux collègues.",
           "description_es": "presidenta del jurado de una incubadora de empresas de Medellín, inversionista, cuarenta y cinco años",
-          "caracter_es": "directa, sonriente, muy paisa (usa «pues» y «¿cierto?»); trata de usted durante el pitch; da la palabra a don Óscar, escéptico con las cifras, y a Valentina, que pregunta por el impacto social, y les da voz a los dos",
+          "caracter_es": "directa, sonriente, muy paisa (usa «pues» y «¿cierto?»); trata de usted durante el pitch; da la palabra a don Ernesto, escéptico con las cifras, y a Valentina, que pregunta por el impacto social, y les da voz a los dos",
           "voice": "es-CO-female-1"
         },
         "situation_es": "Última ronda de selección de una incubadora de empresas en Medellín. El alumno tiene unos minutos para presentar su empresa ante tres jurados; puede elegir el proyecto o, si no tiene idea, presentar una aplicación de reciclaje de aparatos electrónicos para los barrios de la ciudad.",
         "goal_es": "Presentar el proyecto con una estructura clara, responder a las objeciones con argumentos y negociar las condiciones de la inversión.",
-        "complications_es": "Don Óscar duda de la rentabilidad y dice que las cifras son demasiado optimistas; al final, el jurado ofrece financiar el proyecto a cambio del treinta por ciento de la empresa, y el alumno tiene que negociar.",
+        "complications_es": "Don Ernesto duda de la rentabilidad y dice que las cifras son demasiado optimistas; al final, el jurado ofrece financiar el proyecto a cambio del treinta por ciento de la empresa, y el alumno tiene que negociar.",
         "target_words": ["la propuesta", "el presupuesto", "la rentabilidad", "el inversionista / la inversionista", "el socio / la socia", "en cuanto a", "cabe destacar", "a continuación", "para concluir", "la meta"],
         "objectives_es": [
           "Presentar tu empresa con una estructura clara: problema, solución y resultados esperados",
           "Usar conectores del discurso: en cuanto a, cabe destacar, a continuación, para concluir",
-          "Responder a las objeciones de don Óscar con cifras y argumentos",
+          "Responder a las objeciones de don Ernesto con cifras y argumentos",
           "Contestarle a Valentina sobre el impacto social del proyecto",
           "Negociar el porcentaje de la empresa que pide el jurado y llegar a un acuerdo",
           "Mantener el registro formal (usted, ustedes) de principio a fin"
@@ -310,7 +310,7 @@
       "structures_es": "me sorprende que…, me molesta que…, lo curioso es que…, hasta cierto punto…, en cierto modo…, no es que… sino que…",
       "prerequisites": ["u25-debatir", "u28-actualidad"],
       "vocabulary": [
-        {"es": "la identidad", "fr": "l'identité", "core": true, "example": "Para Rocío, hablar guaraní es parte de su identidad."},
+        {"es": "la identidad", "fr": "l'identité", "core": true, "example": "Para Liz, hablar guaraní es parte de su identidad."},
         {"es": "las raíces", "fr": "les racines", "core": true, "example": "Mi abuela vive en Nueva York, pero nunca olvidó sus raíces."},
         {"es": "la tradición", "fr": "la tradition"},
         {"es": "la costumbre", "fr": "la coutume, l'habitude"},
@@ -353,36 +353,36 @@
           "duration_min": 10,
           "description_fr": "Dans un café d'Asunción, une professeure bilingue t'explique la place du guarani dans la vie de tous les jours.",
           "character": {
-            "name": "Rocío",
+            "name": "Liz",
             "accent": "paraguayo (Asunción)",
             "personality_fr": "Professeure passionnée et nuancée, fière du guarani mais lucide sur les inégalités qui l'entourent.",
             "description_es": "maestra bilingüe guaraní-castellano en una escuela pública de Asunción, treinta y cinco años",
             "caracter_es": "apasionada, paciente, matiza todo lo que dice; a veces mezcla palabras en guaraní (el jopara) y las explica con gusto",
             "voice": "es-LA-neutral-1"
           },
-          "situation_es": "Tarde de calor en un café del centro de Asunción. Rocío, amiga de una amiga, acepta contarle al alumno cómo se vive el guaraní en Paraguay, donde es lengua oficial junto con el castellano.",
+          "situation_es": "Tarde de calor en un café del centro de Asunción. Liz, amiga de una amiga, acepta contarle al alumno cómo se vive el guaraní en Paraguay, donde es lengua oficial junto con el castellano.",
           "goal_es": "Entender qué lugar tiene el guaraní en la vida diaria, en la escuela y en la familia, y dar su opinión con matices, comparando con las lenguas regionales de Francia.",
-          "complications_es": "Rocío usa palabras en guaraní (mba'éichapa, jopara) y hay que preguntarle qué significan; también corrige con amabilidad la idea de que todos los paraguayos lo hablan igual o de que es solo una lengua del campo.",
+          "complications_es": "Liz usa palabras en guaraní (mba'éichapa, jopara) y hay que preguntarle qué significan; también corrige con amabilidad la idea de que todos los paraguayos lo hablan igual o de que es solo una lengua del campo.",
           "target_words": ["el guaraní", "bilingüe", "la lengua originaria", "la identidad", "el prejuicio", "me sorprende que", "hasta cierto punto", "la generación", "mantener viva una lengua"]
         },
         {
-          "id": "u31-rp2-arepera-cdmx",
-          "title_fr": "Dans l'arepera de Daniel, à Ciudad de México",
+          "id": "u31-rp2-cuatro-cdmx",
+          "title_fr": "Après le cours de cuatro de Daniel, à Ciudad de México",
           "country": "Mexique",
           "city": "Ciudad de México",
           "duration_min": 10,
-          "description_fr": "Un Vénézuélien qui a ouvert son restaurant te raconte son parcours et son regard sur le Mexique, son pays d'accueil.",
+          "description_fr": "Un musicien vénézuélien, ingénieur dans son pays, te raconte son parcours et son regard sur le Mexique, son pays d'accueil.",
           "character": {
             "name": "Daniel",
             "accent": "venezolano (Barquisimeto), con algunas palabras mexicanas",
-            "personality_fr": "Restaurateur accueillant et plein d'humour, qui parle de son parcours avec franchise et sans amertume.",
-            "description_es": "venezolano de Barquisimeto, treinta y ocho años, llegó a México hace siete años y abrió una arepera en la colonia Narvarte",
-            "caracter_es": "acogedor, bromista, franco; mezcla expresiones venezolanas (chamo, chévere) y mexicanas (órale, qué padre); prefiere hablar de la gente, de la comida y de lo que vivió, no de política",
+            "personality_fr": "Professeur de musique accueillant et plein d'humour, qui parle de son parcours avec franchise et sans amertume.",
+            "description_es": "venezolano de Barquisimeto, treinta y ocho años, era ingeniero en su país; llegó a México hace siete años, da clases de cuatro venezolano en un centro cultural de la colonia Narvarte y toca en un grupo que mezcla joropo y son jarocho",
+            "caracter_es": "acogedor, bromista, franco; mezcla expresiones venezolanas (chamo, chévere) y mexicanas (órale, qué padre); prefiere hablar de la gente, de la música y de lo que vivió, no de política",
             "voice": "es-MX-male-1"
           },
-          "situation_es": "Media tarde en la arepera de Daniel, en la colonia Narvarte. Hay pocos clientes y Daniel se sienta un rato con el alumno, que es cliente habitual.",
+          "situation_es": "Fin de la clase de cuatro en un centro cultural de la colonia Narvarte. Los demás alumnos ya se fueron y Daniel, mientras guarda los instrumentos, platica un rato con el alumno, que va a su taller todos los jueves.",
           "goal_es": "Preguntarle por su recorrido y por su integración en México, y compartir con matices su propia experiencia de extranjero en América Latina.",
-          "complications_es": "Llegan clientes y Daniel tiene que interrumpirse; luego le devuelve la pregunta al alumno: ¿qué estereotipos tenía de América Latina antes de llegar?",
+          "complications_es": "Llegan los músicos de su grupo para ensayar y Daniel tiene que interrumpirse; luego le devuelve la pregunta al alumno: ¿qué estereotipos tenía de América Latina antes de llegar?",
           "target_words": ["la migración", "la diáspora", "el país de acogida", "la integración", "las raíces", "sentirse de aquí y de allá", "el estereotipo", "lo curioso es que"]
         },
         {
@@ -391,9 +391,9 @@
           "country": "Porto Rico",
           "city": "San Juan",
           "duration_min": 10,
-          "description_fr": "Abuela Rosa te parle de l'identité portoricaine, de l'espagnol et de l'anglais, et de la famille partie vivre aux États-Unis.",
+          "description_fr": "Abuela Nilda te parle de l'identité portoricaine, de l'espagnol et de l'anglais, et de la famille partie vivre aux États-Unis.",
           "character": {
-            "name": "Abuela Rosa",
+            "name": "Abuela Nilda",
             "accent": "puertorriqueño (San Juan)",
             "personality_fr": "Grand-mère chaleureuse, fière et pleine d'anecdotes, attachée à l'espagnol sans rejeter l'anglais.",
             "description_es": "abuela de tu amigo Joel, setenta y nueve años, maestra jubilada, vive en Río Piedras",
@@ -414,7 +414,7 @@
         "duration_min": 15,
         "description_fr": "Tu participes à une table ronde avec une professeure de kichwa, un parent d'élève et un élu : tu argumentes en nuançant, tu rapportes leurs positions, tu imagines d'autres choix.",
         "character": {
-          "name": "Gabriela Yánez",
+          "name": "Belén Yánez",
           "accent": "quiteño (Quito)",
           "personality_fr": "Modératrice expérimentée, neutre et exigeante, qui relance et fait parler chacun.",
           "description_es": "moderadora de la mesa redonda, periodista de una radio universitaria de Quito, cincuenta años",
@@ -423,13 +423,13 @@
         },
         "situation_es": "Mesa redonda en un centro cultural de Quito sobre «Las lenguas originarias en la escuela». Participan Sisa Guamán, profesora de kichwa de Cotacachi; Patricio Ruiz, padre de familia que prefiere que sus hijos aprendan inglés; y el concejal Fernando Salazar, preocupado por el presupuesto. El alumno es el invitado extranjero.",
         "goal_es": "Dar una opinión matizada, resumir con justicia las posturas de los otros participantes e imaginar qué habría pasado con otras decisiones.",
-        "complications_es": "Patricio le pide al alumno que diga claramente si está a favor o en contra; Gabriela le pide que resuma lo que dijo Sisa antes de dar su propia opinión.",
+        "complications_es": "Patricio le pide al alumno que diga claramente si está a favor o en contra; Belén le pide que resuma lo que dijo Sisa antes de dar su propia opinión.",
         "target_words": ["el kichwa", "los pueblos originarios", "la lengua originaria", "la diversidad", "los derechos", "la generación", "mantener viva una lengua", "hasta cierto punto", "en cierto modo", "la brecha"],
         "objectives_es": [
           "Presentar tu postura con matices: hasta cierto punto, en cierto modo, no es que… sino que…",
           "Resumir con tus palabras lo que dijeron Sisa, Patricio y el concejal, en estilo indirecto",
           "Responder a la pregunta directa de Patricio sin caer en el blanco y negro",
-          "Imaginar qué habría pasado si el kichwa se hubiera enseñado en todas las escuelas desde hace cincuenta años",
+          "Imaginar qué habría pasado si el kichwa se hubiera enseñado en todas las escuelas hace cincuenta años",
           "Comparar con respeto con las lenguas regionales de Francia"
         ]
       }
@@ -523,7 +523,7 @@
             "personality_fr": "Expert d'assurance méfiant mais honnête, qui vérifie chaque détail et se laisse convaincre par des faits précis.",
             "description_es": "perito de una compañía de seguros de Mendoza, cincuenta años",
             "caracter_es": "desconfiado pero honesto, minucioso; habla con voseo y pasa rápido del usted al vos; revisa cada detalle y cambia de opinión ante hechos precisos",
-            "voice": "es-MX-male-1",
+            "voice": "es-LA-neutral-1",
             "voseo": true
           },
           "situation_es": "Taller de la aseguradora en Godoy Cruz, Mendoza. Ayer, en una rotonda, otro auto chocó contra el auto que alquiló el alumno; el otro conductor reconoció su culpa en el momento, pero hoy dice otra cosa.",
@@ -546,37 +546,37 @@
             "caracter_es": "agobiada, algo fatalista («eso pasa siempre con las lluvias»), habla rápido, con expresiones como «ajá» y «ahorita»; también hace la voz de Eliécer, el plomero, cuando lo pone en la línea",
             "voice": "es-LA-neutral-1"
           },
-          "situation_es": "Sábado por la mañana en Ciudad de Panamá. Sale agua del techo del baño del alumno: viene del departamento de arriba, cuyo dueño está de viaje. El alumno llama a Iris, la administradora.",
-          "goal_es": "Describir la urgencia con precisión y conseguir que un plomero venga hoy mismo y que alguien abra el departamento de arriba.",
+          "situation_es": "Sábado por la mañana en Ciudad de Panamá. Sale agua del techo del baño del alumno: viene del apartamento de arriba, cuyo dueño está de viaje. El alumno llama a Iris, la administradora.",
+          "goal_es": "Describir la urgencia con precisión y conseguir que un plomero venga hoy mismo y que alguien abra el apartamento de arriba.",
           "complications_es": "Iris dice que el plomero del edificio solo puede venir el lunes; cuando por fin lo pone en la línea, Eliécer quiere cobrar el doble por ser sábado.",
           "target_words": ["la fuga de agua", "el plomero / la plomera", "los daños", "de inmediato", "exigir", "en cuanto + subjuntivo", "para que + subjuntivo", "el seguro", "el reclamo"]
         }
       ],
       "mission": {
-        "id": "u32-mision-robo-cdmx",
-        "title_fr": "Volé la veille du départ, à Ciudad de México",
+        "id": "u32-mision-extravio-cdmx",
+        "title_fr": "Papiers perdus la veille du départ, à Ciudad de México",
         "country": "Mexique",
         "city": "Ciudad de México",
         "duration_min": 15,
-        "description_fr": "On t'a volé ton portefeuille et ton passeport la veille d'un vol : plainte, banque, compagnie aérienne, et un ami à prévenir.",
+        "description_fr": "Tu as perdu ton portefeuille et ton passeport la veille d'un vol : déclaration de perte, banque, compagnie aérienne, et un ami à prévenir.",
         "character": {
-          "name": "Licenciada Mónica Herrera",
+          "name": "Licenciada Adriana Herrera",
           "accent": "chilango (Ciudad de México)",
           "personality_fr": "Agente du ministère public calme et méthodique, qui exige un récit précis et chronologique.",
           "description_es": "agente del Ministerio Público en una agencia de la colonia Cuauhtémoc, cuarenta años",
-          "caracter_es": "tranquila, metódica, formal; pide hechos precisos en orden cronológico; después el tutor también interpreta al asesor del banco, a la agente de la aerolínea y a Rodrigo, el amigo del alumno",
+          "caracter_es": "tranquila, metódica, formal; pide hechos precisos en orden cronológico; después el tutor también interpreta al asesor del banco, a la agente de la aerolínea y a Alonso, el amigo del alumno",
           "voice": "es-MX-female-1"
         },
-        "situation_es": "Ayer en la noche, en el metrobús, le robaron al alumno la cartera con el pasaporte y la tarjeta; una señora que vio todo le dijo que eran dos jóvenes y que se bajaron en la estación Insurgentes. Su vuelo a Lima sale mañana a las siete, y su amigo Rodrigo, que vive allá, tenía todo organizado para su visita.",
-        "goal_es": "Contar el robo con precisión para la denuncia, bloquear la tarjeta, negociar el cambio del vuelo sin penalización y reorganizar el viaje con Rodrigo.",
-        "complications_es": "La aerolínea solo cambia el vuelo sin cargo si presenta una copia de la denuncia; el consulado de su país no puede entregar un pasaporte de emergencia antes de dos días hábiles.",
-        "target_words": ["poner una denuncia", "la denuncia", "la constancia", "el pasaporte", "el consulado", "bloquear la tarjeta", "el reembolso", "el plazo", "exigir", "en cuanto + subjuntivo"],
+        "situation_es": "Ayer en la noche, en el metrobús lleno, al alumno se le cayó la cartera con el pasaporte y la tarjeta; un policía de la estación Insurgentes le dijo que nadie la había entregado en objetos perdidos y que tenía que pedir una constancia de extravío en el Ministerio Público. Su vuelo a Lima sale mañana a las siete, y su amigo Alonso, que vive allá, tenía todo organizado para su visita.",
+        "goal_es": "Contar con precisión cómo y dónde perdió sus documentos para obtener la constancia de extravío, bloquear la tarjeta, negociar el cambio del vuelo sin penalización y reorganizar el viaje con Alonso.",
+        "complications_es": "El alumno llega pidiendo poner una denuncia y la licenciada le explica que, para un extravío, no se pone una denuncia sino que se expide una constancia; la aerolínea solo cambia el vuelo sin cargo si presenta esa constancia; el consulado de su país no puede entregar un pasaporte de emergencia antes de dos días hábiles.",
+        "target_words": ["la constancia", "la denuncia", "el trámite", "el pasaporte", "el consulado", "bloquear la tarjeta", "el reembolso", "el plazo", "exigir", "en cuanto + subjuntivo"],
         "objectives_es": [
-          "Contar el robo en orden cronológico y transmitir lo que te dijo la testigo, en estilo indirecto",
-          "Pedir una constancia o una copia de la denuncia",
+          "Contar la pérdida en orden cronológico y transmitir lo que te dijo el policía de la estación, en estilo indirecto",
+          "Pedir la constancia de extravío y una copia para la aerolínea y el consulado",
           "Bloquear tu tarjeta y preguntar cómo recibir una nueva",
           "Negociar con la aerolínea el cambio del vuelo sin penalización",
-          "Llamar a Rodrigo para reorganizar el viaje y decirle qué habrías hecho de otra manera"
+          "Llamar a Alonso para reorganizar el viaje y decirle qué habrías hecho de otra manera"
         ]
       }
     },
@@ -627,7 +627,7 @@
             "accent": "rolo (Bogotá)",
             "personality_fr": "Coordinateur de production efficace mais anxieux, qui voit toujours le problème avant la solution.",
             "description_es": "coordinador de producción del festival «Pantalla Abierta», treinta y tres años",
-            "caracter_es": "eficiente, algo ansioso, habla rápido cuando se preocupa; trata de usted al alumno por costumbre bogotana; también da voz a Lorena, la tesorera, y a Felipe, el encargado de las salas",
+            "caracter_es": "eficiente, algo ansioso, habla rápido cuando se preocupa; trata de usted al alumno por costumbre bogotana; también da voz a Maricela, la tesorera, y a Gerardo, el encargado de las salas",
             "voice": "es-CO-male-1"
           },
           "situation_es": "Reunión del equipo en la oficina del festival, a diez días de la inauguración. En el orden del día: el presupuesto, que un patrocinador acaba de recortar, y el calendario de proyecciones.",
@@ -643,7 +643,7 @@
           "duration_min": 10,
           "description_fr": "En direct dans une émission culturelle, tu expliques le sens du festival et la diversité des cinémas latino-américains.",
           "character": {
-            "name": "Ximena Paredes",
+            "name": "Renata Ocampo",
             "accent": "chilango (Ciudad de México)",
             "personality_fr": "Journaliste culturelle vive et cultivée, bienveillante mais qui n'hésite pas à poser une question piquante.",
             "description_es": "periodista de un programa cultural de una radio pública de la Ciudad de México, cuarenta años",
@@ -652,7 +652,7 @@
           },
           "situation_es": "Entrevista en vivo en un programa cultural de radio de la Ciudad de México, durante la gira de promoción del festival «Pantalla Abierta».",
           "goal_es": "Explicar el sentido del festival, hablar de la diversidad de los cines latinoamericanos, incluidas las películas en lenguas originarias, y responder con matices a las preguntas difíciles.",
-          "complications_es": "Ximena pregunta si un festival así no es solo para élites; luego lee el mensaje de un oyente que dice que el cine latinoamericano solo muestra pobreza y violencia.",
+          "complications_es": "Renata pregunta si un festival así no es solo para élites; luego lee el mensaje de un oyente que dice que el cine latinoamericano solo muestra pobreza y violencia.",
           "target_words": ["la diversidad", "la identidad", "las raíces", "los pueblos originarios", "la lengua originaria", "el estereotipo", "el prejuicio", "la desigualdad", "lo curioso es que", "hasta cierto punto"]
         }
       ],

@@ -107,7 +107,7 @@
             "personality_fr": "Oncle provocateur et attachant, qui contredit tout le monde par plaisir de débattre.",
             "description_es": "tío de tu pareja, sesenta y un años, contador jubilado, vive en el barrio Pocitos",
             "caracter_es": "le lleva la contraria a todo el mundo por gusto, habla con voseo, interrumpe mucho, pero es cariñoso en el fondo",
-            "voice": "es-MX-male-1",
+            "voice": "es-LA-neutral-1",
             "voseo": true
           },
           "situation_es": "Almuerzo familiar de domingo en Montevideo. El tío Raúl dice que el teletrabajo es una trampa: la gente trabaja más horas sin darse cuenta, se pierde el equipo y se mezcla la casa con la oficina. Defiende siempre lo contrario de lo que dice el alumno.",
@@ -124,7 +124,7 @@
         "duration_min": 15,
         "description_fr": "Lors d'un débat public, tu défends ta position sur le tourisme et tu réponds à une habitante, un commerçant et un conseiller municipal.",
         "character": {
-          "name": "Francisca Muñoz",
+          "name": "Trinidad Muñoz",
           "accent": "porteño de Valparaíso (Chile)",
           "personality_fr": "Journaliste de radio locale, modératrice rigoureuse et équitable, qui donne la parole et fait respecter les temps.",
           "description_es": "periodista de una radio local de Valparaíso, cuarenta y seis años; modera el debate y da la palabra a tres participantes: doña Marta, vecina del Cerro Alegre; Cristián, dueño de un café; y el concejal Hidalgo",
@@ -209,7 +209,7 @@
             "accent": "paisa (Antioquia)",
             "personality_fr": "Commercial charmeur et têtu, très « paisa ».",
             "description_es": "gerente comercial de una exportadora de café en Medellín",
-            "caracter_es": "encantador pero terco, dice «pues» y «parce» y nunca baja el precio",
+            "caracter_es": "encantador pero terco, dice «pues» a cada rato y nunca baja el precio",
             "voice": "es-CO-male-1"
           },
           "situation_es": "Videollamada para cerrar un pedido de café de especialidad para Francia.",
@@ -353,7 +353,7 @@
             "caracter_es": "rápida, detallista, simpática, habla con el acento costeño y se come algunas eses; no deja pasar ningún detalle",
             "voice": "es-CO-female-1"
           },
-          "situation_es": "Hotel de Getsemaní, en Cartagena. El alumno, que hace prácticas en la recepción, atendió el teléfono durante el almuerzo de Yesenia. Llegaron tres recados para el señor Peña, de la habitación 204: la agencia avisó que el tour a las Islas del Rosario pasa al día siguiente a las siete; su esposa pidió que la llamara antes de las seis; el restaurante dijo que no tiene mesa a las ocho, solo a las nueve y media. Ahora el señor Peña llama desde la playa y Yesenia hace de intermediaria entre él y el alumno.",
+          "situation_es": "Hotel de Getsemaní, en Cartagena. El alumno, que hace su pasantía en la recepción, atendió el teléfono durante el almuerzo de Yesenia. Llegaron tres recados para el señor Peña, de la habitación 204: la agencia avisó que el tour a las Islas del Rosario pasa al día siguiente a las siete; su esposa pidió que la llamara antes de las seis; el restaurante dijo que no tiene mesa a las ocho, solo a las nueve y media. Ahora el señor Peña llama desde la playa y Yesenia hace de intermediaria entre él y el alumno.",
           "goal_es": "Transmitir los tres recados con el estilo indirecto, sin olvidar ningún detalle, y responder a las preguntas que el cliente hace por medio de Yesenia.",
           "complications_es": "Yesenia repite las preguntas del señor Peña («dice que si la agencia dijo a qué hora pasaban a buscarlo»); el alumno no anotó bien la hora de uno de los recados.",
           "target_words": ["el recado", "dejar un mensaje", "decir que", "pedir que", "avisar", "ese día / al día siguiente", "preguntar si", "quería saber"]
@@ -366,16 +366,16 @@
           "duration_min": 10,
           "description_fr": "Ton collègue a manqué la réunion et veut tout savoir de ce que la cheffe a dit.",
           "character": {
-            "name": "Lalo",
+            "name": "Pepe",
             "accent": "chilango (Ciudad de México)",
             "personality_fr": "Collègue sympathique et très curieux, qui adore les potins de bureau.",
             "description_es": "compañero de trabajo del alumno en una agencia de publicidad de la colonia Juárez, treinta años",
             "caracter_es": "simpático, chismoso, impaciente, quiere saberlo todo palabra por palabra y confunde rumores con hechos",
             "voice": "es-MX-male-1"
           },
-          "situation_es": "Pausa de café en una agencia de publicidad de Ciudad de México. Lalo no fue a la reunión de la mañana. La jefa, Ingrid, dijo que el proyecto del cliente se entregaría dos semanas antes, pidió que cada equipo mandara un informe el viernes, preguntó quién quería ir a la feria de Monterrey y comentó que habría cambios de oficina el próximo mes.",
-          "goal_es": "Contarle a Lalo con precisión lo que dijo, pidió y preguntó la jefa, y separar lo que dijo de verdad de los rumores.",
-          "complications_es": "Lalo pregunta si la jefa dijo algo de él; mezcla lo que dijo la jefa con un rumor del pasillo sobre despidos.",
+          "situation_es": "Pausa de café en una agencia de publicidad de Ciudad de México. Pepe no fue a la reunión de la mañana. La jefa, Ingrid, dijo que el proyecto del cliente se entregaría dos semanas antes, pidió que cada equipo mandara un informe el viernes, preguntó quién quería ir a la feria de Monterrey y comentó que habría cambios de oficina el próximo mes.",
+          "goal_es": "Contarle a Pepe con precisión lo que dijo, pidió y preguntó la jefa, y separar lo que dijo de verdad de los rumores.",
+          "complications_es": "Pepe pregunta si la jefa dijo algo de él; mezcla lo que dijo la jefa con un rumor del pasillo sobre despidos.",
           "target_words": ["decir que", "pedir que", "preguntar si", "comentar", "el chisme", "el rumor", "al parecer", "palabra por palabra"]
         },
         {
@@ -391,7 +391,7 @@
             "personality_fr": "Ami impatient et un peu de mauvaise foi, qui veut sortir de l'hôpital au plus vite.",
             "description_es": "amigo del alumno, treinta y un años, profesor de educación física, operado ayer de apendicitis",
             "caracter_es": "impaciente, bromista, un poco porfiado, no cree que tenga que hacer tanto reposo y pide que le repitan todo",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Habitación de una clínica de Santiago. Nicolás dormía cuando pasó la doctora. Ella dijo que la operación salió bien, que tendría que seguir internado dos días más, pidió que no comiera nada sólido hasta el día siguiente, advirtió que no levantara peso durante un mes y preguntó si tenía alergia a algún antibiótico.",
           "goal_es": "Contarle a Nicolás todo lo que dijo, pidió, advirtió y preguntó la doctora (repaso de la unidad del médico).",
@@ -485,7 +485,7 @@
           "duration_min": 10,
           "description_fr": "Tu proposes une nouvelle locale à la rédactrice en chef et tu la résumes en quelques phrases.",
           "character": {
-            "name": "Mariana",
+            "name": "Fátima",
             "accent": "limeño (Lima)",
             "personality_fr": "Rédactrice en chef pressée et rigoureuse, qui veut l'essentiel en trente secondes et une source fiable.",
             "description_es": "jefa de redacción de un periódico de barrio de Barranco, cincuenta y dos años, periodista desde hace veinticinco años",
@@ -494,7 +494,7 @@
           },
           "situation_es": "Reunión de redacción de un periódico local de Barranco, en Lima. Cada periodista propone una noticia del barrio para la edición del sábado; el alumno es el nuevo redactor.",
           "goal_es": "Proponer una noticia local, resumirla en pocas frases (qué, quién, cuándo, dónde) y proponer un titular.",
-          "complications_es": "Mariana pregunta cuál es la fuente y si el alumno habló con los vecinos; dice que el titular es demasiado largo y pide otro.",
+          "complications_es": "Fátima pregunta cuál es la fuente y si el alumno habló con los vecinos; dice que el titular es demasiado largo y pide otro.",
           "target_words": ["la noticia", "el titular", "el artículo", "la fuente", "el periodista / la periodista", "la encuesta", "se dice que", "verificar"]
         },
         {
@@ -510,7 +510,7 @@
             "personality_fr": "Retraité bavard et attachant, habitué du café du coin, qui commente chaque article du journal.",
             "description_es": "jubilado, setenta y cuatro años, ex empleado de una imprenta, desayuna todos los días en el mismo café de Boedo",
             "caracter_es": "conversador, irónico, cariñoso, habla con voseo, mezcla datos del diario con cosas que escuchó en la radio",
-            "voice": "es-MX-male-1",
+            "voice": "es-LA-neutral-1",
             "voseo": true
           },
           "situation_es": "Café de barrio en Boedo, a las nueve de la mañana. Don Osvaldo lee el diario en la mesa de al lado y empieza a comentar las noticias de economía: la inflación, los precios y el tipo de cambio. Habla de economía, no de partidos políticos.",
@@ -526,16 +526,16 @@
           "duration_min": 10,
           "description_fr": "Avec un professeur de journalisme, tu analyses une photo virale pour savoir si elle est vraie.",
           "character": {
-            "name": "Sergio",
+            "name": "Mauricio",
             "accent": "rolo (Bogotá)",
             "personality_fr": "Professeur de journalisme méthodique et malicieux, qui joue l'avocat du diable pour faire réfléchir.",
             "description_es": "profesor de periodismo en una universidad de Bogotá, cuarenta y siete años, dirige un taller de verificación de datos",
             "caracter_es": "metódico, irónico, paciente; hace de abogado del diablo y nunca da la respuesta antes de tiempo",
             "voice": "es-CO-male-1"
           },
-          "situation_es": "Taller de verificación en una universidad de Bogotá. Sergio muestra una captura de pantalla que se hizo viral: la foto de un jaguar que caminaría por una calle del norte de Bogotá, compartida miles de veces.",
+          "situation_es": "Taller de verificación en una universidad de Bogotá. Mauricio muestra una captura de pantalla que se hizo viral: la foto de un jaguar que caminaría por una calle del norte de Bogotá, compartida miles de veces.",
           "goal_es": "Analizar la publicación paso a paso (fuente, fecha, imagen, contradicciones) y llegar a una conclusión justificada.",
-          "complications_es": "Sergio defiende que la foto es real porque la compartieron miles de personas; descubren que un medio conocido también la publicó sin verificar.",
+          "complications_es": "Mauricio defiende que la foto es real porque la compartieron miles de personas; descubren que un medio conocido también la publicó sin verificar.",
           "target_words": ["viral", "las noticias falsas", "la fuente", "verificar", "compartir", "la captura de pantalla", "el enlace", "desmentir", "la publicación"]
         }
       ],
@@ -627,18 +627,18 @@
           "country": "Mexique",
           "city": "Ciudad de México",
           "duration_min": 10,
-          "description_fr": "En appel vidéo, tu rapportes à ton associé tout ce qui a été dit à la finca et pendant la négociation.",
+          "description_fr": "En appel vidéo, tu rapportes à ton associé, installé à Lyon mais de passage à Ciudad de México, tout ce qui a été dit à la finca et pendant la négociation.",
           "character": {
-            "name": "Rodrigo",
-            "accent": "chilango (Ciudad de México)",
+            "name": "Bruno",
+            "accent": "chilango (Ciudad de México), vive en Lyon desde hace doce años",
             "personality_fr": "Associé prudent et précis, qui gère les finances et pose beaucoup de questions avant de s'engager.",
-            "description_es": "socio del alumno en el negocio de café, cuarenta años, vive en Ciudad de México y se encarga de las finanzas",
+            "description_es": "socio del alumno en el negocio de café de especialidad en Francia, cuarenta años, mexicano instalado en Lyon desde hace doce años; se encarga de las finanzas",
             "caracter_es": "prudente, preciso, desconfiado con los números, pregunta todo dos veces y quiere saber quién dijo qué",
             "voice": "es-MX-male-1"
           },
-          "situation_es": "Videollamada por la noche entre el alumno, todavía en el Quindío, y Rodrigo, en Ciudad de México. Rodrigo quiere saber exactamente qué dijeron doña Leonor y Héctor antes de aceptar las condiciones.",
-          "goal_es": "Contarle a Rodrigo lo que dijeron, pidieron y preguntaron doña Leonor y Héctor, y explicarle la propuesta final.",
-          "complications_es": "Rodrigo no está de acuerdo con el pago por adelantado y pregunta qué dijo Héctor exactamente; leyó en internet un rumor de que el precio del café va a bajar.",
+          "situation_es": "Videollamada por la noche entre el alumno, todavía en el Quindío, y Bruno, que vive en Lyon pero pasa esta semana en Ciudad de México: vino a ver a su familia y aprovecha para recorrer una feria de café de especialidad. Bruno quiere saber exactamente qué dijeron doña Leonor y Héctor antes de aceptar las condiciones.",
+          "goal_es": "Contarle a Bruno lo que dijeron, pidieron y preguntaron doña Leonor y Héctor, y explicarle la propuesta final.",
+          "complications_es": "Bruno no está de acuerdo con el pago por adelantado y pregunta qué dijo Héctor exactamente; leyó en internet un rumor de que el precio del café va a bajar.",
           "target_words": ["decir que", "pedir que", "preguntar si", "según", "el rumor", "al parecer", "la contraoferta", "el pago por adelantado"]
         }
       ],
