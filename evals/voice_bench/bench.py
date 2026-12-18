@@ -182,7 +182,7 @@ def load(candidate: Candidate):
 
         return speak
     if candidate.engine == "piper":
-        from piper import PiperVoice
+        from piper_tts import PiperVoice
 
         voice = PiperVoice.load(candidate.files[0], config_path=candidate.files[1])
 
