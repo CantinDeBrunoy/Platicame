@@ -114,3 +114,21 @@ def test_call_session_is_isolated_from_module_hooks() -> None:
 def test_session_passes_name_and_topic_to_whisper_prompt() -> None:
     session = session_from_request_data({"name": "Léa", "topic": "viajes"})
     assert (session.config.student_name, session.config.topic) == ("Léa", "viajes")
+
+
+async def test_failed_call_setup_closes_the_connection(monkeypatch) -> None:
+    # Relecture : si le pipeline ne se monte pas, la connexion restait enregistrée et
+    # chaque offre suivante recevait une erreur 400.
+    from app.voice import pipeline
+
+    def broken(connection, session):
+        raise FileNotFoundError("Kokoro absent")
+
+    closed: list[bool] = []
+
+    async def disconnect() -> None:
+        closed.append(True)
+
+    monkeypatch.setattr(pipeline, "build_call_task", broken)
+    await pipeline.run_call(SimpleNamespace(disconnect=disconnect), session_from_request_data({}))
+    assert closed == [True]

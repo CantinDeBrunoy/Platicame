@@ -197,13 +197,25 @@ def build_call_task(
 
 
 async def run_call(connection: SmallWebRTCConnection, session: CallSession) -> None:
-    """Déroule un appel complet, du décroché au raccroché."""
-    task, background = build_call_task(connection, session)
+    """Déroule un appel complet, du décroché au raccroché.
+
+    La connexion WebRTC est toujours fermée à la fin, même si le montage du pipeline
+    échoue (Kokoro absent, mémoire de la carte…) : sinon elle resterait enregistrée et
+    chaque offre suivante serait refusée (un seul appel à la fois).
+    """
+    background: list[asyncio.Task] = []
     try:
+        task, background = build_call_task(connection, session)
         await PipelineRunner(handle_sigint=False).run(task)
+    except Exception:
+        logger.exception(f"Appel {session.session_id} interrompu par une erreur")
     finally:
         for job in background:
             job.cancel()
+        try:
+            await connection.disconnect()
+        except Exception:  # déjà fermée : rien à faire
+            logger.debug("Connexion WebRTC déjà fermée")
         logger.info(
             f"Appel {session.session_id} terminé ; latences (ms) : {session.tracker.latencies_ms}"
         )
