@@ -6,14 +6,14 @@ import { cn } from "@/lib/cn";
 export const Tabs = T.Root;
 
 export function TabsList({ className, ...props }: ComponentProps<typeof T.List>) {
-  return <T.List className={cn("flex gap-1 overflow-x-auto border-b border-line", className)} {...props} />;
+  return <T.List className={cn("flex gap-1 overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_var(--line)] [scrollbar-width:none]", className)} {...props} />;
 }
 
 export function TabsTrigger({ className, ...props }: ComponentProps<typeof T.Trigger>) {
   return (
     <T.Trigger
       className={cn(
-        "-mb-px min-h-11 border-b-2 border-transparent px-4 font-medium whitespace-nowrap text-ink-2 hover:text-ink",
+        "min-h-11 border-b-2 border-transparent px-4 font-medium whitespace-nowrap text-ink-2 hover:text-ink",
         "data-[state=active]:border-accent-strong data-[state=active]:text-accent-strong",
         className,
       )}

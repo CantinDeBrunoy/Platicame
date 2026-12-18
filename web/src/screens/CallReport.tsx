@@ -131,7 +131,7 @@ function SkillBars({ skills, averages }: { skills: SkillScore[]; averages: Skill
           const Arrow = delta === null || Math.abs(delta) < 0.25 ? ArrowRight : delta > 0 ? ArrowUp : ArrowDown;
           const tone = delta === null || Math.abs(delta) < 0.25 ? "tr-flat" : delta > 0 ? "tr-up" : "tr-down";
           return (
-            <li key={id} className="grid grid-cols-[150px_1fr_auto_64px] items-center gap-3 max-sm:grid-cols-[1fr_auto_56px]">
+            <li key={id} className="grid grid-cols-[162px_1fr_auto_64px] items-center gap-3 max-sm:grid-cols-[1fr_auto_56px]">
               <span>{SKILL_LABEL[id]}</span>
               <span className="relative h-2 rounded-full bg-track max-sm:col-span-3 max-sm:row-start-2" aria-hidden="true">
                 <span className={cn("block h-full rounded-full", `fill-${gradeBand(s.grade20)}`)} style={{ width: `${(s.grade20 / 20) * 100}%` }} />

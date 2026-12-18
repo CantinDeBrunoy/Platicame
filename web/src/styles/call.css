@@ -295,10 +295,10 @@
 }
 .portrait > svg {
   position: absolute;
-  width: 330%;
-  height: 330%;
-  left: -115%;
-  top: -42%;
+  width: 250%;
+  height: 250%;
+  left: -75%;
+  top: -85%;
 }
 .portrait-rings {
   position: relative;
