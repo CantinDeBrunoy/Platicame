@@ -207,10 +207,12 @@ async def test_evaluate_session_uses_schema_model_and_low_temperature() -> None:
     assert call["output_model"] is EvaluatorOutput
 
 
-async def test_qwen3_gets_no_think_hint() -> None:
-    llm = FakeLLM([output_json()])
+async def test_think_is_disabled_for_qwen3_only() -> None:
+    llm = FakeLLM([output_json(), output_json(), output_json()])
     await evaluate_session(llm, ctx(), model="qwen3:14b")
-    assert llm.calls[0]["messages"][-1]["content"].endswith("/no_think")
+    await evaluate_session(llm, ctx(), model="gemma3:12b")
+    await evaluate_session(llm, ctx(), model="qwen3:14b", think=True)
+    assert [c["think"] for c in llm.calls] == [False, None, True]
 
 
 async def test_retry_once_on_duplicate_skills() -> None:

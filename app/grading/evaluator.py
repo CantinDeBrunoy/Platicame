@@ -198,13 +198,17 @@ def _options(messages: Sequence[ChatMessage], temperature: float) -> dict[str, A
     return {"temperature": temperature, "num_ctx": num_ctx}
 
 
-def _with_model_hints(messages: list[ChatMessage], model: str) -> list[ChatMessage]:
-    """Qwen3 « réfléchit » par défaut, ce qui ralentit beaucoup une sortie JSON forcée :
-    on ajoute la consigne `/no_think` reconnue par ces modèles."""
-    if model.startswith("qwen3") and messages and messages[-1]["role"] == "user":
-        last = messages[-1]
-        return [*messages[:-1], {"role": "user", "content": last["content"] + " /no_think"}]
-    return messages
+THINKING_MODEL_PREFIXES = ("qwen3",)
+
+
+def default_think(model: str) -> bool | None:
+    """Valeur de `think` à envoyer à Ollama pour ce modèle.
+
+    Qwen3 « réfléchit » par défaut et ignore la consigne `/no_think` quand la sortie JSON est
+    forcée : environ 670 s par appel contre environ 60 s avec `think: false` (mesuré sur b1).
+    Pour les autres modèles, rien n'est envoyé (None).
+    """
+    return False if model.startswith(THINKING_MODEL_PREFIXES) else None
 
 
 async def evaluate_session(
@@ -213,10 +217,15 @@ async def evaluate_session(
     *,
     settings: Settings | None = None,
     model: str | None = None,
+    think: bool | None = None,
 ) -> EvaluatorOutput:
-    """Appelle l'évaluateur et renvoie une sortie validée (une nouvelle tentative au plus)."""
+    """Appelle l'évaluateur et renvoie une sortie validée (une nouvelle tentative au plus).
+
+    `think` : None = valeur par défaut du modèle (`default_think`), sinon envoyé tel quel.
+    """
     chosen = model or (settings or get_settings()).model_evaluator
-    messages = _with_model_hints(build_messages(ctx), chosen)
+    think = default_think(chosen) if think is None else think
+    messages = build_messages(ctx)
     options = _options(messages, GRADING_TEMPERATURE)
     last_problem = ""
     for _attempt in range(MAX_ATTEMPTS):
@@ -238,6 +247,7 @@ async def evaluate_session(
                 model=chosen,
                 options=options,
                 schema=evaluator_schema(),
+                think=think,
             )
         except LLMError as exc:
             last_problem = str(exc)
@@ -310,7 +320,7 @@ async def evaluate_period(
 ) -> EvaluatorPeriodOutput:
     """Appréciation du bulletin de période (une nouvelle tentative si la sortie est invalide)."""
     chosen = model or (settings or get_settings()).model_evaluator
-    messages = _with_model_hints(build_period_messages(ctx), chosen)
+    messages = build_period_messages(ctx)
     last_problem = ""
     for _attempt in range(MAX_ATTEMPTS):
         try:
@@ -320,6 +330,7 @@ async def evaluate_period(
                 model=chosen,
                 options={"temperature": PERIOD_TEMPERATURE},
                 schema=PERIOD_SCHEMA,
+                think=default_think(chosen),
             )
         except LLMError as exc:
             last_problem = str(exc)

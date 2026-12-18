@@ -105,20 +105,6 @@ def unload_model(base_url: str, model: str) -> None:
         print(f"  (déchargement du modèle impossible : {exc})")
 
 
-class NoThinkOllamaClient(OllamaClient):
-    """Client Ollama qui désactive la « réflexion » des modèles qui en ont une (qwen3).
-
-    Avec une sortie JSON forcée, qwen3:14b ignore la consigne `/no_think` et réfléchit
-    longuement : environ 670 s par appel au lieu d'environ 60 s avec `think: false`. Le client
-    commun (app/llm/ollama.py, hors du périmètre de T04) n'envoie pas encore ce paramètre.
-    """
-
-    def _payload(self, *args, **kwargs):
-        payload = super()._payload(*args, **kwargs)
-        payload["think"] = False
-        return payload
-
-
 # ---------------------------------------------------------------------------
 # Chargement d'un cas
 # ---------------------------------------------------------------------------
@@ -162,7 +148,9 @@ def load_case(path: Path) -> tuple[dict, EvaluationContext]:
 # ---------------------------------------------------------------------------
 
 
-async def run_case(client: OllamaClient, path: Path, model: str, runs: int) -> dict:
+async def run_case(
+    client: OllamaClient, path: Path, model: str, runs: int, think: bool | None
+) -> dict:
     doc, ctx = load_case(path)
     reference = doc["notas_referencia"]
     tolerance = float(doc.get("tolerancia", 2.0))
@@ -170,7 +158,7 @@ async def run_case(client: OllamaClient, path: Path, model: str, runs: int) -> d
     for n in range(runs):
         started = time.perf_counter()
         try:
-            output = await evaluate_session(client, ctx, model=model)
+            output = await evaluate_session(client, ctx, model=model, think=think)
         except EvaluatorError as exc:
             print(f"  passage {n + 1} : ÉCHEC ({exc})")
             passes.append({"error": str(exc), "seconds": round(time.perf_counter() - started)})
@@ -219,18 +207,18 @@ async def main_async(args: argparse.Namespace) -> int:
     files = sorted(DATA_DIR.glob("*.json"))
     if args.only:
         files = [f for f in files if f.stem in args.only]
+    think = True if args.think else None  # None = défaut du modèle (false pour qwen3)
     lock_path = main_repo_dir() / ".manager" / "gpu.lock"
     print(f"Modèle : {model} — {len(files)} transcriptions × {args.runs} passages")
     print(f"Verrou : {lock_path if not args.no_lock else 'désactivé'}")
 
     results = []
-    client_class = OllamaClient if args.think else NoThinkOllamaClient
-    async with client_class(settings.ollama_url, timeout_s=args.timeout) as client:
+    async with OllamaClient(settings.ollama_url, timeout_s=args.timeout) as client:
         for path in files:
             print(f"\n{path.name}")
             with gpu_lock(lock_path, enabled=not args.no_lock):
                 try:
-                    results.append(await run_case(client, path, model, args.runs))
+                    results.append(await run_case(client, path, model, args.runs, think))
                 finally:
                     unload_model(settings.ollama_url, model)
 
