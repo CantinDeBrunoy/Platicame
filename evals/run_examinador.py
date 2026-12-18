@@ -46,7 +46,9 @@ from pathlib import Path
 
 import httpx
 
-ROOT = Path(__file__).resolve().parent.parent
+# `absolute()` et non `resolve()` : lancé depuis une jonction au chemin court, `resolve()`
+# rendrait le chemin long du worktree, qui dépasse la limite de 260 caractères de Windows.
+ROOT = Path(__file__).absolute().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from app.config import get_settings  # noqa: E402
@@ -377,6 +379,29 @@ def write_markdown(path: Path, summary: dict) -> None:
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
+def write_results(model: str, label: str, results: list[dict]) -> dict:
+    """Écrit (ou réécrit) les résultats après chaque élève : un run interrompu garde les
+    élèves déjà passés."""
+    total: dict[str, int] = {}
+    for row in results:
+        for flag, n in row["problemas"].items():
+            total[flag] = total.get(flag, 0) + n
+    stem = model.replace(":", "_").replace("/", "_") + (f"_{label}" if label else "")
+    summary = {
+        "model": model,
+        "date": datetime.now().isoformat(timespec="seconds"),
+        "niveles_ok": sum(r["dentro_tolerancia"] for r in results),
+        "problemas_total": total,
+        "casos": results,
+    }
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    (RESULTS_DIR / f"{stem}.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    write_markdown(RESULTS_DIR / f"{stem}.md", summary)
+    return summary | {"fichero": str(RESULTS_DIR / stem)}
+
+
 async def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--model", default=get_settings().model_examiner)
@@ -417,36 +442,20 @@ async def main() -> int:
                         "p90": round(ordered[int(0.9 * (len(ordered) - 1))], 2),
                         "max": round(ordered[-1], 2),
                     }
+        results.append(row)
         print(
             f"  niveau final {row['nivel_final']} (attendu {row['nivel_esperado']}, "
             f"écart {row['desvio']:+d}) ; compréhension {row['comprension']} ; "
             f"{row['turnos_profe']} tours ; problèmes {row['problemas'] or 'aucun'} ; "
             f"{row['segundos_reales']} s"
         )
-        results.append(row)
-
-    total: dict[str, int] = {}
-    for row in results:
-        for flag, n in row["problemas"].items():
-            total[flag] = total.get(flag, 0) + n
-    summary = {
-        "model": args.model,
-        "date": datetime.now().isoformat(timespec="seconds"),
-        "niveles_ok": sum(r["dentro_tolerancia"] for r in results),
-        "problemas_total": total,
-        "casos": results,
-    }
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    stem = args.model.replace(":", "_").replace("/", "_") + (f"_{args.label}" if args.label else "")
-    (RESULTS_DIR / f"{stem}.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    write_markdown(RESULTS_DIR / f"{stem}.md", summary)
+        summary = write_results(args.model, args.label, results)
+    total = summary["problemas_total"]
     print(
         f"\nNiveau à ± {LEVEL_TOLERANCE} : {summary['niveles_ok']}/{len(results)} "
         f"(objectif ≥ {LEVEL_TARGET}) ; problèmes : {total or 'aucun'}"
     )
-    print(f"Résultats : {RESULTS_DIR / stem}.json / .md")
+    print(f"Résultats : {summary['fichero']}.json / .md")
     ok = summary["niveles_ok"] >= min(LEVEL_TARGET, len(results)) and not total
     return 0 if ok else 1
 

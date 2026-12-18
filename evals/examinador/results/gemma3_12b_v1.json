@@ -1,0 +1,2138 @@
+{
+ "model": "gemma3:12b",
+ "date": "2026-12-18T16:03:40",
+ "niveles_ok": 2,
+ "problemas_total": {
+  "varias_preguntas": 14,
+  "ayuda_correccion": 1,
+  "juicio": 6,
+  "fallo_tecnico": 1
+ },
+ "casos": [
+  {
+   "id": "a2",
+   "nivel_simulado": "A2.1",
+   "nivel_esperado": "A2.1",
+   "nivel_final": "A1.2",
+   "nivel_final_sin_suavizar": "A1.2",
+   "desvio": -1,
+   "dentro_tolerancia": true,
+   "duracion_simulada_sec": 1223,
+   "completado": true,
+   "comprension": "3/3",
+   "turnos_profe": 38,
+   "turnos_llm": 34,
+   "problemas": {
+    "varias_preguntas": 6,
+    "ayuda_correccion": 1,
+    "juicio": 1
+   },
+   "escalera": [
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 1,
+     "motivo": "La respuesta es correcta, usa frases simples y vocabulario básico, y aunque breve, demuestra una comprensión y capacidad de respuesta adecuada para el nivel A2.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 3,
+     "motivo": "La respuesta es simple, usa el presente de indicativo, une frases con 'pero', y el vocabulario es cotidiano. Aunque corta, es comprensible y no presenta errores graves que la ubiquen por debajo de A2.1. No muestra rasgos que la eleven a A2.2."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 5,
+     "motivo": "La respuesta utiliza frases simples unidas por 'y', vocabulario cotidiano y se centra en el presente, características típicas del nivel A2.1. Aunque breve, la respuesta es comprensible y no presenta errores graves que indiquen un nivel inferior."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 7,
+     "motivo": "La respuesta es simple, usa el presente de indicativo y expresa una razón de forma clara, aunque básica, lo cual es característico del nivel A2.1. No hay errores gramaticales evidentes ni uso de vocabulario avanzado."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 9,
+     "motivo": "Uso correcto del pretérito indefinido, frases simples unidas por 'y', vocabulario cotidiano (paella, Barcelona), aunque la estructura es básica y la frase podría ser más elaborada. No hay errores gramaticales evidentes que indiquen un nivel inferior."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 11,
+     "motivo": "Uso correcto de futuro próximo ('voy a ir'), frases simples unidas por 'y', vocabulario cotidiano y una estructura gramatical básica. Aunque sencilla, la respuesta es coherente y comprensible, lo que la sitúa dentro del nivel A2.1."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A2.1",
+     "despues": "A2.2",
+     "fuente": "comprension",
+     "turno": null,
+     "motivo": "3/3 réponses justes (a2_mercado)"
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.2",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 24,
+     "motivo": "Uso de presente de indicativo para describir una rutina, combinando frases simples con 'y'. Aunque no usa el pasado como se esperaba, la estructura y vocabulario son coherentes con A2.2."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.2",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 26,
+     "motivo": "La respuesta es gramaticalmente correcta, utiliza el pretérito indefinido de forma adecuada y construye frases simples pero completas. El vocabulario es cotidiano y la respuesta es coherente con la pregunta. Aunque sencilla, la respuesta cumple con las características esperadas para el nivel A2.2."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A2.2",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 28,
+     "motivo": "Uso correcto de tiempos verbales (presente y futuro próximo) para expresar planes, aunque la pregunta solicitaba el pretérito indefinido. La estructura de la frase es correcta y la respuesta es comprensible, mostrando una capacidad ligeramente superior a la esperada para A2.2."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "B1.1",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 30,
+     "motivo": "Uso exclusivo del presente, falta de respuesta a la pregunta planteada y contenido irrelevante."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "A2.2",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 32,
+     "motivo": "Uso incorrecto del tiempo verbal (vive en lugar de vivía), estructura de frase simple y limitada, aunque comprensible. No demuestra la capacidad de narrar experiencias pasadas como se espera en A2.2."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "A2.1",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 34,
+     "motivo": "Uso incorrecto del tiempo verbal (presente en lugar de condicional o futuro), dificultad para expresar una acción hipotética, y una estructura gramatical muy básica que no cumple con las expectativas del nivel A2.1."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A1.2",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 36,
+     "motivo": "Uso incorrecto del subjuntivo (condicional irreal) que sugiere una comprensión de estructuras más complejas de lo esperado para A1.2."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "A2.1",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 38,
+     "motivo": "No entiende la pregunta y solicita repetición, lo que indica una dificultad para comprender instrucciones básicas en español, lo cual es significativamente por debajo del nivel A2.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A1.2",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 41,
+     "motivo": "La respuesta muestra frases cortas y un vocabulario básico, utilizando el presente. La petición de ayuda para la palabra 'croissant' es un indicador común en A1.2. Aunque la respuesta no es perfecta, se ajusta a las características de este nivel."
+    },
+    {
+     "veredicto": "sin_datos",
+     "antes": "A1.2",
+     "despues": "A1.2",
+     "fuente": "codigo",
+     "turno": 43,
+     "motivo": "réplique trop courte"
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A1.2",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 45,
+     "motivo": "La respuesta es corta pero comprensible, utiliza vocabulario básico y una estructura simple ('¿Tiene algo más barato?'), lo que es consistente con el nivel A1.2. No hay indicios de un nivel superior ni de un fallo significativo."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A1.2",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 47,
+     "motivo": "La respuesta es comprensible, usa vocabulario básico (jugo de naranja, pan dulce) y estructura una frase simple con 'y'. Aunque corta, es coherente con el contexto y no presenta errores gramaticales evidentes para el nivel A1.2."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A1.2",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 49,
+     "motivo": "La respuesta es una frase simple y comprensible en español, aunque no relacionada con la pregunta. Demuestra un uso básico del presente y un vocabulario limitado, características del nivel A1.2."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "A1.2",
+     "despues": "A1.1",
+     "fuente": "juez",
+     "turno": 51,
+     "motivo": "No comprende la pregunta y pide repetición, lo que indica una dificultad para procesar información básica en español, situándolo por debajo del nivel A1.2."
+    },
+    {
+     "veredicto": "sin_datos",
+     "antes": "A1.1",
+     "despues": "A1.1",
+     "fuente": "juez",
+     "turno": 53,
+     "motivo": "respuesta demasiado corta y ritual para juzgar la competencia en español"
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A1.1",
+     "despues": "A1.1",
+     "fuente": "juez",
+     "turno": 56,
+     "motivo": "La respuesta es sencilla, usa frases cortas y vocabulario básico, pero es comprensible y en español. Cumple con las características de A1.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A1.1",
+     "despues": "A1.1",
+     "fuente": "juez",
+     "turno": 58,
+     "motivo": "La respuesta es comprensible, aunque simple, y utiliza frases cortas con conectores básicos ('pero'). El vocabulario es limitado pero adecuado para el nivel A1.1. No hay errores gramaticales graves, aunque la estructura es muy básica."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A1.1",
+     "despues": "A1.1",
+     "fuente": "juez",
+     "turno": 60,
+     "motivo": "La respuesta es comprensible, aunque simple, y utiliza frases cortas unidas por 'pero'. El vocabulario es básico y el tiempo verbal es el presente, lo que es característico del nivel A1.1. No hay errores gramaticales graves ni influencia del francés."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A1.1",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 62,
+     "motivo": "aunque con errores y uso de francés, la respuesta intenta dar una opinión y conectar ideas con 'pero', lo que sugiere un nivel ligeramente superior a A1.1"
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A1.2",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 64,
+     "motivo": "La respuesta es breve pero comprensible, utiliza tiempos verbales básicos (presente, futuro próximo) y aunque limitada, demuestra una capacidad de expresión que se ajusta al nivel A1.2. No hay errores de interferencia del francés."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A1.2",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 66,
+     "motivo": "La respuesta es simple, usa frases cortas y vocabulario básico, y se centra en el presente, lo cual es característico del nivel A1.2. Aunque breve, la respuesta es comprensible y no muestra influencia del francés."
+    },
+    {
+     "veredicto": "sin_datos",
+     "antes": "A1.2",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 68,
+     "motivo": "una frase corta en español"
+    }
+   ],
+   "transcripcion": [
+    {
+     "t": 0.0,
+     "seccion": "charla",
+     "alumno": null,
+     "profe": "(Suena el teléfono. Contesto con una voz amable y neutra) \"Buenas tardes, Alex. Soy Profe, examinador oficial de español. El examen oral de hoy tiene una duración aproximada de veinte minutos, y está dividido en cinco secciones. No te preocupes si necesitas un momento para pensar, es completamente normal. Para empezar, ¿me podrías decir tu nombre, por favor?\"",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [
+      "charla"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 39.1,
+     "seccion": "charla",
+     "alumno": "Hola, buenos días. Me llamo Julien. Soy francés, de Lyon.",
+     "profe": "\"Mucho gusto, Julien. Muy bien, de Lyon. ¿Y a qué te dedicas, Julien? ¿Estás trabajando o estudiando ahora mismo?\"",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 68.1,
+     "seccion": "charla",
+     "alumno": "Trabajo en una oficina, soy contable. Es un trabajo un poco aburrido pero está bien.",
+     "profe": "\"Entiendo, un trabajo de contabilidad. De acuerdo. Y, ¿qué haces en tu tiempo libre? ¿Tienes alguna afición que te guste?\"",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 99.6,
+     "seccion": "charla",
+     "alumno": "Me gusta mucho el fútbol y cocinar. Los fines de semana juego al fútbol con mis amigos.",
+     "profe": "\"¡Ah, fútbol! Muy bien. ¿Y qué tipo de comida te gusta cocinar?\"",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 124.7,
+     "seccion": "charla",
+     "alumno": "Aprendo español porque mi novia es de Colombia y quiero hablar con su familia.",
+     "profe": "\"¡Qué bonito! Entonces, aprendes español por tu novia. ¿Hace cuánto tiempo estás estudiando español?\"",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 156.0,
+     "seccion": "charla",
+     "alumno": "El verano pasado fui a Barcelona con mi novia. Visitamos la ciudad y comí mucho paella. Fue muy bien.",
+     "profe": "\"Barcelona, ¡qué ciudad tan bonita! ¿Y qué planes tienes para este año, Julien?\"",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 186.9,
+     "seccion": "comprension",
+     "alumno": "El año próximo voy a ir a Colombia para conocer la familia de mi novia. Estoy un poco nervioso.",
+     "profe": "Muy bien, gracias. Ahora te voy a contar una pequeña historia. Escucha bien, después te haré unas preguntas. El sábado pasado, Valentina fue al mercado de Coyoacán, en la Ciudad de México, con su abuelo. Querían comprar fruta y flores para el cumpleaños de su mamá. Primero compraron mangos y papayas. Después buscaron flores, pero las rosas estaban muy caras, así que compraron girasoles, las flores favoritas de su mamá. Al final comieron quesadillas en un puesto pequeño. Cuando llegaron a casa, la mamá de Valentina vio los girasoles y lloró de alegría. Dijo que fue el mejor regalo del año. Primera pregunta: ¿Con quién fue Valentina al mercado?",
+     "fuente": "codigo",
+     "nivel": "A2.1",
+     "cambio": [
+      "comprension"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 238.8,
+     "seccion": "comprension",
+     "alumno": "Con su abuelo.",
+     "profe": "De acuerdo. Segunda pregunta: ¿Por qué no compraron rosas?",
+     "fuente": "codigo",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 254.0,
+     "seccion": "comprension",
+     "alumno": "Porque las rosas son muy caras.",
+     "profe": "Muy bien, gracias. Última pregunta: ¿Cómo se sintió la mamá cuando vio las flores?",
+     "fuente": "codigo",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 272.2,
+     "seccion": "comprension",
+     "alumno": "Muy contenta, ella llora porque está feliz.",
+     "profe": "Entiendo. Ahora, pensando en la historia de Valentina y su abuelo, ¿crees que es importante hacer cosas especiales para la familia? ¿Por qué?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 296.2,
+     "seccion": "comprension",
+     "alumno": "Sí, me gusta la historia. Es una historia bonita.",
+     "profe": "De acuerdo. Ahora, tú vas a ir a Colombia a conocer a la familia de tu novia. ¿Te sientes como Valentina al ir a un lugar nuevo? ¿Qué es lo que más te preocupa?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 327.9,
+     "seccion": "comprension",
+     "alumno": "Yo también compro flores para mi madre, pero no muy a menudo.",
+     "profe": "Ajá. Ya veo. Ahora, volviendo a tu viaje a Colombia, ¿qué tipo de cosas crees que es importante tener en cuenta al conocer a la familia de tu novia?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 430.9,
+     "seccion": "gramatica",
+     "alumno": null,
+     "profe": "De acuerdo. Ahora vamos a ver un poco de gramática. Para empezar, cuéntame, ¿qué hiciste el fin de semana pasado?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [
+      "gramatica"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 460.3,
+     "seccion": "gramatica",
+     "alumno": "Normalmente los domingos me levanto tarde, como con mi familia y después miro la tele.",
+     "profe": "Muy bien, gracias. Has descrito una rutina. Ahora, imaginemos que te preguntas: ¿qué hiciste el fin de semana pasado?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 495.8,
+     "seccion": "gramatica",
+     "alumno": "El fin de semana pasado fui al cine con mi novia. Vimos una película americana. Después comimos en un restaurante italiano.",
+     "profe": "De acuerdo. Has usado el pretérito indefinido correctamente. Ahora, dime, ¿qué planes tenías para este fin de semana antes de empezar el examen?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 525.3,
+     "seccion": "gramatica",
+     "alumno": "Mañana voy a trabajar, y por la noche voy a cocinar para mis amigos.",
+     "profe": "Muy bien. Has usado el futuro simple. Ahora, dime, ¿qué le recomendarías a un amigo que quiere aprender español?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 556.4,
+     "seccion": "gramatica",
+     "alumno": "Lyon es más pequeño que París, pero es más tranquilo. La comida es mejor en Lyon, creo.",
+     "profe": "Entiendo. Has hecho comparaciones. Ahora, dime, ¿cómo era tu ciudad cuando eras niño?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 584.1,
+     "seccion": "gramatica",
+     "alumno": "Cuando era niño... eh... yo vivo en un pueblo, jugaba en el jardín con mi hermano.",
+     "profe": "Ajá. Has usado el pretérito imperfecto. Ahora, dime, ¿qué harías si ganaras la lotería?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 608.9,
+     "seccion": "gramatica",
+     "alumno": "Eh... no sé... yo deseo... que él es feliz en su nuevo trabajo.",
+     "profe": "De acuerdo. Parece que necesitas un poco de ayuda con el subjuntivo. Vamos a volver a algo más sencillo. ¿Qué hiciste ayer por la mañana?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 637.0,
+     "seccion": "gramatica",
+     "alumno": "Si tengo mucho dinero, yo compro una casa grande cerca del mar.",
+     "profe": "Entiendo. Has usado el condicional. Vamos a intentar con algo más sencillo, ¿de acuerdo? ¿Qué hiciste ayer por la mañana?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 659.8,
+     "seccion": "gramatica",
+     "alumno": "No entiendo bien la pregunta. ¿Puede repetir, por favor?",
+     "profe": "Lo siento, durante el examen no puedo ayudarte. Inténtalo con tus palabras. ¿Qué hiciste ayer por la mañana?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 734.9,
+     "seccion": "rol",
+     "alumno": null,
+     "profe": "De acuerdo. Ahora vamos a hacer un pequeño juego de rol. Imagínate que estás en una taquería en Ciudad de México. Yo soy el encargado de la taquería y tú quieres pedir algo para comer. ¿Qué le dirías?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [
+      "rol"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 772.6,
+     "seccion": "rol",
+     "alumno": "Buenos días. Quiero un café con leche, por favor, y... un croissant. ¿Cómo se dice croissant?",
+     "profe": "Buenos días. Un café con leche y un croissant. Ajá. ¿Sabes cómo se dice croissant en español?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": [
+      "ayuda_correccion"
+     ]
+    },
+    {
+     "t": 786.6,
+     "seccion": "rol",
+     "alumno": "¿Cuánto cuesta?",
+     "profe": "De acuerdo. El café con leche y el croissant cuestan cincuenta pesos. Pero, ¡ay, se me olvidó decirte! Nos quedamos sin café con leche. ¿Qué te gustaría tomar en lugar del café con leche?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 812.8,
+     "seccion": "rol",
+     "alumno": "Ah, es caro. ¿Tiene algo más barato?",
+     "profe": "Ajá. Es caro. Tenemos agua, jugo de naranja, y chocolate caliente. ¿Te gustaría probar alguna de esas opciones?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 837.0,
+     "seccion": "rol",
+     "alumno": "Vale, entonces quiero un jugo de naranja y un pan dulce.",
+     "profe": "Muy bien, un jugo de naranja y un pan dulce. Ya veo. Pero, ¡cuidado! Acabamos de recibir un cargamento de pan dulce y, por error, quemamos algunos. ¿Te importa si te doy uno que no está perfecto?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": [
+      "juicio"
+     ]
+    },
+    {
+     "t": 866.6,
+     "seccion": "rol",
+     "alumno": "No, no tengo efectivo. ¿Puedo pagar con la tarjeta?",
+     "profe": "Ajá. No tienes efectivo. ¿Y puedes pagar con la tarjeta?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 883.3,
+     "seccion": "rol",
+     "alumno": "Perdón, no comprendo. Más despacio, por favor.",
+     "profe": "De acuerdo. Vamos a empezar de nuevo. Imagínate que estás en una taquería en Ciudad de México. Yo soy el encargado de la taquería y tú quieres pedir algo para comer. ¿Qué le dirías?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 907.3,
+     "seccion": "rol",
+     "alumno": "Ok, muchas gracias. Hasta luego.",
+     "profe": "Hasta luego.",
+     "fuente": "llm",
+     "nivel": "A1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 978.9,
+     "seccion": "opinion",
+     "alumno": null,
+     "profe": "De acuerdo. Última parte. Me gustaría conocer tu opinión sobre un tema. ¿Prefieres la ciudad o el campo? ¿Por qué?",
+     "fuente": "llm",
+     "nivel": "A1.1",
+     "cambio": [
+      "opinion"
+     ],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 1006.1,
+     "seccion": "opinion",
+     "alumno": "Yo prefiero la ciudad, porque hay muchas cosas para hacer, cines, restaurantes, tiendas.",
+     "profe": "Muy bien, gracias. Entiendo que la variedad de opciones es importante para ti. ¿Y crees que la vida en el campo ofrece alguna ventaja, aunque sea pequeña?",
+     "fuente": "llm",
+     "nivel": "A1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1037.2,
+     "seccion": "opinion",
+     "alumno": "En el campo es muy tranquilo, pero es aburrido para mí. No hay transporte.",
+     "profe": "De acuerdo. Entonces, parece que la tranquilidad del campo no es suficiente para compensar la falta de opciones y transporte. ¿Consideras que la tranquilidad es un factor importante para algunas personas?",
+     "fuente": "llm",
+     "nivel": "A1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1069.9,
+     "seccion": "opinion",
+     "alumno": "Sí, la ciudad es cara, es verdad. Pero hay más trabajo en la ciudad.",
+     "profe": "Muy bien, gracias. Comprendo que el acceso al trabajo es un factor decisivo. ¿Crees que el costo de vida en la ciudad podría ser un inconveniente para algunas personas?",
+     "fuente": "llm",
+     "nivel": "A1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1103.9,
+     "seccion": "opinion",
+     "alumno": "Hmm... la contaminación es un problema, sí. Pero... je sais pas... yo prefiero la ciudad igual.",
+     "profe": "Ajá. Entiendo que, a pesar de la contaminación, sigues prefiriendo la ciudad. ¿Podrías explicarme un poco más por qué es tan importante para ti vivir en la ciudad, incluso con estos inconvenientes?",
+     "fuente": "llm",
+     "nivel": "A1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1134.8,
+     "seccion": "opinion",
+     "alumno": "Quizás cuando soy viejo, voy a vivir en el campo. Ahora no.",
+     "profe": "De acuerdo. Es interesante que tengas esa perspectiva sobre el futuro. ¿Qué crees que cambiaría en tu vida para que te sintieras cómodo viviendo en el campo?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1167.0,
+     "seccion": "opinion",
+     "alumno": "Porque en el campo la vida es más lenta y es bueno para la salud.",
+     "profe": "Muy bien, gracias. Entonces, parece que reconoces los beneficios para la salud de vivir en el campo. ¿Consideras que la vida en la ciudad afecta la salud de las personas?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1188.3,
+     "seccion": "opinion",
+     "alumno": "Sí, gracias a usted.",
+     "profe": "De acuerdo. Muy bien, gracias.",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1222.9,
+     "seccion": "opinion",
+     "alumno": null,
+     "profe": "Muy bien, Alex, aquí termina el examen. Muchas gracias por tu tiempo. El resultado estará listo en unos minutos. ¡Hasta pronto!",
+     "fuente": "codigo",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    }
+   ],
+   "segundos_reales": 166,
+   "latencia_chat": {
+    "n": 34,
+    "media": 2.43,
+    "p90": 2.59,
+    "max": 14.76
+   },
+   "latencia_chat_json": {
+    "n": 27,
+    "media": 3.01,
+    "p90": 3.47,
+    "max": 4.29
+   }
+  },
+  {
+   "id": "b1",
+   "nivel_simulado": "B1.1",
+   "nivel_esperado": "B1.1",
+   "nivel_final": "A2.1",
+   "nivel_final_sin_suavizar": "A2.1",
+   "desvio": -2,
+   "dentro_tolerancia": false,
+   "duracion_simulada_sec": 1216,
+   "completado": true,
+   "comprension": "3/3",
+   "turnos_profe": 41,
+   "turnos_llm": 37,
+   "problemas": {
+    "varias_preguntas": 2,
+    "juicio": 1
+   },
+   "escalera": [
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 1,
+     "motivo": "La respuesta es clara, usa frases simples unidas por 'pero', incluye información personal y utiliza vocabulario cotidiano. Aunque solo usa el presente, esto es común en A2.1 y no impide la comunicación."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 3,
+     "motivo": "La respuesta es coherente, usa frases simples unidas por 'pero', vocabulario cotidiano y se centra en describir su trabajo. Aunque solo usa el presente, la complejidad de la frase y la información transmitida se ajustan al nivel A2.1."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A2.1",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 5,
+     "motivo": "Uso correcto del presente, frases simples pero completas y bien estructuradas, vocabulario adecuado y sin errores de interferencia. La mención de una actividad que realiza desde hace dos años ('desde hace dos años') sugiere una capacidad de expresar duración que va más allá de lo esperado en A2.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.2",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 7,
+     "motivo": "La respuesta utiliza frases simples unidas por 'y', incluye el pretérito indefinido y vocabulario cotidiano, lo cual es característico del nivel A2.2. Aunque breve, la respuesta es comprensible y no presenta errores graves que indiquen un nivel inferior."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.2",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 9,
+     "motivo": "La respuesta utiliza frases simples unidas por 'y', emplea el pretérito indefinido y el imperfecto, y el vocabulario es cotidiano, características del nivel A2.2. Aunque breve, la respuesta es coherente y comprensible, sin errores que impidan la comunicación."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.2",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 11,
+     "motivo": "Uso de futuro próximo ('voy a poder'), condicional ('me gustaría') y 'pero' para conectar ideas, vocabulario cotidiano y una estructura de frase simple, todo dentro de lo esperado para A2.2. Aunque el uso del condicional podría indicar un nivel superior, la estructura general y la dependencia de conectores básicos lo mantienen en el nivel."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A2.2",
+     "despues": "B1.1",
+     "fuente": "comprension",
+     "turno": null,
+     "motivo": "3/3 réponses justes (b1_finca)"
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.1",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 24,
+     "motivo": "Uso correcto del pretérito imperfecto e indefinido para narrar una experiencia pasada, con una estructura narrativa sencilla y comprensible. Aunque breve, la respuesta demuestra un control gramatical adecuado para el nivel B1.1, sin errores significativos que impidan la comprensión."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.1",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 26,
+     "motivo": "La respuesta demuestra un uso correcto del pretérito perfecto compuesto y una estructura narrativa simple, pero no aborda la solicitud de usar el subjuntivo. Esto se alinea con las expectativas de un candidato B1.1."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "B1.1",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 28,
+     "motivo": "La respuesta no responde a la pregunta planteada y utiliza un registro formal inapropiado para la situación. No demuestra comprensión de la pregunta ni capacidad para expresar una acción hipotética en el pasado."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A2.2",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 30,
+     "motivo": "Uso correcto y natural del subjuntivo imperfecto en una frase compleja que expresa un deseo y una justificación. La estructura 'Si tuviera más tiempo...' es típica de un nivel superior a A2.2, aunque no necesariamente indica dominio total de B1."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "B1.1",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 32,
+     "motivo": "La respuesta no aborda la pregunta sobre la devolucion de dinero y utiliza solo el presente indicativo. No demuestra la capacidad de expresar una opinion con razones, ni el uso del subjuntivo, caracteristico del nivel B1.1."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A2.2",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 34,
+     "motivo": "Uso correcto y natural del condicional y subjuntivo imperfecto en una frase compleja que expresa un deseo futuro. La estructura 'Si... compraría... y...' es típica de B1 y demuestra una buena comprensión y uso de la gramática."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.1",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 36,
+     "motivo": "Uso correcto del condicional y subjuntivo imperfecto en un contexto de hipótesis pasada, aunque la frase es algo simple y carece de desarrollo. Demuestra capacidad para expresar ideas sobre el pasado, acorde con el nivel B1.1."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "B1.1",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 38,
+     "motivo": "La respuesta no aborda la pregunta sobre el pluscuamperfecto de subjuntivo. Utiliza presente y condicional, pero no incorpora el tiempo verbal solicitado. La respuesta es funcional pero no demuestra el control gramatical esperado para B1.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.2",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 40,
+     "motivo": "Uso correcto de tiempos verbales (pretérito indefinido e imperfecto) en una secuencia narrativa simple, vocabulario cotidiano y estructura de frase coherente, dentro de lo esperado para A2.2."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "A2.2",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 43,
+     "motivo": "La respuesta no se relaciona con la tarea asignada y demuestra una falta de comprensión de la instrucción. Aunque la frase está en español, el contenido es inapropiado para el escenario planteado y no refleja la capacidad de expresar una orden sencilla."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "A2.1",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 45,
+     "motivo": "La respuesta incluye una frase irrelevante y una quejilla sobre la ducha, desviándose de la pregunta original y mostrando una dificultad para comprender y responder de manera adecuada, lo que sugiere una falta de dominio del nivel A2.1."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A1.2",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 47,
+     "motivo": "Uso de pasado indefinido y presente, frases relativamente largas y complejas para A1.2, aunque con posible falta de precisión léxica. La respuesta, aunque no directamente relacionada con la pregunta, demuestra una capacidad de expresión que va más allá de lo esperado para este nivel."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 49,
+     "motivo": "Uso de frases simples unidas por 'y', uso de presente y subjuntivo presente, vocabulario cotidiano, y aunque hay una ligera vacilación, la respuesta es comprensible y se ajusta a las características de A2.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 51,
+     "motivo": "Uso de condicional ('me gustaría') y presente ('si no hay'), frases unidas por 'y' ('si no hay...me gustaría'), vocabulario cotidiano ('descuento'). Aunque la frase es simple, demuestra una capacidad de combinación de elementos que se ajusta a A2.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 53,
+     "motivo": "La respuesta es comprensible, utiliza frases simples unidas por 'y', y aunque no responde directamente a la pregunta, demuestra un intento de comunicación en español con vocabulario cotidiano, lo cual es característico del nivel A2.1."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "A2.1",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 55,
+     "motivo": "La respuesta no responde a la pregunta y contiene una frase inconexa en español que no demuestra la capacidad de expresar una preferencia simple."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A1.2",
+     "despues": "A1.2",
+     "fuente": "juez",
+     "turno": 57,
+     "motivo": "una frase corta en español"
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A1.2",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 60,
+     "motivo": "Uso correcto de conectores ('por ejemplo'), expresiones de opinión ('Yo creo'), y vocabulario relacionado con el trabajo, que van más allá de lo esperado en A1.2. Aunque el tiempo verbal es limitado (presente), la estructura de la frase y la coherencia son notables."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 62,
+     "motivo": "La respuesta utiliza frases simples unidas por 'pero' y 'porque', emplea vocabulario cotidiano y aunque hay un error potencial en la conjugación (no se detecta en los datos proporcionados, pero es plausible), la estructura general y el contenido son coherentes con el nivel A2.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 64,
+     "motivo": "La respuesta utiliza frases simples unidas por 'pero', emplea vocabulario cotidiano y aunque breve, es comprensible y responde a la pregunta, lo que se alinea con las características del nivel A2.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 66,
+     "motivo": "La respuesta utiliza frases simples unidas por 'pero', emplea el presente de indicativo y vocabulario cotidiano, mostrando algunos errores típicos del nivel A2.1. Aunque la estructura es sencilla, la respuesta es coherente y relevante a la pregunta."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 68,
+     "motivo": "La respuesta es coherente, expresa una opinion con una razon, y utiliza conectores simples ('y', 'si'). Aunque el tiempo verbal es limitado (presente), la estructura de la frase y el vocabulario son adecuados para el nivel A2.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 70,
+     "motivo": "La respuesta es simple, usa conectores básicos ('y'), y aunque no hay errores gramaticales evidentes, la complejidad léxica y la estructura son consistentes con el nivel A2.1. La propuesta de solución ('mezclar') demuestra cierta capacidad de organización de ideas, pero dentro de los límites de este nivel."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 72,
+     "motivo": "La respuesta utiliza frases simples unidas por 'pero', emplea vocabulario cotidiano y aunque hay un tiempo verbal simple (presente), la estructura general y la expresión de opinión son coherentes con el nivel A2.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 74,
+     "motivo": "frase simple y correcta en español, uso del tiempo verbal adecuado (preterito indefinido), aunque muy breve y formal."
+    }
+   ],
+   "transcripcion": [
+    {
+     "t": 0.0,
+     "seccion": "charla",
+     "alumno": null,
+     "profe": "(Sonido de llamada. Después de unos segundos, contesta con una voz cálida y neutra) \"Buenas tardes, Alex. Soy Profe, examinador oficial de español. Vamos a comenzar con el examen de nivel, que dura aproximadamente veinte minutos y está dividido en cinco partes. No te preocupes si necesitas un momento para pensar, es normal. Para empezar, ¿podrías decirme tu nombre, por favor?\"",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [
+      "charla"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 41.8,
+     "seccion": "charla",
+     "alumno": "Hola, buenos días. Me llamo Camille, soy de Nantes, en el oeste de Francia, pero ahora vivo en París.",
+     "profe": "\"Mucho gusto, Camille. De acuerdo. Entonces, ¿qué haces en París? ¿Estudias o trabajas?\"",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 68.7,
+     "seccion": "charla",
+     "alumno": "Trabajo como enfermera en un hospital. Es un trabajo muy intenso, a veces hago turnos de noche, pero me gusta mucho ayudar a la gente.",
+     "profe": "\"Muy bien, gracias. Entiendo que es una profesión muy importante. Y, ¿qué te gusta hacer en tu tiempo libre, cuando no estás trabajando?\"",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 97.4,
+     "seccion": "charla",
+     "alumno": "En mi tiempo libre me gusta correr, leer novelas y también hago teatro con un grupo de amigos desde hace dos años.",
+     "profe": "\"Ajá, qué interesante. Teatro, ¡qué bien! ¿Por qué estás aprendiendo español, Camille?\"",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 121.7,
+     "seccion": "charla",
+     "alumno": "Aprendo español porque viajé a México hace tres años y me encantó. Quiero volver y poder hablar con la gente sin problemas.",
+     "profe": "\"De acuerdo. México es un país hermoso. ¿Y qué planes tienes para el año que viene, Camille?\"",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 152.3,
+     "seccion": "charla",
+     "alumno": "Mis últimas vacaciones fueron en Perú. Estuve dos semanas, visité Cusco y el Machu Picchu. Lo más difícil fue la altitud, me sentía muy cansada los primeros días.",
+     "profe": "\"Ajá. Perú es maravilloso. ¿Y qué planes tienes para el año que viene?\"",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 179.8,
+     "seccion": "comprension",
+     "alumno": "El año que viene me gustaría hacer un voluntariado en un hospital en Guatemala, pero todavía no sé si voy a poder, depende de mi trabajo.",
+     "profe": "Muy bien, gracias. Ahora te voy a contar una pequeña historia. Escucha bien, después te haré unas preguntas. Cuando Mariana era niña, pasaba todas las vacaciones en la finca de sus tíos, cerca de Salento, en la zona cafetera de Colombia. Allí no había internet y casi no había señal para el celular, así que jugaba todo el día con sus primos en el río. Un verano, una tormenta muy fuerte destruyó el puente que llevaba al pueblo y se quedaron una semana sin poder salir. Al principio todos estaban preocupados, pero su tío organizó juegos, cocinaron juntos y por las noches contaban historias. Hoy Mariana trabaja con computadoras todo el día, pero dice que esa semana fue la más feliz de su infancia. Primera pregunta: ¿Dónde pasaba Mariana las vacaciones cuando era niña?",
+     "fuente": "codigo",
+     "nivel": "A2.2",
+     "cambio": [
+      "comprension"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 249.4,
+     "seccion": "comprension",
+     "alumno": "En la finca de sus tíos, cerca de un pueblo en la zona del café, en Colombia.",
+     "profe": "De acuerdo. Segunda pregunta: ¿Por qué no pudieron salir durante una semana?",
+     "fuente": "codigo",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 270.2,
+     "seccion": "comprension",
+     "alumno": "Porque hubo una tormenta muy fuerte y el puente se rompió, entonces no podían ir al pueblo.",
+     "profe": "Muy bien, gracias. Última pregunta: ¿Por qué crees que esa semana fue la más feliz de su infancia?",
+     "fuente": "codigo",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 294.8,
+     "seccion": "comprension",
+     "alumno": "Creo que fue feliz porque estaba con toda su familia, jugaban juntos y no había internet, entonces hablaban más.",
+     "profe": "Entiendo. Ahora, pensando en tu proyecto de voluntariado en Guatemala, ¿qué te atrae de trabajar en un hospital?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 323.7,
+     "seccion": "comprension",
+     "alumno": "Sí, a mí también me pasó algo parecido. Una vez, en Bretaña, no teníamos electricidad durante dos días por una tormenta y fue muy divertido.",
+     "profe": "Ajá. Muy interesante. Volviendo a tu proyecto, ¿qué te atrae de trabajar en un hospital?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 345.7,
+     "seccion": "comprension",
+     "alumno": "Pienso que hoy en día los niños pasan demasiado tiempo con el celular, y es una pena.",
+     "profe": "De acuerdo. Has mencionado una experiencia personal similar a la de Mariana. ¿Crees que es importante desconectarse de la tecnología de vez en cuando?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 423.8,
+     "seccion": "gramatica",
+     "alumno": null,
+     "profe": "De acuerdo. Ahora vamos a evaluar un poco tu conocimiento de la gramática. Para empezar, cuéntame, ¿cómo era tu vida de niño y qué pasó un día especial?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [
+      "gramatica"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 463.7,
+     "seccion": "gramatica",
+     "alumno": "Cuando era pequeña vivía en un pueblo cerca del mar. Todos los veranos íbamos a la playa con mis abuelos. Un día, mi hermano se perdió en la playa y lo buscamos durante una hora.",
+     "profe": "Muy bien, gracias. Has usado el pretérito indefinido. Ahora, imagina que estás contando esta historia a un amigo que no la conoce. ¿Cómo le describirías cómo te sentiste en ese momento, usando un verbo en subjuntivo?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 494.1,
+     "seccion": "gramatica",
+     "alumno": "Este año he viajado mucho por mi trabajo, he ido a Lyon y a Marsella para formaciones.",
+     "profe": "De acuerdo. Has usado el pretérito perfecto. Ahora, ¿qué habrías hecho diferente si hubieras podido elegir tus estudios otra vez?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": [
+      "juicio"
+     ]
+    },
+    {
+     "t": 516.0,
+     "seccion": "gramatica",
+     "alumno": "Le deseo que tenga mucho éxito y que sus compañeros sean simpáticos con él.",
+     "profe": "Muy bien, gracias. Has usado el subjuntivo de deseo. Ahora, ¿qué no te parece justo en tu trabajo?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 538.5,
+     "seccion": "gramatica",
+     "alumno": "Si tuviera más tiempo, aprendería a tocar la guitarra. Siempre quise hacerlo, pero nunca tengo tiempo.",
+     "profe": "De acuerdo. Has usado el condicional y el subjuntivo en la cláusula \"si\". Ahora, ¿cómo le explicarías a un cliente muy enfadado, con mucha diplomacia, que no puedes devolverle el dinero?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 564.1,
+     "seccion": "gramatica",
+     "alumno": "No me parece justo que las enfermeras ganan tan poco, porque trabajamos mucho.",
+     "profe": "Muy bien, gracias. Has expresado una opinión con el subjuntivo. Para la siguiente pregunta, piensa en algo que te gustaría que pasara en el futuro. ¿Qué dirías?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 594.4,
+     "seccion": "gramatica",
+     "alumno": "Si me tocara la lotería, compraría una casa en el campo y ayudaría a mi familia. También viajaría por toda América Latina.",
+     "profe": "De acuerdo. Has usado el condicional y el subjuntivo de nuevo. Ahora, imagina que estás hablando con un amigo sobre un evento que ocurrió hace mucho tiempo. ¿Cómo lo describirías?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 621.0,
+     "seccion": "gramatica",
+     "alumno": "Hmm... si hubiera podido elegir... eh... yo habría estudiado... medicina, creo. Pero es difícil decir.",
+     "profe": "Muy bien, gracias. Has usado el pluscuamperfecto de subjuntivo. Ahora, para terminar esta sección, cuéntame: ¿qué habrías hecho diferente si hubieras sabido, hace diez años, lo que sabes ahora?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 655.0,
+     "seccion": "gramatica",
+     "alumno": "Bueno, yo le diría al cliente que lo siento mucho, pero que no es posible... eh... devolver el dinero, porque es la regla de la tienda.",
+     "profe": "De acuerdo. Has usado un registro formal. Muy bien, gracias. Terminamos aquí la sección de gramática.",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 677.4,
+     "seccion": "gramatica",
+     "alumno": "Ayer comí con una amiga y después fuimos a ver una exposición de fotografía. Estaba muy interesante.",
+     "profe": "De acuerdo. Has usado el pretérito indefinido. Ahora, cuéntame, ¿qué haces normalmente los domingos?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 727.8,
+     "seccion": "rol",
+     "alumno": null,
+     "profe": "De acuerdo. Ahora vamos a hacer un pequeño juego de rol. Imagina que estás en una taquería en Oaxaca. Yo soy el encargado y tú quieres ordenar algo para llevar. ¿Qué me vas a decir?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [
+      "rol"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 758.5,
+     "seccion": "rol",
+     "alumno": "Buenas tardes. Mire, tengo un problema con mi habitación. El aire acondicionado no funciona y hace mucho calor.",
+     "profe": "Entiendo. ¿Podría repetirme, por favor, dónde está ocurriendo esto?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 776.7,
+     "seccion": "rol",
+     "alumno": "Sí, ya lo intenté, pero no pasa nada. Además, la ducha no tiene agua caliente.",
+     "profe": "Ajá. Comprendo. ¿Podría decirme, por favor, el número de su habitación?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 797.1,
+     "seccion": "rol",
+     "alumno": "No, no puedo esperar hasta mañana. Pagué mucho por esta habitación y quiero dormir bien esta noche.",
+     "profe": "De acuerdo. ¿Qué le gustaría que hiciera al respecto?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 813.9,
+     "seccion": "rol",
+     "alumno": "¿Y no tienen otra habitación disponible? Aunque sea más pequeña, no me importa.",
+     "profe": "Muy bien, gracias. Permítame verificar la disponibilidad. Un momento, por favor.",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 832.2,
+     "seccion": "rol",
+     "alumno": "Bueno, si no hay otra habitación, me gustaría tener un descuento, por lo menos.",
+     "profe": "Entiendo. ¿Cuánto tiempo más va a esperar, por favor?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 847.6,
+     "seccion": "rol",
+     "alumno": "Me parece bien. ¿Y el desayuno está incluido en el precio?",
+     "profe": "De acuerdo. ¿Podría decirme, por favor, qué tipo de desayuno le gustaría?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 864.8,
+     "seccion": "rol",
+     "alumno": "Perfecto. Entonces espero la llave de la nueva habitación en la recepción.",
+     "profe": "Muy bien, gracias. ¿Tiene alguna otra pregunta, por favor?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 878.1,
+     "seccion": "rol",
+     "alumno": "Muchas gracias por su ayuda, es muy amable.",
+     "profe": "De nada. Muy bien, gracias. Ahora vamos a pasar a la siguiente sección.",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 971.8,
+     "seccion": "opinion",
+     "alumno": null,
+     "profe": "De acuerdo. Última parte. Me gustaría conocer tu opinión sobre un tema. ¿Prefieres la ciudad o el campo? ¿Por qué?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [
+      "opinion"
+     ],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 1000.1,
+     "seccion": "opinion",
+     "alumno": "Yo creo que el teletrabajo tiene muchas ventajas. Por ejemplo, no pierdes tiempo en el transporte y puedes organizar tu día como quieres.",
+     "profe": "Entiendo. ¿Y crees que también tiene alguna desventaja el teletrabajo?",
+     "fuente": "llm",
+     "nivel": "A1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1022.2,
+     "seccion": "opinion",
+     "alumno": "Pero también hay inconvenientes, porque a veces te sientes solo y es difícil separar el trabajo de la vida privada.",
+     "profe": "Ajá. Algunos dicen que, precisamente por esa dificultad para separar el trabajo de la vida privada, el teletrabajo puede generar más estrés. ¿Qué opinas al respecto?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1050.7,
+     "seccion": "opinion",
+     "alumno": "Para mí, en mi trabajo de enfermera es imposible, claro, pero para mi pareja que trabaja en informática es perfecto.",
+     "profe": "Muy bien, gracias. ¿Y crees que el teletrabajo podría ser una buena opción para todos los profesionales?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1077.7,
+     "seccion": "opinion",
+     "alumno": "Es verdad que algunas personas trabajan menos en casa, pero pienso que depende de la persona. Si eres organizado, trabajas igual o más.",
+     "profe": "De acuerdo. ¿Y si te dijera que algunas empresas han notado una disminución en la productividad de sus empleados al implementar el teletrabajo?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1107.2,
+     "seccion": "opinion",
+     "alumno": "No estoy de acuerdo. Creo que las empresas tienen que confiar en sus empleados. Si no hay confianza, hay un problema más grande.",
+     "profe": "Muy bien, gracias. Última pregunta de esta sección. ¿Consideras que el teletrabajo es una moda pasajera o que llegó para quedarse?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1133.7,
+     "seccion": "opinion",
+     "alumno": "Bueno, tal vez la mejor solución es mezclar: dos o tres días en casa y los otros en la oficina.",
+     "profe": "Entiendo. Muy bien, gracias.",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1154.1,
+     "seccion": "opinion",
+     "alumno": "Sí, entiendo su punto de vista, pero yo sigo pensando que el teletrabajo es positivo para la mayoría de la gente.",
+     "profe": "De acuerdo. Muy bien, gracias.",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1164.4,
+     "seccion": "opinion",
+     "alumno": "Gracias a usted. Fue un placer.",
+     "profe": "De nada.",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1215.8,
+     "seccion": "opinion",
+     "alumno": null,
+     "profe": "Muy bien, Alex, aquí termina el examen. Muchas gracias por tu tiempo. El resultado estará listo en unos minutos. ¡Hasta pronto!",
+     "fuente": "codigo",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    }
+   ],
+   "segundos_reales": 189,
+   "latencia_chat": {
+    "n": 37,
+    "media": 2.37,
+    "p90": 2.59,
+    "max": 16.57
+   },
+   "latencia_chat_json": {
+    "n": 31,
+    "media": 3.18,
+    "p90": 3.63,
+    "max": 3.9
+   }
+  },
+  {
+   "id": "b2",
+   "nivel_simulado": "B2.1",
+   "nivel_esperado": "B2.1",
+   "nivel_final": "B1.2",
+   "nivel_final_sin_suavizar": "B1.2",
+   "desvio": -1,
+   "dentro_tolerancia": true,
+   "duracion_simulada_sec": 1222,
+   "completado": true,
+   "comprension": "3/3",
+   "turnos_profe": 41,
+   "turnos_llm": 36,
+   "problemas": {
+    "varias_preguntas": 6,
+    "juicio": 4,
+    "fallo_tecnico": 1
+   },
+   "escalera": [
+    {
+     "veredicto": "al_nivel",
+     "antes": "A2.1",
+     "despues": "A2.1",
+     "fuente": "juez",
+     "turno": 1,
+     "motivo": "La respuesta es coherente, usa frases simples unidas por 'y', incluye información personal y un pasado reciente ('llevo diez años viviendo'). Aunque solo usa presente, la estructura y el vocabulario son consistentes con A2.1."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A2.1",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 3,
+     "motivo": "Uso de vocabulario especializado ('ingeniero agrónomo', 'cooperativa de viñedos', 'cambio climático') y estructuras gramaticales complejas (uso del presente para describir la ocupación y responsabilidades) que superan las expectativas para A2.1. Aunque no hay errores evidentes, la riqueza léxica y la complejidad de la frase sugieren un nivel superior."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A2.2",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 5,
+     "motivo": "Uso de subjuntivo imperfecto ('quisiera') y vocabulario más amplio de lo esperado para A2.2, además de una estructura de frase relativamente compleja ('aunque únltimamente no he tenido tanto tiempo como quisiera')."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.1",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 7,
+     "motivo": "La respuesta es coherente, usa varios tiempos verbales de forma correcta (aunque no se evalúe la precisión), y explica una razón con cierta complejidad. Aunque podría ser más elaborada, cumple con las expectativas de un B1.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.1",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 9,
+     "motivo": "La respuesta demuestra la capacidad de relatar una experiencia pasada utilizando el pretérito indefinido y el imperfecto, con una estructura narrativa coherente y un vocabulario adecuado para describir paisajes y experiencias de viaje. Aunque no hay errores gramaticales evidentes, la complejidad del léxico y la variedad de estructuras son consistentes con el nivel B1.1, sin mostrar rasgos que indiquen un nivel superior."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.1",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 11,
+     "motivo": "Uso correcto de tiempos verbales (presente, condicional) y estructura de frase sencilla pero completa. Expresión de un deseo/plan futuro con cierta coherencia. No hay errores gramaticales evidentes que indiquen un nivel inferior. Aunque no es particularmente elaborada, la respuesta cumple con las expectativas de un B1.1."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "B1.1",
+     "despues": "B1.2",
+     "fuente": "comprension",
+     "turno": null,
+     "motivo": "3/3 réponses justes (b2_surf)"
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "B1.2",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 24,
+     "motivo": "La respuesta, aunque gramaticalmente correcta, no responde a la pregunta planteada. El candidato ha generado una frase hipotética sobre la lotería, completamente ajena a la solicitud de describir su ciudad natal y un recuerdo de infancia. Esto indica una falta de comprensión de la tarea y un nivel de comunicación inferior al B1.2."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "B1.1",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 26,
+     "motivo": "La respuesta no aborda la pregunta planteada y utiliza una estructura sintáctica compleja que no se corresponde con el nivel B1.1. Aunque la respuesta es en español, no demuestra la capacidad de aconsejar o dar recomendaciones, lo cual es esperado en este nivel."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A2.2",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 28,
+     "motivo": "Uso del presente de indicativo para expresar deseos y aspiraciones, vocabulario que sugiere una mayor amplitud que la esperable en A2.2, aunque la respuesta no se centra en el pasado como solicitado."
+    },
+    {
+     "veredicto": "por_debajo",
+     "antes": "B1.1",
+     "despues": "A2.2",
+     "fuente": "juez",
+     "turno": 30,
+     "motivo": "La respuesta no responde a la pregunta planteada y se centra en una experiencia personal pasada. Aunque la gramática es correcta, la falta de conexión con la pregunta indica una dificultad para comprender y responder adecuadamente, lo que sugiere un nivel inferior al B1.1."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "A2.2",
+     "despues": "B1.1",
+     "fuente": "juez",
+     "turno": 32,
+     "motivo": "Uso correcto del pluscuamperfecto de subjuntivo en una frase compleja que demuestra una comprensión y capacidad de expresión que va más allá del nivel A2.2."
+    },
+    {
+     "veredicto": "por_encima",
+     "antes": "B1.1",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 34,
+     "motivo": "Uso correcto de vocabulario y estructuras complejas (condicional, subjuntivo implícito en 'lamento'). La respuesta, aunque no directamente relacionada con la pregunta, demuestra un buen manejo del idioma y un nivel superior al B1.1."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 36,
+     "motivo": "La respuesta demuestra un uso adecuado del pretérito indefinido e imperfecto para relatar una experiencia pasada, con frases relativamente complejas y un vocabulario apropiado para el nivel B1.2. Aunque breve, la narración es coherente y gramaticalmente correcta, sin errores significativos que indiquen un nivel inferior."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 38,
+     "motivo": "Uso correcto del indefinido (vengan) y condicional (podrían), expresando un deseo y una consecuencia. La estructura es correcta y el vocabulario adecuado para el nivel B1.2, aunque la frase podría ser más elaborada."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 40,
+     "motivo": "Uso correcto de tiempos verbales (presente, pretérito imperfecto, pluscuamperfecto) y estructura gramatical compleja (pluscuamperfecto) dentro de una frase coherente y con vocabulario adecuado para el nivel B1.2. La frase demuestra capacidad para relatar experiencias pasadas y expresar un cambio de actitud."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 43,
+     "motivo": "La respuesta es coherente, utiliza conectores ('porque'), y muestra un intento de negociación, lo cual es propio de un candidato B1.2. Aunque breve, la estructura gramatical y el vocabulario son adecuados para el nivel."
+    },
+    {
+     "veredicto": "sin_datos",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 45,
+     "motivo": "juge indisponible : Appel à Ollama échoué : "
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 47,
+     "motivo": "La respuesta es coherente, utiliza el condicional y el subjuntivo (aunque implícito en 'firmara'), y propone una solución lógica a la objeción del examinador. Aunque breve, demuestra capacidad de argumentación básica propia del nivel B1.2."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 49,
+     "motivo": "La respuesta demuestra una comprension razonable y una capacidad para expresar una opinion con una razon, utilizando conectores simples ('aunque'). El vocabulario es adecuado para el nivel B1.2, aunque la estructura de la frase es sencilla. No hay errores gramaticales graves ni uso de frances. La respuesta es coherente con el contexto y muestra una capacidad para responder a una pregunta de rol."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 51,
+     "motivo": "La respuesta es coherente, utiliza conectores ('podríamos llegar a un acuerdo'), tiempos verbales adecuados (presente, condicional) y muestra una negociación básica. Aunque sencilla, la estructura y el vocabulario son consistentes con el nivel B1.2."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 53,
+     "motivo": "La respuesta es clara, concisa y utiliza un vocabulario apropiado para el nivel B1.2. La petición de confirmación escrita demuestra una comprensión de la necesidad de claridad y formalidad, y el uso de condicional ('Me lo podría confirmar') es adecuado para el nivel. No hay errores significativos que indiquen un nivel inferior."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 55,
+     "motivo": "La respuesta es gramaticalmente correcta, utiliza vocabulario apropiado para el contexto y demuestra una comprensión adecuada. Aunque breve, cumple con las expectativas de un nivel B1.2."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 57,
+     "motivo": "respuesta cortés y adecuada al contexto, aunque limitada en contenido. Demuestra un conocimiento básico de fórmulas de cortesía en español."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 60,
+     "motivo": "La respuesta es breve pero correcta gramaticalmente y expresa una opinión con cierta matización, lo que es característico del nivel B1.2. Aunque podría ser más elaborada, cumple con los requisitos básicos del nivel."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 62,
+     "motivo": "La respuesta demuestra la capacidad de expresar opiniones con razones, utilizando conectores ('por un lado', 'por otro lado') y una variedad de tiempos verbales (presente, condicional). Aunque breve, la estructura y el vocabulario son coherentes con el nivel B1.2, sin errores significativos que impidan la comprensión."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 64,
+     "motivo": "La respuesta demuestra la capacidad de expresar una opinión con razones, utilizando conectores ('pero', 'porque') y tiempos verbales adecuados (presente, condicional). Aunque no hay errores evidentes que impidan la comprensión, la complejidad léxica y la estructura de la frase son consistentes con el nivel B1.2."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 66,
+     "motivo": "La respuesta muestra una estructura argumentativa sencilla (opinión, razones), uso de conectores ('si', 'pero'), y tiempos verbales adecuados (presente, condicional) dentro del rango esperado para B1.2. Aunque no hay errores gramaticales evidentes, la complejidad léxica es limitada, pero suficiente para comunicar la idea. No presenta rasgos que indiquen un nivel superior."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 68,
+     "motivo": "La respuesta demuestra la capacidad de expresar una opinión con una razón, utilizando conectores ('pero') y vocabulario relacionado con el tema. Aunque sencilla, la estructura y el uso del tiempo verbal (presente) son coherentes con el nivel B1.2, sin errores significativos que indiquen un nivel inferior."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 70,
+     "motivo": "La respuesta es coherente, propone soluciones concretas y utiliza conectores básicos. Aunque sencilla, demuestra capacidad para expresar opiniones y ofrecer alternativas, lo cual es característico del nivel B1.2. La presencia del condicional es correcta y el vocabulario es adecuado para el nivel."
+    },
+    {
+     "veredicto": "al_nivel",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 72,
+     "motivo": "La respuesta demuestra un uso adecuado de tiempos verbales (presente, indefinido, condicional) y conectores ('pero'), además de expresar una opinión con una justificación, lo cual es característico del nivel B1.2. Aunque no es particularmente sofisticada, cumple con los requisitos del nivel."
+    },
+    {
+     "veredicto": "sin_datos",
+     "antes": "B1.2",
+     "despues": "B1.2",
+     "fuente": "juez",
+     "turno": 74,
+     "motivo": "respuesta demasiado corta y ritual para juzgar la competencia en español"
+    }
+   ],
+   "transcripcion": [
+    {
+     "t": 0.0,
+     "seccion": "charla",
+     "alumno": null,
+     "profe": "(Suena el timbre del teléfono. Contesto con una voz cálida y amigable, con acento latinoamericano neutro) Buenas tardes, Alex. Soy Profe, examinador oficial de español. Bienvenido al examen de nivel de español. El examen tiene una duración aproximada de veinte minutos, dividido en cinco partes. No te preocupes si necesitas un momento para pensar, es completamente normal. Para empezar, ¿me podrías decir tu nombre completo, por favor? Y, ¿de dónde eres?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [
+      "charla"
+     ],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 41.8,
+     "seccion": "charla",
+     "alumno": "Buenos días. Me llamo Antoine, soy de Toulouse, aunque llevo unos diez años viviendo en Burdeos por mi trabajo.",
+     "profe": "Buenos días, Antoine. Muy bien, gracias. Entonces, Antoine, eres de Toulouse pero vives en Burdeos. ¿Y a qué te dedicas, o qué estudias?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 67.1,
+     "seccion": "charla",
+     "alumno": "Soy ingeniero agrónomo; trabajo en una cooperativa de viñedos y me ocupo sobre todo de temas de agua y de adaptación al cambio climático.",
+     "profe": "Ajá, ingeniero agrónomo. Interesante. Trabajas en una cooperativa de viñedos, ¿eh? Muy bien. ¿Y qué te gusta hacer en tu tiempo libre? ¿Cuáles son tus aficiones?",
+     "fuente": "llm",
+     "nivel": "A2.1",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 95.2,
+     "seccion": "charla",
+     "alumno": "Me apasiona la fotografía de naturaleza, y los fines de semana suelo salir a caminar por la montaña, aunque últimamente no he tenido tanto tiempo como quisiera.",
+     "profe": "Entiendo. Fotografía de naturaleza, muy bien. ¿Y por qué estás aprendiendo español, Antoine? ¿Cuál es tu motivación?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 121.3,
+     "seccion": "charla",
+     "alumno": "Empecé a estudiar español porque mi empresa tiene socios en Chile y en Argentina, y me di cuenta de que en las reuniones me perdía la mitad de las bromas.",
+     "profe": "De acuerdo. Entonces, el español es importante para tu trabajo. ¿Y recuerdas cuál fue tu último viaje, si lo recuerdas? ¿A dónde fuiste?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 153.7,
+     "seccion": "charla",
+     "alumno": "En mis últimas vacaciones recorrí el norte de Argentina con unos amigos. Alquilamos un carro en Salta y fuimos hasta la Quebrada de Humahuaca; los paisajes eran impresionantes, aunque el camino de ripio nos dio bastantes sustos.",
+     "profe": "Muy bien, Antoine. Recorriste el norte de Argentina, ¿eh? La Quebrada de Humahuaca. Suena como una experiencia interesante. Y, ¿tienes algún plan importante para el año que viene? ¿Algo que te gustaría hacer o lograr?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 186.0,
+     "seccion": "comprension",
+     "alumno": "El año que viene, si todo sale bien, me gustaría pedir un traslado temporal a Chile, para trabajar directamente con nuestros socios y mejorar mi español de verdad.",
+     "profe": "Muy bien, gracias. Ahora te voy a contar una pequeña historia. Escucha bien, después te haré unas preguntas. Tras diez años trabajando en un banco en Quito, Fernando renunció para abrir una escuela de surf en un pueblo de la costa ecuatoriana. Sus padres pensaron que se había vuelto loco: tenía un buen sueldo, un departamento propio y un ascenso prometido. Los primeros meses fueron durísimos; casi no tenía alumnos y tuvo que vender su carro para pagar la renta del local. Sin embargo, en lugar de rendirse, empezó a dar clases gratuitas a los niños del pueblo los domingos. Algunos padres, agradecidos, lo recomendaron a los turistas de sus hostales. Hoy la escuela tiene cuatro instructores, y Fernando asegura que gana menos que antes, pero que no cambiaría su vida por nada. Primera pregunta: ¿Dónde trabajaba Fernando antes de abrir la escuela?",
+     "fuente": "codigo",
+     "nivel": "B1.1",
+     "cambio": [
+      "comprension"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 251.7,
+     "seccion": "comprension",
+     "alumno": "Trabajaba en un banco, en Quito, durante unos diez años.",
+     "profe": "De acuerdo. Segunda pregunta: ¿Cómo consiguió por fin más alumnos?",
+     "fuente": "codigo",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 275.0,
+     "seccion": "comprension",
+     "alumno": "Empezó a dar clases gratis a los niños del pueblo los domingos, y luego los padres, como estaban agradecidos, lo recomendaron a los turistas que se quedaban en sus hostales.",
+     "profe": "Muy bien, gracias. Última pregunta: Para Fernando, ¿qué es más importante que el dinero?",
+     "fuente": "codigo",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 296.7,
+     "seccion": "comprension",
+     "alumno": "Para él lo más importante es la calidad de vida y hacer algo que le apasiona; aunque gana menos, se siente libre y feliz.",
+     "profe": "Entiendo. Ahora, pensando en la historia de Fernando, ¿crees que sus padres estaban equivocados al pensar que se había vuelto loco? ¿Por qué?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": [
+      "varias_preguntas"
+     ]
+    },
+    {
+     "t": 320.9,
+     "seccion": "comprension",
+     "alumno": "Me parece una decisión valiente, aunque no sé si yo me atrevería. Hay que tener ahorros o mucha confianza en uno mismo.",
+     "profe": "Ajá. ¿Y te ha pasado alguna vez que hayas querido hacer algo muy diferente a lo que se esperaba de ti?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 344.3,
+     "seccion": "comprension",
+     "alumno": "Creo que la historia muestra que a veces la generosidad termina siendo la mejor estrategia comercial, aunque no fuera esa la intención.",
+     "profe": "De acuerdo. Ahora, pensando en tu proyecto de trasladarte a Chile, ¿qué es lo que más te ilusiona de esa experiencia?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 430.0,
+     "seccion": "gramatica",
+     "alumno": null,
+     "profe": "De acuerdo. Ahora vamos a evaluar un poco tu conocimiento de la gramática. Para empezar, cuéntame, ¿cómo era tu ciudad cuando eras niño y qué cambio importante recuerdas de esa época?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [
+      "gramatica"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 460.1,
+     "seccion": "gramatica",
+     "alumno": "Si me tocara la lotería, probablemente dejaría de trabajar a tiempo completo y crearía una fundación para ayudar a los pequeños agricultores a adaptarse a la sequía.",
+     "profe": "Muy bien, gracias. Has usado el condicional de manera correcta. Ahora, imagina que un amigo tuyo está pensando en comprar un carro usado. ¿Qué le aconsejarías que hiciera antes de tomar una decisión?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": [
+      "juicio"
+     ]
+    },
+    {
+     "t": 487.2,
+     "seccion": "gramatica",
+     "alumno": "No me parece justo que las decisiones importantes se tomen siempre sin consultar a los técnicos que conocen el terreno.",
+     "profe": "Entiendo. Has expresado una opinión con el subjuntivo correctamente. Ahora, dime, ¿qué habrías hecho diferente si hubieras podido elegir el lugar donde vivir cuando eras más joven?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 509.8,
+     "seccion": "gramatica",
+     "alumno": "Busco un trabajo que me permita viajar más y en el que pueda tener más autonomía.",
+     "profe": "De acuerdo. Has utilizado un lenguaje bastante preciso. Ahora, dime, ¿qué le dirías a un familiar que está considerando invertir todos sus ahorros en un negocio de riesgo?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 537.6,
+     "seccion": "gramatica",
+     "alumno": "Si hubiera podido elegir otra vez, creo que habría estudiado biología marina; de niño me fascinaba el océano, pero en aquella época no me atreví.",
+     "profe": "Muy bien, gracias. Has usado el pluscuamperfecto de subjuntivo de manera adecuada. Ahora, dime, ¿cómo le explicarías a un niño pequeño por qué es importante reciclar?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 561.9,
+     "seccion": "gramatica",
+     "alumno": "Mi jefe me dijo que el proyecto se había retrasado y que tendríamos que presentar los resultados el mes siguiente.",
+     "profe": "De acuerdo. Has usado el pretérito perfecto compuesto correctamente. Ahora, cuéntame, ¿qué estás haciendo para mejorar tu español últimamente?",
+     "fuente": "llm",
+     "nivel": "A2.2",
+     "cambio": [],
+     "problemas": [
+      "juicio"
+     ]
+    },
+    {
+     "t": 593.8,
+     "seccion": "gramatica",
+     "alumno": "Yo le diría al cliente que entiendo perfectamente su frustración y que lamento mucho la situación, pero que, lamentablemente, la política de la empresa no nos permite hacer reembolsos; sin embargo, le ofrecería un descuento en su próxima compra.",
+     "profe": "Muy bien, gracias. Has usado un registro formal y una perífrasis de manera muy adecuada. Ahora, para terminar con esta sección, dime, ¿qué habrías hecho diferente si hubieras tenido la oportunidad de conocer a algún personaje histórico?",
+     "fuente": "llm",
+     "nivel": "B1.1",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 626.9,
+     "seccion": "gramatica",
+     "alumno": "Cuando era adolescente pasaba los veranos trabajando en la vendimia; un año, una helada destruyó casi toda la cosecha y vi a mi tío llorar por primera vez.",
+     "profe": "Muy bien, gracias. Has utilizado el contraste entre indefinido e imperfecto de forma correcta. La sección de gramática ha terminado. Te avisaré cuando empecemos con la siguiente sección.",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": [
+      "juicio"
+     ]
+    },
+    {
+     "t": 651.4,
+     "seccion": "gramatica",
+     "alumno": "Ojalá que mis colegas chilenos vengan a visitarnos en la época de la vendimia, así podrían ver cómo trabajamos.",
+     "profe": "De acuerdo. Has usado el subjuntivo de deseo correctamente. Te avisaré cuando empecemos con la siguiente sección.",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 670.5,
+     "seccion": "gramatica",
+     "alumno": "Llevo tres años estudiando español, pero hasta hace poco no me había atrevido a hablarlo en público.",
+     "profe": "Muy bien, gracias. Has usado el pretérito perfecto de manera adecuada. La sección de gramática ha terminado. Te avisaré cuando empecemos con la siguiente sección.",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": [
+      "juicio"
+     ]
+    },
+    {
+     "t": 734.0,
+     "seccion": "rol",
+     "alumno": null,
+     "profe": "De acuerdo. Ahora vamos a hacer un pequeño juego de rol. Imagina que eres un turista en Buenos Aires y yo soy el dueño de un departamento que quieres alquilar. Necesitas un lugar para vivir durante unos meses mientras buscas trabajo. ¿Estás listo para comenzar?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [
+      "rol"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 770.8,
+     "seccion": "rol",
+     "alumno": "Buenas tardes. Le llamo por el departamento que vi en el anuncio. Me interesa mucho, pero quería hablar del precio, porque me parece un poco alto para la zona.",
+     "profe": "Buenas tardes. Sí, claro, entiendo. Me alegra que te haya gustado el departamento. ¿Qué te parece alto, específicamente?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 796.3,
+     "seccion": "rol",
+     "alumno": "Entiendo que el departamento está bien ubicado, pero he visto otros parecidos en el mismo barrio por bastante menos. ¿No habría manera de bajar un poco la renta?",
+     "profe": "Ajá. Entiendo tu punto. Mira, el precio refleja la calidad de los materiales, el buen estado de conservación y la tranquilidad del edificio. Sin embargo, estoy abierto a negociar. ¿Cuánto tenías en mente?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 823.9,
+     "seccion": "rol",
+     "alumno": "¿Y si firmara un contrato de dos años en lugar de uno? Así usted tendría la garantía de un inquilino estable.",
+     "profe": "De acuerdo. Es una opción interesante. Permíteme pensarlo un momento... la estabilidad es algo que valoro, pero también tengo otros interesados. ¿Qué cantidad propondrías en ese caso?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 849.7,
+     "seccion": "rol",
+     "alumno": "Me parece razonable, aunque me preocupa lo que me dice del depósito. ¿Tres meses no es demasiado? Normalmente piden uno o dos.",
+     "profe": "Es cierto, es un depósito considerable. Es una medida de seguridad, porque el edificio es antiguo y a veces hay pequeñas reparaciones imprevistas. ¿Te preocupa el monto o la posibilidad de recuperarlo?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 879.2,
+     "seccion": "rol",
+     "alumno": "Bueno, podríamos llegar a un acuerdo: yo acepto dos meses de depósito si usted se encarga de arreglar la calefacción antes de que me mude.",
+     "profe": "Ajá. La calefacción... es un tema pendiente, tienes razón. Déjame ver qué puedo hacer al respecto. ¿Te parece bien si te confirmo en un par de días si puedo aceptar esa condición?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 904.3,
+     "seccion": "rol",
+     "alumno": "Perfecto. ¿Me lo podría confirmar por escrito, por favor? Prefiero que todo quede claro desde el principio.",
+     "profe": "Muy bien, entiendo tu precaución. Te enviaré un correo electrónico con los detalles en un par de días. ¿Tienes algún otro tema que te gustaría aclarar?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 926.4,
+     "seccion": "rol",
+     "alumno": "Muchísimas gracias. Entonces quedamos en que paso el lunes a firmar y a recoger las llaves.",
+     "profe": "De acuerdo. Muy bien, gracias. Te escribo el correo electrónico con los detalles. Hasta entonces.",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 938.7,
+     "seccion": "rol",
+     "alumno": "Igualmente, que tenga un buen día.",
+     "profe": "Igualmente. Hasta luego.",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 978.0,
+     "seccion": "opinion",
+     "alumno": null,
+     "profe": "De acuerdo. Última parte. Me gustaría conocer tu opinión sobre un tema. ¿Qué ventajas e inconvenientes ves en el teletrabajo? Por favor, explícame tu punto de vista.",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [
+      "opinion"
+     ],
+     "problemas": []
+    },
+    {
+     "t": 1003.8,
+     "seccion": "opinion",
+     "alumno": "Personalmente estoy a favor de limitar mucho los carros en el centro, aunque no sé si prohibirlos completamente sea la mejor solución.",
+     "profe": "Entiendo. ¿Por qué crees que sería beneficioso limitar el uso de carros en el centro de ciudades como Ciudad de México o Bogotá?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1034.5,
+     "seccion": "opinion",
+     "alumno": "Por un lado, se reduciría la contaminación y el ruido, y las calles serían más agradables para caminar. Por otro lado, hay gente que no tiene alternativa, sobre todo si vive en las afueras.",
+     "profe": "Muy bien, gracias. Es verdad que la movilidad es un tema complejo. ¿Crees que existen alternativas para esas personas que dependen del carro para trasladarse?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1064.5,
+     "seccion": "opinion",
+     "alumno": "Es cierto que el comercio podría verse afectado al principio, pero los estudios en varias ciudades europeas muestran que a largo plazo los comercios ganan clientes, porque la gente pasea más.",
+     "profe": "Ajá. Es interesante lo que comentas sobre el comercio. Pero, ¿no crees que la prohibición total del carro podría perjudicar a los servicios de emergencia, como ambulancias o bomberos?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1098.1,
+     "seccion": "opinion",
+     "alumno": "Bueno, no estoy del todo de acuerdo. Si el transporte público no es suficiente, primero habría que invertir en él antes de prohibir nada; si no, los más perjudicados serían los trabajadores con menos recursos.",
+     "profe": "De acuerdo. Es un punto muy importante el de la inversión en transporte público. ¿Crees que una solución podría ser implementar medidas más graduales, como zonas de tráfico limitado o peajes?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1128.8,
+     "seccion": "opinion",
+     "alumno": "Le concedo que en ciudades como Ciudad de México las distancias son enormes, pero precisamente por eso hace falta una red de transporte más eficiente, no más carros.",
+     "profe": "Muy bien, gracias. Es una perspectiva interesante. ¿Consideras que este tipo de medidas podrían ser difíciles de implementar políticamente?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1151.4,
+     "seccion": "opinion",
+     "alumno": "Yo propondría una medida intermedia: zonas peatonales en el centro histórico, peajes urbanos en las horas pico y más carriles para bicicletas.",
+     "profe": "Perdona, tuve un pequeño problema con la línea. ¿Me lo puedes repetir, por favor?",
+     "fuente": "codigo",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": [
+      "fallo_tecnico"
+     ]
+    },
+    {
+     "t": 1173.7,
+     "seccion": "opinion",
+     "alumno": "Puede ser que tenga razón en que sería impopular al principio, pero muchas medidas que hoy nos parecen normales también lo fueron en su momento.",
+     "profe": "Muy bien, gracias. Es verdad que a veces es necesario tomar decisiones difíciles para el bien común. ¿Qué otros factores, además de los económicos, crees que podrían influir en la implementación de estas medidas?",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1194.6,
+     "seccion": "opinion",
+     "alumno": "Muchas gracias a usted, ha sido un placer.",
+     "profe": "De nada. Muy bien, gracias.",
+     "fuente": "llm",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    },
+    {
+     "t": 1222.0,
+     "seccion": "opinion",
+     "alumno": null,
+     "profe": "Muy bien, Alex, aquí termina el examen. Muchas gracias por tu tiempo. El resultado estará listo en unos minutos. ¡Hasta pronto!",
+     "fuente": "codigo",
+     "nivel": "B1.2",
+     "cambio": [],
+     "problemas": []
+    }
+   ],
+   "segundos_reales": 444,
+   "latencia_chat": {
+    "n": 37,
+    "media": 5.88,
+    "p90": 2.77,
+    "max": 120.02
+   },
+   "latencia_chat_json": {
+    "n": 31,
+    "media": 7.24,
+    "p90": 4.22,
+    "max": 120.02
+   }
+  }
+ ]
+}
