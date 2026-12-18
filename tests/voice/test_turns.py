@@ -5,11 +5,13 @@ import time
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-import numpy as np
 import pytest
 
+# numpy et pipecat viennent du groupe `voice` : sans lui (venv `.[dev]` seul), on saute.
+pytest.importorskip("numpy", reason="groupe de dépendances `voice` non installé")
 pytest.importorskip("pipecat", reason="groupe de dépendances `voice` non installé")
 
+import numpy as np  # noqa: E402
 from pipecat.frames.frames import TranscriptionFrame, UserStoppedSpeakingFrame  # noqa: E402
 from pipecat.processors.aggregators.llm_context import LLMContext  # noqa: E402
 from pipecat.processors.aggregators.llm_response_universal import (  # noqa: E402

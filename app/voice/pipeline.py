@@ -126,7 +126,7 @@ class LiveEventObserver(BaseObserver):
             text = "…" if frame.text == UNCLEAR_MARKER else frame.text
             events = tracker.user_transcript(text, replace=replace)
         elif isinstance(frame, TTSTextFrame):
-            events = tracker.bot_text(frame.text)
+            events = tracker.bot_text(strip_markers(frame.text))
         elif data.direction == FrameDirection.DOWNSTREAM:
             # La sortie pousse ces trames dans les deux sens : on n'en compte qu'une.
             if isinstance(frame, BotStartedSpeakingFrame):

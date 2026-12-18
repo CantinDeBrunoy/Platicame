@@ -1,8 +1,13 @@
 """Tests du tampon audio d'un tour (point 1 : un tour = une intervention complète)."""
 
-import numpy as np
+import pytest
 
-from app.voice.turn_audio import TurnAudio, voiced_seconds
+# numpy vient du groupe `voice` : sans lui (venv `.[dev]` seul), on saute.
+pytest.importorskip("numpy", reason="groupe de dépendances `voice` non installé")
+
+import numpy as np  # noqa: E402
+
+from app.voice.turn_audio import TurnAudio, voiced_seconds  # noqa: E402
 
 RATE = 16000
 

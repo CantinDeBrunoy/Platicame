@@ -206,7 +206,9 @@ _ORPHAN_PUNCT_RE = re.compile(r"(^|[\s¡¿])[,.;:!?]+(?=\s|$)")
 
 # Marqueurs que le code envoie au tuteur ([INAUDIBLE], [AYUDA]…). Le 3e test humain a
 # montré que le modèle les recopie en tête de réponse, et que la voix les lisait.
-_MARKER_RE = re.compile(r"\[(?:INAUDIBLE|AYUDA|SILENCIO|INICIO DE LLAMADA)\]\s*", re.IGNORECASE)
+_MARKER_RE = re.compile(
+    r"\[\s*(?:INAUDIBLE|AYUDA|SILENCIO|INICIO DE LLAMADA)\s*\][:.,]?\s*", re.IGNORECASE
+)
 
 
 def strip_markers(text: str) -> str:

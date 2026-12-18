@@ -174,6 +174,9 @@ def test_whisper_prompt_is_neutral_and_personal() -> None:
             'Ah, "crudas"... es como decir "sin cocinar".',
         ),
         ("[Silencio] ¿Sigues ahí?", "¿Sigues ahí?"),
+        ("[AYUDA]: Ah, es «tener ganas».", "Ah, es «tener ganas»."),
+        ("[ INAUDIBLE ] ¿Me lo repites?", "¿Me lo repites?"),
+        ("[INAUDIBLE]. Perdona.", "Perdona."),
     ],
 )
 def test_spoken_text_drops_written_noises(text: str, spoken: str) -> None:
