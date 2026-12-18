@@ -1,77 +1,7 @@
-/* Profe : illustration GPT en calques (voir ui/Profe.tsx), dans le salon en SVG.
+/* Profe : illustration GPT en calques (voir ui/Profe.tsx), dans le salon dessiné par GPT.
    L'expression suit data-state sur un ancêtre (listening, thinking, speaking, waiting_patiently).
-   Décor : jetons --profe-*. */
-
-/* ---------- Décor du salon ---------- */
-.pf-wall {
-  fill: var(--profe-wall);
-}
-.pf-wall-2 {
-  fill: var(--profe-wall-2);
-}
-.pf-floor {
-  fill: var(--profe-floor);
-}
-.pf-city {
-  fill: var(--profe-city);
-}
-.pf-plant-2 {
-  fill: var(--profe-plant-2);
-}
-.pf-line {
-  stroke: var(--profe-outline);
-  stroke-width: 3;
-  opacity: 0.6;
-}
-.pf-sky {
-  fill: var(--profe-sky);
-}
-.pf-sun {
-  fill: var(--profe-sun);
-}
-.pf-hill {
-  fill: var(--profe-hill);
-}
-.pf-plant {
-  fill: var(--profe-plant);
-}
-.pf-frame {
-  fill: var(--profe-frame);
-}
-.pf-frame-line {
-  fill: none;
-  stroke: var(--profe-frame);
-  stroke-width: 12;
-}
-.pf-shelf {
-  fill: var(--profe-shelf);
-}
-.pf-b1 {
-  fill: var(--profe-book-1);
-}
-.pf-b2 {
-  fill: var(--profe-book-2);
-}
-.pf-b3 {
-  fill: var(--profe-book-3);
-}
-.pf-b4 {
-  fill: var(--profe-book-4);
-}
-.pf-pot {
-  fill: var(--profe-pot);
-}
-.pf-desk {
-  fill: color-mix(in srgb, var(--profe-shelf) 82%, #2a1a10);
-}
-.pf-desk-top {
-  fill: var(--profe-frame);
-}
-.pf-mug-handle {
-  fill: none;
-  stroke: var(--profe-pot);
-  stroke-width: 6;
-}
+   Le décor (jour ou soir selon le thème) est l'image de GPT telle quelle ; la bande du bureau,
+   découpée le long de son bord, passe devant Profe. */
 
 /* ---------- Mise en place ---------- */
 .profe {
@@ -79,55 +9,55 @@
   inset: 0;
   overflow: hidden;
   display: block;
-}
-/* Scène : le salon (800 × 600) couvre la boîte, ancré en bas au centre (comme « cover »). */
-.profe {
   container-type: size;
   background: var(--profe-wall);
 }
+/* Scène : le décor (1536 × 1024, soit 3:2) couvre la boîte comme « cover », centré, ancré en bas
+   (le bureau et Profe restent visibles ; on perd le haut du mur ou les côtés). Toutes les positions
+   sont en % de la scène, donc en pixels de l'image : le bureau tombe toujours au même endroit. */
 .pf-stage {
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: max(100cqw, 133.334cqh);
-  aspect-ratio: 4 / 3;
+  width: max(100cqw, 150cqh);
+  aspect-ratio: 3 / 2;
   transform: translateX(-50%);
 }
-.pf-room {
+.pf-decor,
+.pf-desk {
   position: absolute;
-  inset: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
   display: block;
-}
-.pf-front {
+  user-select: none;
   pointer-events: none;
 }
-/* Profe est assise derrière le bureau, face à la caméra, comme en visio : le bas du buste
-   (coupé droit sur l'image) passe sous le plateau, et le visage reste au-dessus des sous-titres. */
+.pf-decor {
+  top: 0;
+  height: 100%;
+}
+/* La bande du bureau : de y = 880 à 1024 dans l'image, posée exactement sur le décor. */
+.pf-desk {
+  bottom: 0;
+  height: 14.0625%;
+}
+/* Profe est assise derrière le bureau, face à la caméra, comme en visio.
+   --pf-w : sa largeur, en % de la scène (46,875 % = 720 px de l'image : même échelle que le décor) ;
+   --pf-cx : le centre de sa tête, au milieu du mur dégagé (x ≈ 779 px) ;
+   --pf-hide : la part de sa hauteur cachée sous le bord du bureau (le bas du buste, coupé droit).
+   Le bord du bureau est à y = 893,5 px, soit 12,744 % de la hauteur depuis le bas ; la hauteur de
+   Profe, en % de celle de la scène, vaut --pf-w × 849 / 720 × 3 / 2 = --pf-w × 1,76875. */
 .pf-stage > .pf-figure {
+  --pf-w: 46.875;
+  --pf-cx: 50.7;
+  --pf-hide: 0.105;
   position: absolute;
-  left: 25%;
-  width: 50%;
-  bottom: 8.5%;
+  width: calc(var(--pf-w) * 1%);
+  left: calc((var(--pf-cx) - var(--pf-w) / 2) * 1%);
+  bottom: calc((12.744 - var(--pf-hide) * var(--pf-w) * 1.76875) * 1%);
 }
-/* Scène presque carrée (mobile, où les sous-titres sont sous l'image) : Profe plus grande,
-   le bureau descend et ne garde que son bord. */
-@container (max-aspect-ratio: 5 / 4) {
-  .pf-stage > .pf-figure {
-    left: 21%;
-    width: 58%;
-    bottom: 0.5%;
-  }
-  .pf-front {
-    transform: translateY(6%);
-  }
-}
-/* Portrait rond (.portrait) : pas de salon, cadrage sur le visage ; le haut du chignon et les
+/* Portrait rond (.portrait) : pas de décor, cadrage sur le visage ; le haut du chignon et les
    épaules sortent du cadre, pour que le visage reste lisible à 120 px. */
-.portrait .pf-room {
-  display: none;
-}
 .portrait .pf-stage {
   inset: 0;
   width: auto;
@@ -174,7 +104,8 @@
 }
 /* La bouche et les paupières vont vite : fondu plus court pour suivre le rythme. */
 .pf-layer.pf-talk,
-.pf-layer.pf-blink {
+.pf-layer.pf-blink,
+.pf-layer.pf-blink-wait {
   transition-duration: 45ms;
 }
 
@@ -238,7 +169,10 @@
   .pf-sway {
     animation: none !important;
   }
-  .pf-tilt {
+  /* Pas d'inclinaison en réflexion : l'expression suffit. */
+  .pf-tilt,
+  [data-state="thinking"] .pf-tilt {
     transition: none;
+    transform: none;
   }
 }
