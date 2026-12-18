@@ -53,7 +53,9 @@ def test_vad_silence_never_exceeds_max_silence() -> None:
 
 
 def test_patience_scale() -> None:
-    assert patience_for_level("A2", 2.0) == TurnPatience(vad_stop_secs=0.7, max_silence_secs=3.0)
+    assert patience_for_level("A2", 2.0) == TurnPatience(
+        vad_stop_secs=0.7, max_silence_secs=3.0, hesitation_secs=5.2
+    )
     with pytest.raises(ValueError):
         patience_for_level("A2", 0)
 
@@ -88,3 +90,19 @@ def test_build_call_config_voice_override_wins() -> None:
     config = build_call_config("C1", "P", voice=voice, settings=settings)
     assert config.tutor_model == "qwen3:14b"
     assert config.patience.max_silence_secs == pytest.approx(0.9)
+
+
+def test_hesitation_patience_is_longer_and_decreases_with_level() -> None:
+    values = [patience_for_level(level) for level in LEVELS]
+    for p in values:
+        assert p.hesitation_secs >= p.max_silence_secs
+    for lower, higher in zip(values, values[1:], strict=False):
+        assert higher.hesitation_secs <= lower.hesitation_secs
+    assert patience_for_level("A2").hesitation_secs == pytest.approx(2.6)
+
+
+def test_call_config_carries_name_and_topic() -> None:
+    config = build_call_config(
+        "B1", "P", voice=VoiceSettings(), settings=Settings(), student_name="Léa", topic="viajes"
+    )
+    assert (config.student_name, config.topic) == ("Léa", "viajes")

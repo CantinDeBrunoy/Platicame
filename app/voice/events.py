@@ -130,12 +130,16 @@ class CallEventTracker:
             return self._set_state("waiting_patiently")
         return []
 
-    def user_transcript(self, text: str) -> list[LiveEvent]:
-        """Morceau de transcription de Whisper (un segment de parole) : sous-titre provisoire."""
+    def user_transcript(self, text: str, *, replace: bool = False) -> list[LiveEvent]:
+        """Transcription provisoire de l'élève : sous-titre affiché pendant le tour.
+
+        `replace=True` : `text` couvre tout le tour (Whisper retranscrit le tour entier) et
+        remplace le sous-titre ; sinon c'est un morceau ajouté à la suite.
+        """
         text = text.strip()
         if not text:
             return []
-        self._user_text = f"{self._user_text} {text}".strip()
+        self._user_text = text if replace else f"{self._user_text} {text}".strip()
         return [
             TranscriptEvent(
                 speaker="user", text=self._user_text, final=False, turn_index=self.next_turn_index

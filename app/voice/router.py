@@ -60,8 +60,14 @@ def session_from_request_data(data: dict[str, Any] | None) -> CallSession:
         prompt = build_tutor_prompt(profile, mode)
     except MissingVariableError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    topic = data.get("topic") or profile.extra.get("tema") or None
     return CallSession(
-        build_call_config(level, prompt),
+        build_call_config(
+            level,
+            prompt,
+            student_name=profile.nombre,
+            topic=str(topic) if topic else None,
+        ),
         session_id=str(data.get("sessionId") or uuid.uuid4()),
         utterance_hooks=utterance_hooks,
     )

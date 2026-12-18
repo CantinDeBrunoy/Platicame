@@ -14,16 +14,30 @@ from pathlib import Path
 
 import numpy as np
 from loguru import logger
-from pipecat.frames.frames import ErrorFrame, Frame, TranscriptionFrame, TTSAudioRawFrame
+from pipecat.frames.frames import (
+    ErrorFrame,
+    Frame,
+    TranscriptionFrame,
+    TTSAudioRawFrame,
+    UserStoppedSpeakingFrame,
+)
+from pipecat.processors.frame_processor import FrameDirection
 from pipecat.services.settings import TTSSettings
 from pipecat.services.tts_service import TTSService
 from pipecat.services.whisper.stt import WhisperSTTService
 from pipecat.transcriptions.language import Language
-from pipecat.utils.text.markdown_text_filter import MarkdownTextFilter
+from pipecat.utils.text.transforms.strip_markdown import strip_markdown
 from pipecat.utils.time import time_now_iso8601
 
 from app.voice.config import VoiceSettings
-from app.voice.text import clean_transcript
+from app.voice.text import (
+    clean_transcript,
+    is_ghost,
+    spoken_text,
+    strip_ghost_suffix,
+    whisper_prompt,
+)
+from app.voice.turn_audio import TurnAudio
 
 _lock = threading.Lock()
 _whisper_cache: dict[tuple[str, str, str], object] = {}
@@ -103,21 +117,33 @@ def load_kokoro(voice: VoiceSettings):
         return _kokoro_cache[key]
 
 
-class PlaticameWhisperSTT(WhisperSTTService):
-    """Whisper forcé en espagnol, modèle partagé entre les appels, recherche gloutonne.
+class TurnTranscriptionFrame(TranscriptionFrame):
+    """Transcription du tour entier de l'élève jusqu'ici : remplace les précédentes du tour."""
 
-    `beam_size=1` réduit la latence ; les hallucinations connues de Whisper (« Subtítulos
-    realizados por… ») sont jetées avant d'atteindre le tuteur.
+
+class PlaticameWhisperSTT(WhisperSTTService):
+    """Whisper forcé en espagnol, qui transcrit le tour entier de l'élève d'un bloc.
+
+    À chaque fin de segment (pause détectée par le VAD), le segment rejoint ceux du tour en
+    cours et tout le tour est retranscrit (voir `TurnAudio`) ; la trame émise
+    (`TurnTranscriptionFrame`) remplace donc la transcription précédente du même tour.
+    Le tour repart de zéro quand Pipecat déclare la fin du tour (`UserStoppedSpeakingFrame`).
+
+    Segments fantômes : un tour réduit à un segment court où Whisper doute est jeté ; un
+    segment très court qui n'ajoute qu'une formule fantôme en fin de tour est retiré.
+    `beam_size=1` réduit la latence.
     """
 
-    def __init__(self, *, voice: VoiceSettings, **kwargs):
+    def __init__(self, *, voice: VoiceSettings, prompt: str | None = None, **kwargs):
         self._voice = voice
+        self._prompt = prompt or whisper_prompt()
+        self._turn = TurnAudio()
         super().__init__(
             settings=WhisperSTTService.Settings(
                 model=voice.whisper_model,
                 language=Language.ES,
                 no_speech_prob=0.6,
-                initial_prompt=voice.whisper_initial_prompt,
+                initial_prompt=self._prompt,
             ),
             device=voice.whisper_device,
             compute_type=voice.whisper_compute_type,
@@ -127,34 +153,66 @@ class PlaticameWhisperSTT(WhisperSTTService):
     def _load(self):
         self._model = load_whisper(self._voice)
 
+    async def process_frame(self, frame: Frame, direction: FrameDirection):
+        await super().process_frame(frame, direction)
+        if isinstance(frame, UserStoppedSpeakingFrame):
+            self._turn.reset()
+
+    def _transcribe(self, audio: np.ndarray, prompt: str) -> tuple[str, float]:
+        """Transcrit (dans un thread) ; renvoie le texte et la log-probabilité moyenne."""
+        segments, _ = self._model.transcribe(
+            audio,
+            language="es",
+            beam_size=self._voice.whisper_beam_size,
+            initial_prompt=prompt,
+            condition_on_previous_text=False,
+            without_timestamps=True,
+            vad_filter=False,
+        )
+        kept = [s for s in segments if s.no_speech_prob < 0.6]
+        if not kept:
+            return "", 0.0
+        text = " ".join(s.text.strip() for s in kept)
+        return text, float(np.mean([s.avg_logprob for s in kept]))
+
     async def run_stt(self, audio: bytes) -> AsyncGenerator[Frame | None, None]:
         if not self._model:
             yield ErrorFrame("Modèle Whisper indisponible")
             return
+        turn, voice = self._turn, self._voice
+        voiced = turn.add(np.frombuffer(audio, dtype=np.int16))
+        previous_window = turn.window_text  # vide si la fenêtre vient d'être figée
+        prompt = self._prompt
+        if turn.committed_text:
+            prompt = f"{prompt} {turn.committed_text[-200:]}"
+
         await self.start_processing_metrics()
-        audio_float = np.frombuffer(audio, dtype=np.int16).astype(np.float32) / 32768.0
-        model = self._model
-        voice = self._voice
-
-        def transcribe() -> list:
-            segments, _ = model.transcribe(
-                audio_float,
-                language="es",
-                beam_size=voice.whisper_beam_size,
-                initial_prompt=voice.whisper_initial_prompt,
-                condition_on_previous_text=False,
-                without_timestamps=True,
-                vad_filter=False,
-            )
-            return list(segments)
-
-        segments = await asyncio.to_thread(transcribe)
+        text, logprob = await asyncio.to_thread(self._transcribe, turn.window_audio(), prompt)
         await self.stop_processing_metrics()
-        text = " ".join(s.text.strip() for s in segments if s.no_speech_prob < 0.6)
         text = clean_transcript(text)
-        if text:
-            logger.debug(f"Transcription : [{text}]")
-            yield TranscriptionFrame(text, self._user_id, time_now_iso8601(), Language.ES)
+
+        if turn.is_single_segment and is_ghost(
+            text,
+            logprob,
+            voiced,
+            prompt,
+            short_secs=voice.ghost_short_secs,
+            max_logprob=voice.ghost_max_logprob,
+            phrase_max_logprob=voice.ghost_phrase_max_logprob,
+        ):
+            logger.debug(
+                f"Segment fantôme jeté : [{text}] (log-prob {logprob:.2f}, voix {voiced:.2f} s)"
+            )
+            turn.drop_last()
+            return
+        kept = strip_ghost_suffix(previous_window, text, voiced) if text else previous_window
+        if kept != text:
+            logger.debug(f"Fin fantôme retirée : [{text}] → [{kept}] (voix {voiced:.2f} s)")
+            turn.drop_last()
+        turn.window_text = kept
+        if turn.text:
+            logger.debug(f"Transcription du tour : [{turn.text}] (log-prob {logprob:.2f})")
+            yield TurnTranscriptionFrame(turn.text, self._user_id, time_now_iso8601(), Language.ES)
 
 
 class KokoroLatamTTS(TTSService):
@@ -202,12 +260,18 @@ class KokoroLatamTTS(TTSService):
             await self.stop_ttfb_metrics()
 
 
+async def _spoken_text_transform(text: str, text_type) -> str:
+    """Transformation Pipecat : retire rires écrits (« jaja »), émojis et markdown."""
+    return spoken_text(text)
+
+
 def create_tts(voice: VoiceSettings, speed: float) -> TTSService:
     """Crée le service de synthèse vocale choisi dans les réglages."""
-    # Filet de sécurité : retire l'éventuel markdown (astérisques…) avant la synthèse.
-    filters = [MarkdownTextFilter()]
+    # Filet de sécurité derrière le prompt : ce qui s'écrit mais ne se dit pas est retiré
+    # avant la synthèse (le test humain a entendu « jaja » lu à voix haute).
+    transforms = [("*", strip_markdown), ("*", _spoken_text_transform)]
     if voice.tts_engine == "kokoro":
-        return KokoroLatamTTS(voice=voice, speed=speed, text_filters=filters)
+        return KokoroLatamTTS(voice=voice, speed=speed, text_transforms=transforms)
     from pipecat.services.piper.tts import PiperTTSService
 
     model_dir = voice.models_dir / "piper"
@@ -217,5 +281,5 @@ def create_tts(voice: VoiceSettings, speed: float) -> TTSService:
         settings=PiperTTSService.Settings(voice=voice.piper_voice),
         download_dir=model_dir,
         use_cuda=voice.tts_use_cuda,
-        text_filters=filters,
+        text_transforms=transforms,
     )

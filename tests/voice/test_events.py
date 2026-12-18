@@ -134,3 +134,13 @@ def test_context_is_limited_to_last_lines() -> None:
     _, utterance = t.user_turn_ended(10.0, "última")
     assert utterance.turn_index == 6
     assert utterance.context == "Alumno: frase 2\nProfe: respuesta 2"
+
+
+def test_whole_turn_transcript_replaces_the_subtitle() -> None:
+    # Point 1 : Whisper retranscrit le tour entier, le sous-titre est remplacé.
+    t = CallEventTracker()
+    t.user_transcript("Me gusta mucho...", replace=True)
+    [event] = t.user_transcript("Me gusta mucho la comida mexicana.", replace=True)
+    assert event.text == "Me gusta mucho la comida mexicana." and not event.final
+    [event] = t.user_transcript("y el cine")
+    assert event.text == "Me gusta mucho la comida mexicana. y el cine"

@@ -108,3 +108,8 @@ def test_call_session_is_isolated_from_module_hooks() -> None:
     a.utterance_hooks.append(lambda u: None)
     assert b.utterance_hooks == []
     assert isinstance(a, CallSession)
+
+
+def test_session_passes_name_and_topic_to_whisper_prompt() -> None:
+    session = session_from_request_data({"name": "Léa", "topic": "viajes"})
+    assert (session.config.student_name, session.config.topic) == ("Léa", "viajes")

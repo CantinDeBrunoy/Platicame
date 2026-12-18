@@ -4,10 +4,14 @@ Ce module ne dépend pas de Pipecat : il se teste sans carte graphique.
 
 La « patience » est le temps que Profe laisse à l'élève avant de considérer qu'il a fini
 de parler. Elle dépend du niveau : un débutant cherche ses mots, un C1 enchaîne.
-Deux réglages la composent (voir TurnPatience) :
+Trois réglages la composent (voir TurnPatience) :
 - `vad_stop_secs` : silence minimal avant de consulter le modèle Smart Turn ;
 - `max_silence_secs` : silence au bout duquel le tour est clos même si Smart Turn juge la
-  phrase inachevée (la « patience » au sens du brief : environ 1,5 s en A2, 0,6 s en C1).
+  phrase inachevée (la « patience » au sens du brief : environ 1,5 s en A2, 0,6 s en C1) ;
+- `hesitation_secs` : silence accordé quand la transcription montre que l'élève cherche
+  ses mots (« Me gusta mucho... », « Y... », phrase finie par « pero ») : le test humain a
+  montré qu'un apprenant se tait souvent plus longtemps que `max_silence_secs` au milieu
+  d'une idée.
 """
 
 import re
@@ -48,8 +52,14 @@ class VoiceSettings(BaseSettings):
     whisper_device: Literal["cuda", "cpu"] = "cuda"
     whisper_compute_type: str = "int8"
     whisper_beam_size: int = Field(default=1, ge=1)
-    # Phrase d'amorce : pousse Whisper vers un espagnol ponctué, sans traduire.
-    whisper_initial_prompt: str = "Hola, ¿qué tal? Bueno, te cuento lo que hice ayer."
+    # Segments fantômes (bruit, souffle, « euh » transcrits en « ¡Gracias! ») : un tour d'un
+    # seul segment court (moins de `ghost_short_secs` de voix) est jeté si Whisper doute
+    # (log-probabilité moyenne sous `ghost_max_logprob`), ou s'il donne une formule typique
+    # des fantômes avec une log-probabilité sous `ghost_phrase_max_logprob`. Valeurs tirées
+    # de mesures : fantômes entre -0,5 et -1,1 ; vraies phrases courtes vers -0,1 / -0,2.
+    ghost_short_secs: float = 1.0
+    ghost_max_logprob: float = -0.5
+    ghost_phrase_max_logprob: float = -0.3
 
     # Texte → parole
     tts_engine: TtsEngine = "kokoro"
@@ -91,16 +101,18 @@ class TurnPatience:
 
     vad_stop_secs: float
     max_silence_secs: float
+    hesitation_secs: float
 
 
-# Table par niveau CECR : (silence avant consultation de Smart Turn, silence maximal).
-_PATIENCE_TABLE: dict[CefrLevel, tuple[float, float]] = {
-    "A1": (0.45, 1.8),
-    "A2": (0.35, 1.5),
-    "B1": (0.25, 1.2),
-    "B2": (0.2, 0.9),
-    "C1": (0.2, 0.6),
-    "C2": (0.2, 0.5),
+# Table par niveau CECR : (silence avant consultation de Smart Turn, silence maximal,
+# silence accordé à une phrase visiblement inachevée).
+_PATIENCE_TABLE: dict[CefrLevel, tuple[float, float, float]] = {
+    "A1": (0.45, 1.8, 3.0),
+    "A2": (0.35, 1.5, 2.6),
+    "B1": (0.25, 1.2, 2.2),
+    "B2": (0.2, 0.9, 1.8),
+    "C1": (0.2, 0.6, 1.3),
+    "C2": (0.2, 0.5, 1.1),
 }
 
 # Vitesse de la voix par niveau (1.0 = normale).
@@ -126,10 +138,12 @@ def patience_for_level(level: str, scale: float = 1.0) -> TurnPatience:
     """Renvoie la patience adaptée au niveau (« A2 », « B1.1 »…), multipliée par `scale`."""
     if scale <= 0:
         raise ValueError("Le facteur de patience doit être positif.")
-    vad_stop, max_silence = _PATIENCE_TABLE[parse_level(level)]
+    vad_stop, max_silence, hesitation = (x * scale for x in _PATIENCE_TABLE[parse_level(level)])
+    max_silence = max(max_silence, vad_stop)
     return TurnPatience(
-        vad_stop_secs=round(vad_stop * scale, 3),
-        max_silence_secs=round(max(max_silence * scale, vad_stop * scale), 3),
+        vad_stop_secs=round(vad_stop, 3),
+        max_silence_secs=round(max_silence, 3),
+        hesitation_secs=round(max(hesitation, max_silence), 3),
     )
 
 
@@ -149,6 +163,8 @@ class CallConfig:
     tutor_model: str
     ollama_base_url: str
     voice: VoiceSettings
+    student_name: str = ""
+    topic: str | None = None
 
 
 def build_call_config(
@@ -157,8 +173,13 @@ def build_call_config(
     *,
     voice: VoiceSettings | None = None,
     settings: Settings | None = None,
+    student_name: str = "",
+    topic: str | None = None,
 ) -> CallConfig:
-    """Assemble la configuration d'un appel à partir du niveau et du prompt du tuteur."""
+    """Assemble la configuration d'un appel à partir du niveau et du prompt du tuteur.
+
+    `student_name` et `topic` (thème de l'appel, s'il est connu) servent d'amorce à Whisper.
+    """
     voice = voice or get_voice_settings()
     settings = settings or get_settings()
     return CallConfig(
@@ -169,4 +190,6 @@ def build_call_config(
         tutor_model=voice.tutor_model or settings.model_tutor,
         ollama_base_url=settings.ollama_url.rstrip("/"),
         voice=voice,
+        student_name=student_name,
+        topic=topic,
     )

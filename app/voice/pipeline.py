@@ -1,7 +1,8 @@
 """L'appel avec Profe : pipeline Pipecat temps réel sur WebRTC (SmallWebRTC).
 
-Chaîne : micro (WebRTC) → Silero VAD → Whisper → agrégateur (Smart Turn) → tuteur (Ollama,
-en flux) → Kokoro/Piper (phrase par phrase) → haut-parleur (WebRTC).
+Chaîne : micro (WebRTC) → Silero VAD → Whisper (tour entier, voir turn_audio.py) →
+agrégateur (Smart Turn + patience d'hésitation, voir turns.py) → tuteur (Ollama, en flux)
+→ Kokoro/Piper (phrase par phrase) → haut-parleur (WebRTC).
 
 Les LiveEvent (state, transcript, latency) partent vers l'interface comme messages serveur
 RTVI (`{"label": "rtvi-ai", "type": "server-message", "data": <LiveEvent>}`), ce que le
@@ -39,23 +40,21 @@ from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.runner import PipelineRunner
 from pipecat.pipeline.task import PipelineParams, PipelineTask
 from pipecat.processors.aggregators.llm_context import LLMContext
-from pipecat.processors.aggregators.llm_response_universal import (
-    LLMContextAggregatorPair,
-    LLMUserAggregatorParams,
-)
+from pipecat.processors.aggregators.llm_response_universal import LLMUserAggregatorParams
 from pipecat.processors.audio.vad_processor import VADProcessor
 from pipecat.processors.frame_processor import FrameDirection
 from pipecat.services.ollama.llm import OLLamaLLMService
 from pipecat.transports.base_transport import TransportParams
 from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
 from pipecat.transports.smallwebrtc.transport import SmallWebRTCTransport
-from pipecat.turns.user_stop import TurnAnalyzerUserTurnStopStrategy
 from pipecat.turns.user_turn_strategies import UserTurnStrategies
 
 from app.shared.types import CallEndedEvent, LiveEvent
 from app.voice.config import CallConfig
 from app.voice.events import CallEventTracker, UserUtterance, UtteranceHook, to_wire
-from app.voice.services import PlaticameWhisperSTT, create_tts
+from app.voice.services import PlaticameWhisperSTT, TurnTranscriptionFrame, create_tts
+from app.voice.text import whisper_prompt
+from app.voice.turns import LearnerTurnStopStrategy, build_aggregators
 
 # Message qui déclenche le salut de Profe au décroché (voir prompts/04_tutor.md).
 CALL_START_MARKER = "[INICIO DE LLAMADA]"
@@ -117,7 +116,8 @@ class LiveEventObserver(BaseObserver):
         elif isinstance(frame, VADUserStoppedSpeakingFrame):
             events = tracker.user_paused(now, frame.stop_secs)
         elif isinstance(frame, TranscriptionFrame):
-            events = tracker.user_transcript(frame.text)
+            replace = isinstance(frame, TurnTranscriptionFrame)
+            events = tracker.user_transcript(frame.text, replace=replace)
         elif isinstance(frame, TTSTextFrame):
             events = tracker.bot_text(frame.text)
         elif data.direction == FrameDirection.DOWNSTREAM:
@@ -153,7 +153,7 @@ def build_call_task(
             )
         )
     )
-    stt = PlaticameWhisperSTT(voice=voice)
+    stt = PlaticameWhisperSTT(voice=voice, prompt=whisper_prompt(config.student_name, config.topic))
     llm = OLLamaLLMService(
         base_url=f"{config.ollama_base_url}/v1",
         settings=OLLamaLLMService.Settings(
@@ -170,18 +170,16 @@ def build_call_task(
             {"role": "user", "content": CALL_START_MARKER},
         ]
     )
-    turn_stop = TurnAnalyzerUserTurnStopStrategy(
+    turn_stop = LearnerTurnStopStrategy(
         turn_analyzer=LocalSmartTurnAnalyzerV3(
             params=SmartTurnParams(stop_secs=config.patience.max_silence_secs)
-        )
-    )
-    aggregators = LLMContextAggregatorPair(
-        context,
-        user_params=LLMUserAggregatorParams(
-            user_turn_strategies=UserTurnStrategies(stop=[turn_stop]),
         ),
+        hesitation_secs=config.patience.hesitation_secs,
     )
-    user_agg, assistant_agg = aggregators.user(), aggregators.assistant()
+    user_agg, assistant_agg = build_aggregators(
+        context,
+        LLMUserAggregatorParams(user_turn_strategies=UserTurnStrategies(stop=[turn_stop])),
+    )
 
     pipeline = Pipeline(
         [transport.input(), vad, stt, user_agg, llm, tts, transport.output(), assistant_agg]
