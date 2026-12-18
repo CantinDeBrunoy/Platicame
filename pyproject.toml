@@ -23,6 +23,15 @@ dev = [
     "pytest-asyncio>=0.24",
     "ruff>=0.6",
 ]
+# pipecat-ai est borné à 1.18.x : app/voice/turns.py dépend d'attributs internes.
+voice = [
+    "pipecat-ai[webrtc,silero,whisper,kokoro]~=1.18.0",
+    "nvidia-cublas-cu12>=12.9,<13; sys_platform == 'win32'",
+]
+# Moteur de voix optionnel Piper (code sous licence GPL-3.0).
+voice-piper = [
+    "pipecat-ai[piper]~=1.18.0",
+]
 
 [tool.setuptools.packages.find]
 include = ["app*"]
