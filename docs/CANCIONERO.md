@@ -85,3 +85,18 @@ Claude ne crée pas l'app et ne saisit aucun identifiant.
 - les conditions d'utilisation de Spotify pour un usage personnel avec les paroles affichées à côté.
 
 Maquette (19/12) : https://claude.ai/artifact/VkH6Php3gDMtagrdaezfTP. Elle a 4 écrans iPhone : la liste des chansons dans le Parcours, la chanson où lon
+## Dans les deux sens : une chanson qui crée son unité (demande de l'utilisateur, 19/12)
+Le module ne se contente pas de proposer une chanson qui colle à l'unité en cours (de l'unité vers la chanson). **Une chanson importée peut aussi faire naître une petite unité** autour de son thème (de la chanson vers l'unité). Exemple de l'utilisateur : *Sin pijama* amène le vocabulaire de la chambre et de la nuit (la cama, la almohada, la cobija, la recámara, dormirse, despertarse, la madrugada…).
+
+C'est faisable avec ce qu'on a déjà, tout en local. Une tâche **T21, Unité née d'une chanson**, après T18, le fait en 5 étapes :
+1. **Repérer le thème et le vocabulaire** : à l'import, gemma lit les paroles (qui restent sur le PC). Il en tire le thème, 15 à 30 mots utiles ramenés à leur forme de base, les structures de grammaire présentes et une estimation du niveau. Le vocabulaire est complété au-delà des seuls mots de la chanson, pour que le thème soit couvert. Les mots qui existent déjà dans les 32 unités y sont reliés, sans être dupliqués.
+2. **Proposer l'unité à l'élève** sous forme d'aperçu (titre, « je sais… », mots, jeu de rôle, mission). L'élève valide, retire des mots ou annule : rien n'est créé sans son accord.
+3. **Générer l'unité** au même format que les unités du programme (`data/curriculum/*.json` : `theme_es`, `can_do_fr`, `vocabulary`, `roleplays`, `mission`…). Elle est marquée `kind: "song"`, rangée dans la base (table `curriculum_units`, et non dans les fichiers du dépôt) et rattachée au sous-niveau de l'élève. Les **mêmes validateurs** que pour le programme s'appliquent : identifiants, pas de formes d'Espagne, voseo seulement à partir de A2.2, accents et pays cohérents. Une unité refusée est régénérée une fois, sinon elle est abandonnée avec un message clair.
+4. **Une unité facultative** : elle s'ajoute au Parcours sans bloquer la progression. `plan_next_call` peut la proposer comme leçon, jeu de rôle ou mission, et les mots touchés dans la chanson y entrent directement.
+5. **Garde-fous** :
+   - l'unité ne recopie pas les paroles, à part une ligne citée comme exemple ;
+   - le contenu reste adapté à un cours, même si la chanson est osée : le thème est pris au sens propre (la chambre, la nuit, les vêtements) ;
+   - au plus une unité générée par chanson ;
+   - un jeu de test avec un seuil chiffré : 10 chansons de test (des textes originaux), où au moins 8 unités sur 10 passent les validateurs du premier coup, avec au moins 70 % de mots jugés « utiles au thème » par qwen.
+
+La maquette montre cet écran, l'écran 5 : « Une unité née d'une chanson ».
