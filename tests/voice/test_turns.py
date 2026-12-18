@@ -22,7 +22,13 @@ from app.voice import services  # noqa: E402
 from app.voice.config import VoiceSettings  # noqa: E402
 from app.voice.services import PlaticameWhisperSTT, TurnTranscriptionFrame  # noqa: E402
 from app.voice.text import UNCLEAR_MARKER, whisper_prompt  # noqa: E402
-from app.voice.turns import LearnerTurnStopStrategy, build_aggregators  # noqa: E402
+from app.voice.turns import (  # noqa: E402
+    IdleReprompter,
+    LearnerTurnStopStrategy,
+    QuietBotVADStartStrategy,
+    build_aggregators,
+    learner_turn_strategies,
+)
 
 RATE = 16000
 
@@ -235,3 +241,50 @@ def test_whisper_is_never_downloaded(monkeypatch) -> None:
     with pytest.raises(FileNotFoundError, match="Aucun téléchargement automatique"):
         services.load_whisper(voice)
     assert calls[0]["local_files_only"] is True
+
+
+async def test_noise_while_profe_speaks_does_not_interrupt() -> None:
+    # Relecture : un bruit pendant que Profe parle l'interrompait, puis le fantôme était
+    # jeté et Profe se taisait. Pendant qu'il parle, seuls des mots transcrits coupent.
+    from pipecat.frames.frames import (
+        BotStartedSpeakingFrame,
+        BotStoppedSpeakingFrame,
+        VADUserStartedSpeakingFrame,
+    )
+
+    strategy = QuietBotVADStartStrategy()
+    started: list[bool] = []
+
+    async def report(**kwargs) -> None:
+        started.append(True)
+
+    strategy.report_user_turn_started = report
+    await strategy.process_frame(BotStartedSpeakingFrame())
+    await strategy.process_frame(VADUserStartedSpeakingFrame(start_secs=0.2))
+    assert started == []
+    await strategy.process_frame(BotStoppedSpeakingFrame())
+    await strategy.process_frame(VADUserStartedSpeakingFrame(start_secs=0.2))
+    assert started == [True]
+
+
+def test_learner_turn_strategies_interrupt_on_words() -> None:
+    from pipecat.turns.user_start import TranscriptionUserTurnStartStrategy
+
+    turn_stop = LearnerTurnStopStrategy(turn_analyzer=MagicMock(), hesitation_secs=1.0)
+    strategies = learner_turn_strategies(turn_stop)
+    kinds = [type(s) for s in strategies.start]
+    assert kinds == [QuietBotVADStartStrategy, TranscriptionUserTurnStartStrategy]
+    assert strategies.stop == [turn_stop]
+
+
+def test_idle_reprompts_are_limited_and_reset_when_the_student_speaks() -> None:
+    reprompter = IdleReprompter(max_in_a_row=2)
+    assert [reprompter.should_reprompt() for _ in range(3)] == [True, True, False]
+    reprompter.user_spoke()
+    assert reprompter.should_reprompt()
+
+
+def test_idle_reprompt_defaults() -> None:
+    voice = VoiceSettings(_env_file=None)
+    assert 8.0 <= voice.idle_reprompt_secs <= 10.0
+    assert voice.idle_reprompt_max >= 1

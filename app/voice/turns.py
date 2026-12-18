@@ -17,7 +17,14 @@ import asyncio
 import time
 
 from loguru import logger
-from pipecat.frames.frames import TranscriptionFrame, VADUserStoppedSpeakingFrame
+from pipecat.frames.frames import (
+    BotStartedSpeakingFrame,
+    BotStoppedSpeakingFrame,
+    Frame,
+    TranscriptionFrame,
+    VADUserStartedSpeakingFrame,
+    VADUserStoppedSpeakingFrame,
+)
 from pipecat.processors.aggregators.llm_context import LLMContext
 from pipecat.processors.aggregators.llm_response_universal import (
     LLMAssistantAggregator,
@@ -25,7 +32,12 @@ from pipecat.processors.aggregators.llm_response_universal import (
     LLMUserAggregator,
     LLMUserAggregatorParams,
 )
+from pipecat.turns.user_start import (
+    TranscriptionUserTurnStartStrategy,
+    VADUserTurnStartStrategy,
+)
 from pipecat.turns.user_stop import TurnAnalyzerUserTurnStopStrategy
+from pipecat.turns.user_turn_strategies import UserTurnStrategies
 
 from app.voice.services import TurnTranscriptionFrame
 from app.voice.text import looks_unfinished
@@ -108,3 +120,54 @@ class LearnerTurnStopStrategy(TurnAnalyzerUserTurnStopStrategy):
         self._hesitation_task = None
         self._hesitation_done = True
         await self._maybe_report_user_turn_stopped()
+
+
+class QuietBotVADStartStrategy(VADUserTurnStartStrategy):
+    """Ouvre le tour de l'élève à la voix, mais seulement quand Profe se tait.
+
+    Pendant que Profe parle, un bruit (toux, porte, écho) déclenchait le VAD, coupait
+    Profe, puis le segment était jeté comme fantôme : Profe restait muet. Dans ce cas,
+    c'est la transcription de vrais mots (`TranscriptionUserTurnStartStrategy`) qui
+    ouvre le tour et interrompt Profe.
+    """
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self._bot_speaking = False
+
+    async def process_frame(self, frame: Frame):
+        if isinstance(frame, BotStartedSpeakingFrame):
+            self._bot_speaking = True
+        elif isinstance(frame, BotStoppedSpeakingFrame):
+            self._bot_speaking = False
+        elif isinstance(frame, VADUserStartedSpeakingFrame) and self._bot_speaking:
+            logger.debug("Voix pendant que Profe parle : on attend des mots pour l'interrompre")
+            return None
+        return await super().process_frame(frame)
+
+
+def learner_turn_strategies(turn_stop: LearnerTurnStopStrategy) -> UserTurnStrategies:
+    """Stratégies de tour de l'élève : voix (Profe silencieux) ou mots transcrits."""
+    return UserTurnStrategies(
+        start=[QuietBotVADStartStrategy(), TranscriptionUserTurnStartStrategy()],
+        stop=[turn_stop],
+    )
+
+
+class IdleReprompter:
+    """Compte les relances de Profe quand l'élève se tait, pour ne pas relancer sans fin."""
+
+    def __init__(self, max_in_a_row: int):
+        self.max_in_a_row = max_in_a_row
+        self.in_a_row = 0
+
+    def should_reprompt(self) -> bool:
+        """Vrai si Profe peut encore relancer ; compte la relance."""
+        if self.in_a_row >= self.max_in_a_row:
+            return False
+        self.in_a_row += 1
+        return True
+
+    def user_spoke(self) -> None:
+        """L'élève a parlé : le compte repart de zéro."""
+        self.in_a_row = 0

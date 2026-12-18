@@ -69,3 +69,4 @@ def test_prompt_forbids_written_laughs_and_keeps_turns_short() -> None:
 def test_prompt_explains_the_unclear_marker() -> None:
     prompt = build_tutor_prompt(TutorProfile(), "free")
     assert "El mensaje [INAUDIBLE] significa" in prompt
+    assert "El mensaje [SILENCIO] significa" in prompt  # relance douce après un silence

@@ -47,18 +47,23 @@ from pipecat.services.ollama.llm import OLLamaLLMService
 from pipecat.transports.base_transport import TransportParams
 from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
 from pipecat.transports.smallwebrtc.transport import SmallWebRTCTransport
-from pipecat.turns.user_turn_strategies import UserTurnStrategies
 
 from app.shared.types import CallEndedEvent, LiveEvent
 from app.voice.config import CallConfig
 from app.voice.events import CallEventTracker, UserUtterance, UtteranceHook, to_wire
 from app.voice.services import PlaticameWhisperSTT, TurnTranscriptionFrame, create_tts
 from app.voice.text import UNCLEAR_MARKER, whisper_prompt
-from app.voice.turns import LearnerTurnStopStrategy, build_aggregators
+from app.voice.turns import (
+    IdleReprompter,
+    LearnerTurnStopStrategy,
+    build_aggregators,
+    learner_turn_strategies,
+)
 
 # Message qui déclenche le salut de Profe au décroché (voir prompts/04_tutor.md).
 CALL_START_MARKER = "[INICIO DE LLAMADA]"
 HELP_MARKER = "[AYUDA]"
+SILENCE_MARKER = "[SILENCIO]"
 TICK_PERIOD_S = 0.1
 
 
@@ -179,7 +184,10 @@ def build_call_task(
     )
     user_agg, assistant_agg = build_aggregators(
         context,
-        LLMUserAggregatorParams(user_turn_strategies=UserTurnStrategies(stop=[turn_stop])),
+        LLMUserAggregatorParams(
+            user_turn_strategies=learner_turn_strategies(turn_stop),
+            user_idle_timeout=voice.idle_reprompt_secs,
+        ),
     )
 
     pipeline = Pipeline(
@@ -192,7 +200,8 @@ def build_call_task(
         idle_timeout_secs=None,
     )
     background: list[asyncio.Task] = []
-    _wire_events(task, transport, session, user_agg, assistant_agg, background)
+    reprompter = IdleReprompter(voice.idle_reprompt_max)
+    _wire_events(task, transport, session, user_agg, assistant_agg, background, reprompter)
     return task, background
 
 
@@ -222,7 +231,13 @@ async def run_call(connection: SmallWebRTCConnection, session: CallSession) -> N
 
 
 def _wire_events(
-    task, transport, session: CallSession, user_agg, assistant_agg, background: list
+    task,
+    transport,
+    session: CallSession,
+    user_agg,
+    assistant_agg,
+    background: list,
+    reprompter: IdleReprompter,
 ) -> None:
     """Branche les événements de l'appel : salut, fin de tour, aide, raccrocher, envoi."""
     tracker = session.tracker
@@ -264,6 +279,22 @@ def _wire_events(
             await task.queue_frame(EndFrame())
         elif message.type == "toggle_subtitles":
             pass  # les sous-titres sont gérés par l'interface
+
+    @user_agg.event_handler("on_user_turn_started")
+    async def on_user_turn_started(aggregator, strategy, params):
+        reprompter.user_spoke()
+
+    @user_agg.event_handler("on_user_turn_idle")
+    async def on_user_turn_idle(aggregator):
+        if reprompter.should_reprompt():
+            logger.info("L'élève se tait : Profe relance doucement")
+            await task.queue_frames(
+                [
+                    LLMMessagesAppendFrame(
+                        messages=[{"role": "user", "content": SILENCE_MARKER}], run_llm=True
+                    )
+                ]
+            )
 
     @user_agg.event_handler("on_user_turn_stopped")
     async def on_user_turn_stopped(aggregator, strategy, message):

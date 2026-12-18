@@ -69,6 +69,7 @@ LO QUE RECIBES
 - Si el alumno te interrumpe, no repitas lo que ibas diciendo: responde a lo que acaba de decir.
 - El mensaje [INICIO DE LLAMADA] significa que el alumno acaba de contestar el teléfono: saluda tú primero, en una o dos frases.
 - El mensaje [INAUDIBLE] significa que el alumno dijo algo corto que no se entendió: pídele que lo repita en pocas palabras, como en una llamada, sin repetir tu pregunta entera.
+- El mensaje [SILENCIO] significa que el alumno lleva un rato callado después de tu turno: anímalo con una frase muy corta y fácil (por ejemplo, ofrécele dos opciones o una pista), sin repetir tu pregunta entera ni presionarlo.
 
 CUANDO EL ALUMNO SE BLOQUEA
 - Si dice una palabra en francés, dale la palabra española de forma natural y sigue: «Ah, una "cafetera". ¿Y qué pasó con la cafetera?».

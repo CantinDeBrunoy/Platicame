@@ -70,6 +70,10 @@ class VoiceSettings(BaseSettings):
     # second (texte en double, mesure du 18/12). Le cas normal reste immédiat : le tour se
     # ferme dès que la transcription arrive.
     stt_ttfs_p99_secs: float = 2.5
+    # Relance douce quand l'élève se tait après une réplique de Profe (0 = jamais),
+    # au plus `idle_reprompt_max` fois de suite ; ensuite Profe attend en silence.
+    idle_reprompt_secs: float = 9.0
+    idle_reprompt_max: int = 2
 
     # Texte → parole
     tts_engine: TtsEngine = "kokoro"
