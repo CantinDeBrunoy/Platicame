@@ -48,6 +48,10 @@ def test_not_spain_words(word: str) -> None:
         ("Os digo la verdad.", "Os digo", "Les digo", "pronombres"),
         ("Vale, nos vemos mañana.", "Vale", "Está bien", "otro"),
         ("Tengo que conducir mucho.", "conducir", "manejar", "lexico_impreciso"),
+        ("Mi coche y mi zumo.", "coche y mi zumo", "carro y mi jugo", "otro"),
+        ("¿Sois de aquí y vais a quedaros?", "Sois de aquí y vais", "Son de aquí y van",
+         "conjugacion"),
+        ("Vuestro coche es bonito.", "Vuestro coche", "Su carro", "otro"),
     ],
 )
 def test_spain_forms_are_reclassified(sentence, original, correction, category) -> None:
@@ -87,6 +91,15 @@ def test_coger_note_mentions_vulgarity() -> None:
         ("Ustedes quieren que tengáis cuidado.", "tengáis", "tengan"),
         # Remplaçant qui n'est pas un équivalent latino-américain.
         ("Mi coche es rojo.", "coche", "casa"),
+        # Mot en -n qui n'est pas la forme de « ustedes » attendue.
+        ("¿Vais al parque?", "vais", "jardín"),
+        ("Os doy pan.", "Os doy", "Pan doy"),
+        ("Vosotros tenéis razón.", "Vosotros tenéis", "Razón tienen"),
+        ("¿Vosotros vais?", "vais", "son"),
+        # Deux formes d'Espagne, un seul remplaçant valide : alignement mot à mot.
+        ("Mi coche y mi zumo.", "coche y mi zumo", "carro y mi leche"),
+        ("Os sois amables.", "Os sois", "Son"),
+        ("Coged mi coche.", "Coged mi coche", "Agarren mi casa"),
         # Vraies fautes sans forme d'Espagne.
         ("Hoy soy muy nervioso.", "soy muy nervioso", "estoy muy nervioso"),
         ("Tengo seis hermanos.", "seis hermanos", "seis hermanas"),
