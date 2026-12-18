@@ -177,6 +177,84 @@ type LiveEvent =
 
 Événements envoyés par l'interface : `{ type: "help_request" }`, `{ type: "toggle_subtitles", value: boolean }`, `{ type: "hang_up" }`.
 
+## Types complémentaires (formes exactes déjà implémentées par le backend)
+
+Le backend est déjà écrit pour ces routes. **Utilise exactement ces noms de champs** : le backend refuse tout champ inconnu (erreur 422). Mets-les dans `src/api/types.ts` avec les autres.
+
+```typescript
+type AccentId = "neutral" | "mexico" | "colombia" | "argentina" | "chile" | "peru" | "mixed";
+// Libellés FR : Latino neutre, Mexique, Colombie, Argentine (voseo), Chili, Pérou, Varier les accents
+type GoalId = "travel" | "work" | "studies" | "culture" | "dele";
+type CorrectionMode = "none" | "recast" | "explicit";   // aucune / reformulations / explicites
+
+// PUT /api/profile/onboarding (corps ; la réponse renvoie les mêmes champs, dailyMinutes en nombre)
+interface OnboardingRequest { name: string; accent: AccentId; voice: string; goal: GoalId; dailyMinutes: 10 | 20 | 30; }
+
+// GET /api/settings et réponse de PUT /api/settings
+interface AppSettings {
+  voice: string; accent: AccentId;
+  speechRate: number;      // 0.5 à 1.5
+  patienceSec: number;     // 0.5 à 3.0
+  correctionMode: CorrectionMode;
+  llmModel: string | null; // null = modèle par défaut
+  inputDeviceId: string | null; outputDeviceId: string | null;
+  showLatency: boolean;
+}
+// PUT /api/settings : corps partiel, seuls les champs envoyés sont modifiés
+type AppSettingsUpdate = Partial<AppSettings>;
+
+// GET /api/voices
+interface Voice { id: string; name: string; accent: AccentId; gender: "female" | "male"; engine: string; sampleUrl?: string; }
+// GET /api/models (peut être une liste vide si Ollama ne répond pas)
+interface ModelInfo { name: string; sizeBytes?: number; parameterSize?: string; family?: string; }
+
+// POST /api/call/start
+interface CallStartRequest { mode: "free" | "roleplay" | "debate" | "review"; scenarioId?: string | null; skillId?: string | null; reviewIds?: string[] | null; }
+// skillId = id d'une compétence du PARCOURS (SkillNode.id de /api/skills-tree), pas un SkillId comme "grammar".
+// POST /api/exam/start
+interface ExamStartRequest { examType: "placement" | "level_up"; }
+// Réponse des deux
+interface SessionStarted { sessionId: string; }
+
+// GET /api/report-cards?period=week|month
+interface ReportCard {
+  id: string; period: "week" | "month";
+  startDate: string; endDate: string;   // AAAA-MM-JJ
+  label: string;                        // ex. « Semaine du 7 décembre »
+  sessionsCount: number; totalMinutes: number;
+  averageGrade20: number | null;
+  skills: SkillScore[];
+  appreciationFr: string; objectiveFr: string;
+  strengthsFr: string[]; weaknessesFr: string[];
+}
+
+// GET /api/skills-tree → SkillsTreeLevel[]
+interface SkillNode { id: string; title: string; descriptionFr: string; structures: string; state: "locked" | "in_progress" | "validated"; mastery: number; }
+interface SkillsTreeLevel { level: CefrLevel; skills: SkillNode[]; }
+
+// GET /api/reviews/due → ReviewItem[]
+interface ReviewItem {
+  id: string; kind: "error" | "vocab";
+  front: string;    // phrase fautive, ou mot en espagnol
+  back: string;     // correction, ou traduction
+  hintFr?: string; category?: string; dueAt: string; sessionId?: string;
+}
+// POST /api/reviews/:id/answer
+interface ReviewAnswerRequest { knew: boolean; }
+interface ReviewAnswerResponse { id: string; knew: boolean; nextDueAt: string; }
+
+// GET /api/scenarios → Scenario[]
+interface Character { name: string; accent: string; personalityFr: string; descriptionEs: string; caracterEs: string; voice: string; }
+interface Scenario {
+  id: string; title: string; country: string; city: string;
+  minLevel: CefrLevel; durationMin: number; descriptionFr: string;
+  character: Character;
+  situationEs: string; goalEs: string; complicationsEs: string;
+}
+```
+
+Les champs marqués `?` sont **absents** du JSON quand ils n'ont pas de valeur (et non `null`).
+
 ## Livrables attendus
 1. L'arborescence complète du projet.
 2. Le code de chaque fichier (composants, pages, hooks, client API, mocks réalistes en espagnol d'Amérique latine, avec un apprenant francophone de niveau B1).

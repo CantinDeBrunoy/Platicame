@@ -140,3 +140,51 @@ async def test_ollama_errors_are_wrapped() -> None:
     async with OllamaClient("http://ollama.test") as c:
         with pytest.raises(LLMError, match="modèle"):
             await c.chat(MESSAGES)
+
+
+async def test_ollama_http_error_includes_response_body() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(404, json={"error": "model 'tutor-model' not found"})
+
+    async with mock_client(handler) as c:
+        with pytest.raises(LLMError, match="model 'tutor-model' not found") as exc:
+            await c.chat(MESSAGES)
+        assert "404" in str(exc.value)
+        with pytest.raises(LLMError, match="not found"):
+            await c.chat_json(MESSAGES, CorrectorOutput)
+
+
+async def test_ollama_http_error_with_plain_text_body_is_truncated() -> None:
+    body = "x" * 5000
+    async with mock_client(lambda r: httpx.Response(500, text=body)) as c:
+        with pytest.raises(LLMError) as exc:
+            await c.chat(MESSAGES)
+    assert "xxx" in str(exc.value)
+    assert len(str(exc.value)) < 1000
+
+
+async def test_ollama_stream_http_error_includes_response_body() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        # Corps fourni en flux : il n'est pas lu tant que le client ne fait pas aread().
+        return httpx.Response(404, stream=httpx.ByteStream(b'{"error": "model not found"}'))
+
+    async with mock_client(handler) as c:
+        with pytest.raises(LLMError, match="model not found"):
+            async for _ in c.chat_stream(MESSAGES):
+                pass
+
+
+@pytest.mark.parametrize("raw", [b"[1, 2]", b'"texte"', b"3", b"null"])
+async def test_ollama_non_object_json_raises_llm_error(raw: bytes) -> None:
+    async with mock_client(lambda r: httpx.Response(200, content=raw)) as c:
+        with pytest.raises(LLMError, match="objet JSON"):
+            await c.chat(MESSAGES)
+        with pytest.raises(LLMError, match="objet JSON"):
+            await c.chat_json(MESSAGES, CorrectorOutput)
+
+
+async def test_ollama_stream_non_object_json_line_raises_llm_error() -> None:
+    async with mock_client(lambda r: httpx.Response(200, content=b"[1, 2]\n")) as c:
+        with pytest.raises(LLMError, match="objet JSON"):
+            async for _ in c.chat_stream(MESSAGES):
+                pass

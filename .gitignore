@@ -19,3 +19,7 @@ models/
 
 # Paquet Python installé en mode éditable
 *.egg-info/
+
+# Copies de travail et réglages locaux de Claude Code
+.claude/worktrees/
+.claude/settings.local.json
