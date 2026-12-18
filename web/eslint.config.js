@@ -19,4 +19,9 @@ export default tseslint.config(
       "jsx-a11y/label-has-associated-control": ["error", { depth: 3 }],
     },
   },
+  {
+    // Les tests et leurs outils ne sont pas rechargés à chaud.
+    files: ["src/**/*.test.{ts,tsx}", "src/test/**"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
 );

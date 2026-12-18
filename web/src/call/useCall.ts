@@ -265,7 +265,7 @@ export function useCall(opts: UseCallOptions): UseCall {
   );
 
   const exam = view.examSection;
-  const examRemainingSec = exam ? Math.max(0, exam.remainingSec - Math.floor((now - exam.receivedAt) / 1000)) : null;
+  const examRemainingSec = exam ? Math.max(0, exam.remainingSec - Math.floor(Math.max(0, now - exam.receivedAt) / 1000)) : null;
 
   return {
     status: effectiveStatus,
