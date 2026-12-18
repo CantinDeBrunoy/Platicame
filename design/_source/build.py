@@ -145,13 +145,15 @@ def expand(text):
 
 
 BASE = (SRC / "base.css").read_text(encoding="utf-8")
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">'
+PROFE_CSS = (SRC / "_profe.css").read_text(encoding="utf-8")
+PROFE_SVG = (SRC / "_profe.svg").read_text(encoding="utf-8").strip()
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">'
 
 # (fichier source, slug HTML, nom .dc, titre, thème, style racine dc, remplacements)
 SCREENS = [
-    ("appel.html", "01-appel-desktop", "Main", "Appel — desktop", "noche", "", {"%STATE%": "speaking"}),
-    ("appel.html", "01-appel-mobile", "Appel-mobile", "Appel — mobile", "noche", "width:390px", {"%STATE%": "waiting_patiently"}),
-    ("etats.html", "01-appel-etats", "Appel-etats", "Appel — états de Profe", "noche", "", {}),
+    ("appel.html", "01-appel-desktop", "Main", "Appel — desktop", "", "", {"%STATE%": "speaking"}),
+    ("appel.html", "01-appel-mobile", "Appel-mobile", "Appel — mobile", "", "width:390px", {"%STATE%": "waiting_patiently"}),
+    ("etats.html", "01-appel-etats", "Appel-etats", "Appel — états de Profe", "", "", {}),
     ("accueil.html", "02-tableau-de-bord", "Tableau-de-bord", "Tableau de bord", "", "", {}),
     ("bilan.html", "03-bilan-appel", "Bilan-appel", "Bilan d'appel", "", "", {}),
     ("carnet.html", "04-carnet-notes", "Carnet-notes", "Carnet de notes", "", "", {}),
@@ -167,6 +169,8 @@ for src, slug, dc, title, theme, root_style, repl in SCREENS:
     raw = (SRC / src).read_text(encoding="utf-8")
     for k, v in repl.items():
         raw = raw.replace(k, v)
+    raw = raw.replace("[[profe-css]]", PROFE_CSS).replace("[[profe]]", PROFE_SVG)
+    raw = re.sub(r"\[\[profe:([\d ]+)\]\]", lambda m: PROFE_SVG.replace('viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice"', f'viewBox="{m.group(1)}" preserveAspectRatio="xMidYMid slice"', 1), raw)
     m = re.search(r"<style>(.*?)</style>", raw, re.S)
     page_css = m.group(1) if m else ""
     body = expand(raw[m.end():] if m else raw).strip()
