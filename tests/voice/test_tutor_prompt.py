@@ -64,3 +64,8 @@ def test_prompt_forbids_written_laughs_and_keeps_turns_short() -> None:
     prompt = build_tutor_prompt(TutorProfile(), "free")
     assert "NUNCA escribas risas ni onomatopeyas (jaja, jeje" in prompt
     assert "En A1, A2 y B1: una o dos frases cortas, veinte palabras" in prompt
+
+
+def test_prompt_explains_the_unclear_marker() -> None:
+    prompt = build_tutor_prompt(TutorProfile(), "free")
+    assert "El mensaje [INAUDIBLE] significa" in prompt

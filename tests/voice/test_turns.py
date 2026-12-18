@@ -21,7 +21,7 @@ from pipecat.utils.asyncio.task_manager import TaskManager  # noqa: E402
 from app.voice import services  # noqa: E402
 from app.voice.config import VoiceSettings  # noqa: E402
 from app.voice.services import PlaticameWhisperSTT, TurnTranscriptionFrame  # noqa: E402
-from app.voice.text import whisper_prompt  # noqa: E402
+from app.voice.text import UNCLEAR_MARKER, whisper_prompt  # noqa: E402
 from app.voice.turns import LearnerTurnStopStrategy, build_aggregators  # noqa: E402
 
 RATE = 16000
@@ -147,6 +147,7 @@ async def test_hesitation_wait_is_cancelled_when_the_learner_speaks_again() -> N
 
 async def test_isolated_ghost_segment_is_dropped(make_stt) -> None:
     stt, _ = make_stt([("¡Gracias!", -0.6), ("Ayer fui al cine.", -0.1)])
+    stt._bot_speaking = True  # bruit pendant que Profe parle : ignoré
     assert await transcribe(stt, speech(0.4)) == []
     # Le fantôme ne reste pas dans l'audio du tour.
     [frame] = await transcribe(stt, speech(1.5))
@@ -182,4 +183,15 @@ async def test_whisper_gets_the_personal_prompt(make_stt) -> None:
 async def test_whisper_output_copying_the_prompt_is_dropped(make_stt) -> None:
     stt, _ = make_stt([("Conversación en español con un estudiante, Cantin.", -0.3)])
     stt._prompt = whisper_prompt("Cantin")
-    assert await transcribe(stt, speech(0.8)) == []
+    assert await transcribe(stt, np.zeros(RATE, np.int16).tobytes()) == []  # silence
+
+
+async def test_unclear_short_answer_asks_profe_to_have_it_repeated(make_stt) -> None:
+    # Mesure du 18/12 : « ¿Y tú? » → « Gracias. » (-0,77), jeté, et Profe restait muet.
+    stt, _ = make_stt([("Gracias.", -0.77), ("¿Y tú? Bien.", -0.2)])
+    [frame] = await transcribe(stt, speech(0.3))
+    assert frame.text == UNCLEAR_MARKER
+    assert stt._turn.segments == []
+    # Si l'élève continue, sa vraie phrase remplace le marqueur.
+    [frame] = await transcribe(stt, speech(1.0))
+    assert frame.text == "¿Y tú? Bien."

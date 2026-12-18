@@ -53,7 +53,7 @@ from app.shared.types import CallEndedEvent, LiveEvent
 from app.voice.config import CallConfig
 from app.voice.events import CallEventTracker, UserUtterance, UtteranceHook, to_wire
 from app.voice.services import PlaticameWhisperSTT, TurnTranscriptionFrame, create_tts
-from app.voice.text import whisper_prompt
+from app.voice.text import UNCLEAR_MARKER, whisper_prompt
 from app.voice.turns import LearnerTurnStopStrategy, build_aggregators
 
 # Message qui déclenche le salut de Profe au décroché (voir prompts/04_tutor.md).
@@ -117,7 +117,8 @@ class LiveEventObserver(BaseObserver):
             events = tracker.user_paused(now, frame.stop_secs)
         elif isinstance(frame, TranscriptionFrame):
             replace = isinstance(frame, TurnTranscriptionFrame)
-            events = tracker.user_transcript(frame.text, replace=replace)
+            text = "…" if frame.text == UNCLEAR_MARKER else frame.text
+            events = tracker.user_transcript(text, replace=replace)
         elif isinstance(frame, TTSTextFrame):
             events = tracker.bot_text(frame.text)
         elif data.direction == FrameDirection.DOWNSTREAM:
@@ -254,9 +255,11 @@ def _wire_events(
 
     @user_agg.event_handler("on_user_turn_stopped")
     async def on_user_turn_stopped(aggregator, strategy, message):
-        events, utterance = tracker.user_turn_ended(time.monotonic(), message.content)
+        unclear = message.content.strip() == UNCLEAR_MARKER
+        text = "…" if unclear else message.content  # sous-titre ; rien pour le correcteur
+        events, utterance = tracker.user_turn_ended(time.monotonic(), text)
         session.publish(events)
-        session.dispatch_utterance(utterance)
+        session.dispatch_utterance(None if unclear else utterance)
 
     @assistant_agg.event_handler("on_assistant_turn_stopped")
     async def on_assistant_turn_stopped(aggregator, message):

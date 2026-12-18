@@ -15,6 +15,8 @@ from pathlib import Path
 import numpy as np
 from loguru import logger
 from pipecat.frames.frames import (
+    BotStartedSpeakingFrame,
+    BotStoppedSpeakingFrame,
     ErrorFrame,
     Frame,
     TranscriptionFrame,
@@ -31,6 +33,7 @@ from pipecat.utils.time import time_now_iso8601
 
 from app.voice.config import VoiceSettings
 from app.voice.text import (
+    UNCLEAR_MARKER,
     clean_transcript,
     is_ghost,
     spoken_text,
@@ -131,6 +134,9 @@ class PlaticameWhisperSTT(WhisperSTTService):
 
     Segments fantômes : un tour réduit à un segment court où Whisper doute est jeté ; un
     segment très court qui n'ajoute qu'une formule fantôme en fin de tour est retiré.
+    Si Profe se taisait (il attendait l'élève) et que le segment contenait vraiment de la
+    voix, le tour devient `UNCLEAR_MARKER` : Profe demandera de répéter, au lieu de rester
+    muet sur un « ¿Y tú? » mal reconnu.
     `beam_size=1` réduit la latence.
     """
 
@@ -138,6 +144,7 @@ class PlaticameWhisperSTT(WhisperSTTService):
         self._voice = voice
         self._prompt = prompt or whisper_prompt()
         self._turn = TurnAudio()
+        self._bot_speaking = False
         super().__init__(
             settings=WhisperSTTService.Settings(
                 model=voice.whisper_model,
@@ -157,6 +164,10 @@ class PlaticameWhisperSTT(WhisperSTTService):
         await super().process_frame(frame, direction)
         if isinstance(frame, UserStoppedSpeakingFrame):
             self._turn.reset()
+        elif isinstance(frame, BotStartedSpeakingFrame):
+            self._bot_speaking = True
+        elif isinstance(frame, BotStoppedSpeakingFrame):
+            self._bot_speaking = False
 
     def _transcribe(self, audio: np.ndarray, prompt: str) -> tuple[str, float]:
         """Transcrit (dans un thread) ; renvoie le texte et la log-probabilité moyenne."""
@@ -204,6 +215,10 @@ class PlaticameWhisperSTT(WhisperSTTService):
                 f"Segment fantôme jeté : [{text}] (log-prob {logprob:.2f}, voix {voiced:.2f} s)"
             )
             turn.drop_last()
+            if not self._bot_speaking and voiced >= voice.unclear_min_secs:
+                yield TurnTranscriptionFrame(
+                    UNCLEAR_MARKER, self._user_id, time_now_iso8601(), Language.ES
+                )
             return
         kept = strip_ghost_suffix(previous_window, text, voiced) if text else previous_window
         if kept != text:

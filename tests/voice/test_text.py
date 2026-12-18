@@ -3,6 +3,7 @@
 import pytest
 
 from app.voice.text import (
+    UNCLEAR_MARKER,
     clean_transcript,
     is_ghost,
     looks_unfinished,
@@ -75,6 +76,10 @@ def test_unfinished_sentences(text: str) -> None:
 )
 def test_finished_sentences(text: str) -> None:
     assert not looks_unfinished(text)
+
+
+def test_unclear_turn_waits_like_a_hesitation() -> None:
+    assert looks_unfinished(UNCLEAR_MARKER)
 
 
 # -- point 2 : segments fantômes ----------------------------------------------------------

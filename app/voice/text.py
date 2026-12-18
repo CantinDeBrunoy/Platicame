@@ -52,13 +52,21 @@ _TRAILING_HESITATION = ("...", "…", ",", ":", "-", "—")
 _LAST_WORD_RE = re.compile(r"([^\W\d_]+)[\W\d_]*$")
 
 
+# Envoyé au tuteur à la place d'un tour que Whisper n'a pas compris (son court, réel, mais
+# douteux) : Profe demande alors de répéter au lieu de rester muet.
+UNCLEAR_MARKER = "[INAUDIBLE]"
+
+
 def looks_unfinished(text: str) -> bool:
     """Vrai si la transcription montre une phrase en suspens (« Y... », « porque », « de »).
 
     Whisper note les hésitations par des points de suspension, ce qui donne un signal
-    plus fiable que le modèle Smart Turn sur la parole d'un apprenant.
+    plus fiable que le modèle Smart Turn sur la parole d'un apprenant. Un tour incompris
+    (`UNCLEAR_MARKER`) compte aussi comme en suspens : l'élève a peut-être encore à dire.
     """
     text = text.strip()
+    if text == UNCLEAR_MARKER:
+        return True
     if not text or text.endswith(("?", "!")):
         return False
     if text.endswith(_TRAILING_HESITATION):

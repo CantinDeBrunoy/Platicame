@@ -60,6 +60,9 @@ class VoiceSettings(BaseSettings):
     ghost_short_secs: float = 1.0
     ghost_max_logprob: float = -0.5
     ghost_phrase_max_logprob: float = -0.3
+    # Durée de voix au-delà de laquelle un segment jeté, quand Profe attendait, devient
+    # « [INAUDIBLE] » (Profe demande de répéter) au lieu d'être ignoré.
+    unclear_min_secs: float = 0.15
 
     # Texte → parole
     tts_engine: TtsEngine = "kokoro"
