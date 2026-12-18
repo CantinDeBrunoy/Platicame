@@ -1,4 +1,5 @@
 import { AudioLines, CircleHelp, Captions, Clock, MicOff, PanelRight, Phone } from "lucide-react";
+import { CallError } from "@/call/ui/CallError";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "@/api/client";
@@ -48,6 +49,9 @@ export function CallScreen() {
     outputDeviceId: settings.data?.outputDeviceId,
   });
   const { start, status, sessionId, source, endReason } = call;
+  const goHome = () => navigate("/");
+  // Après un échec de démarrage, il n'y a pas d'appel à raccrocher : raccrocher ramène à l'accueil.
+  const onHangUp = status === "error" ? goHome : call.hangUp;
 
   // L'appel démarre dès que le profil et les réglages sont là (le clic sur « Appeler Profe »
   // a précédé l'ouverture de l'écran).
@@ -114,9 +118,7 @@ export function CallScreen() {
       </header>
 
       {call.error ? (
-        <p className="mx-6 mb-2 rounded-xl bg-mark-bg px-4 py-2 text-sm font-bold text-mark-ink" role="alert">
-          Impossible de démarrer l'appel : {call.error}
-        </p>
+        <CallError className="mx-6 mb-2" title="Impossible de démarrer l'appel" message={call.error} onRetry={() => void start()} onHome={goHome} />
       ) : null}
 
       <div className="flex min-h-0 flex-1 gap-5 px-6 pb-4 max-md:flex-col max-md:gap-2.5 max-md:px-2.5 max-md:pb-2">
@@ -206,7 +208,7 @@ export function CallScreen() {
             <span className="md:hidden">Fautes</span>
           </button>
         </div>
-        <button className="kb kb-hang kb-bar w-[400px] flex-none max-md:w-[76px]" type="button" onClick={call.hangUp} disabled={connecting}>
+        <button className="kb kb-hang kb-bar w-[400px] flex-none max-md:w-[76px]" type="button" onClick={onHangUp} disabled={connecting}>
           <Phone className="size-7 rotate-[135deg] max-md:size-5" aria-hidden="true" />
           <span className="max-md:hidden">Raccrocher</span>
           <span className="md:hidden">Fin</span>

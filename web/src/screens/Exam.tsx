@@ -1,4 +1,5 @@
 import { Captions, CaptionsOff, Check, Clock, Headphones, Lock, Mic, MicOff, Phone, Timer } from "lucide-react";
+import { CallError } from "@/call/ui/CallError";
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import type { ExamSectionId, ExamType } from "@/api/types";
@@ -125,6 +126,9 @@ function ExamLive({ examType }: { examType: ExamType }) {
   const { data: profile, error: profileError } = useProfile();
   const call = useCall({ request: { kind: "exam", examType }, learner: profile ? { name: profile.name, level: profile.globalLevel } : null });
   const { start, status, sessionId, source, endReason } = call;
+  const goHome = () => navigate("/");
+  // Après un échec de démarrage, il n'y a pas d'examen à quitter : le bouton ramène à l'accueil.
+  const onHangUp = status === "error" ? goHome : call.hangUp;
   const [showAnyway, setShowAnyway] = useState(false);
   const [lastSection, setLastSection] = useState<ExamSectionId | null>(null);
 
@@ -162,6 +166,15 @@ function ExamLive({ examType }: { examType: ExamType }) {
         </span>
       </header>
 
+      {call.error ? (
+        <CallError
+          className="mx-auto mt-3 w-[min(860px,calc(100%-24px))]"
+          title="Impossible de démarrer l'examen"
+          message={call.error}
+          onRetry={() => void start()}
+          onHome={goHome}
+        />
+      ) : null}
       {call.notice ? (
         <p className="mx-auto mt-3 rounded-xl bg-highlight-soft px-4 py-2 text-sm text-ink" role="status">
           {call.notice}
@@ -264,7 +277,7 @@ function ExamLive({ examType }: { examType: ExamType }) {
         >
           {subtitlesVisible ? <Captions className="size-5" aria-hidden="true" /> : <CaptionsOff className="size-5" aria-hidden="true" />}
         </RoundButton>
-        <RoundButton label="Quitter l'examen" danger onClick={call.hangUp} disabled={status !== "live"}>
+        <RoundButton label="Quitter l'examen" danger onClick={onHangUp} disabled={status !== "live" && status !== "error"}>
           <Phone className="size-6 rotate-[135deg]" aria-hidden="true" />
         </RoundButton>
       </footer>
