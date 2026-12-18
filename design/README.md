@@ -1,0 +1,135 @@
+# Platícame — premières maquettes (T11)
+
+Direction visuelle de l'interface, à valider puis à donner à GPT comme référence (voir `prompts/01_gpt_interface.md`).
+
+- **Canevas Claude design (privé)** : https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C
+- **Maquettes HTML autonomes**, sans réseau ni dépendance : `design/maquettes/` (ouvrir directement dans un navigateur ; elles sont responsives, essayez 1440 px et 375 px).
+- **Captures PNG** : `design/captures/` (desktop et mobile pour chaque écran).
+- **Sources** : `design/_source/` (voir « Régénérer » en bas).
+
+## Écrans
+
+| # | Écran | Planche du canevas | Fichier local | Captures |
+|---|---|---|---|---|
+| 1 | Appel — desktop, état « parle », sous-titres, panneau des corrections, barre du bas | [Main](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Main) | `01-appel-desktop.html` | `01-appel-desktop.png` |
+| 1 | Appel — mobile, état « attend patiemment », corrections en tiroir | [Appel-mobile](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Appel-mobile) | `01-appel-mobile.html` | `01-appel-mobile.png` |
+| 1 | Appel — les 4 états de Profe (écoute, réfléchit, parle, attend patiemment) | [Appel-etats](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Appel-etats) | `01-appel-etats.html` | `01-appel-etats(-mobile).png` |
+| 2 | Tableau de bord | [Tableau-de-bord](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Tableau-de-bord) | `02-tableau-de-bord.html` | `02-tableau-de-bord(-mobile).png` |
+| 3 | Bilan d'appel | [Bilan-appel](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Bilan-appel) | `03-bilan-appel.html` | `03-bilan-appel(-mobile).png` |
+| 4 | Carnet de notes — onglet Notes | [Carnet-notes](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Carnet-notes) | `04-carnet-notes.html` | `04-carnet-notes(-mobile).png` |
+| 4 | Bulletin de la semaine (onglet Bulletins) | [Bulletin](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Bulletin) | `04-bulletin.html` | `04-bulletin(-mobile).png` |
+| 5 | Examen de départ — en cours (épreuve Comprensión) | [Examen](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Examen) | `05-examen.html` | `05-examen(-mobile).png` |
+| 5 | Bulletin d'examen | [Bulletin-examen](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Bulletin-examen) | `05-bulletin-examen.html` | `05-bulletin-examen(-mobile).png` |
+
+Pas encore maquettés : onboarding, parcours de compétences, révisions, scénarios, paramètres (écrans 6 à 10 du brief).
+
+## Choix visuels
+
+**Ambiance.** Sobre et chaleureuse, comme un appel avec un vrai prof. L'écran d'appel et l'examen sont en mode sombre « noche » (plein écran, sans navigation), le reste est en mode clair « sable ». Pas de cliché (ni sombrero ni piñata), pas d'emoji, pas de logo : le nom « Platícame » est écrit en toutes lettres, avec le « í » en terracotta.
+
+### Palette — mode clair « sable »
+
+| Rôle | Hex |
+|---|---|
+| Fond de page | `#F4ECDF` |
+| Surface (cartes, barre latérale) | `#FBF7F0` |
+| Surface surélevée | `#FFFFFF` |
+| Bordures | `#E8DBC6` (renforcée `#D6C3A6`) |
+| Texte | `#2A1F1A` |
+| Texte secondaire | `#66544A` (6,1:1 sur le fond) |
+| Texte discret | `#8A7A6E` (seulement en 12 px et plus, hors texte essentiel) |
+| Terracotta (action principale) | `#B4502D` ; foncé `#8F3B1E` ; teinte `#F6E0D5` |
+| Vert agave (ta voix, réussite, bouton Réviser) | `#2F6E55` ; foncé `#1F5F3F` ; teinte `#DCEBE2` |
+| Jaune maïs (accent : patience, compteurs, mission) | `#E3AE2F` ; teinte `#FAEBC4` |
+| Turquoise (catégories d'erreurs, valeurs techniques) | `#1A6E75` ; teinte `#D7ECEC` |
+| Rouge raccrocher | `#C0281F` |
+| Surlignage d'erreur | fond `#F9D9C9`, texte `#7A2E14`, soulignement ondulé terracotta |
+
+### Palette — mode sombre « noche »
+
+| Rôle | Hex |
+|---|---|
+| Fond | `#17120F` |
+| Surface | `#211A16` |
+| Surface surélevée | `#2E2520` |
+| Bordures | `#43372F` |
+| Texte / secondaire / discret | `#F4EADD` / `#BFAE9F` / `#9E8D80` |
+| Terracotta clair (voix de Profe, accent) | `#E27A52` |
+| Agave clair (ta voix) | `#7BC09B` |
+| Maïs (patience) | `#F0C44E` |
+| Turquoise clair | `#6FC3C8` |
+| Surlignage d'erreur | fond `#5A2A18`, texte `#FFD9C7` |
+
+### Niveaux CECR — même couleur partout (badges, parcours, examens)
+
+| A1 | A2 | B1 | B2 | C1 | C2 |
+|---|---|---|---|---|---|
+| `#D9A441`, texte `#2A1F1A` | `#C27A2C`, texte `#2A1F1A` | `#B4502D`, texte blanc | `#8A4466`, texte blanc | `#1E7380`, texte blanc | `#2E4A7A`, texte blanc |
+
+Une rampe chaude → froide, de clarté décroissante : on distingue les niveaux même sans percevoir les teintes, et elle ne se confond pas avec les couleurs des notes. Le sous-niveau s'affiche dans le badge du niveau (« B1.1 »).
+
+**Règle unique pour le niveau d'une compétence** (accueil, bulletins, bulletin d'examen, parcours) : le niveau affiché à côté d'une note de compétence est le niveau visé (celui de l'apprenant, ex. B1) si la note est d'au moins 12/20 (niveau visé atteint), sinon le niveau inférieur (ex. A2). Exemples avec un apprenant B1 : 13,5 → B1, 12,0 → B1, 11,9 → A2, 9,4 → A2. Cette règle est la même que celle des notes (« 12 = niveau maîtrisé »). Le niveau global de l'apprenant (« B1.1 ») ne change, lui, que par un examen de passage.
+
+### Notes sur 20 — pastilles (fond / texte)
+
+| < 8 | 8 – 11,9 | 12 – 15,9 | ≥ 16 |
+|---|---|---|---|
+| `#FBE3E0` / `#A3211A` | `#FCEBD7` / `#9A5410` | `#E1F0E5` / `#2F7148` | `#1F5F3F` / blanc + petite étoile |
+
+En mode sombre : `#4A1E1A`/`#FFB4AB`, `#47301A`/`#FFC98F`, `#1E3A2A`/`#9AD9B0`, `#9AD9B0`/`#10241A`. Les notes s'écrivent avec une virgule (« 13,4 ») en chiffres tabulaires. Les jauges des notes utilisent les mêmes couleurs, en plein : `#D9822B`, `#3F8F5E`, `#1F5F3F`. Tendances : ↑ `#2F7148`, ↓ `#A3211A`, → `#8A7A6E`.
+
+### Typographies
+
+- **Titres** : *Bricolage Grotesque* (600, 700, 800), une grotesque avec du caractère, chaleureuse sans être folklorique. Grands chiffres des notes, initiale de l'avatar, logotype.
+- **Texte** : *Inter* (400 à 700), chiffres tabulaires pour les notes, les durées et les minuteurs.
+- Les deux sont des Google Fonts, chargées dans le canevas. Les fichiers locaux n'utilisent pas le réseau : ils retombent sur Segoe UI ou la police système, donc les captures PNG montrent cette police de repli.
+- Échelle : titre de page 30 px (25 px en mobile), titre de carte 20 px, texte 15 px, libellés en petites capitales 12 px espacées de 0,08 em. Sous-titres d'appel : 22 px pour la ligne en cours, 19 px pour la précédente, 16 px pour les anciennes.
+
+### Formes et composants clés
+
+- Rayons : 8 / 14 / 22 px (cartes 22 px), boutons en pilule, zones cliquables de 44 px minimum.
+- **Avatar de Profe** : disque terracotta avec un « P » en Bricolage 800. Un seul élément animé par état (événement `state`) :
+  - `listening` : halo et onde verts (agave), l'onde suit ta voix ;
+  - `thinking` : pulsation lente et trois points ;
+  - `speaking` : anneaux terracotta qui s'élargissent et onde qui suit sa voix ;
+  - `waiting_patiently` : halo jaune maïs qui respire lentement, onde à plat, phrase « Prends ton temps », sans aucun minuteur.
+  Les animations s'arrêtent avec `prefers-reduced-motion`.
+- **Sous-titres** : étiquette « Profe » (terracotta) ou « Toi » (agave) à gauche. La phrase en cours s'écrit avec un curseur, et la fin pas encore prononcée est affichée à 35 % d'opacité.
+- **Carte de correction** (`ErrorItem`) : catégorie en pastille turquoise, gravité en 1 à 3 points, phrase d'origine avec l'erreur surlignée → correction en vert agave → explication en français. La plus récente est entourée de terracotta.
+- **Barre d'appel** : boutons ronds de 56 px avec libellé dessous (Couper le micro, Aide en français, Sous-titres, Corrections). Les boutons actifs passent en clair (`aria-pressed`). Raccrocher est une pilule rouge séparée des autres. En mobile, le panneau des corrections devient un tiroir en bas d'écran.
+- **Examen** : frise de 5 segments (Charla, Comprensión, Gramática, Juego de rol, Opinión) avec minuteur de l'épreuve. Pas de panneau de corrections ni de bouton d'aide. Sous-titres masqués pendant Comprensión, avec un bouton « Afficher quand même ».
+- **Navigation** : barre latérale de 244 px en desktop, barre du bas à 6 onglets en mobile (libellés courts : Carnet, Réglages). Le nombre de révisions dues est affiché dans une pastille maïs.
+- **Bulletin** : feuille blanc cassé avec un filet épais sous l'en-tête, vrai tableau (compétence, coefficient, moyenne, niveau, évolution), appréciation sur fond sable, objectif encadré en pointillés.
+- **Radar des 6 compétences** : polygone terracotta à 18 % d'opacité, plus un hexagone en pointillés agave pour le seuil 12/20 (niveau maîtrisé).
+
+## Données affichées et contrat d'API
+
+Toutes les données viennent des champs du contrat (`prompts/01_gpt_interface.md`, `app/shared/types.py`) :
+
+- tableau de bord : `Profile` (`globalLevel`, `progressToNext`, `skills[].grade20/level/trend`, `streakDays`, `xp`, `dueReviews`, `dailyMission`, `nextExam.targetLevel/unlocked/conditions[]`) ;
+- appel : `LiveEvent` (`state`, `transcript`, `correction.error`, `latency`) ;
+- bilan : `SessionReport` (`grade20`, `targetLevel`, `durationSec`, `skills`, `teacherCommentFr`, `topErrors`, `allErrors`, `newVocab`, `transcript[].errorIds`, `xpGained`, `mission`) ;
+- carnet de notes : liste de `SessionReport` ;
+- bulletin : `ReportCard` (`label`, `startDate`, `endDate`, `sessionsCount`, `totalMinutes`, `averageGrade20`, `skills`, `appreciationFr`, `objectiveFr`, `strengthsFr`, `weaknessesFr`) ;
+- examen : `exam_section` (`section`, `remainingSec`) ; bulletin d'examen : `ExamReport` (`resultLevel`, `sections[].grade20/commentFr`, `strengthsFr`, `weaknessesFr`, `studyPlanFr`).
+
+Les catégories d'erreurs affichées correspondent à `ErrorCategory` (`ser_estar`, `preterito_perfecto`, `subjuntivo`…), avec un libellé lisible. Les moyennes sont recalculées avec les coefficients du plan (compréhension, aisance et grammaire 20 % ; vocabulaire et interaction 15 % ; prononciation 10 %).
+
+Point à trancher : `nextExam.targetLevel` est un `CefrLevel` (« B2 »), alors que la barre de progression vise le sous-niveau suivant (« B1.2 »). La maquette affiche les deux tels quels.
+
+## Paragraphe à coller dans GPT
+
+> Pour le style visuel, reprends exactement cette direction (maquettes de référence fournies) : ambiance chaleureuse et sobre, inspirée de l'Amérique latine sans cliché. Mode clair « sable » : fond `#F4ECDF`, cartes `#FBF7F0` avec une bordure `#E8DBC6` et un rayon de 22 px, texte `#2A1F1A`, texte secondaire `#66544A`. Action principale terracotta `#B4502D` (foncé `#8F3B1E`, teinte `#F6E0D5`), vert agave `#2F6E55` pour la voix de l'apprenant et la réussite, jaune maïs `#E3AE2F` comme accent (patience, compteurs), turquoise `#1A6E75` pour les catégories d'erreurs, rouge `#C0281F` réservé au bouton Raccrocher. L'écran d'appel et l'examen sont en mode sombre « noche » : fond `#17120F`, surfaces `#211A16` et `#2E2520`, bordures `#43372F`, texte `#F4EADD` et `#BFAE9F`, terracotta clair `#E27A52`, agave clair `#7BC09B`, maïs `#F0C44E`. Niveaux CECR, partout la même couleur : A1 `#D9A441` et A2 `#C27A2C` (texte sombre), B1 `#B4502D`, B2 `#8A4466`, C1 `#1E7380`, C2 `#2E4A7A` (texte blanc). Niveau affiché pour une compétence : le niveau visé si la note est d'au moins 12/20, sinon le niveau inférieur (apprenant B1 : 12,0 → B1, 11,9 → A2) ; le niveau global ne change que par un examen de passage. Notes sur 20 en pastilles : < 8 fond `#FBE3E0` texte `#A3211A` ; 8–11,9 `#FCEBD7`/`#9A5410` ; 12–15,9 `#E1F0E5`/`#2F7148` ; ≥ 16 fond `#1F5F3F` texte blanc avec une petite étoile ; virgule décimale et chiffres tabulaires. Typographies : Bricolage Grotesque (600–800) pour les titres, les grands chiffres et l'initiale de Profe ; Inter pour le texte (via @fontsource). Avatar de Profe : disque terracotta avec un « P », animé selon l'état : écoute = onde verte qui suit ma voix, réfléchit = pulsation et trois points, parle = anneaux terracotta et onde, attend patiemment = halo maïs qui respire lentement, sans minuteur, avec « Prends ton temps ». Respecte prefers-reduced-motion. Sous-titres avec étiquette « Profe » ou « Toi » à gauche et la fin de phrase pas encore prononcée à 35 % d'opacité. Cartes de correction : pastille de catégorie, gravité en 1 à 3 points, erreur surlignée (`#F9D9C9`, soulignement ondulé terracotta) → correction en vert → explication en français. Barre d'appel : boutons ronds de 56 px avec libellé dessous, Raccrocher en pilule rouge séparée. Navigation : barre latérale de 244 px en desktop, barre du bas à 6 onglets en mobile. Boutons en pilule, zones cliquables d'au moins 44 px, aucun emoji (icônes au trait, par exemple lucide-react), aucun dégradé décoratif.
+
+## Régénérer
+
+Les fichiers de `design/maquettes/` sont générés à partir de `design/_source/src/` (une source par écran, plus `base.css` pour le système commun) :
+
+```
+python design/_source/gen_carnet.py                 # tableau du carnet (moyennes calculées)
+CANVAS_OUT=<dossier> python design/_source/build.py <racine du dépôt> [slug…]
+bash design/_source/shot.sh <racine> <slug> <largeur> <hauteur> <nom-capture> [dossier de travail]   # capture via Chrome sans interface
+# dossier de travail par défaut : $TMPDIR/platicame-shot (ou /tmp) ; autre Chrome : variable CHROME
+```
+
+`build.py` écrit aussi les planches `.dc.html` du canevas dans `<dossier>/project/`.
