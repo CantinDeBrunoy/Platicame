@@ -69,7 +69,7 @@ export function Onboarding() {
       <main className="w-full max-w-[720px] rounded-card border border-line bg-surface p-8 max-md:p-5">
         {step === 0 ? (
           <section aria-labelledby="w-title" className="flex flex-col gap-6">
-            <div className="flex items-center gap-5 max-sm:flex-col max-sm:text-center" data-state="speaking">
+            <div className="flex items-center gap-5 max-sm:flex-col max-sm:text-center" data-state="listening">
               <div className="portrait-rings">
                 <div className="portrait !size-[120px]">
                   <ProfeScene />

@@ -126,7 +126,7 @@ export function CallScreen() {
           <div className="art max-md:!relative max-md:h-[330px] max-md:!rounded-[26px]">
             <ProfeScene />
           </div>
-          <span className="st-chip max-md:!top-3.5 max-md:!left-3.5" role="status">
+          <span className="st-chip max-md:!top-[calc(330px_-_40px)] max-md:!left-3 max-md:!h-8 max-md:!px-3 max-md:!text-[13px]" role="status">
             {call.state === "speaking" ? (
               <AudioLines className="size-5 text-success-line" aria-hidden="true" />
             ) : (
