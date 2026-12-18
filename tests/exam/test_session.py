@@ -107,6 +107,21 @@ async def test_on_teacher_done_sets_end_and_silence_clock() -> None:
     assert relaunch is not None and relaunch.section == "charla"
 
 
+async def test_timers_rely_on_an_estimate_without_on_teacher_done() -> None:
+    # Pourquoi `on_teacher_done` est obligatoire pour T09 : sans lui, la fin du tour est
+    # estimée, et une synthèse plus lente ferait relancer l'élève pendant que Profe parle.
+    assert "OBLIGATOIRE" in (ExamSession.on_teacher_done.__doc__ or "")
+    estimated, _ = make_session()
+    turn = await estimated.start(0)
+    estimated_end = estimated.lines[turn.line_index].end
+    assert await estimated.tick(estimated_end + 15) is not None  # relance sur l'estimation
+    real, _ = make_session()
+    turn = await real.start(0)
+    real.on_teacher_done(estimated_end + 10)  # la voix a fini 10 s plus tard que l'estimation
+    assert await real.tick(estimated_end + 15) is None
+    assert await real.tick(estimated_end + 25) is not None
+
+
 # --- escalier -------------------------------------------------------------------------------
 
 

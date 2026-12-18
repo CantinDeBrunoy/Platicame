@@ -12,10 +12,17 @@ l'appel), toujours passés par l'appelant : la session n'a pas d'horloge à elle
     turn = await session.start(now)                  # Profe ouvre l'examen
     turn = await session.on_student_turn(text, t)    # à chaque réplique finale de l'élève
     turn = await session.tick(now, student_speaking=False)  # régulièrement (ex. chaque seconde)
-    session.on_teacher_done(t)                       # quand la synthèse vocale a fini (facultatif)
+    session.on_teacher_done(t)                       # OBLIGATOIRE : la synthèse vocale a fini
     session.on_help_request()                        # bouton d'aide (compté, pas d'aide donnée)
     result = await session.finish(now)               # fin normale ou abandon (raccroché)
     report = await grade_exam_result(llm_eval, result, session_id=..., date=...)
+
+`on_teacher_done` est obligatoire pour T09 : la session ne sait pas quand la synthèse vocale
+finit de lire Profe. Sans cet appel, la fin de chaque tour est ESTIMÉE (2,5 mots par seconde),
+et tout ce qui en dépend repose sur cette estimation : le délai de silence avant une relance,
+l'attente de fin d'épreuve, les heures de fin des lignes de Profe dans la transcription (donc
+les durées de parole notées par T04). Une synthèse plus lente que l'estimation ferait relancer
+l'élève trop tôt, voire changer d'épreuve pendant que Profe parle encore.
 
 Chaque tour renvoie un `ExamTurn` : le texte de Profe (à lire à voix haute), les événements
 `ExamSectionEvent` à envoyer à l'interface (changement d'épreuve), et `finished` quand Profe
@@ -394,7 +401,9 @@ class ExamSession:
             return None
 
     def on_teacher_done(self, t: float) -> None:
-        """La synthèse vocale a fini de lire le dernier tour de Profe (à `t`)."""
+        """La synthèse vocale a fini de lire le dernier tour de Profe (à `t`). OBLIGATOIRE
+        après chaque tour de Profe : sans cet appel, les minuteurs (relance après un silence,
+        fin d'épreuve) et l'heure de fin de la ligne reposent sur une estimation du débit."""
         self._last_teacher_end = t
         for line in reversed(self._lines):
             if line.speaker == "teacher":
