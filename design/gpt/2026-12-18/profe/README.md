@@ -10,3 +10,13 @@ Demande : [prompts/07_gpt_profe.md](../../../../prompts/07_gpt_profe.md), étape
 
 Découpage SVG conseillé par GPT : hair-back, neck-body, face, eyes, eyelids, eyebrows, glasses, mouth (3 variantes), hair-front.
 À noter : en réflexion, les propositions 2 et 3 portent la main au menton, alors que le prompt demandait de ne pas en mettre. Pour le SVG, l'expression de réflexion passera seulement par le regard et les sourcils.
+
+## Choix de l'utilisateur : proposition 2, « exactement celle-là »
+Le 18/12, l'utilisateur a choisi la proposition 2, sans aucune modification. On ne redessine pas Profe en SVG à la main, comme la première fois. On anime les images de GPT elles-mêmes, et toutes ont le même cadrage, en 1254 × 1254 sur fond #F7F0E4 :
+- `2-ecoute.png` : l'image de base, pour l'écoute (regard vers nous, léger sourire) ;
+- `3-clignement.png` : les yeux fermés ;
+- `4-parle.png` : la bouche ouverte, à alterner avec la base pendant la parole ;
+- `5-attend.png` : un sourire plus large ;
+- `6-reflechit.png` : le regard vers le haut à droite, un sourcil levé.
+
+En dehors du visage, les variantes ne diffèrent de la base que sur environ 1 % des pixels : ce sont des retouches, pas de nouveaux dessins. Elles se superposent donc bien.

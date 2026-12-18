@@ -39,22 +39,25 @@ Donc : **buste cadré de face ou de trois quarts léger**, visage bien lisible m
 
 Ne dessine pas le salon : seulement le personnage, sur fond uni #F7F0E4.
 
-## Étape 2 (après le choix de l'utilisateur)
+## Étape 2 (choix de l'utilisateur : proposition 2, « la prof complice », exactement telle quelle)
 
-L'utilisateur choisit la proposition N. Donne-moi maintenant **le code SVG complet** de cette Profe, prêt à animer. Contraintes :
-- `viewBox="0 0 400 460"` ; buste centré, haut de la tête vers y = 40, bas du buste à y = 460 ;
-- pas de `<image>`, pas de filtre, pas de dégradé, pas de texte, pas de `<style>` ni de `fill` en dur : **chaque forme a une classe** (`pf-skin`, `pf-hair`, `pf-sweater`, `pf-outline`…), et les couleurs viennent du CSS ;
-- **ces groupes, avec exactement ces noms de classes** (le code les anime déjà) :
-  - `g.body` : buste et vêtements ;
-  - `g.head` : tout ce qui bouge avec la tête, cou compris ;
-  - à l'intérieur de `.head` :
-    - `rect` ou `path` `.brow.brow-l` et `.brow.brow-r` : sourcils ;
-    - `g.look > g.eyes` : pupilles et iris, qui se déplacent ensemble ;
-    - `g.lids` : paupières, cachées par défaut ;
-    - `g.mouth-talk` : bouche ouverte ;
-    - `.mouth-flat` : bouche neutre ;
-    - `.mouth-smile` : sourire ;
-    - `g.pf-glasses` : lunettes, au-dessus des yeux ;
-- origine de rotation de la tête : la base du cou. Indique ses coordonnées.
-- Donne ensuite la liste des classes de couleur, avec la valeur hexadécimale à mettre dans le CSS (clair, et sombre si une couleur doit changer).
-- Le code doit tenir en moins de 250 lignes, avec des tracés propres (pas de milliers de points).
+On n'écrit pas de SVG à la main : la première version, dessinée ainsi, était laide. On garde l'illustration de GPT et on anime des images de même cadrage.
+
+### 2a — le portrait de référence
+
+L'utilisateur choisit la **proposition 2, la prof complice**, et la veut **exactement telle qu'elle est dessinée sur la planche** : même visage, même chignon, mêmes lunettes, même cardigan terracotta, même chemise crème, mêmes couleurs et même trait.
+
+Génère-la **seule**, en grand :
+- image carrée 1024 × 1024 ;
+- buste de face, cadré comme sur la planche : le haut du chignon vers 6 % du haut, le bas du buste coupé au bord inférieur ;
+- fond uni #F7F0E4, sans texte, sans cadre, sans ombre portée, sans aucun autre élément ;
+- expression d'écoute : regard vers nous, bouche fermée, léger sourire ;
+- pas de main.
+
+### 2b — les variantes (une demande par variante, en partant de l'image 2a)
+
+Reprends **exactement l'image précédente**, au pixel près pour tout le reste (même cadrage, même position de la tête, même fond), et change seulement :
+1. **Clignement** : les yeux fermés (paupières baissées), rien d'autre ne bouge.
+2. **Parle** : la bouche ouverte au milieu d'une syllabe (on voit un peu les dents du haut), les sourcils un peu levés.
+3. **Attend** : un sourire plus large, bouche fermée, les yeux légèrement plissés de gentillesse.
+4. **Réfléchit** : le regard tourné vers le haut à droite, un sourcil un peu levé, la bouche fermée de côté. Pas de main.
