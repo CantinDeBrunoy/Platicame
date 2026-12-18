@@ -39,7 +39,19 @@ def test_session_from_request_data() -> None:
 
 @pytest.mark.parametrize(
     "data",
-    [{"level": "Z9"}, {"mode": "exam"}, {"mode": "debate"}],  # debate sans `tema`
+    [
+        {"level": "Z9"},
+        {"mode": "exam"},
+        {"mode": "debate"},  # debate sans `tema`
+        # Relecture : `extra`, `name` et `topic` sont validés et bornés.
+        {"extra": "pas un dict"},
+        {"extra": {"tema": "x" * 301}},
+        {"extra": {f"k_{chr(97 + i % 26)}{'a' * (i // 26)}": "v" for i in range(21)}},
+        {"extra": {"Mauvaise clé!": "v"}},
+        {"extra": {"nombre": "Autre"}},
+        {"name": "x" * 61},
+        {"topic": "x" * 201},
+    ],
 )
 def test_session_rejects_bad_request_data(data: dict) -> None:
     with pytest.raises(HTTPException) as exc:

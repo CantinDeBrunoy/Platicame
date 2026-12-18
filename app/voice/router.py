@@ -11,7 +11,7 @@ passent dans `requestData` : `{"level": "B1.1", "mode": "free", "name": "Cantin"
 
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 from fastapi.responses import FileResponse
@@ -24,7 +24,7 @@ from pipecat.transports.smallwebrtc.request_handler import (
     SmallWebRTCRequest,
     SmallWebRTCRequestHandler,
 )
-from pydantic import ValidationError
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
 from app.prompts import MissingVariableError
 from app.voice.config import build_call_config, parse_level
@@ -42,9 +42,34 @@ _handler = SmallWebRTCRequestHandler(connection_mode=ConnectionMode.SINGLE)
 utterance_hooks: list[UtteranceHook] = []
 
 
+_ExtraKey = Annotated[str, StringConstraints(pattern=r"^[a-z_]{1,40}$")]
+_ExtraValue = Annotated[str, StringConstraints(max_length=300)]
+# Variables du profil que `extra` ne doit pas écraser (elles ont leurs propres champs).
+_RESERVED_EXTRA = {"nombre", "nivel"}
+
+
+class CallRequestData(BaseModel):
+    """`requestData` envoyé par le client avec l'offre WebRTC (tout est facultatif)."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    level: str | None = Field(None, max_length=10)
+    mode: str | None = Field(None, max_length=20)
+    name: str | None = Field(None, max_length=60)
+    topic: str | None = Field(None, max_length=200)
+    sessionId: str | None = Field(None, max_length=100)  # noqa: N815 (nom du client)
+    extra: dict[_ExtraKey, _ExtraValue] = Field(default_factory=dict, max_length=20)
+
+
 def session_from_request_data(data: dict[str, Any] | None) -> CallSession:
     """Construit la session d'appel à partir du `requestData` du client."""
-    data = data or {}
+    try:
+        request = CallRequestData.model_validate(data or {})
+    except ValidationError as exc:
+        raise HTTPException(status_code=422, detail=f"requestData invalide : {exc}") from exc
+    if reserved := _RESERVED_EXTRA & request.extra.keys():
+        raise HTTPException(status_code=422, detail=f"Clés réservées dans extra : {reserved}")
+    data = request.model_dump(exclude_none=True)
     level = str(data.get("level") or "B1.1")
     mode = str(data.get("mode") or "free")
     try:
