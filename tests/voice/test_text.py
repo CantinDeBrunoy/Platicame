@@ -167,6 +167,13 @@ def test_whisper_prompt_is_neutral_and_personal() -> None:
         ("Mmm, a ver.", "A ver."),
         ("¿Jala la puerta?", "¿Jala la puerta?"),
         ("Hola, Javi.", "Hola, Javi."),
+        # 3e test humain : marqueurs du code recopiés par le tuteur et lus par la voix.
+        ("[INAUDIBLE] Perdona, ¿qué me dijiste?", "Perdona, ¿qué me dijiste?"),
+        (
+            '[AYUDA] Ah, "crudas"... es como decir "sin cocinar".',
+            'Ah, "crudas"... es como decir "sin cocinar".',
+        ),
+        ("[Silencio] ¿Sigues ahí?", "¿Sigues ahí?"),
     ],
 )
 def test_spoken_text_drops_written_noises(text: str, spoken: str) -> None:

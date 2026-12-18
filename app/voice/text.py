@@ -204,9 +204,19 @@ _STARS_RE = re.compile(r"[*_~`#]+")
 _ORPHAN_PUNCT_RE = re.compile(r"(^|[\s¡¿])[,.;:!?]+(?=\s|$)")
 
 
+# Marqueurs que le code envoie au tuteur ([INAUDIBLE], [AYUDA]…). Le 3e test humain a
+# montré que le modèle les recopie en tête de réponse, et que la voix les lisait.
+_MARKER_RE = re.compile(r"\[(?:INAUDIBLE|AYUDA|SILENCIO|INICIO DE LLAMADA)\]\s*", re.IGNORECASE)
+
+
+def strip_markers(text: str) -> str:
+    """Retire les marqueurs du code recopiés par le tuteur."""
+    return _MARKER_RE.sub("", text).strip()
+
+
 def spoken_text(text: str) -> str:
-    """Nettoie une phrase du tuteur avant la synthèse : rires écrits, émojis, markdown."""
-    cleaned = _EMOJI_RE.sub("", text)
+    """Nettoie une phrase du tuteur avant la synthèse : marqueurs, rires, émojis, markdown."""
+    cleaned = _EMOJI_RE.sub("", strip_markers(text))
     cleaned = _LAUGH_RE.sub("", cleaned)
     cleaned = _STARS_RE.sub("", cleaned)
     cleaned = re.sub(r"¡\s*!|¿\s*\?", "", cleaned)

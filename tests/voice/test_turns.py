@@ -28,6 +28,7 @@ from app.voice.turns import (  # noqa: E402
     QuietBotVADStartStrategy,
     build_aggregators,
     learner_turn_strategies,
+    strip_markers_from_last_reply,
 )
 
 RATE = 16000
@@ -313,3 +314,17 @@ async def test_heard_audio_is_recorded_only_when_asked(make_stt, tmp_path) -> No
     assert len(wavs) == 1
     log = (tmp_path / "transcripts.tsv").read_text(encoding="utf-8")
     assert wavs[0].name in log and "Me gusta mucho." in log
+
+
+def test_markers_copied_by_profe_are_removed_from_the_context() -> None:
+    # Sinon le modèle revoit « [INAUDIBLE] Perdona… » dans l'historique et le recopie.
+    context = LLMContext(
+        messages=[
+            {"role": "user", "content": "[INAUDIBLE]"},
+            {"role": "assistant", "content": "[INAUDIBLE] Disculpa, ¿me lo repites?"},
+        ]
+    )
+    strip_markers_from_last_reply(context)
+    messages = context.get_messages()
+    assert messages[-1]["content"] == "Disculpa, ¿me lo repites?"
+    assert messages[0]["content"] == "[INAUDIBLE]"  # les avis du code restent côté élève

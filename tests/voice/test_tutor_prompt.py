@@ -70,3 +70,7 @@ def test_prompt_explains_the_unclear_marker() -> None:
     prompt = build_tutor_prompt(TutorProfile(), "free")
     assert "El mensaje [INAUDIBLE] significa" in prompt
     assert "El mensaje [SILENCIO] significa" in prompt  # relance douce après un silence
+    # 3e test humain : ne jamais écrire les marqueurs ; une question de vocabulaire porte
+    # sur un mot que Profe vient de dire, même déformé par la transcription.
+    assert "NUNCA los escribas en tu respuesta" in prompt
+    assert "Busca en tu última frase la palabra que más se le parece" in prompt

@@ -40,7 +40,7 @@ from pipecat.turns.user_stop import TurnAnalyzerUserTurnStopStrategy
 from pipecat.turns.user_turn_strategies import UserTurnStrategies
 
 from app.voice.services import TurnTranscriptionFrame
-from app.voice.text import UNCLEAR_MARKER, looks_unfinished
+from app.voice.text import UNCLEAR_MARKER, looks_unfinished, strip_markers
 
 
 class TurnUserAggregator(LLMUserAggregator):
@@ -177,3 +177,15 @@ class IdleReprompter:
         text = text.strip()
         if text and text != UNCLEAR_MARKER:
             self.in_a_row = 0
+
+
+def strip_markers_from_last_reply(context: LLMContext) -> None:
+    """Retire les marqueurs recopiés de la dernière réplique de Profe gardée dans le contexte.
+
+    Sinon le modèle voit ses propres « [INAUDIBLE] Perdona… » et les recopie de plus belle.
+    """
+    messages = context.get_messages()
+    if messages and messages[-1].get("role") == "assistant":
+        content = messages[-1].get("content")
+        if isinstance(content, str):
+            messages[-1]["content"] = strip_markers(content)

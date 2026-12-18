@@ -52,12 +52,13 @@ from app.shared.types import CallEndedEvent, LiveEvent
 from app.voice.config import CallConfig
 from app.voice.events import CallEventTracker, UserUtterance, UtteranceHook, to_wire
 from app.voice.services import PlaticameWhisperSTT, TurnTranscriptionFrame, create_tts
-from app.voice.text import UNCLEAR_MARKER, whisper_prompt
+from app.voice.text import UNCLEAR_MARKER, strip_markers, whisper_prompt
 from app.voice.turns import (
     IdleReprompter,
     LearnerTurnStopStrategy,
     build_aggregators,
     learner_turn_strategies,
+    strip_markers_from_last_reply,
 )
 
 # Message qui déclenche le salut de Profe au décroché (voir prompts/04_tutor.md).
@@ -303,7 +304,8 @@ def _wire_events(
 
     @assistant_agg.event_handler("on_assistant_turn_stopped")
     async def on_assistant_turn_stopped(aggregator, message):
-        session.publish(tracker.bot_turn_ended(message.content))
+        strip_markers_from_last_reply(aggregator.context)
+        session.publish(tracker.bot_turn_ended(strip_markers(message.content or "")))
 
     @transport.event_handler("on_client_disconnected")
     async def on_client_disconnected(transport, client):
