@@ -251,6 +251,11 @@ def migrate(conn: sqlite3.Connection) -> int:
                 conn.rollback()
                 raise RuntimeError(f"Migration {index + 1} : clés étrangères cassées {problems}")
             conn.commit()
+    except BaseException:
+        # Un script qui échoue en cours de route laisse sa transaction ouverte : on l'annule
+        # (la base reste à l'ancienne version), sinon le PRAGMA du `finally` serait sans effet.
+        conn.rollback()
+        raise
     finally:
         conn.execute(f"PRAGMA foreign_keys = {'ON' if foreign_keys else 'OFF'}")
     return current_version(conn)
