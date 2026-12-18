@@ -300,13 +300,16 @@ TENSE_ORDER = (
 # Mots outils français qui n'existent pas (ou presque pas) en espagnol. On évite les mots
 # communs aux deux langues (la, les, un, tu, me, te, mes, son, no, si, que…).
 _FRENCH_WORDS = frozenset(
-    "je j il ils elle elles nous vous c est et une des du au aux avec pour dans sur pas ne "
-    "oui mais quoi comment alors ben bah euh voilà très aussi être avoir ça qu d l n "
-    "ce cette ces mon ton notre votre leur leurs qui mot dire sais suis ai fait veux peux "
-    "chose choses beaucoup comme parce donc enfin hier aujourd hui demain bien peut faut "
+    "je j il ils elle elles nous vous c est et du au aux avec pour dans pas ne "
+    "oui mais quoi comment alors ben euh voilà très aussi être avoir ça qu d l n "
+    "ce cette ces mon notre votre leur leurs qui mot dire sais suis ai fait veux peux "
+    "chose choses beaucoup comme parce donc enfin hier aujourd hui demain peut faut "
     "jamais toujours rien ici après avant chez sans sous on dit petit petite fatigué".split()
 )
-_FRENCH_CHARS = frozenset("àâçèêëîïôûùüœæ")
+# Retirés car ce sont aussi des mots espagnols courants : bien, sur (« el sur »), des (dar),
+# une (unir), ton (« sin ton ni son »), bah. « ü » n'est pas un signe de français
+# (pingüino, vergüenza).
+_FRENCH_CHARS = frozenset("àâçèêëîïôûùœæ")
 
 # Demandes d'aide (mot ou traduction) et demandes de répétition (compréhension).
 _HELP_PATTERNS = (

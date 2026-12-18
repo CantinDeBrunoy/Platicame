@@ -254,3 +254,21 @@ def test_metrics_json_has_prompt_keys() -> None:
         "ayudas_pedidas",
     ]:
         assert key in data
+
+
+def test_spanish_only_sentence_has_no_french() -> None:
+    # Relecture T04 : « bien », « sur », « des » étaient comptés comme du français.
+    text = (
+        "Muy bien, gracias. Está bien, vivo en el sur de Lima y no quiero que me des "
+        "nada, solo une las piezas sin ton ni son. ¡Bah! Mi pingüino tiene vergüenza."
+    )
+    m = compute_metrics([user(text)], [])
+    assert m.porcentaje_frances == 0.0
+    for word in tokenize(text):
+        assert not is_french_word(word), word
+
+
+def test_french_phrase_is_still_detected() -> None:
+    m = compute_metrics([user("Estoy bien, mais je ne sais pas comment on dit ça.")], [])
+    # mais je ne sais pas comment on dit ça : 9 mots français sur 11
+    assert m.porcentaje_frances == pytest.approx(81.8)
