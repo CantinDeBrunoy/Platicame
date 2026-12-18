@@ -387,7 +387,7 @@ def test_level_up_exam_just_passed_and_failed() -> None:
 
 async def test_grade_session_end_to_end() -> None:
     llm = FakeLLM([output_json()])
-    report = await grade_session(llm, INFO, LINES, [], current_level="B1.1", model="m")
+    report = await grade_session(llm, INFO, LINES, ERRORS, current_level="B1.1", model="m")
     assert report.grade20 == 12.5
 
 

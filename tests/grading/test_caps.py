@@ -1,18 +1,29 @@
 """Tests des plafonds de notes tirés des indicateurs (caps.py) et de leur application."""
 
+import json
+from pathlib import Path
+
 import pytest
 
 from app.grading.caps import (
     CAPS,
     ERRORS_PER_100_MAX,
     FRENCH_PERCENT_MAX,
+    SHORT_TURN_RATIO,
     TURN_LENGTH_NORM,
     WPM_MIN,
     apply_caps,
     triggered_caps,
 )
-from app.grading.metrics import SessionMetrics
-from app.grading.reports import SessionInfo, build_exam_report, final_grades
+from app.grading.metrics import SessionMetrics, TimedLine, compute_metrics
+from app.grading.reports import (
+    CAPS_INTRO_FR,
+    SessionInfo,
+    build_exam_report,
+    build_session_report,
+    comment_with_caps,
+    final_grades,
+)
 from app.grading.scoring import SKILLS
 from app.shared.types import ErrorCategory, ErrorItem, EvaluatorOutput
 
@@ -37,7 +48,7 @@ def metrics(**overrides) -> SessionMetrics:
     return SessionMetrics(**base)
 
 
-def french_error(i: int = 1) -> ErrorItem:
+def french_error(i: int = 1, turn: int = 1) -> ErrorItem:
     return ErrorItem(
         id=f"f{i}",
         original="petit",
@@ -45,7 +56,7 @@ def french_error(i: int = 1) -> ErrorItem:
         explanation_fr="…",
         category=ErrorCategory.USO_FRANCES,
         severity=2,
-        turn_index=1,
+        turn_index=turn,
     )
 
 
@@ -78,13 +89,21 @@ def test_vocab_french_threshold() -> None:
 
 def test_vocab_gaps_count_help_and_french_words() -> None:
     assert caps_for(metrics()) == {}
-    one_help = caps_for(metrics(ayudas_pedidas=1))
-    assert one_help == {"vocab_one_gap": 13}
-    one_french = caps_for(metrics(), errors=[french_error()])
-    assert one_french == {"vocab_one_gap": 13}
-    two = caps_for(metrics(ayudas_pedidas=1), errors=[french_error()])
-    assert two["vocab_gaps"] == 10 and "vocab_one_gap" not in two
+    # Un seul mot manquant ne plafonne personne (plafond « un trou » à 13 supprimé).
+    assert caps_for(metrics(ayudas_pedidas=1)) == {}
+    assert caps_for(metrics(), errors=[french_error()]) == {}
+    two = caps_for(metrics(ayudas_pedidas=1, turnos_ayuda=[3]), errors=[french_error(turn=5)])
+    assert two == {"vocab_gaps": 10}
     assert caps_for(metrics(ayudas_pedidas=2))["vocab_gaps"] == 10
+
+
+def test_vocab_gaps_deduplicated_by_turn() -> None:
+    # « legumes… ¿cómo se dice légumes? » : aide ET mot français dans la même réplique.
+    same_turn = metrics(ayudas_pedidas=1, turnos_ayuda=[1])
+    assert caps_for(same_turn, errors=[french_error(1, turn=1), french_error(2, turn=1)]) == {}
+    # Un appui sur le bouton d'aide (sans index de réplique) compte en plus.
+    with_button = metrics(ayudas_pedidas=2, turnos_ayuda=[1])
+    assert caps_for(with_button, errors=[french_error(turn=1)]) == {"vocab_gaps": 10}
 
 
 def test_vocab_caps_do_not_need_a_level() -> None:
@@ -94,26 +113,41 @@ def test_vocab_caps_do_not_need_a_level() -> None:
 # --- compréhension et interaction ----------------------------------------------------------
 
 
-def test_listening_and_interaction_repeat_thresholds() -> None:
-    assert caps_for(metrics(repeticiones_pedidas=0)) == {}
-    one = caps_for(metrics(repeticiones_pedidas=1))
-    assert one == {"listening_repeat": 11}
-    two = caps_for(metrics(repeticiones_pedidas=2))
+@pytest.mark.parametrize("level", ["A1", "A1.2", "A2", "A2.1"])
+def test_one_repeat_caps_listening_up_to_a2_1(level: str) -> None:
+    assert caps_for(metrics(repeticiones_pedidas=0), level) == {}
+    assert caps_for(metrics(repeticiones_pedidas=1), level) == {"listening_repeat": 11}
+
+
+@pytest.mark.parametrize("level", ["A2.2", "B1", "B1.1", "B2.1", "C1", None])
+def test_one_repeat_is_allowed_above_a2_1_and_at_placement(level: str | None) -> None:
+    assert caps_for(metrics(repeticiones_pedidas=1), level) == {}
+    two = caps_for(metrics(repeticiones_pedidas=2), level)
     assert two["listening_repeat"] == 11 and two["interaction_repeat"] == 11
 
 
 def test_interaction_short_turns_with_help_bounds() -> None:
-    norm = TURN_LENGTH_NORM["A2"]
-    short_help = metrics(longitud_media_enunciado=norm - 0.1, ayudas_pedidas=1)
-    assert caps_for(short_help)["interaction_short_help"] == 10
-    at_norm = metrics(longitud_media_enunciado=norm, ayudas_pedidas=1)
-    assert "interaction_short_help" not in caps_for(at_norm)
-    short_no_help = metrics(longitud_media_enunciado=norm - 0.1)
-    assert caps_for(short_no_help) == {}
-    # Même longueur, mais visé B2 : la norme est plus haute.
-    assert "interaction_short_help" in caps_for(
-        metrics(longitud_media_enunciado=25, repeticiones_pedidas=1), level="B2"
-    )
+    norm = TURN_LENGTH_NORM["A2"]  # 18 mots
+    clearly_short = SHORT_TURN_RATIO * norm  # 15,3 mots
+
+    def short_help(length: float, helps: int) -> bool:
+        m = metrics(longitud_media_enunciado=length, ayudas_pedidas=helps)
+        return "interaction_short_help" in caps_for(m, "A2.2")
+
+    # Un peu court (a2_plus : 17,5 mots) avec UNE aide : pas de plafond.
+    assert not short_help(norm - 0.5, 1)
+    assert not short_help(clearly_short, 1)
+    # Nettement court avec une aide, ou un peu court avec deux aides : plafond.
+    assert short_help(clearly_short - 0.1, 1)
+    assert short_help(norm - 0.1, 2)
+    # À la norme, ou sans aide : jamais.
+    assert not short_help(norm, 3)
+    assert not short_help(clearly_short - 0.1, 0)
+    # Visé B2 (norme 28) : 25 mots et deux répétitions plafonnent, une seule non.
+    b2_two = metrics(longitud_media_enunciado=25, repeticiones_pedidas=2)
+    assert "interaction_short_help" in caps_for(b2_two, level="B2")
+    b2_one = metrics(longitud_media_enunciado=25, repeticiones_pedidas=1)
+    assert caps_for(b2_one, level="B2") == {}
 
 
 def test_interaction_minimal_turns_bounds() -> None:
@@ -162,15 +196,15 @@ def test_level_dependent_caps_skipped_without_level() -> None:
 
 
 def test_apply_caps_never_raises_and_keeps_only_effective_reasons() -> None:
-    caps = [c for c in CAPS if c.id in {"vocab_gaps", "vocab_one_gap"}]
+    caps = [c for c in CAPS if c.id in {"interaction_repeat", "interaction_short_help"}]
     low = apply_caps(8.0, caps, insufficient=False)
     assert low.final_grade == 8.0 and not low.capped and low.caps == ()
-    mid = apply_caps(12.0, caps, insufficient=False)
+    mid = apply_caps(10.5, caps, insufficient=False)
     assert mid.final_grade == 10.0 and mid.capped
-    assert [c.cap_id for c in mid.caps] == ["vocab_gaps"]  # 13 ne baisse pas 12
+    assert [c.cap_id for c in mid.caps] == ["interaction_short_help"]  # 11 ne baisse pas 10,5
     high = apply_caps(15.0, caps, insufficient=False)
     assert high.final_grade == 10.0  # le plus bas l'emporte
-    assert {c.cap_id for c in high.caps} == {"vocab_gaps", "vocab_one_gap"}
+    assert {c.cap_id for c in high.caps} == {"interaction_repeat", "interaction_short_help"}
 
 
 def test_apply_caps_skipped_when_data_insufficient() -> None:
@@ -251,8 +285,13 @@ def test_placement_exam_skips_level_caps_but_keeps_vocab_caps() -> None:
     )
     grades = {s.skill: s.grade20 for s in report.skills}
     assert grades["vocabulary"] == 10.0  # aide + mot français : indépendant du niveau
-    assert grades["listening"] == 11.0  # demande de répétition
+    assert grades["listening"] == 14.0  # une seule répétition : permise au placement
     assert grades["grammar"] == 14.0 and grades["fluency"] == 14.0  # dépendent du niveau
+    two_repeats = weak_a2().model_copy(update={"repeticiones_pedidas": 2})
+    report = build_exam_report(
+        info, "placement", "A1.1", output(14.0, exam=True), two_repeats, [], [french_error()]
+    )
+    assert {s.skill: s.grade20 for s in report.skills}["listening"] == 11.0
 
 
 def test_level_up_exam_caps_use_the_target_level() -> None:
@@ -260,3 +299,91 @@ def test_level_up_exam_caps_use_the_target_level() -> None:
     m = metrics(errores_por_100_palabras={"total": 3.5})  # > 3 (B2), < 4 (B1)
     report = build_exam_report(info, "level_up", "B1.2", output(14.0, exam=True), m, [], [])
     assert {s.skill: s.grade20 for s in report.skills}["grammar"] == 10.0
+
+
+# --- bons élèves réalistes (transcriptions a2_plus et b1 du jeu d'éval) ------------------------
+
+DATASET = Path(__file__).resolve().parents[2] / "evals" / "evaluador"
+
+
+def realistic(name: str, edit: str, *, button: int = 0) -> tuple[SessionMetrics, list, str]:
+    """Indicateurs réels d'une transcription, après une modification d'un bon élève.
+
+    `edit` : « help » (demande un mot dans une réplique), « repeat » (fait répéter une fois),
+    « no_entiendo » (« no entiendo por qué… » dans une réplique), « button » (bouton d'aide).
+    """
+    doc = json.loads((DATASET / f"{name}.json").read_text(encoding="utf-8"))
+    rows = doc["transcripcion"]
+    user_rows = [i for i, r in enumerate(rows) if r["speaker"] == "user"]
+    i = user_rows[1]
+    if edit == "help":
+        rows[i]["text"] += " ¿Cómo se dice « gare » en español? Ah sí, la estación."
+    elif edit == "repeat":
+        rows[i]["text"] = "Perdón, ¿puedes repetir? " + rows[i]["text"]
+    elif edit == "no_entiendo":
+        rows[i]["text"] += " No entiendo por qué la gente conduce tan rápido aquí."
+    lines = [
+        TimedLine(
+            speaker=r["speaker"], text=r["text"], start=r.get("start"), end=r.get("end"),
+            confidence=r.get("confianza"),
+        )
+        for r in rows
+    ]  # fmt: skip
+    errors = [ErrorItem.model_validate(e) for e in doc.get("errores", [])]
+    return compute_metrics(lines, errors, help_requests=button), errors, doc["nivel_objetivo"]
+
+
+@pytest.mark.parametrize("name", ["a2_plus", "b1"])
+@pytest.mark.parametrize("edit", ["help", "repeat", "no_entiendo", "button"])
+def test_realistic_good_learner_asking_once_is_never_capped(name: str, edit: str) -> None:
+    m, errors, level = realistic(name, edit, button=1 if edit == "button" else 0)
+    if edit == "no_entiendo":
+        assert m.repeticiones_pedidas == 0
+    elif edit == "repeat":
+        assert m.repeticiones_pedidas == 1
+    else:
+        assert m.ayudas_pedidas == 1
+    assert triggered_caps(m, tuple(errors), level) == {}
+    g = final_grades(output(15.0), m, errors=errors, level=level)
+    assert g.grades == {s: 15.0 for s in SKILLS} and g.cap_reasons_fr() == []
+
+
+# --- commentaire du bulletin -------------------------------------------------------------------
+
+
+def test_comment_shows_cap_reasons_and_drops_praise_of_capped_skill() -> None:
+    out = output(14.0).model_copy(
+        update={
+            "comentario_fr": "Bravo, ton vocabulaire est riche. Ta prononciation est claire. "
+            "Continue comme ça !"
+        }
+    )
+    m = metrics(ayudas_pedidas=2)  # deux trous lexicaux → vocabulaire ≤ 10
+    g = final_grades(out, m, level="A2.2")
+    comment = comment_with_caps(out.comentario_fr, g)
+    assert "vocabulaire est riche" not in comment
+    assert "Ta prononciation est claire." in comment and "Continue comme ça !" in comment
+    assert comment.endswith(f"{CAPS_INTRO_FR} {g.cap_reasons_fr()[0]}")
+
+
+def test_comment_unchanged_without_effective_cap() -> None:
+    g = final_grades(output(9.0), metrics(ayudas_pedidas=2), level="A2.2")  # 9 < plafond 10
+    assert comment_with_caps(" Bravo pour ton vocabulaire. ", g) == "Bravo pour ton vocabulaire."
+
+
+def test_session_and_exam_reports_carry_cap_reasons() -> None:
+    out = output(14.0, exam=True).model_copy(
+        update={
+            "comentario_fr": "Ton vocabulaire est très bon.",
+            "puntos_fuertes_fr": ["Vocabulaire riche", "Bonne prononciation"],
+        }
+    )
+    m = metrics(ayudas_pedidas=2)
+    info = SessionInfo("x", "2026-12-18", "exam", 1200, "B1.1")
+    exam = build_exam_report(info, "level_up", "A2.2", out, m, [], [])
+    assert CAPS_INTRO_FR in exam.teacher_comment_fr
+    assert "très bon" not in exam.teacher_comment_fr
+    assert exam.strengths_fr == ["Bonne prononciation"]
+    free = SessionInfo("y", "2026-12-18", "free", 600, "B1.1")
+    session = build_session_report(free, out, m, [], [])
+    assert CAPS_INTRO_FR in session.teacher_comment_fr

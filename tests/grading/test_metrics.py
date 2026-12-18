@@ -10,6 +10,7 @@ from app.grading.metrics import (
     count_long_pauses,
     detect_tenses,
     is_french_word,
+    is_repeat_request,
     mattr,
     tokenize,
 )
@@ -225,6 +226,50 @@ def test_repetition_requests_and_comprehension() -> None:
     assert m.repeticiones_pedidas == 1
     assert m.ayudas_pedidas == 0
     assert m.aciertos_comprension == "2/3"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "No entiendo.",
+        "¿Perdón?",
+        "¿Cómo?",
+        "Repite, por favor.",
+        "¿Puedes repetir?",
+        "¿El fin de semana? Eh... perdón, ¿puedes repetir más despacio?",
+        "Sí, claro, pero ¿puedes hablar más despacio? Es que hoy estoy un poco cansado.",
+        "Perdón? No te oí bien, estaba en la cocina con los niños.",  # Whisper sans « ¿ »
+    ],
+)
+def test_repeat_requests_are_short_turns_or_questions(text: str) -> None:
+    assert is_repeat_request(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "No entiendo por qué la gente conduce tan rápido en esta ciudad.",
+        "Me gusta mucho la historia, porque la historia se repite siempre, ¿sabes?",
+        "En el pueblo mi padre siempre conduce más despacio que mi madre.",
+        "Mi hermano repitió el examen el año pasado y lo aprobó.",
+        "Las repeticiones son aburridas.",
+    ],
+)
+def test_long_statements_are_not_repeat_requests(text: str) -> None:
+    assert not is_repeat_request(text)
+
+
+def test_help_turn_indices_are_transcript_indices() -> None:
+    lines = [
+        TimedLine(speaker="teacher", text="¿Qué compraste?"),
+        user("Compré frutas y... ¿cómo se dice légumes?"),
+        TimedLine(speaker="teacher", text="Verduras."),
+        user("Verduras, sí."),
+    ]
+    m = compute_metrics(lines, [], help_requests=1)
+    assert m.turnos_ayuda == [1]
+    assert m.ayudas_pedidas == 2  # bouton + texte
+    assert "turnos_ayuda" not in m.to_prompt_json()  # le prompt ne change pas
 
 
 def test_confidence_from_word_probabilities() -> None:

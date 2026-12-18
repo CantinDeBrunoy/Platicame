@@ -7,6 +7,7 @@ Le LLM fournit les notes par compétence et les textes ; ce module :
 - convertit le tout dans les types gelés du contrat d'API.
 """
 
+import re
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
@@ -71,6 +72,65 @@ class SessionGrades:
         reasons = [c.reason_fr for a in self.adjustments.values() for c in a.caps]
         return list(dict.fromkeys(reasons))
 
+    def capped_skills(self) -> list[SkillId]:
+        """Compétences dont la note a été baissée par un plafond (ordre canonique)."""
+        return [s for s in SKILLS if s in self.adjustments and self.adjustments[s].capped]
+
+
+# ---------------------------------------------------------------------------
+# Commentaire du bulletin et plafonds
+# ---------------------------------------------------------------------------
+
+# Mots par lesquels le commentaire (en français) désigne chaque compétence.
+_SKILL_WORDS_FR: dict[SkillId, tuple[str, ...]] = {
+    "listening": ("compréhension", "comprends", "comprendre", "écoute"),
+    "fluency": ("aisance", "fluidité", "débit", "fluide"),
+    "grammar": ("grammaire", "conjugaison", "conjugues", "temps verbaux", "accords"),
+    "vocabulary": ("vocabulaire", "mots", "lexique"),
+    "pronunciation": ("prononciation", "accent"),
+    "interaction": ("interaction", "échange", "conversation", "réponses", "relances"),
+}
+# Marques d'éloge : une phrase qui en contient une et cite une compétence plafonnée est retirée.
+_PRAISE_FR = (
+    "bravo", "excellent", "très bien", "bien joué", "félicit", "solide", "riche", "varié",
+    "impeccable", "parfait", "très bon", "très bonne", "belle", "beau", "aisé", "à l'aise",
+    "point fort", "maîtris",
+)  # fmt: skip
+CAPS_INTRO_FR = "Notes plafonnées :"
+_SENTENCE_RE = re.compile(r"[^.!?]+[.!?]*\s*")
+
+
+def _praises_capped_skill(sentence: str, skills: Sequence[SkillId]) -> bool:
+    low = sentence.lower()
+    if not any(p in low for p in _PRAISE_FR):
+        return False
+    return any(w in low for s in skills for w in _SKILL_WORDS_FR[s])
+
+
+def comment_with_caps(comment: str, grades: SessionGrades) -> str:
+    """Commentaire du bulletin cohérent avec les plafonds.
+
+    Heuristique (le texte vient du LLM) : on retire les phrases qui félicitent une compétence
+    plafonnée (marque d'éloge + mot désignant la compétence), puis on ajoute les raisons des
+    plafonds. Sans plafond effectif, le commentaire est rendu tel quel.
+    """
+    capped = grades.capped_skills()
+    if not capped:
+        return comment.strip()
+    kept = [
+        s for s in _SENTENCE_RE.findall(comment.strip()) if not _praises_capped_skill(s, capped)
+    ]
+    reasons = " ".join(grades.cap_reasons_fr())
+    return " ".join(["".join(kept).strip(), CAPS_INTRO_FR, reasons]).strip()
+
+
+def strengths_with_caps(strengths: Sequence[str], grades: SessionGrades) -> list[str]:
+    """Points forts d'un examen, sans ceux qui félicitent une compétence plafonnée."""
+    capped = grades.capped_skills()
+    return [s for s in strengths if not _praises_capped_skill(s, capped)] if capped else list(
+        strengths
+    )
+
 
 def final_grades(
     output: EvaluatorOutput,
@@ -101,7 +161,7 @@ def final_grades(
     """
     by_skill = {c.skill: c for c in output.competencias}
     previous = history_means(history) if use_history else {}
-    caps = triggered_caps(metrics, tuple(errors), cefr_of(level) if level else None)
+    caps = triggered_caps(metrics, tuple(errors), level)
     adjustments: dict[SkillId, GradeAdjustment] = {}
     grades: dict[SkillId, float] = {}
     levels: dict[SkillId, str] = {}
@@ -249,7 +309,7 @@ def _session_fields(
         "target_level": info.target_level,
         "grade20": round(grades.average, 2),
         "skills": skill_scores(grades, history),
-        "teacher_comment_fr": output.comentario_fr.strip(),
+        "teacher_comment_fr": comment_with_caps(output.comentario_fr, grades),
         "top_errors": pick_top_errors(output.top_errores, errors),
         "all_errors": list(errors),
         "new_vocab": build_vocab(output),
@@ -353,7 +413,7 @@ def build_exam_report(
         result_level=result_level,
         passed=passed,
         sections=sections,
-        strengths_fr=list(output.puntos_fuertes_fr or []),
+        strengths_fr=strengths_with_caps(output.puntos_fuertes_fr or [], grades),
         weaknesses_fr=list(output.puntos_debiles_fr or []),
         study_plan_fr=list(output.plan_estudio_fr or []),
     )

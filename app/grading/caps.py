@@ -9,14 +9,21 @@ Règles :
 - aucun plafond quand la compétence est en « données insuffisantes » (la règle existante de
   `final_grades` s'applique alors) ;
 - les plafonds qui dépendent du niveau (débit, longueur des répliques, erreurs) utilisent le
-  niveau VISÉ de la session ; ils sont ignorés au placement, où aucun niveau n'est visé ;
+  niveau VISÉ de la session (sous-niveau « A2.1 » ou niveau « A2 ») ; ils sont ignorés au
+  placement, où aucun niveau n'est visé ;
+- une seule demande d'aide ou de répétition ne plafonne jamais un élève visant A2.2 ou plus :
+  un bon élève a le droit de demander un mot ou de faire répéter une fois ;
 - plusieurs plafonds sur une même compétence : le plus bas l'emporte, toutes les raisons sont
   gardées (pour le commentaire du bulletin).
 
 Choix des seuils (mesurés sur les 8 transcriptions de evals/evaluador/, voir le rapport T04b) :
 les deux élèves A2 faibles ont des répliques de 13–15 mots en moyenne, 6–7 erreurs pour
-100 mots, ~52 mots/min, des demandes d'aide et de répétition ; tous les autres sont nettement
-au-dessus des normes ci-dessous (marge d'au moins 15 %), donc aucun plafond ne les touche.
+100 mots, ~52 mots/min, des demandes d'aide et de répétition. Les autres élèves sont au-dessus
+des normes, mais parfois de peu : a2_plus fait 17,5 mots par réplique pour une norme de 18 et
+b1 n'a que 9 % de marge en débit. C'est pourquoi une réplique un peu courte ne suffit pas :
+il faut en plus au moins deux aides, ou des répliques sous 85 % de la norme. Ces seuils ont
+été choisis en voyant les transcriptions A2 faibles, jeu de contrôle compris : ils restent à
+valider sur des transcriptions réelles.
 """
 
 from collections.abc import Callable
@@ -28,6 +35,9 @@ from app.shared.types import ErrorCategory, ErrorItem, SkillId
 # ---------------------------------------------------------------------------
 # Normes par niveau CECR (niveau visé de la session)
 # ---------------------------------------------------------------------------
+# A1 à B2 : ordres de grandeur recoupés avec les transcriptions de evals/evaluador/.
+# C1 et C2 : HYPOTHÈSES extrapolées, sans aucune transcription derrière. À revoir dès qu'on
+# aura des appels réels à ces niveaux.
 
 # Débit minimal attendu (mots par minute de parole de l'élève). En dessous : aisance ≤ 10.
 WPM_MIN = {"A1": 40, "A2": 60, "B1": 80, "B2": 100, "C1": 115, "C2": 130}
@@ -65,8 +75,18 @@ class CapContext:
 
     @property
     def lexical_gaps(self) -> int:
-        """Trous lexicaux : demandes d'aide (mot, traduction) + mots dits en français."""
-        return self.metrics.ayudas_pedidas + self.french_errors
+        """Trous lexicaux : répliques où l'élève a demandé un mot ou l'a dit en français.
+
+        Dédupliqué par réplique (turn_index) : « legumes… ¿cómo se dice légumes? » est à la fois
+        une demande d'aide et une erreur uso_frances, mais un seul trou. Les appuis sur le
+        bouton d'aide n'ont pas d'index de réplique : ils s'ajoutent un par un.
+        """
+        help_turns = set(self.metrics.turnos_ayuda)
+        button = max(0, self.metrics.ayudas_pedidas - len(help_turns))
+        french_turns = {
+            e.turn_index for e in self.errors if e.category == ErrorCategory.USO_FRANCES
+        }
+        return button + len(help_turns | french_turns)
 
     @property
     def needed_help(self) -> int:
@@ -84,8 +104,27 @@ class Cap:
     needs_level: bool = False
 
 
+def _cefr(level: str | None) -> str | None:
+    """« A2.1 » ou « A2 » → « A2 »."""
+    return level[:2] if level else None
+
+
 def _level_norm(table: dict[str, float], ctx: CapContext) -> float | None:
-    return table.get(ctx.level) if ctx.level else None
+    cefr = _cefr(ctx.level)
+    return table.get(cefr) if cefr else None
+
+
+# Sous-niveaux visés où une seule demande de répétition suffit à plafonner la compréhension.
+# Au-dessus (A2.2 et plus), et au placement, il en faut au moins deux.
+ONE_REPEAT_LEVELS = frozenset({"A1", "A1.1", "A1.2", "A2", "A2.1"})
+
+# Une réplique est « nettement courte » sous cette fraction de la norme de longueur.
+SHORT_TURN_RATIO = 0.85
+
+
+def _repeats_hurt_listening(ctx: CapContext) -> bool:
+    needed = 1 if ctx.level in ONE_REPEAT_LEVELS else 2
+    return ctx.metrics.repeticiones_pedidas >= needed
 
 
 def _low_wpm(ctx: CapContext) -> bool:
@@ -95,8 +134,15 @@ def _low_wpm(ctx: CapContext) -> bool:
 
 
 def _short_turns_with_help(ctx: CapContext) -> bool:
+    """Répliques sous la norme ET besoin du prof : deux aides ou plus, ou une seule aide avec
+    des répliques nettement courtes (< 85 % de la norme)."""
     norm = _level_norm(TURN_LENGTH_NORM, ctx)
-    return norm is not None and ctx.metrics.longitud_media_enunciado < norm and ctx.needed_help >= 1
+    if norm is None:
+        return False
+    length = ctx.metrics.longitud_media_enunciado
+    if length >= norm or ctx.needed_help == 0:
+        return False
+    return ctx.needed_help >= 2 or length < SHORT_TURN_RATIO * norm
 
 
 def _minimal_turns(ctx: CapContext) -> bool:
@@ -121,16 +167,11 @@ CAPS: tuple[Cap, ...] = (
         "Il t'a manqué plusieurs mots : tu as demandé de l'aide ou dit des mots en français.",
         lambda c: c.lexical_gaps >= 2,
     ),
-    Cap(
-        "vocab_one_gap", "vocabulary", 13.0,
-        "Il t'a manqué un mot pendant l'appel.",
-        lambda c: c.lexical_gaps == 1,
-    ),
     # --- compréhension orale ----------------------------------------------------------------
     Cap(
         "listening_repeat", "listening", 11.0,
         "Tu as eu besoin qu'on te répète une question.",
-        lambda c: c.metrics.repeticiones_pedidas >= 1,
+        _repeats_hurt_listening,
     ),
     # --- interaction ------------------------------------------------------------------------
     Cap(
