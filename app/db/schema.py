@@ -216,7 +216,35 @@ CREATE INDEX idx_reviews_due ON reviews (due_at);
 CREATE INDEX idx_reviews_error ON reviews (error_session_id, error_id);
 """
 
-MIGRATIONS: list[str] = [_V1, _V2]
+# V3 (T13) : avancement dans le programme d'apprentissage (app/curriculum/).
+_V3 = """
+-- Appels du programme déjà notés, dans l'ordre (historique utilisé par plan_next_call).
+CREATE TABLE curriculum_calls (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    at                  TEXT    NOT NULL,              -- ISO 8601, UTC
+    kind                TEXT    NOT NULL
+                        CHECK (kind IN ('lesson', 'roleplay', 'mission', 'unit_review')),
+    unit_id             TEXT    NOT NULL,              -- id d'unité de data/curriculum/
+    roleplay_id         TEXT,                          -- jeu de rôle, scène ou mission joué
+    grade20             REAL    NOT NULL CHECK (grade20 BETWEEN 0 AND 20),
+    mission_done        INTEGER CHECK (mission_done IN (0, 1)),
+    chosen              INTEGER NOT NULL DEFAULT 0 CHECK (chosen IN (0, 1)),
+    session_id          TEXT                           -- sessions.id, si l'appel est enregistré
+);
+CREATE INDEX idx_curriculum_calls_unit ON curriculum_calls (unit_id);
+
+-- Unités validées (mission réussie) ou acquises (examen de départ), avec leur carte FSRS.
+CREATE TABLE curriculum_units (
+    unit_id             TEXT PRIMARY KEY,
+    acquired            INTEGER NOT NULL DEFAULT 0 CHECK (acquired IN (0, 1)),
+    validated_at        TEXT,
+    card_state          TEXT,                          -- UnitCard en JSON, NULL si acquise
+    due_at              TEXT,                          -- échéance de la révision d'unité
+    updated_at          TEXT NOT NULL
+);
+"""
+
+MIGRATIONS: list[str] = [_V1, _V2, _V3]
 SCHEMA_VERSION = len(MIGRATIONS)
 
 
