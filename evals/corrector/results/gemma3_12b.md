@@ -9,7 +9,7 @@
 - **Fausses alertes sur les phrases « forme d'Espagne seule » : 0.0%** (0/13 avec une vraie faute affichée)
 - Catégorie juste parmi les cartes justes : 33/60
 - Corrections douteuses (écartées par la revérification LanguageTool) : 0
-- **Latence moyenne : 2.80 s** par phrase (médiane 2.61 s, max 9.95 s ; dont LanguageTool 19 ms en moyenne)
+- **Latence moyenne : 3.75 s** par phrase (médiane 3.74 s, max 9.24 s ; dont LanguageTool 34 ms en moyenne)
 
 | Catégorie | Précision | Cartes | Rappel | Attendues | Douteuses |
 |---|---|---|---|---|---|
