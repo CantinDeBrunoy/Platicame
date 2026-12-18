@@ -6,11 +6,16 @@ cause, une d'inférence. Pour chaque question :
 - `respuesta` : la réponse attendue, en clair (pour l'évaluateur et pour un humain) ;
 - `claves` : les mots-clés qui permettent de compter la réponse comme juste, en code. C'est une
   liste d'alternatives ; chaque alternative est une liste de RADICAUX (minuscules, sans accents)
-  qui doivent tous commencer un mot de la réponse de l'élève. Ex. `[["no", "lleg"], ["tarde"]]`
-  accepte « no llegó » ou « llegó tarde ».
+  qui doivent tous commencer un mot de la réponse de l'élève. Un radical précédé de `=` doit
+  être le mot entier. Ex. `[["=no", "lleg"], ["tarde"]]` accepte « no llegó » ou « llegó
+  tarde », mais pas « llegó en la noche ».
+  Un radical sans `=` fait au moins 4 lettres (« car » prendrait aussi « carro », « tio »
+  prendrait « tiempo ») ; un mot court ou trop général se met en mot entier ou en paire.
+  Aucune clé ne doit accepter une réponse vide de sens (« no sé », « no entiendo nada »,
+  « no recuerdo la historia »…) : le test de format le vérifie sur toute la banque.
 
-Le comptage est volontairement simple et un peu généreux : il sert à `aciertos_comprension`
-(indicateur de l'évaluateur de T04), pas à noter seul la compréhension.
+Le comptage est volontairement simple : il sert à `aciertos_comprension` (indicateur de
+l'évaluateur de T04), pas à noter seul la compréhension.
 """
 
 import json
@@ -30,6 +35,8 @@ BANK_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "comprension
 BANK_LEVELS: tuple[CefrLevel, ...] = ("A1", "A2", "B1", "B2", "C1")
 MIN_WORDS = 60
 MAX_WORDS = 120
+MIN_STEM_LETTERS = 4
+WHOLE_WORD = "="
 
 QuestionType = Literal["literal", "secuencia", "causa", "inferencia"]
 
@@ -69,9 +76,15 @@ def is_correct(answer: str, question: Question) -> bool:
     """Vrai si la réponse contient tous les radicaux d'au moins une alternative de `claves`."""
     tokens = normalize(answer)
     for alternative in question.claves:
-        if all(any(tok.startswith(stem) for tok in tokens) for stem in alternative):
+        if all(any(_matches(tok, stem) for tok in tokens) for stem in alternative):
             return True
     return False
+
+
+def _matches(token: str, stem: str) -> bool:
+    if stem.startswith(WHOLE_WORD):
+        return token == stem[len(WHOLE_WORD) :]
+    return token.startswith(stem)
 
 
 def bank_level(level: str) -> CefrLevel:

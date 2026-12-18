@@ -8,6 +8,8 @@ from app.exam.bank import (
     BANK_LEVELS,
     MAX_WORDS,
     MIN_WORDS,
+    MIN_STEM_LETTERS,
+    WHOLE_WORD,
     Question,
     bank_level,
     choose_story,
@@ -51,7 +53,10 @@ def test_story_format(story) -> None:
         for alternative in q.claves:
             assert alternative, "alternative vide"
             for stem in alternative:
-                assert stem == "".join(normalize(stem)), f"radical non normalisé : {stem}"
+                word = stem.removeprefix(WHOLE_WORD)
+                assert word == "".join(normalize(word)), f"radical non normalisé : {stem}"
+                if not stem.startswith(WHOLE_WORD):
+                    assert len(stem) >= MIN_STEM_LETTERS, f"radical trop court : {stem}"
         # La réponse attendue doit elle-même être comptée juste.
         assert is_correct(q.respuesta, q), q.pregunta
 
@@ -77,6 +82,44 @@ def test_wrong_answers_are_not_counted() -> None:
     assert is_correct("Fue con su abuelo", story.preguntas[0])
     assert not is_correct("Con su hermana", story.preguntas[0])
     assert not is_correct("No sé", story.preguntas[1])
+
+
+# Réponses qui ne disent rien de l'histoire : elles ne doivent jamais compter.
+NON_ANSWERS = ["No sé.", "No entiendo nada.", "No recuerdo la historia.", "No me acuerdo.",
+               "¿Puedes repetir?", "No sé, la verdad, no me acuerdo de nada.",
+               "Perdón, no entendí la pregunta. ¿Puede repetir, por favor?"]  # fmt: skip
+
+
+@pytest.mark.parametrize("story", ALL_STORIES, ids=lambda s: s.id)
+@pytest.mark.parametrize("answer", NON_ANSWERS)
+def test_non_answers_never_count(story, answer: str) -> None:
+    assert not any(is_correct(answer, q) for q in story.preguntas)
+
+
+@pytest.mark.parametrize(
+    ("story_id", "index", "answer"),
+    [
+        ("b2_huerta", 1, "No entiendo nada."),
+        ("b1_finca", 2, "No recuerdo la historia."),
+        ("b2_surf", 2, "Creo que la vida es así."),
+        ("a1_autobus", 1, "Llegó en la noche."),  # « noche » n'est pas « no »
+        ("a1_autobus", 1, "Normalmente llega."),
+        ("a1_autobus", 0, "Busca a su amiga."),  # « busca » n'est pas « bus »
+        ("b1_finca", 0, "Hace mucho tiempo."),  # « tiempo » n'est pas « tío »
+        ("a2_mercado", 1, "Porque fueron en carro."),  # « carro » n'est pas « caro »
+        ("a2_hotel", 2, "Bueno, no sé."),
+    ],
+)
+def test_too_general_keys_are_gone(story_id: str, index: int, answer: str) -> None:
+    assert not is_correct(answer, find_story(story_id).preguntas[index])
+
+
+def test_whole_word_stems() -> None:
+    q = Question(tipo="secuencia", pregunta="¿Qué pasa?", respuesta="No llega.",
+                 claves=[["=no", "lleg"]])  # fmt: skip
+    assert is_correct("No llegó el autobús", q)
+    assert not is_correct("Llegó por la noche", q)
+    assert is_correct("En el autobús, no, porque no llegaba", q)
 
 
 def test_bank_level_and_choice() -> None:

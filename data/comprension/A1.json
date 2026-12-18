@@ -4,7 +4,7 @@
     "nivel": "A1",
     "texto": "Sofía vive en Guadalajara, en México. Tiene veintiocho años. Trabaja en una panadería cerca de su casa. Empieza a las seis de la mañana. Le gusta su trabajo porque huele muy bien y la gente es amable. Su pan favorito es la concha de chocolate. Los domingos no trabaja. Va al parque con su perro, Pancho, y después come tacos con su hermana. Por la noche ve una película en su casa.",
     "preguntas": [
-      {"tipo": "literal", "pregunta": "¿Dónde trabaja Sofía?", "respuesta": "En una panadería, cerca de su casa.", "claves": [["panader"], ["pan"]]},
+      {"tipo": "literal", "pregunta": "¿Dónde trabaja Sofía?", "respuesta": "En una panadería, cerca de su casa.", "claves": [["panader"], ["=pan"]]},
       {"tipo": "causa", "pregunta": "¿Por qué le gusta su trabajo?", "respuesta": "Porque huele muy bien y la gente es amable.", "claves": [["huel"], ["olor"], ["amabl"], ["gente"], ["simpatic"]]},
       {"tipo": "inferencia", "pregunta": "¿Qué día descansa Sofía?", "respuesta": "El domingo.", "claves": [["doming"]]}
     ]
@@ -14,9 +14,9 @@
     "nivel": "A1",
     "texto": "Andrés es un estudiante de Lima, en Perú. Todas las mañanas toma el autobús para ir a la universidad. El viaje dura cuarenta minutos. En el autobús escucha música y lee un libro. Hoy hay un problema: el autobús no llega. Andrés espera veinte minutos. Después llama a su amiga Carla. Ella tiene carro y lo lleva a la universidad. Andrés está muy contento y le compra un café a Carla.",
     "preguntas": [
-      {"tipo": "literal", "pregunta": "¿Cómo va Andrés a la universidad normalmente?", "respuesta": "En autobús.", "claves": [["autobus"], ["bus"], ["camion"]]},
-      {"tipo": "secuencia", "pregunta": "¿Qué problema hay hoy?", "respuesta": "El autobús no llega.", "claves": [["no", "lleg"], ["no", "vien"], ["no", "pas"], ["tarde"]]},
-      {"tipo": "inferencia", "pregunta": "¿Por qué le compra un café a Carla?", "respuesta": "Para darle las gracias, porque ella lo lleva a la universidad en su carro.", "claves": [["graci"], ["llev"], ["ayud"], ["carro"], ["auto"]]}
+      {"tipo": "literal", "pregunta": "¿Cómo va Andrés a la universidad normalmente?", "respuesta": "En autobús.", "claves": [["autobus"], ["=bus"], ["camion"]]},
+      {"tipo": "secuencia", "pregunta": "¿Qué problema hay hoy?", "respuesta": "El autobús no llega.", "claves": [["=no", "lleg"], ["=no", "vien"], ["=no", "pasa"], ["=no", "=paso"], ["tarde"]]},
+      {"tipo": "inferencia", "pregunta": "¿Por qué le compra un café a Carla?", "respuesta": "Para darle las gracias, porque ella lo lleva a la universidad en su carro.", "claves": [["graci"], ["llev"], ["ayud"], ["carro"], ["=auto"]]}
     ]
   }
 ]
