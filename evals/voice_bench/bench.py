@@ -15,6 +15,7 @@ Usage : python evals/voice_bench/bench.py [--only kokoro] [--repeat 3]
 """
 
 import argparse
+import base64
 import html
 import json
 import re
@@ -195,15 +196,26 @@ def load(candidate: Candidate):
     raise ValueError(f"Moteur inconnu : {candidate.engine}")
 
 
+def long_path(path: Path) -> str:
+    """Chemin utilisable même au-delà de la limite de 260 caractères de Windows."""
+    target = str(path.resolve())
+    if sys.platform == "win32" and len(target) >= 240:
+        target = "\\\\?\\" + target
+    return target
+
+
+def wav_data_uri(path: Path) -> str:
+    """WAV intégré à la page : le navigateur ne lit pas les fichiers au chemin trop long."""
+    with open(long_path(path), "rb") as wav:
+        return "data:audio/wav;base64," + base64.b64encode(wav.read()).decode("ascii")
+
+
 def write_wav(path: Path, audio: np.ndarray, rate: int) -> None:
     """WAV 16 bits mono, écrit même si le chemin dépasse la limite de Windows."""
     import wave
 
     pcm = (np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes()
-    target = str(path.resolve())
-    if sys.platform == "win32" and len(target) >= 240:
-        target = "\\\\?\\" + target  # chemin long Windows (> 260 caractères)
-    with wave.open(target, "wb") as out:
+    with wave.open(long_path(path), "wb") as out:
         out.setnchannels(1)
         out.setsampwidth(2)
         out.setframerate(rate)
@@ -259,7 +271,7 @@ def write_page(results: list[Result], missing: list[Candidate]) -> Path:
         rows.append(
             "<tr>"
             f"<td><b>{html.escape(r.label)}</b><br><small>{html.escape(r.notes)}</small></td>"
-            f"<td><audio controls preload=none src='{html.escape(r.wav)}'></audio></td>"
+            f"<td><audio controls src='{wav_data_uri(OUT / r.wav)}'></audio></td>"
             f"<td class=n>{r.first_sentence_ms} ms</td>"
             f"<td class=n>{r.full_ms} ms<br><small>pour {r.audio_s} s d'audio "
             f"(×{r.rtf})</small></td>"
@@ -305,8 +317,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Banc d'écoute des voix de Profe")
     parser.add_argument("--only", help="ne garder que les voix dont la clé contient ce texte")
     parser.add_argument("--repeat", type=int, default=3)
+    parser.add_argument(
+        "--page-only",
+        action="store_true",
+        help="refaire seulement la page à partir de out/results.json, sans synthèse",
+    )
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
+    if args.page_only:
+        saved = json.loads((OUT / "results.json").read_text(encoding="utf-8"))
+        known = {r["key"] for r in saved}
+        missing = [c for c in CANDIDATES if c.key not in known and not c.present]
+        print(f"Page d'écoute : {write_page([Result(**r) for r in saved], missing)}")
+        return
     chosen = [c for c in CANDIDATES if not args.only or args.only in c.key]
     present = [c for c in chosen if c.present]
     missing = [c for c in chosen if not c.present]
