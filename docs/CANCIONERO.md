@@ -60,3 +60,9 @@ Il reprend tout A, et y ajoute :
 2. **Le téléphone.** Cancionero s'utilise sur iPhone, alors que Platícame tourne sur le PC. Faut-il pouvoir ouvrir le module Chansons depuis le téléphone, sur le wifi de la maison ? C'est faisable pour lire et réviser. Pour les **appels vocaux** depuis le téléphone, il faut une adresse en HTTPS : le navigateur refuse sinon le micro. C'est faisable, mais c'est une tâche en soi.
 3. **Internet.** L'import LRCLIB demande internet : ce serait la seule exception au « 100 % local ». D'accord ?
 4. **L'avenir de Cancionero.** Il reste à côté tel quel, comme PWA sur le téléphone, ou il est remplacé par le module une fois celui-ci au point ?
+
+## Décisions de l'utilisateur (19/12)
+1. **Proposition B** : le module « Canciones », avec les tâches T16 à T18 et un test humain, après la fusion de T09.
+2. **Le module s'ouvre aussi sur l'iPhone**, par le wifi de la maison. Le front de Platícame doit être servi sur le réseau local, et rester lisible et utilisable au doigt sur un iPhone : lecture, karaoké, toucher un mot, révisions. Pour cela, T17 conçoit ses écrans d'abord pour le mobile, et une tâche T19 sert l'application sur le réseau local, avec l'installation en PWA sur l'écran d'accueil. Les **appels vocaux depuis l'iPhone** exigent une adresse en HTTPS pour le micro : ils font partie de T19 s'ils sont faisables simplement (certificat local), sinon ils seront une tâche à part.
+3. **Internet** est permis pour la recherche de paroles sur LRCLIB, et pour rien d'autre.
+4. À terme, **le module remplace Cancionero**.
