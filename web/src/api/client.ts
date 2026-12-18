@@ -37,14 +37,23 @@ export class ApiError extends Error {
 }
 
 const HEALTH_TIMEOUT_MS = 2500;
+/** En mode démo, on resonde le backend à ce rythme : il peut avoir été démarré entre-temps. */
+export const REPROBE_MS = 15_000;
 
 // ---- Source des données (observable, pour le bandeau « mode démo ») ----
 
 let source: DataSource | null = null;
 let probing: Promise<DataSource> | null = null;
+let reprobe: ReturnType<typeof setInterval> | null = null;
 const listeners = new Set<() => void>();
 
 function setSource(next: DataSource): void {
+  // Tant qu'on est en démo (et pas par choix), on resonde périodiquement ; en mode backend, on arrête.
+  if (next === "demo" && !forcedMocks() && !reprobe) reprobe = setInterval(() => void detectSource(true), REPROBE_MS);
+  if (next === "backend" && reprobe) {
+    clearInterval(reprobe);
+    reprobe = null;
+  }
   if (source === next) return;
   source = next;
   listeners.forEach((l) => l());
@@ -95,6 +104,8 @@ export function detectSource(force = false): Promise<DataSource> {
 export function resetSource(): void {
   source = null;
   probing = null;
+  if (reprobe) clearInterval(reprobe);
+  reprobe = null;
 }
 
 // ---- Requêtes ----
@@ -119,6 +130,9 @@ async function request<T>(method: string, path: string, body: unknown, mock: () 
     }
   };
   if ((await detectSource()) === "demo") return runMock();
+  // En mode backend, une écriture qui échoue ne doit jamais retomber sur les données simulées :
+  // l'utilisateur croirait son action enregistrée.
+  const write = method !== "GET";
 
   let res: Response;
   try {
@@ -129,11 +143,11 @@ async function request<T>(method: string, path: string, body: unknown, mock: () 
     });
   } catch {
     // Réseau coupé : le backend s'est arrêté ? On bascule en démo s'il ne répond plus.
-    if ((await detectSource(true)) === "demo") return runMock();
+    if ((await detectSource(true)) === "demo" && !write) return runMock();
     throw new ApiError(0, "Le serveur ne répond pas.");
   }
   if (!res.ok) {
-    if (res.status >= 500 && (await detectSource(true)) === "demo") return runMock();
+    if (res.status >= 500 && (await detectSource(true)) === "demo" && !write) return runMock();
     throw new ApiError(res.status, await readError(res));
   }
   return (await res.json()) as T;

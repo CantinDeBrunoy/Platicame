@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { jsonResponse } from "@/test/utils";
-import { api, ApiError, currentSource, detectSource, isSimulated } from "./client";
+import { api, ApiError, currentSource, detectSource, isSimulated, REPROBE_MS } from "./client";
 import { DEMO_PROFILE } from "./mocks/data";
 
 type Handler = (url: string, init?: RequestInit) => Response | Promise<Response>;
@@ -74,6 +74,58 @@ describe("requêtes REST", () => {
     const profile = await api.getProfile();
     expect(profile.name).toBe(DEMO_PROFILE.name);
     expect(currentSource()).toBe("demo");
+  });
+});
+
+describe("écritures en mode backend", () => {
+  it("une écriture qui échoue lève ApiError au lieu de retomber sur les données simulées", async () => {
+    let up = true;
+    stubFetch((url) => {
+      if (url === "/api/health") return up ? jsonResponse({ status: "ok" }) : jsonResponse({}, 503);
+      up = false;
+      return jsonResponse({ detail: "boom" }, 500);
+    });
+    await detectSource();
+    const err = await api.putSettings({ speechRate: 0.7 }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ApiError);
+    expect(err).toMatchObject({ status: 500 });
+  });
+
+  it("réseau coupé pendant un POST : ApiError, pas de réponse simulée", async () => {
+    stubFetch((url) => {
+      if (url === "/api/health") return jsonResponse({ status: "ok" });
+      throw new TypeError("Failed to fetch");
+    });
+    await detectSource();
+    await expect(api.answerReview("r1", true)).rejects.toMatchObject({ status: 0 });
+  });
+});
+
+describe("resondage en mode démo", () => {
+  it("resonde le backend toutes les 15 s et repasse en mode backend dès qu'il répond", async () => {
+    vi.useFakeTimers();
+    let up = false;
+    const spy = stubFetch((url) => {
+      if (url === "/api/health" && up) return jsonResponse({ status: "ok" });
+      throw new TypeError("Failed to fetch");
+    });
+    await expect(detectSource()).resolves.toBe("demo");
+    up = true;
+    await vi.advanceTimersByTimeAsync(REPROBE_MS);
+    expect(currentSource()).toBe("backend");
+    const probes = spy.mock.calls.filter(([u]) => u === "/api/health").length;
+    // Une fois en mode backend, plus de sondage périodique.
+    await vi.advanceTimersByTimeAsync(REPROBE_MS * 3);
+    expect(spy.mock.calls.filter(([u]) => u === "/api/health").length).toBe(probes);
+  });
+
+  it("ne resonde pas quand le mode démo est forcé", async () => {
+    vi.useFakeTimers();
+    vi.stubEnv("VITE_USE_MOCKS", "true");
+    const spy = stubFetch(healthy);
+    await detectSource();
+    await vi.advanceTimersByTimeAsync(REPROBE_MS * 2);
+    expect(spy).not.toHaveBeenCalled();
   });
 });
 
