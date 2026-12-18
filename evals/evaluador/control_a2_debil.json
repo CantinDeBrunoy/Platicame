@@ -1,0 +1,242 @@
+{
+ "tipo_sesion": "conversacion",
+ "nivel_objetivo": "A2.1",
+ "nivel_actual": "A2.1",
+ "historial": [],
+ "mision": null,
+ "transcripcion": [
+  {
+   "speaker": "teacher",
+   "text": "¡Hola! ¿Qué tal? ¿Qué hiciste hoy?",
+   "start": 0.6,
+   "end": 3.0
+  },
+  {
+   "speaker": "user",
+   "text": "Hola. Hoy... yo voy al mercado en la mañana. Compro frutas y... legumes... ¿cómo se dice légumes?",
+   "confianza": 0.68,
+   "start": 7.4,
+   "end": 29.5
+  },
+  {
+   "speaker": "teacher",
+   "text": "Se dice «verduras». ¿Y qué frutas compraste?",
+   "start": 30.1,
+   "end": 32.9
+  },
+  {
+   "speaker": "user",
+   "text": "Compro manzanas y plátanos. Los plátanos es muy barato aquí. Dos euros por un kilo.",
+   "confianza": 0.67,
+   "start": 34.8,
+   "end": 51.2
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué bien! ¿Te gusta cocinar con verduras?",
+   "start": 51.8,
+   "end": 54.6
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, me gusta. Yo hago una sopa con zanahorias y papas. Mi hijo no gusta la sopa, él prefiere la pizza.",
+   "confianza": 0.66,
+   "start": 56.5,
+   "end": 79.4
+  },
+  {
+   "speaker": "teacher",
+   "text": "Jaja, como muchos niños. ¿Cuántos años tiene tu hijo?",
+   "start": 80.0,
+   "end": 83.6
+  },
+  {
+   "speaker": "user",
+   "text": "Él tiene ocho años. Él es muy... énergique... muy activo. Él juega al fútbol el miércoles.",
+   "confianza": 0.7,
+   "start": 88.0,
+   "end": 107.9
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué bien! ¿Y tú haces deporte?",
+   "start": 108.5,
+   "end": 110.9
+  },
+  {
+   "speaker": "user",
+   "text": "No mucho. Antes yo corrí cada semana, pero ahora no tengo tiempo. Trabajo mucho en la oficina.",
+   "confianza": 0.69,
+   "start": 112.8,
+   "end": 131.3
+  },
+  {
+   "speaker": "teacher",
+   "text": "Entiendo. ¿En qué trabajas?",
+   "start": 131.9,
+   "end": 133.5
+  },
+  {
+   "speaker": "user",
+   "text": "Yo soy contable... en una empresa de... de transporte. Es aburrido un poco.",
+   "confianza": 0.68,
+   "start": 137.9,
+   "end": 154.5
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y qué haces el fin de semana para descansar?",
+   "start": 155.1,
+   "end": 158.7
+  },
+  {
+   "speaker": "user",
+   "text": "¿El fin de semana? Eh... perdón, ¿puedes repetir más despacio?",
+   "confianza": 0.67,
+   "start": 163.1,
+   "end": 175.2
+  },
+  {
+   "speaker": "teacher",
+   "text": "Claro. El sábado y el domingo, ¿qué haces para descansar?",
+   "start": 175.8,
+   "end": 179.8
+  },
+  {
+   "speaker": "user",
+   "text": "Ah, sí. El sábado yo duermo mucho. El domingo vamos a la casa de mis padres, comemos juntos.",
+   "confianza": 0.66,
+   "start": 181.7,
+   "end": 201.3
+  },
+  {
+   "speaker": "teacher",
+   "text": "Muy bonito. ¿Y qué van a hacer en las vacaciones?",
+   "start": 201.9,
+   "end": 205.9
+  },
+  {
+   "speaker": "user",
+   "text": "En las vacaciones nosotros vamos a ir en España, a la playa. Yo estoy muy contento.",
+   "confianza": 0.7,
+   "start": 207.8,
+   "end": 225.3
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué rico! Bueno, terminamos por hoy. ¡Gracias!",
+   "start": 225.9,
+   "end": 228.7
+  },
+  {
+   "speaker": "user",
+   "text": "Gracias a ti. Hasta la próxima.",
+   "confianza": 0.69,
+   "start": 230.6,
+   "end": 237.1
+  }
+ ],
+ "errores": [
+  {
+   "id": "e1",
+   "original": "yo voy al mercado",
+   "correction": "fui al mercado",
+   "explanationFr": "Action passée et terminée : prétérit « fui ».",
+   "category": "conjugacion",
+   "severity": 2,
+   "turnIndex": 1
+  },
+  {
+   "id": "e2",
+   "original": "Compro frutas",
+   "correction": "Compré frutas",
+   "explanationFr": "Au passé : « compré ».",
+   "category": "conjugacion",
+   "severity": 2,
+   "turnIndex": 1
+  },
+  {
+   "id": "e3",
+   "original": "legumes",
+   "correction": "verduras",
+   "explanationFr": "Mot français : « verduras ».",
+   "category": "uso_frances",
+   "severity": 2,
+   "turnIndex": 1
+  },
+  {
+   "id": "e4",
+   "original": "Compro manzanas",
+   "correction": "Compré manzanas",
+   "explanationFr": "Au passé : « compré ».",
+   "category": "conjugacion",
+   "severity": 2,
+   "turnIndex": 3
+  },
+  {
+   "id": "e5",
+   "original": "Los plátanos es muy barato",
+   "correction": "Los plátanos son muy baratos",
+   "explanationFr": "Sujet pluriel : « son baratos ».",
+   "category": "concordancia",
+   "severity": 2,
+   "turnIndex": 3
+  },
+  {
+   "id": "e6",
+   "original": "Mi hijo no gusta la sopa",
+   "correction": "A mi hijo no le gusta la sopa",
+   "explanationFr": "Avec « gustar » : « a mi hijo no le gusta ».",
+   "category": "gustar",
+   "severity": 2,
+   "turnIndex": 5
+  },
+  {
+   "id": "e7",
+   "original": "énergique",
+   "correction": "enérgico",
+   "explanationFr": "Mot français : « enérgico ».",
+   "category": "uso_frances",
+   "severity": 2,
+   "turnIndex": 7
+  },
+  {
+   "id": "e8",
+   "original": "Antes yo corrí cada semana",
+   "correction": "Antes corría cada semana",
+   "explanationFr": "Habitude passée : imparfait « corría ».",
+   "category": "preterito_imperfecto",
+   "severity": 2,
+   "turnIndex": 9
+  },
+  {
+   "id": "e9",
+   "original": "Es aburrido un poco",
+   "correction": "Es un poco aburrido",
+   "explanationFr": "« un poco » se place avant l'adjectif.",
+   "category": "orden_palabras",
+   "severity": 1,
+   "turnIndex": 11
+  },
+  {
+   "id": "e10",
+   "original": "ir en España",
+   "correction": "ir a España",
+   "explanationFr": "Déplacement : « ir a ».",
+   "category": "preposiciones",
+   "severity": 1,
+   "turnIndex": 17
+  }
+ ],
+ "metricas": {},
+ "notas_referencia": {
+  "listening": 10,
+  "fluency": 8.5,
+  "grammar": 8,
+  "vocabulary": 8.5,
+  "pronunciation": 10,
+  "interaction": 9.5
+ },
+ "tolerancia": 2.0,
+ "conjunto": "control"
+}

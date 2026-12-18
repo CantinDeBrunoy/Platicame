@@ -27,6 +27,8 @@ PROFILES = {
     "b1_plus": {"wpm": 100, "gap": 1.0, "long_gap": 2.0, "conf": 0.86},
     "b2": {"wpm": 118, "gap": 0.8, "long_gap": 1.6, "conf": 0.9},
     "placement": {"wpm": 86, "gap": 1.3, "long_gap": 3.6, "conf": 0.81},
+    "control_a2": {"wpm": 55, "gap": 1.9, "long_gap": 4.4, "conf": 0.68},
+    "control_b2": {"wpm": 112, "gap": 0.9, "long_gap": 1.8, "conf": 0.88},
 }
 
 
@@ -520,6 +522,129 @@ PLACEMENT = {
     "nivel_esperado": "B1.1",
 }
 
+# ---------------------------------------------------------------------------
+# JEU DE CONTRÔLE : écrit après le réglage du prompt (2026-12-18), notes de référence fixées
+# AVANT tout passage sur un modèle. Ne pas s'en servir pour régler le prompt.
+# ---------------------------------------------------------------------------
+
+CONTROL_A2_DEBIL = {
+    "conjunto": "control",
+    "tipo_sesion": "conversacion",
+    "nivel_objetivo": "A2.1",
+    "nivel_actual": "A2.1",
+    "historial": [],
+    "mision": None,
+    "lines": [
+        T("¡Hola! ¿Qué tal? ¿Qué hiciste hoy?"),
+        U("Hola. Hoy... yo voy al mercado en la mañana. Compro frutas y... legumes... ¿cómo "
+          "se dice légumes?"),
+        T("Se dice «verduras». ¿Y qué frutas compraste?"),
+        U("Compro manzanas y plátanos. Los plátanos es muy barato aquí. Dos euros por un kilo."),
+        T("¡Qué bien! ¿Te gusta cocinar con verduras?"),
+        U("Sí, me gusta. Yo hago una sopa con zanahorias y papas. Mi hijo no gusta la sopa, él "
+          "prefiere la pizza."),
+        T("Jaja, como muchos niños. ¿Cuántos años tiene tu hijo?"),
+        U("Él tiene ocho años. Él es muy... énergique... muy activo. Él juega al fútbol el "
+          "miércoles."),
+        T("¡Qué bien! ¿Y tú haces deporte?"),
+        U("No mucho. Antes yo corrí cada semana, pero ahora no tengo tiempo. Trabajo mucho en "
+          "la oficina."),
+        T("Entiendo. ¿En qué trabajas?"),
+        U("Yo soy contable... en una empresa de... de transporte. Es aburrido un poco."),
+        T("¿Y qué haces el fin de semana para descansar?"),
+        U("¿El fin de semana? Eh... perdón, ¿puedes repetir más despacio?"),
+        T("Claro. El sábado y el domingo, ¿qué haces para descansar?"),
+        U("Ah, sí. El sábado yo duermo mucho. El domingo vamos a la casa de mis padres, comemos "
+          "juntos."),
+        T("Muy bonito. ¿Y qué van a hacer en las vacaciones?"),
+        U("En las vacaciones nosotros vamos a ir en España, a la playa. Yo estoy muy contento."),
+        T("¡Qué rico! Bueno, terminamos por hoy. ¡Gracias!"),
+        U("Gracias a ti. Hasta la próxima."),
+    ],
+    "errors": [
+        E("yo voy al mercado", "fui al mercado", "conjugacion", 2,
+          "Action passée et terminée : prétérit « fui »."),
+        E("Compro frutas", "Compré frutas", "conjugacion", 2, "Au passé : « compré »."),
+        E("legumes", "verduras", "uso_frances", 2, "Mot français : « verduras »."),
+        E("Compro manzanas", "Compré manzanas", "conjugacion", 2, "Au passé : « compré »."),
+        E("Los plátanos es muy barato", "Los plátanos son muy baratos", "concordancia", 2,
+          "Sujet pluriel : « son baratos »."),
+        E("Mi hijo no gusta la sopa", "A mi hijo no le gusta la sopa", "gustar", 2,
+          "Avec « gustar » : « a mi hijo no le gusta »."),
+        E("énergique", "enérgico", "uso_frances", 2, "Mot français : « enérgico »."),
+        E("Antes yo corrí cada semana", "Antes corría cada semana", "preterito_imperfecto", 2,
+          "Habitude passée : imparfait « corría »."),
+        E("Es aburrido un poco", "Es un poco aburrido", "orden_palabras", 1,
+          "« un poco » se place avant l'adjectif."),
+        E("ir en España", "ir a España", "preposiciones", 1, "Déplacement : « ir a »."),
+    ],
+    "notas_referencia": {
+        "listening": 10, "fluency": 8.5, "grammar": 8, "vocabulary": 8.5,
+        "pronunciation": 10, "interaction": 9.5,
+    },
+}
+
+CONTROL_B2 = {
+    "conjunto": "control",
+    "tipo_sesion": "conversacion",
+    "nivel_objetivo": "B2.1",
+    "nivel_actual": "B2.1",
+    "historial": [],
+    "mision": None,
+    "lines": [
+        T("¡Hola, Cantin! Hoy quería hablar del medio ambiente. ¿Crees que hacemos lo "
+          "suficiente para proteger el planeta?"),
+        U("Sinceramente, no. Creo que hay mucha conciencia, sobre todo entre los jóvenes, pero "
+          "las acciones concretas siguen siendo insuficientes. Los gobiernos firman acuerdos muy "
+          "ambiciosos y luego no los cumplen, lo cual genera bastante desconfianza en la "
+          "población."),
+        T("¿Y a nivel individual? ¿Tú has cambiado algo en tu vida diaria?"),
+        U("Sí, varias cosas. Desde hace dos años casi no como carne, voy al trabajo en bicicleta "
+          "y trato de comprar ropa de segunda mano. Aunque sé que el impacto de una sola persona "
+          "es mínimo, me parece importante ser coherente con lo que pienso."),
+        T("Muy coherente. Pero hay quien dice que la responsabilidad es sobre todo de las grandes "
+          "empresas. ¿Qué opinas?"),
+        U("Estoy de acuerdo en parte. Es verdad que unas cien empresas son responsables de la "
+          "mayoría de las emisiones, pero esas empresas existen porque nosotros consumimos sus "
+          "productos. Por eso pienso que hace falta actuar en los dos niveles: que se regulen "
+          "más las empresas y que los consumidores cambien sus hábitos."),
+        T("Interesante. ¿Y qué medida concreta tomarías tú si fueras presidente?"),
+        U("Si fuera presidente, invertiría muchísimo en el transporte público, sobre todo en los "
+          "trenes. En Francia, todavía es más barato viajar en avión que en tren en muchos "
+          "trayectos, y eso no tiene ningún sentido. También pondría un impuesto a los vuelos "
+          "cortos."),
+        T("¿Y no crees que eso afectaría a la gente con menos recursos?"),
+        U("Es un buen punto. Habría que acompañarlo con ayudas, por ejemplo, descuentos en el "
+          "tren para las familias con ingresos bajos. Si no se hace bien, la gente se enoja, "
+          "como pasó en Francia con los chalecos amarillos. Fue justamente por un impuesto a la "
+          "gasolina que se percibió como injusto."),
+        T("Claro, me acuerdo. Cambiando un poco de tema, ¿cómo te imaginas tu ciudad dentro de "
+          "veinte años?"),
+        U("Me gustaría que haya más árboles y menos carros en el centro. Ojalá que París se "
+          "parezca a Copenhague, con carriles bici por todas partes. Pero tengo miedo de que el "
+          "calor en verano sea insoportable, porque los últimos veranos ya fueron muy difíciles."),
+        T("¿Y tú te quedarías a vivir en París en ese caso?"),
+        U("No lo sé. Mi pareja y yo a veces pensamos en mudarnos a una ciudad más pequeña, en el "
+          "oeste de Francia, donde el clima es más suave. Lo que nos frena es el trabajo, aunque "
+          "con el teletrabajo eso es cada vez menos un problema. ¿Y tú? ¿Cómo es el clima en la "
+          "Ciudad de México?"),
+        T("Es bastante templado, aunque cada año hace más calor y hay problemas de agua."),
+        U("Sí, leí un artículo sobre eso. Decía que algunos barrios se quedan sin agua varios "
+          "días seguidos. Debe ser muy complicado para la gente que vive allí. ¿Ustedes también "
+          "tienen restricciones?"),
+        T("A veces sí, sobre todo en temporada seca. Bueno, ¡qué buena conversación!"),
+        U("Gracias, Profe. Me encantó, aprendí mucho sobre México."),
+    ],
+    "errors": [
+        E("Me gustaría que haya más árboles", "Me gustaría que hubiera más árboles",
+          "subjuntivo", 1, "Après un conditionnel (« me gustaría »), subjonctif imparfait."),
+    ],
+    "notas_referencia": {
+        "listening": 15, "fluency": 15.5, "grammar": 15.5, "vocabulary": 15.5,
+        "pronunciation": 14, "interaction": 16,
+    },
+}
+
 DATASET = {
     "a2_debil": A2_DEBIL,
     "a2_plus": A2_PLUS,
@@ -527,8 +652,15 @@ DATASET = {
     "b1_plus_espana": B1_PLUS,
     "b2": B2,
     "examen_placement": PLACEMENT,
+    "control_a2_debil": CONTROL_A2_DEBIL,
+    "control_b2": CONTROL_B2,
 }
-PROFILE_OF = {"b1_plus_espana": "b1_plus", "examen_placement": "placement"}
+PROFILE_OF = {
+    "b1_plus_espana": "b1_plus",
+    "examen_placement": "placement",
+    "control_a2_debil": "control_a2",
+    "control_b2": "control_b2",
+}
 
 
 # ---------------------------------------------------------------------------
@@ -605,6 +737,8 @@ def build() -> list[Path]:
             "notas_referencia": spec["notas_referencia"],
             "tolerancia": TOLERANCE,
         }
+        if "conjunto" in spec:
+            doc["conjunto"] = spec["conjunto"]
         if "nivel_esperado" in spec:
             doc["nivel_esperado"] = spec["nivel_esperado"]
         path = OUT_DIR / f"{name}.json"

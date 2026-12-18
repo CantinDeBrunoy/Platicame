@@ -188,6 +188,7 @@ async def run_case(
         spread[skill] = max(values) - min(values) if values else 0.0
     return {
         "file": path.name,
+        "set": doc.get("conjunto", "ajuste"),
         "reference": reference,
         "reference_average": weighted_average(reference),
         "tolerance": tolerance,
@@ -199,6 +200,23 @@ async def run_case(
         "spread": spread,
         "max_spread": max(spread.values()) if spread else 0.0,
     }
+
+
+def summarize_by_set(results: list[dict]) -> dict[str, dict]:
+    """Chiffres séparés par jeu : « ajuste » (a servi à régler le prompt) et « control »
+    (jamais vu pendant le réglage)."""
+    out: dict[str, dict] = {}
+    for name in sorted({r["set"] for r in results}):
+        rows = [r for r in results if r["set"] == name]
+        within = sum(r["within"] for r in rows)
+        total = sum(r["total"] for r in rows)
+        out[name] = {
+            "within": within,
+            "total": total,
+            "accuracy": round(within / total, 3) if total else 0.0,
+            "max_spread": max((r["max_spread"] for r in rows), default=0.0),
+        }
+    return out
 
 
 async def main_async(args: argparse.Namespace) -> int:
@@ -243,6 +261,12 @@ async def main_async(args: argparse.Namespace) -> int:
             print(f"   niveau attendu {r['expected_level']}, obtenu : {', '.join(levels)}")
     print(f"\nNotes dans la tolérance : {within}/{total} = {accuracy:.0%} (objectif ≥ 80 %)")
     print(f"Stabilité (écart maximal entre passages) : {max_spread:.1f} (objectif ≤ 2)")
+    by_set = summarize_by_set(results)
+    for name, stats in by_set.items():
+        print(
+            f"  jeu « {name} » : {stats['within']}/{stats['total']} = {stats['accuracy']:.0%}, "
+            f"écart max {stats['max_spread']:.1f}"
+        )
     print(f"Passages en échec : {failed}")
 
     RESULTS_DIR.mkdir(exist_ok=True)
@@ -256,6 +280,7 @@ async def main_async(args: argparse.Namespace) -> int:
         "within": within,
         "total": total,
         "max_spread": max_spread,
+        "by_set": by_set,
         "failed_passes": failed,
         "cases": results,
     }

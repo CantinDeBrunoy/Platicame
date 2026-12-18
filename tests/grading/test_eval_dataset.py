@@ -29,7 +29,25 @@ def test_dataset_has_the_six_required_cases() -> None:
         "b1_plus_espana",
         "b2",
         "examen_placement",
+        "control_a2_debil",
+        "control_b2",
     }
+
+
+def test_control_set_is_marked() -> None:
+    sets = {f.stem: json.loads(f.read_text("utf-8")).get("conjunto", "ajuste") for f in FILES}
+    assert sets["control_a2_debil"] == sets["control_b2"] == "control"
+    assert sets["b1"] == "ajuste"
+
+
+def test_summarize_by_set() -> None:
+    results = [
+        {"set": "ajuste", "within": 17, "total": 18, "max_spread": 1.0},
+        {"set": "control", "within": 9, "total": 18, "max_spread": 2.5},
+    ]
+    by_set = load_runner().summarize_by_set(results)
+    assert by_set["ajuste"]["accuracy"] == 0.944
+    assert by_set["control"] == {"within": 9, "total": 18, "accuracy": 0.5, "max_spread": 2.5}
 
 
 @pytest.mark.parametrize("path", FILES, ids=[f.stem for f in FILES])
