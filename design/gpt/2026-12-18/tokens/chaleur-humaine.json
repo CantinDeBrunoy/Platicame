@@ -1,0 +1,10 @@
+{
+  "name": "Chaleur Humaine",
+  "fonts": { "display": "Fraunces", "body": "Manrope", "numeric": "Manrope" },
+  "radius": { "sm": "8px", "md": "14px", "lg": "22px", "pill": "999px" },
+  "shadow": { "sm": "0 2px 6px rgba(48,35,28,0.06)", "md": "0 8px 22px rgba(48,35,28,0.09)", "lg": "0 18px 48px rgba(48,35,28,0.13)" },
+  "light": { "bg": "#F7F0E4", "surface": "#FFF9EF", "surface2": "#F0E2CE", "text": "#30231C", "text2": "#6B5548", "border": "#DCC8B2", "accent": "#C4512B", "accentText": "#FFFFFF", "success": "#326B50", "warning": "#875515", "danger": "#A9322A" },
+  "dark": { "bg": "#241B16", "surface": "#33251E", "surface2": "#443128", "text": "#FFF4E7", "text2": "#D8C1AC", "border": "#654A3A", "accent": "#F0784D", "accentText": "#2B170F", "success": "#85C69A", "warning": "#F0C36D", "danger": "#F28B7E" },
+  "levels": { "A1": "#657F9F", "A2": "#548D89", "B1": "#398064", "B2": "#B47B36", "C1": "#B65B42", "C2": "#856397" },
+  "grades": { "low": "#A9322A", "mid": "#875515", "good": "#326B50", "top": "#20583D" }
+}
