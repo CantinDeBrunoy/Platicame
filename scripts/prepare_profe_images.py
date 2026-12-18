@@ -4,7 +4,10 @@ Aucun redessin : on ne fait que détourer, aligner, recadrer, redimensionner et 
 Sorties (web/src/assets/profe/) :
 - base-<w>.webp : l'image d'écoute détourée, en entier ;
 - <variante>-<w>.webp : calques de même taille que la base, transparents sauf sur la zone du
-  visage qui change (yeux, sourcils, bouche), bords adoucis, à superposer sur la base.
+  visage qui change (yeux, sourcils, bouche), bords adoucis, à superposer sur la base ;
+- blink-wait-<w>.webp : le clignement réservé à l'expression « attend » : les paupières fermées
+  seules, prises à l'intérieur des verres des lunettes, sans les sourcils (ceux d'« attend »
+  restent visibles pendant le clignement).
 
 Usage : python scripts/prepare_profe_images.py [--preview DOSSIER]
 Dépendances : pillow, numpy.
@@ -35,6 +38,9 @@ VARIANTS = {
     "5-attend": ("wait", [EYES, MOUTH]),
     "6-reflechit": ("think", [EYES, MOUTH]),
 }
+# Clignement propre à « attend » : (source, nom du calque) ; la zone est l'intérieur des verres.
+LENS_VARIANT = ("3-clignement", "blink-wait")
+LENS_BOX = (400, 680, 420, 900)  # (y0, y1, x0, x1) : les deux verres en entier
 WIDTHS = (720, 360)
 # Ligne de coupe du buste : en dessous, le bas du dessin est légèrement en biais, on coupe droit.
 CUT_Y = 1229
@@ -202,6 +208,37 @@ def face_mask(base: np.ndarray, var: np.ndarray, boxes: list[tuple[int, int, int
     return np.clip(m * 1.15, 0, 1) * clip
 
 
+def lens_interior(img: np.ndarray) -> np.ndarray:
+    """Intérieur des deux verres (bool), trous compris (yeux) : la monture sombre fait barrière."""
+    y0, y1, x0, x1 = LENS_BOX
+    lum = img.mean(axis=2)[y0:y1, x0:x1]
+    # La monture est épaissie de 2 px pour fermer les petites fuites (charnières, pont du nez).
+    light = np.asarray(Image.fromarray(((lum > 90) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))) > 127
+
+    def border(h: int, w: int) -> list[tuple[int, int]]:
+        return [(0, x) for x in range(w)] + [(h - 1, x) for x in range(w)] + [(y, 0) for y in range(h)] + [(y, w - 1) for y in range(h)]
+
+    h, w = light.shape
+    inner = light & ~flood(light, border(h, w))
+    out = np.zeros(img.shape[:2], dtype=bool)
+    for pts in sorted(components(inner), key=len, reverse=True)[:2]:
+        cy0, cx0 = pts.min(axis=0)
+        cy1, cx1 = pts.max(axis=0) + 1
+        comp = np.zeros((cy1 - cy0, cx1 - cx0), dtype=bool)
+        comp[pts[:, 0] - cy0, pts[:, 1] - cx0] = True
+        # On bouche les trous (l'œil) : tout ce qui n'est pas atteint depuis le bord de la boîte.
+        filled = ~flood(~comp, border(*comp.shape))
+        out[y0 + cy0 : y0 + cy1, x0 + cx0 : x0 + cx1] |= filled
+    return out
+
+
+def lens_mask(images: list[np.ndarray]) -> np.ndarray:
+    """Masque adouci (0..1) de l'intérieur des verres, commun à toutes les images données."""
+    inside = np.logical_and.reduce([lens_interior(im) for im in images])
+    im = Image.fromarray((inside * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(2))
+    return np.asarray(im).astype(np.float32) / 255.0
+
+
 def to_image(rgba: np.ndarray) -> Image.Image:
     return Image.fromarray(np.clip(np.round(rgba), 0, 255).astype(np.uint8), "RGBA")
 
@@ -246,6 +283,15 @@ def main() -> int:
         print(f"{src} -> {name} : décalage ({dy}, {dx}), zone {int((mask > 0.5).sum())} px")
         layers[name] = np.dstack([var, mask * 255.0])
 
+    # Clignement d'« attend » : les paupières de 3-clignement, à l'intérieur des verres seulement.
+    src, name = LENS_VARIANT
+    var = load_rgb(src)
+    dy, dx = best_shift(base, var, [EYES])
+    var = shifted(var, dy, dx, bg)
+    mask = lens_mask([base, var, load_rgb("5-attend")]) * (alpha / 255.0)
+    print(f"{src} -> {name} : décalage ({dy}, {dx}), zone {int((mask > 0.5).sum())} px")
+    layers[name] = np.dstack([var, mask * 255.0])
+
     OUT.mkdir(parents=True, exist_ok=True)
     total = 0
     full = {k: to_image(v).crop(box) for k, v in layers.items()}
@@ -268,6 +314,7 @@ def main() -> int:
         b = sized[w]["base"]
         for bgname, color in (("clair", (243, 227, 204)), ("sombre", (74, 55, 44)), ("noir", (0, 0, 0))):
             tiles = [composite([b], color)] + [composite([b, sized[w][k]], color) for k in ("blink", "talk", "wait", "think")]
+            tiles.append(composite([b, sized[w]["wait"], sized[w]["blink-wait"]], color))
             sheet = Image.new("RGB", (w * len(tiles), b.height))
             for i, t in enumerate(tiles):
                 sheet.paste(t, (i * w, 0))
