@@ -3,8 +3,36 @@
 .pf-wall {
   fill: var(--profe-wall);
 }
+.pf-wall-2 {
+  fill: var(--profe-wall-2);
+}
 .pf-floor {
   fill: var(--profe-floor);
+}
+.pf-city {
+  fill: var(--profe-city);
+}
+.pf-plant-2 {
+  fill: var(--profe-plant-2);
+}
+.pf-line {
+  stroke: var(--profe-outline);
+  stroke-width: 3;
+  opacity: 0.6;
+}
+.pf-sweater-2 {
+  fill: var(--profe-sweater-2);
+}
+.pf-shirt-line {
+  stroke: var(--profe-outline);
+  stroke-width: 3;
+  opacity: 0.35;
+}
+/* Contour brun foncé du personnage */
+.pf-out {
+  stroke: var(--profe-outline);
+  stroke-width: 4;
+  stroke-linejoin: round;
 }
 .pf-sky {
   fill: var(--profe-sky);
@@ -64,13 +92,13 @@
 }
 .pf-glasses {
   fill: var(--profe-lens);
-  stroke: var(--profe-hair);
-  stroke-width: 5;
+  stroke: var(--profe-outline);
+  stroke-width: 6;
 }
 .pf-bridge {
   fill: none;
-  stroke: var(--profe-hair);
-  stroke-width: 5;
+  stroke: var(--profe-outline);
+  stroke-width: 6;
   stroke-linecap: round;
 }
 .pf-nose {
@@ -91,12 +119,6 @@
   stroke: var(--profe-mouth);
   stroke-width: 6;
   stroke-linecap: round;
-}
-.pf-thought {
-  fill: var(--profe-thought);
-}
-.pf-dot {
-  fill: var(--profe-thought-dot);
 }
 
 .profe .eyes {
@@ -139,8 +161,7 @@
 }
 .profe .mouth-talk,
 .profe .mouth-smile,
-.profe .mouth-o,
-.profe .think {
+.profe .mouth-flat {
   display: none;
 }
 
@@ -162,37 +183,25 @@
   display: block;
 }
 
-/* réfléchit : regard en l'air, sourcil levé, bouche en « o », bulle à trois points */
+/* réfléchit : regard détourné, sourcils rapprochés, bouche neutre ; aucun indicateur de chargement */
 [data-state="thinking"] .profe .look {
-  transform: translate(6px, -7px);
+  transform: translate(9px, -6px);
+}
+[data-state="thinking"] .profe .brow-l {
+  transform: translate(3px, 2px) rotate(6deg);
 }
 [data-state="thinking"] .profe .brow-r {
-  transform: translateY(-7px);
+  transform: translate(-3px, -3px) rotate(-4deg);
+}
+[data-state="thinking"] .profe .brow {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 [data-state="thinking"] .profe .head {
   transform: rotate(3deg);
 }
-[data-state="thinking"] .profe .mouth-o,
-[data-state="thinking"] .profe .think {
+[data-state="thinking"] .profe .mouth-flat {
   display: block;
-}
-.profe .think .td {
-  animation: pf-td 1.2s ease-in-out infinite;
-}
-.profe .think .td:nth-of-type(2) {
-  animation-delay: 0.2s;
-}
-.profe .think .td:nth-of-type(3) {
-  animation-delay: 0.4s;
-}
-@keyframes pf-td {
-  0%,
-  100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 1;
-  }
 }
 
 /* parle : bouche qui bouge, tête qui balance */
@@ -225,31 +234,17 @@
   }
 }
 
-/* attend patiemment : sourire, sourcils détendus, respiration très lente */
+/* attend : sourire léger, sourcils détendus ; seule la respiration continue, rien ne presse */
 [data-state="waiting_patiently"] .profe .mouth-smile {
   display: block;
 }
 [data-state="waiting_patiently"] .profe .brow {
   transform: translateY(-3px);
 }
-[data-state="waiting_patiently"] .profe .head {
-  animation: pf-wait 5s ease-in-out infinite;
-}
-@keyframes pf-wait {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(3px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .profe .eyes,
   .profe .head,
   .profe .body,
-  .profe .td,
   .profe .mouth-talk ellipse {
     animation: none !important;
   }
