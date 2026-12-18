@@ -543,7 +543,8 @@ class ExamSession:
         messages: list[ChatMessage] = [{"role": "system", "content": system}]
         messages += self._history()
         options = self.config.teacher_options
-        guard = QuestionGuard()
+        student = next((ln.text for ln in reversed(self._lines) if ln.speaker == "user"), "")
+        guard = QuestionGuard(student)
         emitted: list[str] = []
 
         async def say(sentences: list[str]) -> None:
@@ -575,7 +576,7 @@ class ExamSession:
             return await self._fallback(sink), "codigo"
         self._last_raw = "".join(pieces)
         if sink is None:
-            text = one_question(clean_teacher_text(self._last_raw))
+            text = one_question(clean_teacher_text(self._last_raw), student)
         else:
             text = " ".join(emitted)
         if not text:
