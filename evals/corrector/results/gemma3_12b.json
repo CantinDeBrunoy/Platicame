@@ -11,7 +11,7 @@
    "Uso correcto del pretérito indefinido para acciones pasadas (ayer).",
    "Estructura de frase sencilla y clara: sujeto + verbo + complemento."
   ],
-  "latency_s": 2.876,
+  "latency_s": 2.546,
   "llm_failed": false
  },
  {
@@ -26,7 +26,7 @@
    "El alumno utiliza el verbo 'gustar' correctamente, una estructura común en español.",
    "La expresión 'sobre todo' es precisa y muestra un vocabulario variado."
   ],
-  "latency_s": 1.75,
+  "latency_s": 1.529,
   "llm_failed": false
  },
  {
@@ -41,7 +41,7 @@
    "El alumno usa correctamente el pretérito perfecto compuesto 'he vivido' para indicar una acción que comenzó en el pasado y continúa en el presente.",
    "La estructura 'ser de' para indicar origen es correcta y común en español latinoamericano."
   ],
-  "latency_s": 2.653,
+  "latency_s": 2.431,
   "llm_failed": false
  },
  {
@@ -56,7 +56,7 @@
    "Uso correcto del pretérito imperfecto 'cuando era niño'.",
    "Estructura de frase clara y sencilla, típica de un nivel B1."
   ],
-  "latency_s": 2.499,
+  "latency_s": 2.313,
   "llm_failed": false
  },
  {
@@ -71,7 +71,7 @@
    "Uso correcto del condicional para expresar una hipótesis: 'si tuviera'.",
    "La estructura 'aprendería a tocar' es correcta y muestra un buen manejo del vocabulario musical."
   ],
-  "latency_s": 2.791,
+  "latency_s": 2.485,
   "llm_failed": false
  },
  {
@@ -86,7 +86,7 @@
    "Uso correcto de 'ojalá' para expresar un deseo.",
    "La estructura 'queremos ir a la playa' es clara y natural."
   ],
-  "latency_s": 1.851,
+  "latency_s": 1.399,
   "llm_failed": false
  },
  {
@@ -100,7 +100,7 @@
   "good_points": [
    "Uso correcto del tiempo pretérito indefinido para expresar una acción pasada puntual: 'me acosté'."
   ],
-  "latency_s": 3.175,
+  "latency_s": 1.718,
   "llm_failed": false
  },
  {
@@ -115,7 +115,7 @@
    "Uso correcto del verbo 'ser' para describir la profesión.",
    "Vocabulario específico (ingeniero, energía solar) demuestra interés y conocimiento."
   ],
-  "latency_s": 2.9,
+  "latency_s": 1.889,
   "llm_failed": false
  },
  {
@@ -130,7 +130,7 @@
    "El alumno utiliza correctamente el verbo 'creer' en una construcción impersonal.",
    "La expresión 'una buena idea' es natural y común en español latinoamericano."
   ],
-  "latency_s": 2.109,
+  "latency_s": 1.656,
   "llm_failed": false
  },
  {
@@ -145,7 +145,7 @@
    "El alumno usa correctamente el pretérito perfecto compuesto 'desayuné' para referirse a una acción reciente.",
    "La estructura 'después tomé el metro' es clara y correcta."
   ],
-  "latency_s": 2.353,
+  "latency_s": 2.123,
   "llm_failed": false
  },
  {
@@ -159,7 +159,7 @@
   "good_points": [
    "El alumno utiliza una expresión idiomática común 'me cuesta' para expresar dificultad, lo cual es apropiado para su nivel."
   ],
-  "latency_s": 2.487,
+  "latency_s": 1.75,
   "llm_failed": false
  },
  {
@@ -174,7 +174,7 @@
    "Uso correcto de 'me encantan' para expresar gusto.",
    "Uso de 'aunque' para introducir una concesión, mostrando cierta complejidad en la expresión."
   ],
-  "latency_s": 2.294,
+  "latency_s": 1.959,
   "llm_failed": false
  },
  {
@@ -188,7 +188,7 @@
   "good_points": [
    "El alumno utiliza la expresión 'tienes razón' de forma correcta y natural."
   ],
-  "latency_s": 1.704,
+  "latency_s": 1.42,
   "llm_failed": false
  },
  {
@@ -203,7 +203,7 @@
    "El alumno utiliza correctamente el tiempo verbal 'dije' para expresar una acción pasada.",
    "La frase es clara y concisa, transmitiendo la información de manera efectiva."
   ],
-  "latency_s": 1.729,
+  "latency_s": 1.506,
   "llm_failed": false
  },
  {
@@ -218,7 +218,7 @@
    "Uso correcto del tiempo presente perfecto compuesto para indicar una acción que comenzó en el pasado y continúa en el presente.",
    "La expresión 'buscando departamento' es precisa y común en Latinoamérica."
   ],
-  "latency_s": 2.708,
+  "latency_s": 1.626,
   "llm_failed": false
  },
  {
@@ -233,7 +233,7 @@
    "El alumno utiliza correctamente la estructura 'me gustaría + infinitivo' para expresar un deseo.",
    "El alumno emplea el futuro 'el año que viene' de forma adecuada."
   ],
-  "latency_s": 2.456,
+  "latency_s": 2.088,
   "llm_failed": false
  },
  {
@@ -248,7 +248,7 @@
    "Uso correcto del condicional perfecto para expresar una acción pasada que no se realizó.",
    "La estructura 'Si + hubiera + participio pasado' es precisa y demuestra un buen dominio de la gramática condicional."
   ],
-  "latency_s": 4.325,
+  "latency_s": 2.53,
   "llm_failed": false
  },
  {
@@ -263,7 +263,7 @@
    "El uso de 'por más que' para expresar dificultad es preciso y natural.",
    "La expresión 'no logro acostumbrarme' demuestra un buen manejo del vocabulario y la gramática."
   ],
-  "latency_s": 3.271,
+  "latency_s": 3.063,
   "llm_failed": false
  },
  {
@@ -278,7 +278,7 @@
    "Uso correcto del tiempo pretérito perfecto simple para narrar un evento pasado.",
    "La frase es clara y concisa."
   ],
-  "latency_s": 2.455,
+  "latency_s": 1.647,
   "llm_failed": false
  },
  {
@@ -293,7 +293,7 @@
    "El alumno utiliza correctamente el tiempo presente para expresar una obligación futura ('Tengo que llamar').",
    "La estructura 'porque hoy es su cumpleaños' es clara y precisa."
   ],
-  "latency_s": 2.371,
+  "latency_s": 2.115,
   "llm_failed": false
  },
  {
@@ -308,7 +308,7 @@
    "El alumno utiliza una expresión común y apropiada para expresar su opinión: 'Para mí...'.",
    "La frase es clara y concisa, transmitiendo el mensaje de forma efectiva."
   ],
-  "latency_s": 1.925,
+  "latency_s": 1.805,
   "llm_failed": false
  },
  {
@@ -322,7 +322,7 @@
   "good_points": [
    "Uso correcto del condicional 'pueda' para expresar una posibilidad."
   ],
-  "latency_s": 1.478,
+  "latency_s": 1.369,
   "llm_failed": false
  },
  {
@@ -337,7 +337,7 @@
    "El alumno utiliza expresiones idiomáticas como 'cosas buenas y cosas malas', lo cual demuestra un buen manejo del lenguaje coloquial.",
    "La estructura 'yo pienso que...' es correcta y común en español latinoamericano."
   ],
-  "latency_s": 2.187,
+  "latency_s": 1.99,
   "llm_failed": false
  },
  {
@@ -352,7 +352,7 @@
    "Uso correcto del pretérito perfecto compuesto 'estuve viendo' para una acción pasada con relevancia en el presente (el alumno aún recuerda haber visto la serie).",
    "Uso natural de la expresión 'me quedé despierto'"
   ],
-  "latency_s": 2.801,
+  "latency_s": 1.881,
   "llm_failed": false
  },
  {
@@ -367,7 +367,7 @@
    "Uso correcto de 'dudo que' + subjuntivo.",
    "La frase es clara y concisa."
   ],
-  "latency_s": 3.259,
+  "latency_s": 1.656,
   "llm_failed": false
  },
  {
@@ -381,7 +381,7 @@
   "good_points": [
    "Uso correcto del pretérito perfecto compuesto para indicar una acción pasada con relevancia en el presente (el avión ya había salido cuando llegó al aeropuerto)."
   ],
-  "latency_s": 2.195,
+  "latency_s": 1.653,
   "llm_failed": false
  },
  {
@@ -395,7 +395,7 @@
   "good_points": [
    "El alumno utiliza la fórmula de cortesía 'por favor' de forma correcta y apropiada."
   ],
-  "latency_s": 9.245,
+  "latency_s": 1.765,
   "llm_failed": false
  },
  {
@@ -410,7 +410,7 @@
    "Uso correcto del voseo ('vos tenés').",
    "Uso del pretérito perfecto compuesto ('estuvo') para referirse a una acción pasada reciente (el asado de ayer)."
   ],
-  "latency_s": 3.2,
+  "latency_s": 2.381,
   "llm_failed": false
  },
  {
@@ -424,7 +424,7 @@
   "good_points": [
    "Uso correcto de la perífrasis 'no se me da muy bien' para expresar dificultad en una actividad."
   ],
-  "latency_s": 1.487,
+  "latency_s": 1.398,
   "llm_failed": false
  },
  {
@@ -438,7 +438,7 @@
   "good_points": [
    "El alumno utiliza el pretérito perfecto compuesto ('he querido', 'he tenido') de forma correcta para expresar acciones pasadas con relevancia en el presente, lo cual es apropiado para su nivel."
   ],
-  "latency_s": 2.357,
+  "latency_s": 2.069,
   "llm_failed": false
  },
  {
@@ -453,7 +453,7 @@
    "Uso correcto del tiempo 'llevo + gerundio' para expresar una acción que comenzó en el pasado y continúa en el presente.",
    "Uso del vocabulario 'celular' que es común en Latinoamérica."
   ],
-  "latency_s": 3.202,
+  "latency_s": 2.198,
   "llm_failed": false
  },
  {
@@ -467,7 +467,7 @@
   "good_points": [
    "Uso correcto del pretérito perfecto compuesto 'había olvidado' para indicar una acción pasada con relevancia en el presente."
   ],
-  "latency_s": 4.29,
+  "latency_s": 1.459,
   "llm_failed": false
  },
  {
@@ -494,7 +494,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 8.414,
+  "latency_s": 3.681,
   "llm_failed": false
  },
  {
@@ -520,7 +520,7 @@
   "good_points": [
    "El alumno utiliza el vocabulario básico 'ordenador' y 'viejo' de forma correcta."
   ],
-  "latency_s": 1.231,
+  "latency_s": 1.11,
   "llm_failed": false
  },
  {
@@ -547,7 +547,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.601,
+  "latency_s": 3.461,
   "llm_failed": false
  },
  {
@@ -576,7 +576,7 @@
   "good_points": [
    "Uso correcto de la expresión 'estar muerto' para expresar cansancio."
   ],
-  "latency_s": 4.89,
+  "latency_s": 4.569,
   "llm_failed": false
  },
  {
@@ -603,7 +603,7 @@
    "El alumno utiliza el futuro simple 'nos vemos' de forma correcta y natural para expresar una acción futura.",
    "La expresión 'delante de' es precisa y adecuada para indicar una ubicación."
   ],
-  "latency_s": 1.886,
+  "latency_s": 1.765,
   "llm_failed": false
  },
  {
@@ -629,7 +629,7 @@
   "good_points": [
    "Uso correcto del pretérito perfecto compuesto 'Perdí' para indicar una acción pasada con relevancia en el presente (no se tiene el móvil)."
   ],
-  "latency_s": 2.58,
+  "latency_s": 1.425,
   "llm_failed": false
  },
  {
@@ -656,7 +656,7 @@
    "El alumno utiliza el verbo 'querer' correctamente para expresar un deseo.",
    "La estructura 'es muy caro' es precisa y natural."
   ],
-  "latency_s": 1.732,
+  "latency_s": 1.395,
   "llm_failed": false
  },
  {
@@ -683,7 +683,7 @@
    "El alumno utiliza el pretérito perfecto compuesto ('Alquilé') de forma correcta para indicar una acción reciente con relevancia en el presente.",
    "La expresión 'cerca de' es precisa y común en español latinoamericano."
   ],
-  "latency_s": 3.268,
+  "latency_s": 3.61,
   "llm_failed": false
  },
  {
@@ -709,7 +709,7 @@
   "good_points": [
    "El alumno utiliza el tiempo presente perfecto de forma correcta para indicar una acción habitual o que tiene relevancia en el presente ('Tengo que conducir')."
   ],
-  "latency_s": 1.498,
+  "latency_s": 2.609,
   "llm_failed": false
  },
  {
@@ -735,7 +735,7 @@
   "good_points": [
    "Uso correcto del pretérito perfecto simple 'fuimos' para describir una acción pasada completada."
   ],
-  "latency_s": 1.586,
+  "latency_s": 4.102,
   "llm_failed": false
  },
  {
@@ -762,7 +762,7 @@
    "Uso de 'majos' para describir a las personas es una expresión coloquial y apropiada.",
    "La estructura 'te van a caer bien' es correcta y natural."
   ],
-  "latency_s": 2.788,
+  "latency_s": 2.015,
   "llm_failed": false
  },
  {
@@ -798,7 +798,7 @@
   "good_points": [
    "El alumno utiliza el imperativo 'traer' de forma correcta y natural en un contexto de invitación."
   ],
-  "latency_s": 1.386,
+  "latency_s": 1.433,
   "llm_failed": false
  },
  {
@@ -836,7 +836,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.748,
+  "latency_s": 3.48,
   "llm_failed": false
  },
  {
@@ -874,7 +874,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.328,
+  "latency_s": 3.812,
   "llm_failed": false
  },
  {
@@ -900,7 +900,7 @@
   "good_points": [
    "El alumno utiliza correctamente el verbo 'ser' para expresar un estado de ánimo."
   ],
-  "latency_s": 1.26,
+  "latency_s": 1.002,
   "llm_failed": false
  },
  {
@@ -926,7 +926,7 @@
   "good_points": [
    "Uso correcto del verbo 'ser' para expresar una característica permanente."
   ],
-  "latency_s": 1.262,
+  "latency_s": 0.964,
   "llm_failed": false
  },
  {
@@ -952,7 +952,7 @@
   "good_points": [
    "Uso correcto de la preposición 'en' para indicar lugar."
   ],
-  "latency_s": 1.512,
+  "latency_s": 1.121,
   "llm_failed": false
  },
  {
@@ -979,7 +979,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 8.98,
+  "latency_s": 3.775,
   "llm_failed": false
  },
  {
@@ -1008,7 +1008,7 @@
   "good_points": [
    "El alumno usa 'mucho' para expresar intensidad, lo cual es apropiado para su nivel."
   ],
-  "latency_s": 4.682,
+  "latency_s": 3.555,
   "llm_failed": false
  },
  {
@@ -1034,7 +1034,7 @@
   "good_points": [
    "El alumno utiliza correctamente la preposición 'por' para expresar la finalidad de estudiar español."
   ],
-  "latency_s": 1.769,
+  "latency_s": 1.256,
   "llm_failed": false
  },
  {
@@ -1061,7 +1061,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.546,
+  "latency_s": 3.238,
   "llm_failed": false
  },
  {
@@ -1088,7 +1088,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.741,
+  "latency_s": 3.307,
   "llm_failed": false
  },
  {
@@ -1115,7 +1115,7 @@
    "Uso correcto del pretérito imperfecto 'vivía' para describir una acción habitual en el pasado.",
    "La frase es clara y comprensible, demostrando una buena capacidad de expresión."
   ],
-  "latency_s": 2.188,
+  "latency_s": 1.814,
   "llm_failed": false
  },
  {
@@ -1142,7 +1142,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.87,
+  "latency_s": 3.274,
   "llm_failed": false
  },
  {
@@ -1175,7 +1175,7 @@
    }
   ],
   "good_points": [],
-  "latency_s": 6.705,
+  "latency_s": 5.955,
   "llm_failed": false
  },
  {
@@ -1215,7 +1215,7 @@
   "good_points": [
    "Uso correcto del pretérito perfecto simple para describir la casa (fue grande)."
   ],
-  "latency_s": 4.502,
+  "latency_s": 3.722,
   "llm_failed": false
  },
  {
@@ -1242,7 +1242,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.595,
+  "latency_s": 3.39,
   "llm_failed": false
  },
  {
@@ -1269,7 +1269,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 6.486,
+  "latency_s": 4.057,
   "llm_failed": false
  },
  {
@@ -1298,7 +1298,7 @@
   "good_points": [
    "Uso correcto del tiempo verbal 'pasado' para referirse a un momento específico en el tiempo."
   ],
-  "latency_s": 5.02,
+  "latency_s": 4.117,
   "llm_failed": false
  },
  {
@@ -1325,7 +1325,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.423,
+  "latency_s": 3.521,
   "llm_failed": false
  },
  {
@@ -1352,7 +1352,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.911,
+  "latency_s": 3.239,
   "llm_failed": false
  },
  {
@@ -1381,7 +1381,7 @@
   "good_points": [
    "Uso correcto de la construcción 'es importante que'."
   ],
-  "latency_s": 4.772,
+  "latency_s": 3.593,
   "llm_failed": false
  },
  {
@@ -1408,7 +1408,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.368,
+  "latency_s": 3.363,
   "llm_failed": false
  },
  {
@@ -1434,7 +1434,7 @@
   "good_points": [
    "El alumno utiliza una estructura gramatical correcta y común para expresar una opinión: 'No pienso que...'."
   ],
-  "latency_s": 1.581,
+  "latency_s": 1.155,
   "llm_failed": false
  },
  {
@@ -1460,7 +1460,7 @@
   "good_points": [
    "Uso natural de la expresión 'en cuanto llego'."
   ],
-  "latency_s": 2.309,
+  "latency_s": 1.705,
   "llm_failed": false
  },
  {
@@ -1487,7 +1487,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 6.348,
+  "latency_s": 4.118,
   "llm_failed": false
  },
  {
@@ -1514,7 +1514,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.031,
+  "latency_s": 3.265,
   "llm_failed": false
  },
  {
@@ -1541,7 +1541,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.903,
+  "latency_s": 2.863,
   "llm_failed": false
  },
  {
@@ -1568,7 +1568,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.639,
+  "latency_s": 3.033,
   "llm_failed": false
  },
  {
@@ -1603,7 +1603,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 7.511,
+  "latency_s": 6.213,
   "llm_failed": false
  },
  {
@@ -1630,7 +1630,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 5.507,
+  "latency_s": 3.507,
   "llm_failed": false
  },
  {
@@ -1657,7 +1657,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.438,
+  "latency_s": 4.011,
   "llm_failed": false
  },
  {
@@ -1684,7 +1684,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.445,
+  "latency_s": 3.9,
   "llm_failed": false
  },
  {
@@ -1711,7 +1711,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.846,
+  "latency_s": 3.261,
   "llm_failed": false
  },
  {
@@ -1737,7 +1737,7 @@
   "good_points": [
    "Uso correcto del pretérito perfecto simple 'podieron' para expresar una acción pasada y puntual."
   ],
-  "latency_s": 1.731,
+  "latency_s": 1.309,
   "llm_failed": false
  },
  {
@@ -1764,7 +1764,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.39,
+  "latency_s": 2.869,
   "llm_failed": false
  },
  {
@@ -1791,7 +1791,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.964,
+  "latency_s": 3.266,
   "llm_failed": false
  },
  {
@@ -1820,7 +1820,7 @@
   "good_points": [
    "Uso de 'simpático/a' para describir la personalidad."
   ],
-  "latency_s": 5.583,
+  "latency_s": 4.559,
   "llm_failed": false
  },
  {
@@ -1847,7 +1847,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.017,
+  "latency_s": 3.365,
   "llm_failed": false
  },
  {
@@ -1874,7 +1874,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.2,
+  "latency_s": 3.689,
   "llm_failed": false
  },
  {
@@ -1901,7 +1901,7 @@
    "Uso correcto del verbo 'ser' para describir la profesión.",
    "Mención de la ciudad de Lille, demostrando conocimiento de lugares geográficos."
   ],
-  "latency_s": 1.971,
+  "latency_s": 1.561,
   "llm_failed": false
  },
  {
@@ -1928,7 +1928,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.827,
+  "latency_s": 3.354,
   "llm_failed": false
  },
  {
@@ -1955,7 +1955,7 @@
    "El alumno utiliza correctamente el pretérito perfecto compuesto 'me duele' para expresar un dolor que comenzó en el pasado y continúa en el presente.",
    "La expresión 'desde esta mañana' es precisa y natural para indicar el inicio del dolor."
   ],
-  "latency_s": 2.738,
+  "latency_s": 2.233,
   "llm_failed": false
  },
  {
@@ -1982,7 +1982,7 @@
    "El alumno utiliza el futuro simple de manera correcta y apropiada para expresar una intención.",
    "La elección del vocabulario ('traductor') es precisa y demuestra un buen dominio del léxico."
   ],
-  "latency_s": 2.354,
+  "latency_s": 2.032,
   "llm_failed": false
  },
  {
@@ -2009,7 +2009,7 @@
    "El uso del verbo 'pensar' en este contexto es preciso y natural.",
    "La estructura de la frase es clara y correcta."
   ],
-  "latency_s": 1.516,
+  "latency_s": 1.291,
   "llm_failed": false
  },
  {
@@ -2039,7 +2039,7 @@
    "Uso correcto del tiempo presente para expresar una acción futura ('voy').",
    "Uso de 'para' para indicar el propósito del viaje."
   ],
-  "latency_s": 4.433,
+  "latency_s": 3.91,
   "llm_failed": false
  },
  {
@@ -2068,7 +2068,7 @@
   "good_points": [
    "Uso correcto del verbo 'estar' para indicar ubicación."
   ],
-  "latency_s": 4.215,
+  "latency_s": 3.824,
   "llm_failed": false
  },
  {
@@ -2095,7 +2095,7 @@
    "Uso correcto del tiempo pasado (pretérito indefinido) para describir una acción completada en el fin de semana.",
    "Uso de 'visité' en lugar de un verbo más simple como 'fui'."
   ],
-  "latency_s": 2.37,
+  "latency_s": 1.94,
   "llm_failed": false
  },
  {
@@ -2121,7 +2121,7 @@
   "good_points": [
    "El uso del tiempo verbal 'soñé' es correcto y demuestra un buen manejo del pretérito indefinido."
   ],
-  "latency_s": 1.722,
+  "latency_s": 1.377,
   "llm_failed": false
  },
  {
@@ -2151,7 +2151,7 @@
    "Uso correcto del tiempo presente para expresar una acción habitual.",
    "La elección del nombre 'Paul' es natural y comprensible."
   ],
-  "latency_s": 4.553,
+  "latency_s": 4.191,
   "llm_failed": false
  },
  {
@@ -2177,7 +2177,7 @@
   "good_points": [
    "Uso correcto del tiempo presente para describir una rutina diaria."
   ],
-  "latency_s": 1.672,
+  "latency_s": 1.322,
   "llm_failed": false
  },
  {
@@ -2203,7 +2203,7 @@
   "good_points": [
    "Uso correcto del tiempo verbal 'voy a darle' para expresar una acción futura cercana."
   ],
-  "latency_s": 2.051,
+  "latency_s": 1.814,
   "llm_failed": false
  },
  {
@@ -2230,7 +2230,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.025,
+  "latency_s": 3.518,
   "llm_failed": false
  },
  {
@@ -2257,7 +2257,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.151,
+  "latency_s": 3.739,
   "llm_failed": false
  },
  {
@@ -2284,7 +2284,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.821,
+  "latency_s": 3.22,
   "llm_failed": false
  },
  {
@@ -2311,7 +2311,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.682,
+  "latency_s": 3.153,
   "llm_failed": false
  },
  {
@@ -2338,7 +2338,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.669,
+  "latency_s": 3.972,
   "llm_failed": false
  },
  {
@@ -2364,7 +2364,7 @@
   "good_points": [
    "El alumno utiliza una expresión de cortesía ('por favor') que es apropiada para el nivel A2."
   ],
-  "latency_s": 1.769,
+  "latency_s": 1.331,
   "llm_failed": false
  },
  {
@@ -2391,7 +2391,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.497,
+  "latency_s": 3.902,
   "llm_failed": false
  },
  {
@@ -2417,7 +2417,7 @@
   "good_points": [
    "El alumno utiliza la fórmula de cortesía 'Profe' de forma apropiada."
   ],
-  "latency_s": 1.53,
+  "latency_s": 1.185,
   "llm_failed": false
  },
  {
@@ -2444,7 +2444,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.808,
+  "latency_s": 3.831,
   "llm_failed": false
  },
  {
@@ -2477,7 +2477,7 @@
    }
   ],
   "good_points": [],
-  "latency_s": 7.451,
+  "latency_s": 6.518,
   "llm_failed": false
  },
  {
@@ -2509,7 +2509,7 @@
   "good_points": [
    "Uso de 'muy buena' para expresar intensidad."
   ],
-  "latency_s": 4.279,
+  "latency_s": 3.692,
   "llm_failed": false
  },
  {
@@ -2536,7 +2536,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.648,
+  "latency_s": 4.046,
   "llm_failed": false
  },
  {
@@ -2563,7 +2563,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.561,
+  "latency_s": 3.144,
   "llm_failed": false
  },
  {
@@ -2590,7 +2590,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.405,
+  "latency_s": 3.856,
   "llm_failed": false
  },
  {
@@ -2616,7 +2616,7 @@
   "good_points": [
    "El alumno utiliza un vocabulario sencillo y directo para expresar su deseo de dejar el trabajo."
   ],
-  "latency_s": 1.499,
+  "latency_s": 1.212,
   "llm_failed": false
  },
  {
@@ -2643,7 +2643,7 @@
    "Uso correcto del vocabulario 'enfermera'.",
    "Estructura simple y clara para describir la profesión de los padres."
   ],
-  "latency_s": 1.532,
+  "latency_s": 1.329,
   "llm_failed": false
  },
  {
@@ -2669,7 +2669,7 @@
   "good_points": [
    "El alumno utiliza el presente continuo 'estoy preparando' de forma correcta, mostrando dominio de una estructura gramatical relevante para expresar acciones en progreso."
   ],
-  "latency_s": 1.589,
+  "latency_s": 1.367,
   "llm_failed": false
  },
  {
@@ -2696,7 +2696,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.282,
+  "latency_s": 2.911,
   "llm_failed": false
  },
  {
@@ -2723,7 +2723,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.554,
+  "latency_s": 3.284,
   "llm_failed": false
  },
  {
@@ -2750,7 +2750,7 @@
    "Uso correcto del pretérito perfecto compuesto para indicar una acción reciente.",
    "La expresión 'jugando fútbol' es natural y precisa."
   ],
-  "latency_s": 1.403,
+  "latency_s": 1.35,
   "llm_failed": false
  },
  {
@@ -2776,7 +2776,7 @@
   "good_points": [
    "El alumno utiliza correctamente la expresión 'a nivel de' para expresar una preferencia específica."
   ],
-  "latency_s": 1.87,
+  "latency_s": 1.789,
   "llm_failed": false
  },
  {
@@ -2803,7 +2803,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.552,
+  "latency_s": 3.469,
   "llm_failed": false
  },
  {
@@ -2830,7 +2830,7 @@
    "El alumno utiliza correctamente la estructura 'voy a + infinitivo' para expresar una acción futura.",
    "La expresión 'para su cumpleaños' es correcta y natural."
   ],
-  "latency_s": 1.764,
+  "latency_s": 1.612,
   "llm_failed": false
  },
  {
@@ -2856,7 +2856,7 @@
   "good_points": [
    "El alumno utiliza una expresión idiomática común ('una historia muy divertida') que demuestra un buen manejo del vocabulario."
   ],
-  "latency_s": 1.273,
+  "latency_s": 1.218,
   "llm_failed": false
  },
  {
@@ -2883,7 +2883,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.495,
+  "latency_s": 3.318,
   "llm_failed": false
  },
  {
@@ -2918,7 +2918,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 6.962,
+  "latency_s": 6.621,
   "llm_failed": false
  },
  {
@@ -2947,7 +2947,7 @@
   "good_points": [
    "Uso de 'abrir' para expresar la intención de crear una cuenta."
   ],
-  "latency_s": 3.936,
+  "latency_s": 3.775,
   "llm_failed": false
  },
  {
@@ -2977,7 +2977,7 @@
    "Uso correcto del vocabulario de cortesía ('agradezco', 'amable invitación').",
    "Expresión de aceptación ('con gusto asistiré') es clara y adecuada."
   ],
-  "latency_s": 5.759,
+  "latency_s": 5.573,
   "llm_failed": false
  },
  {
@@ -3010,7 +3010,7 @@
    }
   ],
   "good_points": [],
-  "latency_s": 6.144,
+  "latency_s": 9.954,
   "llm_failed": false
  },
  {
@@ -3036,7 +3036,7 @@
   "good_points": [
    "Uso correcto del pretérito imperfecto 'trabaja' para describir una ocupación habitual."
   ],
-  "latency_s": 1.19,
+  "latency_s": 1.182,
   "llm_failed": false
  },
  {
@@ -3063,7 +3063,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 4.126,
+  "latency_s": 7.086,
   "llm_failed": false
  },
  {
@@ -3089,7 +3089,7 @@
   "good_points": [
    "El alumno usa el verbo 'tener que' correctamente para expresar una obligación."
   ],
-  "latency_s": 1.248,
+  "latency_s": 2.183,
   "llm_failed": false
  },
  {
@@ -3116,7 +3116,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.338,
+  "latency_s": 3.152,
   "llm_failed": false
  },
  {
@@ -3143,7 +3143,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.72,
+  "latency_s": 3.503,
   "llm_failed": false
  },
  {
@@ -3170,7 +3170,7 @@
   "doubtful": [],
   "rejected": [],
   "good_points": [],
-  "latency_s": 3.815,
+  "latency_s": 3.615,
   "llm_failed": false
  }
 ]
