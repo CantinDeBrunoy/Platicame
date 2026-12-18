@@ -132,35 +132,8 @@
   --mic-ring-listen: rgb(50 107 80 / 0.32);
   --mic-ring-wait: rgb(232 176 75 / 0.55);
 
-  /* Personnage de Profe et son salon (illustration) */
+  /* Fond derrière Profe (avant le chargement du décor, et autour des vignettes) */
   --profe-wall: #f3e3cc;
-  --profe-wall-2: #ecd7bb;
-  --profe-floor: #dfc4a2;
-  --profe-sky: #d4e6e4;
-  --profe-sun: #f2c36b;
-  --profe-hill: #a9c6a0;
-  --profe-city: #e9d2b4;
-  --profe-plant: #4f7f5a;
-  --profe-plant-2: #6f9c6c;
-  --profe-frame: #b98a5e;
-  --profe-shelf: #b98a5e;
-  --profe-book-1: #c4512b;
-  --profe-book-2: #326b50;
-  --profe-book-3: #e8b04b;
-  --profe-book-4: #657f9f;
-  --profe-pot: #c4512b;
-  --profe-sweater: #c4512b;
-  --profe-sweater-2: #a8401f;
-  --profe-collar: #fff9ef;
-  --profe-neck: #b9784c;
-  --profe-ear: #c98a5c;
-  --profe-skin: #d9a273;
-  --profe-hair: #3a261c;
-  --profe-nose: #a96c43;
-  --profe-cheek: #e3906f;
-  --profe-mouth: #7a2e1f;
-  --profe-outline: #30231c;
-  --profe-lens: rgb(255 255 255 / 0.18);
 
   /* Polices (embarquées via @fontsource, repli système) */
   --ff-display: "Fraunces", Georgia, "Times New Roman", serif;
@@ -286,17 +259,8 @@
   --mic-ring-listen: rgb(133 198 154 / 0.4);
   --mic-ring-wait: rgb(240 195 109 / 0.55);
 
-  /* Le salon de Profe en soirée */
+  /* Fond derrière Profe, le soir */
   --profe-wall: #4a372c;
-  --profe-wall-2: #54402f;
-  --profe-floor: #3d2c23;
-  --profe-sky: #5d6f7a;
-  --profe-sun: #f0c36d;
-  --profe-hill: #4f6b55;
-  --profe-city: #6d5a4a;
-  --profe-frame: #8a6646;
-  --profe-shelf: #8a6646;
-  --profe-collar: #f3e3cc;
 
   --sh-key: 0 2px 6px rgb(20 14 11 / 0.3);
   --sh-scene: 0 8px 22px rgb(20 14 11 / 0.35);

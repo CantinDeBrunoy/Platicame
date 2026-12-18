@@ -1,5 +1,9 @@
 // Profe dans les écrans : les retouches de la relecture T14 (accueil, étiquette d'état sur mobile).
+// Ce test lit le CSS : types de Node pour ce fichier seulement.
+/// <reference types="node" />
 import { act } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { renderRoute } from "@/test/utils";
 import { CallScreen } from "./CallScreen";
@@ -23,11 +27,14 @@ describe("Profe dans les écrans", () => {
     });
     const art = container.querySelector(".art") as HTMLElement;
     const chip = container.querySelector(".st-chip") as HTMLElement;
-    const artHeight = Number(/max-md:h-\[(\d+)px\]/.exec(art.className)?.[1]);
-    const m = /max-md:!top-\[calc\((\d+)px_-_(\d+)px\)\]/.exec(chip.className);
+    // La hauteur de l'image sur mobile est une variable CSS commune, définie dans le CSS de Profe.
+    const css = readFileSync(join(process.cwd(), "src", "styles", "profe.css"), "utf8");
+    const artHeight = Number(/--profe-art-h-mobile:\s*(\d+)px;/.exec(css)?.[1]);
+    expect(artHeight).toBeGreaterThan(0);
+    expect(art.className).toContain("max-md:h-[var(--profe-art-h-mobile)]");
+    const m = /max-md:!top-\[calc\(var\(--profe-art-h-mobile\)_-_(\d+)px\)\]/.exec(chip.className);
     expect(m).not.toBeNull();
-    expect(Number(m?.[1])).toBe(artHeight);
-    const top = artHeight - Number(m?.[2]);
+    const top = artHeight - Number(m?.[1]);
     const chipHeight = /max-md:!h-8\b/.test(chip.className) ? 32 : 40;
     // Le bord du bureau est à 87 % de la hauteur de l'image : l'étiquette tient entre lui et le bas.
     expect(top).toBeGreaterThanOrEqual(0.87 * artHeight);

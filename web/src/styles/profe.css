@@ -4,6 +4,11 @@
    découpée le long de son bord, passe devant Profe. */
 
 /* ---------- Mise en place ---------- */
+/* Hauteur de l'image de l'appel sur mobile. L'écran d'appel s'en sert pour la boîte de l'image, et
+   pour poser l'étiquette d'état sur la bande du bureau (dont le bord est à 87 % de cette hauteur). */
+:root {
+  --profe-art-h-mobile: 330px;
+}
 .profe {
   position: absolute;
   inset: 0;
