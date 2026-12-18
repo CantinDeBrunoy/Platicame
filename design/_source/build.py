@@ -155,7 +155,7 @@ SCREENS = [
     ("accueil.html", "02-tableau-de-bord", "Tableau-de-bord", "Tableau de bord", "", "", {}),
     ("bilan.html", "03-bilan-appel", "Bilan-appel", "Bilan d'appel", "", "", {}),
     ("carnet.html", "04-carnet-notes", "Carnet-notes", "Carnet de notes", "", "", {}),
-    ("bulletin.html", "04-bulletin", "Bulletin", "Bulletin du mois", "", "", {}),
+    ("bulletin.html", "04-bulletin", "Bulletin", "Bulletin de la semaine", "", "", {}),
     ("examen.html", "05-examen", "Examen", "Examen de départ — en cours", "noche", "", {}),
     ("bulletin-examen.html", "05-bulletin-examen", "Bulletin-examen", "Bulletin d'examen", "", "", {}),
 ]
