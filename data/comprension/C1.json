@@ -1,0 +1,22 @@
+[
+  {
+    "id": "c1_caleta",
+    "nivel": "C1",
+    "texto": "Durante décadas, los pescadores de una pequeña caleta del norte de Chile vivieron de la merluza. Cuando las capturas empezaron a disminuir, una bióloga recién llegada les propuso algo que sonaba absurdo: dejar de pescar en la mitad de la bahía durante tres años. La asamblea lo rechazó de inmediato, porque nadie podía permitirse perder la mitad de sus ingresos. Sin embargo, tras un invierno especialmente malo, los más jóvenes convencieron a sus padres de intentarlo, a condición de que la cooperativa repartiera las ganancias entre todos. Al tercer año, los peces habían vuelto en tal cantidad que la caleta se convirtió en un modelo estudiado en todo el continente, aunque algunos veteranos siguen sosteniendo que fue pura suerte.",
+    "preguntas": [
+      {"tipo": "literal", "pregunta": "¿Qué les propuso la bióloga a los pescadores?", "respuesta": "Dejar de pescar en la mitad de la bahía durante tres años.", "claves": [["dejar", "pesc"], ["no", "pesc"], ["mitad"], ["prohib"], ["zona"], ["descans"]]},
+      {"tipo": "causa", "pregunta": "¿Por qué terminaron aceptando la propuesta?", "respuesta": "Porque después de un invierno muy malo los jóvenes convencieron a sus padres, con la condición de repartir las ganancias.", "claves": [["invierno"], ["joven"], ["hijo"], ["reparti"], ["cooperativ"], ["convenc"], ["peor"], ["crisis"]]},
+      {"tipo": "inferencia", "pregunta": "¿Qué revela la actitud de los veteranos que hablan de pura suerte?", "respuesta": "Su orgullo o su escepticismo: les cuesta reconocer que se habían equivocado.", "claves": [["orgull"], ["equivoc"], ["reconoc"], ["escept"], ["terqu"], ["testarud"], ["admit"], ["razon"], ["cambi"]]}
+    ]
+  },
+  {
+    "id": "c1_editorial",
+    "nivel": "C1",
+    "texto": "Cuando la pequeña editorial de Gabriela, en Guadalajara, recibió una oferta de compra de un gran grupo internacional, la decisión parecía evidente: el dinero saldaría sus deudas y garantizaría el empleo de sus doce trabajadores. Sin embargo, Gabriela tardó semanas en contestar. Le inquietaba una cláusula aparentemente menor que permitía al comprador reorientar el catálogo según criterios de rentabilidad. Para ella, eso equivalía a renunciar a los poetas indígenas y a los autores desconocidos que habían dado prestigio a la editorial. Finalmente rechazó la oferta y lanzó una campaña de suscripciones entre sus lectores. Nadie apostaba por ella, pero dos años después la editorial había pagado sus deudas y duplicado sus lectores.",
+    "preguntas": [
+      {"tipo": "literal", "pregunta": "¿Qué oferta recibió la editorial de Gabriela?", "respuesta": "Una oferta de compra de un gran grupo internacional.", "claves": [["compr"], ["vend"], ["grupo"], ["dinero"]]},
+      {"tipo": "causa", "pregunta": "¿Por qué tardó tanto Gabriela en contestar?", "respuesta": "Por una cláusula que permitía cambiar el catálogo según la rentabilidad y abandonar a los poetas indígenas y a los autores desconocidos.", "claves": [["clausul"], ["catalog"], ["rentab"], ["poet"], ["autor"], ["indigen"], ["control"], ["libert"]]},
+      {"tipo": "inferencia", "pregunta": "¿Qué nos dice el final de la historia sobre los lectores de la editorial?", "respuesta": "Que eran fieles y valoraban su catálogo: apoyaron el proyecto con sus suscripciones.", "claves": [["fiel"], ["apoy"], ["valor"], ["compromet"], ["leal"], ["confi"], ["suscri"]]}
+    ]
+  }
+]

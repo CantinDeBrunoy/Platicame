@@ -1,0 +1,22 @@
+[
+  {
+    "id": "b2_huerta",
+    "nivel": "B2",
+    "texto": "En un barrio de Montevideo, los vecinos de un edificio antiguo llevaban años quejándose de un terreno abandonado junto a la entrada, lleno de basura. La municipalidad había prometido limpiarlo varias veces, pero nunca cumplía. Un día, Elena, una jubilada del tercer piso, bajó con unas bolsas y empezó a recoger la basura sola. Al principio los demás la miraban desde las ventanas con cierta vergüenza. A la semana siguiente ya eran diez, y en dos meses convirtieron el terreno en una huerta comunitaria. Cuando la municipalidad por fin mandó a sus empleados, ya no quedaba nada que limpiar, y el alcalde terminó sacándose una foto en la huerta.",
+    "preguntas": [
+      {"tipo": "literal", "pregunta": "¿De qué se quejaban los vecinos desde hacía años?", "respuesta": "De un terreno abandonado lleno de basura junto a la entrada del edificio.", "claves": [["basur"], ["terreno"], ["sucio"], ["abandon"]]},
+      {"tipo": "causa", "pregunta": "¿Por qué crees que los vecinos miraban a Elena con vergüenza?", "respuesta": "Porque ella hacía sola el trabajo que ellos no se habían animado a hacer, y no la ayudaban.", "claves": [["sola"], ["ayud"], ["nadie"], ["nada"], ["culp"]]},
+      {"tipo": "inferencia", "pregunta": "¿Qué critica la historia con el final de la foto del alcalde?", "respuesta": "Que los políticos se atribuyen el mérito de lo que hacen los ciudadanos, y que la municipalidad llegó tarde.", "claves": [["merit"], ["credito"], ["aprovech"], ["politic"], ["oportunis"], ["hipocr"], ["imagen"], ["publicidad"], ["tard"]]}
+    ]
+  },
+  {
+    "id": "b2_surf",
+    "nivel": "B2",
+    "texto": "Tras diez años trabajando en un banco en Quito, Fernando renunció para abrir una escuela de surf en un pueblo de la costa ecuatoriana. Sus padres pensaron que se había vuelto loco: tenía un buen sueldo, un departamento propio y un ascenso prometido. Los primeros meses fueron durísimos; casi no tenía alumnos y tuvo que vender su carro para pagar la renta del local. Sin embargo, en lugar de rendirse, empezó a dar clases gratuitas a los niños del pueblo los domingos. Algunos padres, agradecidos, lo recomendaron a los turistas de sus hostales. Hoy la escuela tiene cuatro instructores, y Fernando asegura que gana menos que antes, pero que no cambiaría su vida por nada.",
+    "preguntas": [
+      {"tipo": "literal", "pregunta": "¿Dónde trabajaba Fernando antes de abrir la escuela?", "respuesta": "En un banco en Quito.", "claves": [["banco"]]},
+      {"tipo": "secuencia", "pregunta": "¿Cómo consiguió por fin más alumnos?", "respuesta": "Dio clases gratuitas a los niños del pueblo y sus padres lo recomendaron a los turistas.", "claves": [["gratis"], ["gratuit"], ["nino"], ["recomend"], ["padre"], ["hostal"], ["turist"]]},
+      {"tipo": "inferencia", "pregunta": "Para Fernando, ¿qué es más importante que el dinero?", "respuesta": "Su calidad de vida, su libertad y hacer lo que le apasiona: gana menos pero es feliz.", "claves": [["feliz"], ["felicidad"], ["libert"], ["calidad"], ["pasion"], ["apasion"], ["gust"], ["vida"], ["tranquil"]]}
+    ]
+  }
+]
