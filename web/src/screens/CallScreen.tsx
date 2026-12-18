@@ -123,10 +123,10 @@ export function CallScreen() {
 
       <div className="flex min-h-0 flex-1 gap-5 px-6 pb-4 max-md:flex-col max-md:gap-2.5 max-md:px-2.5 max-md:pb-2">
         <section className="relative min-w-0 flex-1 md:min-h-[560px] max-md:flex max-md:flex-col max-md:gap-2.5" aria-label="Profe en appel">
-          <div className="art max-md:!relative max-md:h-[330px] max-md:!rounded-[26px]">
+          <div className="art max-md:!relative max-md:h-[var(--profe-art-h-mobile)] max-md:!rounded-[26px]">
             <ProfeScene />
           </div>
-          <span className="st-chip max-md:!top-[calc(330px_-_40px)] max-md:!left-3 max-md:!h-8 max-md:!px-3 max-md:!text-[13px]" role="status">
+          <span className="st-chip max-md:!top-[calc(var(--profe-art-h-mobile)_-_40px)] max-md:!left-3 max-md:!h-8 max-md:!px-3 max-md:!text-[13px]" role="status">
             {call.state === "speaking" ? (
               <AudioLines className="size-5 text-success-line" aria-hidden="true" />
             ) : (
