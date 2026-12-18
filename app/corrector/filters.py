@@ -95,8 +95,9 @@ def is_grammar_match(match: LTMatch, text: str) -> bool:
         return False
     if match.issue_type in WRITTEN_ISSUE_TYPES:
         return False
-    # Une suggestion qui ne change que les accents, la casse ou la ponctuation est une
-    # remarque d'écrit, inaudible à l'oral.
+    # Une suggestion qui ne change que les accents, la casse ou la ponctuation est traitée comme
+    # une remarque d'écrit. Limite connue : « trabajo » → « trabajó » s'entend (accent tonique)
+    # mais est écarté aussi, car les accents de la transcription ne sont pas fiables.
     fragment = normalize(match.fragment(text))
     if match.replacements and all(normalize(r) == fragment for r in match.replacements):
         return False

@@ -245,6 +245,10 @@ class CorrectorService:
             if span is None:
                 result.rejected.append(Rejected(error, RejectReason.NOT_IN_SENTENCE))
                 continue
+            # Choix assumé : une correction qui ne change qu'un accent écrit est rejetée, car
+            # Whisper place mal les accents. Revers : une vraie faute audible qui ne se voit
+            # qu'à l'accent (« trabajo » au lieu de « trabajó », présent au lieu de passé) est
+            # perdue. La précision passe avant le rappel (une fausse correction apprend une faute).
             if normalize(error.original) == normalize(error.correction):
                 result.rejected.append(Rejected(error, RejectReason.NO_CHANGE))
                 continue
