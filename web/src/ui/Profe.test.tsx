@@ -270,14 +270,20 @@ describe("le décor de Profe (images GPT)", () => {
     expect(container.querySelector("svg")).toBeNull();
   });
 
-  it("dans une vignette ronde (.portrait), pas de décor : seulement Profe", () => {
+  it("dans une vignette ronde (.portrait) : le mur du salon derrière Profe, sans la bande du bureau (hors cadre)", () => {
     const { container } = render(
-      <div className="portrait">
-        <ProfeScene />
+      <div data-theme="noche">
+        <div className="portrait">
+          <ProfeScene />
+        </div>
       </div>,
     );
-    expect(parts(container)).toEqual(["pf-figure"]);
-    expect(container.querySelector("img[data-part]")).toBeNull();
+    expect(parts(container)).toEqual(["decor", "pf-figure"]);
+    const decor = container.querySelector('[data-part="decor"]') as HTMLImageElement;
+    // L'examen (thème « noche ») : le salon du soir ; la petite image suffit pour une vignette.
+    expect(decor.dataset.moment).toBe("night");
+    expect(decor.getAttribute("sizes")).toBe("360px");
+    expect(CSS()).toMatch(/\.portrait \.pf-decor\s*\{[^}]*width: 298\.67%;/);
   });
 
   it("les images du décor existent, en 1536 et 768 px, et pèsent moins de 700 Ko au total", () => {

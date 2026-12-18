@@ -165,20 +165,17 @@ function readMoment(el: Element | null): DecorMoment {
 }
 
 /**
- * Où est posée la scène : dans une vignette ronde (.portrait), pas de décor ; sinon, le décor du
- * thème de l'ancêtre, suivi en direct (le thème change sur <html>, ou sur un écran comme l'examen).
+ * Le décor de la scène : le salon du thème de l'ancêtre, suivi en direct (le thème change sur
+ * <html>, ou sur un écran comme l'examen), et si la scène est une vignette ronde (.portrait).
  * null avant la première mesure : on ne charge aucune image de décor pour rien.
  */
 function useDecor(ref: React.RefObject<HTMLElement | null>) {
-  const [decor, setDecor] = useState<DecorMoment | "none" | null>(null);
+  const [decor, setDecor] = useState<{ moment: DecorMoment; portrait: boolean } | null>(null);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (el.closest(".portrait")) {
-      setDecor("none");
-      return;
-    }
-    const update = () => setDecor(readMoment(el));
+    const portrait = !!el.closest(".portrait");
+    const update = () => setDecor({ moment: readMoment(el), portrait });
     update();
     const mo = new MutationObserver(update);
     const host = el.parentElement?.closest("[data-theme]");
@@ -191,14 +188,14 @@ function useDecor(ref: React.RefObject<HTMLElement | null>) {
 }
 
 /** Une image du décor : le salon entier (fond), ou la bande du bureau (premier plan). */
-function DecorImage({ part, moment }: { part: "decor" | "desk"; moment: DecorMoment }) {
+function DecorImage({ part, moment, sizes }: { part: "decor" | "desk"; moment: DecorMoment; sizes: string }) {
   const [small, large] = DECOR[moment][part];
   return (
     <img
       className={`pf-${part}`}
       src={large}
       srcSet={`${small} 768w, ${large} 1536w`}
-      sizes="(max-width: 767px) 600px, 1100px"
+      sizes={sizes}
       width={DECOR_IMAGE.width}
       height={part === "decor" ? DECOR_IMAGE.height : DECOR_IMAGE.deskHeight}
       alt=""
@@ -212,19 +209,21 @@ function DecorImage({ part, moment }: { part: "decor" | "desk"; moment: DecorMom
 
 /**
  * Profe dans son salon : le décor de GPT en fond, Profe, puis la bande du bureau par-dessus.
- * Dans une vignette ronde (.portrait), pas de décor : le CSS cadre l'image sur le visage.
+ * Dans une vignette ronde (.portrait), le CSS cadre Profe sur le visage, et le mur du salon reste
+ * derrière elle, à la même échelle (le bureau est alors hors du cadre : pas de bande).
  * L'interface ne change pas : on la place sous un élément qui porte data-state.
  */
 export function ProfeScene({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const decor = useDecor(ref);
-  const moment = decor === "day" || decor === "night" ? decor : null;
+  const moment = decor?.moment;
+  const portrait = !!decor?.portrait;
   return (
-    <div ref={ref} aria-hidden="true" className={`profe ${className ?? ""}`} data-decor={moment ?? undefined}>
+    <div ref={ref} aria-hidden="true" className={`profe ${className ?? ""}`} data-decor={moment}>
       <div className="pf-stage">
-        {moment ? <DecorImage part="decor" moment={moment} /> : null}
-        <Figure sizes="(max-width: 767px) 300px, 560px" />
-        {moment ? <DecorImage part="desk" moment={moment} /> : null}
+        {moment ? <DecorImage part="decor" moment={moment} sizes={portrait ? "360px" : "(max-width: 767px) 600px, 1100px"} /> : null}
+        <Figure sizes={portrait ? "220px" : "(max-width: 767px) 300px, 560px"} />
+        {moment && !portrait ? <DecorImage part="desk" moment={moment} sizes="(max-width: 767px) 600px, 1100px" /> : null}
       </div>
     </div>
   );

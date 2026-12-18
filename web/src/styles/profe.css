@@ -56,8 +56,10 @@
   left: calc((var(--pf-cx) - var(--pf-w) / 2) * 1%);
   bottom: calc((12.744 - var(--pf-hide) * var(--pf-w) * 1.76875) * 1%);
 }
-/* Portrait rond (.portrait) : pas de décor, cadrage sur le visage ; le haut du chignon et les
-   épaules sortent du cadre, pour que le visage reste lisible à 120 px. */
+/* Portrait rond (.portrait) : cadrage sur le visage ; le haut du chignon et les épaules sortent
+   du cadre, pour que le visage reste lisible à 120 px. Le mur du salon reste derrière elle, à la
+   même échelle et à la même place que dans l'appel (calcul : Profe fait 140 % de la vignette, et
+   720 px de l'image ; elle commence à x = 418,8 et y = 133,6 dans le décor). Le bureau est hors cadre. */
 .portrait .pf-stage {
   inset: 0;
   width: auto;
@@ -69,6 +71,13 @@
   left: -21%;
   top: -27%;
   bottom: auto;
+}
+.portrait .pf-decor {
+  /* 1536 × 140 / 720 = 298,67 % ; -21 - 418,8 × 140 / 720 = -102,43 % ; -27 - 133,6 × 140 / 720 = -52,98 % */
+  width: 298.67%;
+  height: auto;
+  left: -102.43%;
+  top: -52.98%;
 }
 
 /* ---------- Calques ---------- */
