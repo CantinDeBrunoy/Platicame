@@ -8,6 +8,8 @@ interface EndState {
   sessionId: string;
   simulated: boolean;
   kind: "call" | "exam";
+  /** Fin subie (coupure de la communication), à signaler avant le bilan. */
+  reason?: string | null;
 }
 
 const POLL_MS = 2000;
@@ -65,6 +67,7 @@ export function CallEnd() {
         </div>
       </div>
       <div role="status" aria-live="polite">
+        {st.reason ? <p className="mx-auto mb-4 w-fit rounded-xl bg-highlight-soft px-4 py-2 text-sm font-semibold text-ink">{st.reason}</p> : null}
         <h1 className="mb-2">{exam ? "Profe corrige ta copie…" : "Profe prépare ton bilan…"}</h1>
         <p className="m-0 text-ink-2">
           {late

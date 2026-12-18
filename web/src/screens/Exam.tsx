@@ -124,7 +124,7 @@ function ExamLive({ examType }: { examType: ExamType }) {
   const navigate = useNavigate();
   const { data: profile, error: profileError } = useProfile();
   const call = useCall({ request: { kind: "exam", examType }, learner: profile ? { name: profile.name, level: profile.globalLevel } : null });
-  const { start, status, sessionId, source } = call;
+  const { start, status, sessionId, source, endReason } = call;
   const [showAnyway, setShowAnyway] = useState(false);
   const [lastSection, setLastSection] = useState<ExamSectionId | null>(null);
 
@@ -133,8 +133,9 @@ function ExamLive({ examType }: { examType: ExamType }) {
     if (ready) void start();
   }, [ready, start]);
   useEffect(() => {
-    if (status === "ended" && sessionId) navigate("/appel/fin", { replace: true, state: { sessionId, simulated: source === "simulator", kind: "exam" } });
-  }, [status, sessionId, source, navigate]);
+    if (status === "ended" && sessionId)
+      navigate("/appel/fin", { replace: true, state: { sessionId, simulated: source === "simulator", kind: "exam", reason: endReason } });
+  }, [status, sessionId, source, endReason, navigate]);
 
   const section = call.examSection;
   if (section !== lastSection) {

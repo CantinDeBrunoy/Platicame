@@ -6,7 +6,7 @@ import { api } from "@/api/client";
 import { mockApi } from "@/api/mocks";
 import type { CallMode, ClientEvent, ExamSectionId, ExamType, LiveEvent, SubLevel } from "@/api/types";
 import { callReducer, initialCallView, type ReceivedCorrection, type TranscriptEntry } from "./reducer";
-import { RtviConnection } from "./rtvi";
+import { CONNECTION_LOST, RtviClosedError, RtviConnection, openMicrophone } from "./rtvi";
 import { CALL_SCRIPT, EXAM_SCRIPT, type ScriptStep } from "./scripts";
 import { CallSimulator, DEFAULT_TIMING, type SimulatorTiming } from "./simulator";
 
@@ -30,6 +30,8 @@ export interface UseCall {
   status: CallStatus;
   source: CallSource | null;
   notice: string | null;
+  /** Raison d'une fin d'appel subie (coupure), à montrer sur l'écran de fin. */
+  endReason: string | null;
   error: string | null;
   sessionId: string | null;
   state: (typeof initialCallView)["state"];
@@ -53,9 +55,14 @@ export interface UseCall {
 }
 
 const HANGUP_GRACE_MS = 1500;
+export const CUT_OFF_NOTICE = "La communication a été coupée.";
 
 function simulatedId(kind: CallRequest["kind"]): string {
   return `sim-${kind}-${Date.now().toString(36)}`;
+}
+
+function stopStream(stream: MediaStream): void {
+  stream.getTracks().forEach((t) => t.stop());
 }
 
 export function useCall(opts: UseCallOptions): UseCall {
@@ -63,6 +70,7 @@ export function useCall(opts: UseCallOptions): UseCall {
   const [status, setStatus] = useState<CallStatus>("idle");
   const [source, setSource] = useState<CallSource | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [endReason, setEndReason] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -73,6 +81,7 @@ export function useCall(opts: UseCallOptions): UseCall {
   const conn = useRef<RtviConnection | null>(null);
   const sim = useRef<CallSimulator | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
+  const hangupTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Génération courante : un démontage (ou le double montage du mode strict) l'incrémente,
   // et un démarrage encore en cours s'arrête s'il appartient à une génération périmée.
   const gen = useRef(0);
@@ -114,6 +123,21 @@ export function useCall(opts: UseCallOptions): UseCall {
         startSimulator(simulatedId(o.request.kind));
         return;
       }
+      // Le micro d'abord : sans micro, aucune séance n'est créée côté serveur.
+      let mic: MediaStream;
+      try {
+        mic = await openMicrophone(o.inputDeviceId);
+      } catch (e) {
+        if (stale()) return;
+        const reason = e instanceof DOMException && e.name === "NotAllowedError" ? "micro refusé" : "micro indisponible";
+        setNotice(`Voix indisponible (${reason}) : appel simulé pour la démonstration.`);
+        startSimulator(simulatedId(o.request.kind));
+        return;
+      }
+      if (stale()) {
+        stopStream(mic);
+        return;
+      }
       let id: string;
       try {
         const started =
@@ -127,12 +151,18 @@ export function useCall(opts: UseCallOptions): UseCall {
               });
         id = started.sessionId;
       } catch (e) {
+        stopStream(mic);
         if (stale()) return;
         setStatus("error");
         setError(e instanceof Error ? e.message : String(e));
         return;
       }
-      const c = new RtviConnection({
+      if (stale()) {
+        stopStream(mic);
+        return;
+      }
+      let live = false;
+      const c: RtviConnection = new RtviConnection({
         onEvent,
         onRemoteStream: (stream) => {
           const el = audio.current ?? new Audio();
@@ -144,11 +174,16 @@ export function useCall(opts: UseCallOptions): UseCall {
           if (sinkId && withSink.setSinkId) void withSink.setSinkId(sinkId).catch(() => undefined);
           void el.play().catch(() => undefined);
         },
-        onClosed: () => {
+        onClosed: (reason) => {
+          if (conn.current !== c) return;
           conn.current = null;
+          // Coupure subie en plein appel : fin d'appel avec un avis, puis écran de fin.
+          if (reason === CONNECTION_LOST && live && !stale()) {
+            setEndReason(CUT_OFF_NOTICE);
+            dispatch({ type: "event", event: { type: "call_ended", sessionId: id, reportReady: false }, now: Date.now() });
+          }
         },
       });
-      if (stale()) return;
       conn.current = c;
       try {
         const requestData: Record<string, unknown> = {
@@ -158,22 +193,24 @@ export function useCall(opts: UseCallOptions): UseCall {
           ...(o.request.kind === "exam" ? { examType: o.request.examType } : {}),
           ...(o.learner ? { name: o.learner.name, level: o.learner.level } : {}),
         };
-        await c.connect({ requestData, inputDeviceId: o.inputDeviceId });
+        await c.connect({ requestData, mic });
         if (stale()) {
           c.close("abandon");
           return;
         }
+        live = true;
         setSessionId(id);
         setSource("voice");
         setStatus("live");
         setStartedAt(Date.now());
       } catch (e) {
         c.close("échec");
-        conn.current = null;
+        if (conn.current === c) conn.current = null;
         if (stale()) return;
-        const reason = e instanceof DOMException && e.name === "NotAllowedError" ? "micro refusé" : "connexion vocale impossible";
-        setNotice(`Voix indisponible (${reason}) : appel simulé pour la démonstration.`);
-        startSimulator(simulatedId(o.request.kind));
+        // Une vraie séance existe déjà : pas de bascule sur le simulateur sous un autre id, on affiche l'erreur.
+        const detail = e instanceof RtviClosedError ? "la communication a été coupée pendant l'ouverture" : e instanceof Error ? e.message : String(e);
+        setStatus("error");
+        setError(`connexion vocale impossible (${detail}).`);
       }
     },
     [onEvent, startSimulator],
@@ -187,6 +224,7 @@ export function useCall(opts: UseCallOptions): UseCall {
     const stale = () => gen.current !== myGen;
     dispatch({ type: "reset" });
     setError(null);
+    setEndReason(null);
     setStatus("connecting");
     try {
       await startInner(o, stale);
@@ -211,8 +249,12 @@ export function useCall(opts: UseCallOptions): UseCall {
       return;
     }
     c.sendClient({ type: "hang_up" });
-    // Si le serveur ne confirme pas, on termine quand même.
-    setTimeout(() => endLocally(false), HANGUP_GRACE_MS);
+    // Si le serveur ne confirme pas, on termine quand même (minuteur annulé si call_ended arrive ou au démontage).
+    if (hangupTimer.current) clearTimeout(hangupTimer.current);
+    hangupTimer.current = setTimeout(() => {
+      hangupTimer.current = null;
+      endLocally(false);
+    }, HANGUP_GRACE_MS);
   }, [sessionId, source, endLocally]);
 
   const askHelp = useCallback(() => send({ type: "help_request" }), [send]);
@@ -236,6 +278,8 @@ export function useCall(opts: UseCallOptions): UseCall {
   const ended = view.ended !== null;
   useEffect(() => {
     if (!ended) return;
+    if (hangupTimer.current) clearTimeout(hangupTimer.current);
+    hangupTimer.current = null;
     sim.current?.stop();
     sim.current = null;
     conn.current?.close();
@@ -255,6 +299,8 @@ export function useCall(opts: UseCallOptions): UseCall {
     () => () => {
       gen.current += 1;
       starting.current = false;
+      if (hangupTimer.current) clearTimeout(hangupTimer.current);
+      hangupTimer.current = null;
       sim.current?.stop();
       sim.current = null;
       conn.current?.close();
@@ -271,6 +317,7 @@ export function useCall(opts: UseCallOptions): UseCall {
     status: effectiveStatus,
     source,
     notice,
+    endReason,
     error,
     sessionId: sessionId ?? view.ended?.sessionId ?? null,
     state: view.state,

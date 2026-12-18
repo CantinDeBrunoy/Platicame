@@ -47,7 +47,7 @@ export function CallScreen() {
     inputDeviceId: settings.data?.inputDeviceId,
     outputDeviceId: settings.data?.outputDeviceId,
   });
-  const { start, status, sessionId, source } = call;
+  const { start, status, sessionId, source, endReason } = call;
 
   // L'appel démarre dès que le profil et les réglages sont là (le clic sur « Appeler Profe »
   // a précédé l'ouverture de l'écran).
@@ -58,9 +58,9 @@ export function CallScreen() {
 
   useEffect(() => {
     if (status === "ended" && sessionId) {
-      navigate("/appel/fin", { replace: true, state: { sessionId, simulated: source === "simulator", kind: "call" } });
+      navigate("/appel/fin", { replace: true, state: { sessionId, simulated: source === "simulator", kind: "call", reason: endReason } });
     }
-  }, [status, sessionId, source, navigate]);
+  }, [status, sessionId, source, endReason, navigate]);
 
   const { teacher, user } = lastLines(call.transcripts);
   const bubbles = [teacher, user].filter((b) => b !== undefined).sort((a, b) => a.turnIndex - b.turnIndex);
