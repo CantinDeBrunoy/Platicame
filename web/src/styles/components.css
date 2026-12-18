@@ -1,0 +1,303 @@
+/* Composants transverses (niveaux, notes, surlignage…) : uniquement des jetons du thème. */
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.num {
+  font-family: var(--ff-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Niveaux CECR */
+.lv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-family: var(--ff-num);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1;
+}
+.lv-A1 {
+  background: var(--level-a1);
+  color: var(--level-a1-ink);
+}
+.lv-A2 {
+  background: var(--level-a2);
+  color: var(--level-a2-ink);
+}
+.lv-B1 {
+  background: var(--level-b1);
+  color: var(--level-b1-ink);
+}
+.lv-B2 {
+  background: var(--level-b2);
+  color: var(--level-b2-ink);
+}
+.lv-C1 {
+  background: var(--level-c1);
+  color: var(--level-c1-ink);
+}
+.lv-C2 {
+  background: var(--level-c2);
+  color: var(--level-c2-ink);
+}
+.lv-xl {
+  height: auto;
+  min-width: 0;
+  padding: 10px 16px;
+  font-size: 34px;
+  border-radius: var(--r-md);
+}
+.lv-xxl {
+  height: auto;
+  min-width: 0;
+  padding: 14px 22px;
+  font-size: 60px;
+  border-radius: 16px;
+  font-weight: 800;
+}
+
+/* Notes sur 20 */
+.g {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 26px;
+  min-width: 46px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.g-low {
+  background: var(--grade-low-bg);
+  color: var(--grade-low-ink);
+}
+.g-mid {
+  background: var(--grade-mid-bg);
+  color: var(--grade-mid-ink);
+}
+.g-ok {
+  background: var(--grade-ok-bg);
+  color: var(--grade-ok-ink);
+}
+.g-top {
+  background: var(--grade-top-bg);
+  color: var(--grade-top-ink);
+}
+.g-xl {
+  height: auto;
+  padding: 12px 18px;
+  font-family: var(--ff-num);
+  font-size: 56px;
+  font-weight: 800;
+  border-radius: 16px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.g-xl small {
+  font-size: 22px;
+  font-weight: 600;
+  opacity: 0.75;
+  margin-left: 2px;
+  align-self: flex-start;
+  margin-top: 6px;
+}
+.g-lg {
+  height: auto;
+  padding: 8px 12px;
+  font-family: var(--ff-num);
+  font-size: 34px;
+  font-weight: 800;
+  border-radius: 14px;
+  line-height: 1;
+}
+.g-lg small {
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+/* Jauges de notes */
+.fill-low {
+  background: var(--grade-low-fill);
+}
+.fill-mid {
+  background: var(--grade-mid-fill);
+}
+.fill-ok {
+  background: var(--grade-ok-fill);
+}
+.fill-top {
+  background: var(--grade-top-fill);
+}
+
+/* Tendances */
+.tr-up {
+  color: var(--trend-up);
+}
+.tr-down {
+  color: var(--trend-down);
+}
+.tr-flat {
+  color: var(--trend-flat);
+}
+
+/* Catégorie d'erreur */
+.chip-cat {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 99px;
+  background: var(--info-soft);
+  color: var(--info-ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Surlignage d'erreur */
+.err {
+  background: var(--mark-bg);
+  color: var(--mark-ink);
+  border-radius: 4px;
+  padding: 0 3px;
+  text-decoration: underline wavy;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.fix {
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* Infobulle de correction (transcription annotée) */
+.tip {
+  position: relative;
+}
+.tip-btn {
+  display: inline;
+  border: 0;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  cursor: help;
+}
+.tip-box {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 20;
+  width: max-content;
+  max-width: 300px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--inverse);
+  color: var(--on-inverse);
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: var(--sh-pop);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s,
+    visibility 0.15s;
+  pointer-events: none;
+  text-decoration: none;
+}
+.tip-box::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 100%;
+  border: 7px solid transparent;
+  border-top-color: var(--inverse);
+}
+.tip:hover .tip-box,
+.tip:focus-visible .tip-box,
+.tip:focus .tip-box {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.tip-box b {
+  color: var(--success-line);
+}
+
+/* Pastille de compte (révisions dues) */
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: var(--highlight);
+  color: var(--on-highlight);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Carte retournable des révisions */
+.flip {
+  perspective: 1200px;
+}
+.flip-inner {
+  position: relative;
+  transition: transform 0.45s;
+  transform-style: preserve-3d;
+}
+.flip[data-flipped="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+}
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* Petites animations */
+@keyframes pulse-soft {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+.pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 1.2s linear infinite;
+}
