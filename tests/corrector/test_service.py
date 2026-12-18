@@ -339,6 +339,15 @@ async def test_llm_failure_returns_empty_result() -> None:
     assert result.errors == [] and result.good_points == []
 
 
+@pytest.mark.parametrize("sentence", ["", "   ", "\n\t "])
+async def test_empty_sentence_returns_empty_result_without_calls(sentence: str) -> None:
+    llm = FakeLLM()
+    lt = FakeLanguageTool()
+    result = await make_service(llm, lt).analyze(sentence, level="A2.1", turn_index=0)
+    assert result.errors == [] and not result.llm_failed
+    assert llm.calls == [] and lt.calls == []
+
+
 async def test_no_errors() -> None:
     llm = FakeLLM([output(good=["Bon usage de « ojalá + subjonctif »."])])
     result = await make_service(llm, FakeLanguageTool()).analyze(

@@ -188,6 +188,8 @@ class CorrectorService:
         de LanguageTool : le résultat est alors vide (`llm_failed`) ou dégradé."""
         started = time.perf_counter()
         result = CorrectionResult()
+        if not sentence.strip():
+            return result  # rien à analyser : ni LanguageTool ni LLM
 
         lt_started = time.perf_counter()
         lt_matches = await self._languagetool_check(sentence)
