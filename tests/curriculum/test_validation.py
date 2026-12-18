@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from app.curriculum.models import Curriculum, SubLevelFile
 from app.curriculum.validation import (
     SUB_LEVELS,
+    character_origin,
     load_curriculum,
     spain_forms,
     validate,
@@ -239,8 +240,36 @@ def test_voseo_in_texts_before_a2_2_is_refused():
 def test_national_voice_only_for_its_country(voice, country, ok):
     units = valid_block().units
     rp = units[0].roleplays[0]
-    character = rp.character.model_copy(update={"voice": voice})
+    # accent sans mot-clé d'origine : le pays de la scène fait foi
+    character = rp.character.model_copy(update={"voice": voice, "accent": "neutro"})
     changed = rp.model_copy(update={"character": character, "country": country})
     units[0] = units[0].model_copy(update={"roleplays": [changed, *units[0].roleplays[1:]]})
     reported = any(f"voix {voice}" in p for p in problems_of(block(units)))
     assert reported is not ok
+
+
+@pytest.mark.parametrize(
+    ("accent", "scene", "origin"),
+    [
+        ("venezolano (Barquisimeto), con algunas palabras mexicanas", "Mexique", "Venezuela"),
+        ("caraqueño (Venezuela), vive en Bogotá desde hace seis años", "Colombie", "Venezuela"),
+        ("chilango (Ciudad de México), vive en Lyon desde hace doce años", "France", "Mexique"),
+        ("porteño de Valparaíso (Chile)", "Chili", "Chili"),
+        ("porteño (voseo)", "Argentine", "Argentine"),  # pas de mot-clé : pays de la scène
+    ],
+)
+def test_character_origin_comes_from_the_accent(accent, scene, origin):
+    assert character_origin(accent, scene) == origin
+
+
+def test_national_voice_follows_the_character_origin_not_the_scene():
+    """Un Vénézuélien à Ciudad de México n'a pas la voix es-MX."""
+    units = valid_block().units
+    rp = units[0].roleplays[0]
+    character = rp.character.model_copy(
+        update={"accent": "venezolano (Barquisimeto)", "voice": "es-MX-male-1"}
+    )
+    changed = rp.model_copy(update={"character": character, "country": "Mexique"})
+    units[0] = units[0].model_copy(update={"roleplays": [changed, *units[0].roleplays[1:]]})
+    assert any("voix es-MX-male-1 pour un personnage de Venezuela" in p
+               for p in problems_of(block(units)))

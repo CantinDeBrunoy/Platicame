@@ -11,7 +11,8 @@ Règles vérifiées :
 - au moins 3 jeux de rôle par unité, exactement 3 scènes par projet ;
 - 20 à 40 mots par unité, dont 8 à 12 mots essentiels, chacun avec un exemple ;
 - vocabulaire visé d'un jeu de rôle pris dans l'unité ou dans ses prérequis directs ;
-- voix connue ; voix d'un pays (es-MX, es-CO…) seulement pour un personnage de ce pays ;
+- voix connue ; voix d'un pays (es-MX, es-CO…) seulement pour un personnage originaire de
+  ce pays (origine lue dans l'accent, sinon pays de la scène) ;
 - voseo seulement à partir de A2.2 : ni personnage marqué `voseo`, ni forme de voseo (vos,
   sos, tenés, querés, mirá…) dans les textes en espagnol avant ce sous-niveau ;
 - scénarios existants repris par un identifiant connu ;
@@ -67,6 +68,56 @@ VOICE_COUNTRIES: dict[str, frozenset[str]] = {
     "es-CL": frozenset({"Chili"}),
     "es-PE": frozenset({"Pérou"}),
 }
+
+# Origine d'un personnage, lue dans son accent (« caraqueño (Venezuela), vive en Bogotá »
+# → Venezuela) : le premier mot-clé trouvé dans le texte l'emporte. « porteño » seul est
+# ambigu (Buenos Aires ou Valparaíso) : il n'est pas dans la liste. Sans mot-clé reconnu,
+# l'origine est le pays de la scène.
+ORIGIN_KEYWORDS: dict[str, tuple[str, ...]] = {
+    "Mexique": (
+        "chilango", "tapatío", "oaxaqueño", "yucateco", "regiomontano", "mexicano", "méxico",
+        "jalisco", "guadalajara", "monterrey", "mérida", "oaxaca",
+    ),
+    "Colombie": (
+        "rolo", "paisa", "caleño", "costeño", "colombiano", "colombia", "bogotá", "medellín",
+        "antioquia", "quindío", "cali", "barranquilla", "cartagena",
+    ),
+    "Argentine": (
+        "cordobés", "rosarino", "mendocino", "argentino", "argentina", "buenos aires",
+        "córdoba", "rosario", "mendoza",
+    ),
+    "Uruguay": ("montevideano", "uruguayo", "uruguay", "montevideo"),
+    "Chili": ("chileno", "chile", "santiago", "valparaíso", "calama"),
+    "Pérou": (
+        "limeño", "arequipeño", "chalaco", "cusqueño", "peruano", "perú", "lima", "arequipa",
+        "callao", "cusco",
+    ),
+    "Équateur": ("quiteño", "cuencano", "guayaquileño", "ecuatoriano", "ecuador", "quito"),
+    "Venezuela": ("venezolano", "caraqueño", "venezuela", "caracas"),
+    "Paraguay": ("paraguayo", "asunción"),
+    "Bolivie": ("paceño", "boliviano", "la paz"),
+    "Guatemala": ("chapín", "guatemalteco"),
+    "Panama": ("panameño",),
+    "Porto Rico": ("puertorriqueño", "san juan"),
+    "Costa Rica": ("tico", "tica", "costarricense", "costa rica"),
+}
+_ORIGIN_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (re.compile(rf"\b{re.escape(keyword)}\b"), country)
+    for country, keywords in ORIGIN_KEYWORDS.items()
+    for keyword in keywords
+)
+
+
+def character_origin(accent: str, scene_country: str) -> str:
+    """Pays d'origine d'un personnage d'après son accent ; à défaut, le pays de la scène."""
+    text = accent.lower()
+    found = [
+        (match.start(), country)
+        for pattern, country in _ORIGIN_PATTERNS
+        if (match := pattern.search(text))
+    ]
+    return min(found)[1] if found else scene_country
+
 
 # Voseo : pronoms, présent et impératif. Le présent en -ís est déjà pris par la recherche des
 # formes d'Espagne (même terminaison que vosotros). Comparaison sur le mot d'origine, accents
@@ -195,9 +246,10 @@ def _check_roleplay(unit: Unit, rp: Roleplay, allowed_words: set[str]) -> list[s
     if rp.character.voice not in KNOWN_VOICES:
         problems.append(f"{where} : voix inconnue {rp.character.voice!r}")
     countries = VOICE_COUNTRIES.get(rp.character.voice[:5])
-    if countries is not None and rp.country not in countries:
+    origin = character_origin(rp.character.accent, rp.country)
+    if countries is not None and origin not in countries:
         problems.append(
-            f"{where} : voix {rp.character.voice} pour un personnage de {rp.country} "
+            f"{where} : voix {rp.character.voice} pour un personnage de {origin} "
             "(es-LA-neutral-1 si le pays n'a pas de voix)"
         )
     if rp.character.voseo and SUB_LEVELS.index(unit.sub_level) < SUB_LEVELS.index(VOSEO_FROM):

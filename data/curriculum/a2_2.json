@@ -389,13 +389,13 @@
             "name": "Josué",
             "accent": "chapín (Ciudad de Guatemala)",
             "personality_fr": "Étudiant organisé mais nerveux, qui veut que tout soit parfait pour sa sœur.",
-            "description_es": "hermano de tu amiga Paola, veinticuatro años, estudiante de ingeniería",
+            "description_es": "hermano de tu amiga Fabiola, veinticuatro años, estudiante de ingeniería",
             "caracter_es": "organizado pero nervioso, quiere que todo salga perfecto y repite las cosas dos veces",
             "voice": "es-LA-neutral-1"
           },
-          "situation_es": "El cumpleaños de Paola es el sábado. Josué llama al alumno para organizar una fiesta sorpresa en Ciudad de Guatemala.",
+          "situation_es": "El cumpleaños de Fabiola es el sábado. Josué llama al alumno para organizar una fiesta sorpresa en Ciudad de Guatemala.",
           "goal_es": "Decidir con Josué quién lleva qué (el pastel, las bebidas, la música), a qué hora llegan los invitados y dónde se juntan.",
-          "complications_es": "La casa de un amigo ya no está disponible y hay que buscar otro lugar; Paola llama a Josué en medio de la conversación y casi descubre la sorpresa.",
+          "complications_es": "La casa de un amigo ya no está disponible y hay que buscar otro lugar; Fabiola llama a Josué en medio de la conversación y casi descubre la sorpresa.",
           "target_words": ["el cumpleaños", "la sorpresa", "la fiesta", "llevar", "¿qué tal si…?", "voy a…", "juntarse"]
         }
       ],
@@ -597,7 +597,7 @@
             "caracter_es": "eficiente, directa, habla rápido cuando hay mucha gente en la fila",
             "voice": "es-MX-female-1"
           },
-          "situation_es": "Viernes por la mañana en la Central de Autobuses del Norte, en Ciudad de México. Rocío, la taquillera, antes vendía boletos en la TAPO y ahora trabaja en la Central del Norte, de donde salen los autobuses a Guadalajara. El alumno compra un boleto para Guadalajara; después le deja un audio a Ximena para avisarle a qué hora llega.",
+          "situation_es": "Viernes por la mañana en la Central de Autobuses del Norte, en Ciudad de México. Rocío, la taquillera, antes vendía boletos en la TAPO y ahora trabaja en la Central del Norte, porque su línea la cambió de terminal hace unos meses; de ahí salen los autobuses a Guadalajara. El alumno compra un boleto para Guadalajara; después le deja un audio a Ximena para avisarle a qué hora llega.",
           "goal_es": "Comprar el boleto, elegir el horario y el asiento, y avisar a Ximena la hora de llegada y el plan para la noche.",
           "complications_es": "El autobús de las ocho está lleno y el siguiente llega a Guadalajara a las cinco y media de la tarde; Rocío pregunta cuántas maletas lleva y si quiere un seguro de viaje.",
           "target_words": ["el viaje", "el equipaje", "voy a…", "el plan", "¿a qué hora nos vemos?", "pasado mañana", "sale / va"]
