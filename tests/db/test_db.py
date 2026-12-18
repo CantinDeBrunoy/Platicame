@@ -412,7 +412,7 @@ def test_failed_migration_rolls_back_and_restores_foreign_keys(
     conn.close()
 
     # Migration factice : elle crée une table, puis échoue sur une table inexistante.
-    broken = "CREATE TABLE half_done (x INTEGER);\nINSERT INTO table_that_does_not_exist VALUES (1);"
+    broken = "CREATE TABLE half_done (x INTEGER);\nINSERT INTO missing_table VALUES (1);"
     monkeypatch.setattr(schema, "MIGRATIONS", [*MIGRATIONS, broken])
     monkeypatch.setattr(schema, "SCHEMA_VERSION", SCHEMA_VERSION + 1)
     raw = sqlite3.connect(path)
