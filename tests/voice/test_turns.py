@@ -217,3 +217,21 @@ async def test_transcription_finished_after_the_turn_ended_is_dropped(make_stt) 
     fake.transcribe = slow_transcribe
     assert await transcribe(stt, speech(1.0)) == []
     assert stt._turn.text == "" and stt._turn.segments == []
+
+
+def test_whisper_is_never_downloaded(monkeypatch) -> None:
+    # Relecture : WhisperModel("deepdml/…") téléchargeait 1,6 Go si le cache était vide.
+    import faster_whisper
+
+    calls: list[dict] = []
+
+    def missing(name, **kwargs):
+        calls.append(kwargs)
+        raise FileNotFoundError("pas de cache")
+
+    monkeypatch.setattr(faster_whisper, "WhisperModel", missing)
+    monkeypatch.setattr(services, "_whisper_cache", {})
+    voice = VoiceSettings(_env_file=None, whisper_model="org/absent", whisper_device="cpu")
+    with pytest.raises(FileNotFoundError, match="Aucun téléchargement automatique"):
+        services.load_whisper(voice)
+    assert calls[0]["local_files_only"] is True

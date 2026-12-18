@@ -64,7 +64,11 @@ def add_cuda_dll_dirs() -> None:
 
 
 def load_whisper(voice: VoiceSettings):
-    """Charge (une fois) le modèle faster-whisper décrit par les réglages."""
+    """Charge (une fois) le modèle faster-whisper décrit par les réglages.
+
+    Ne télécharge rien : le modèle doit déjà être dans le cache Hugging Face (ou
+    `whisper_model` doit être un dossier local), sinon une erreur claire est levée.
+    """
     from faster_whisper import WhisperModel
 
     key = (voice.whisper_model, voice.whisper_device, voice.whisper_compute_type)
@@ -73,11 +77,20 @@ def load_whisper(voice: VoiceSettings):
             if voice.whisper_device == "cuda":
                 add_cuda_dll_dirs()
             logger.info(f"Chargement de Whisper {key}…")
-            model = WhisperModel(
-                voice.whisper_model,
-                device=voice.whisper_device,
-                compute_type=voice.whisper_compute_type,
-            )
+            try:
+                model = WhisperModel(
+                    voice.whisper_model,
+                    device=voice.whisper_device,
+                    compute_type=voice.whisper_compute_type,
+                    local_files_only=True,
+                )
+            except FileNotFoundError as exc:  # LocalEntryNotFoundError en hérite
+                raise FileNotFoundError(
+                    f"Modèle Whisper « {voice.whisper_model} » absent du cache local. "
+                    "Aucun téléchargement automatique : téléchargez-le une fois (avec "
+                    "l'accord de l'utilisateur, ≈ 1,6 Go pour large-v3-turbo) ou indiquez "
+                    "un dossier local dans PLATICAME_VOICE_WHISPER_MODEL."
+                ) from exc
             # Préchauffage : la première transcription sur GPU prend ≈ 3 s, les suivantes 0,3 s.
             segments, _ = model.transcribe(np.zeros(16000, dtype=np.float32), language="es")
             list(segments)
