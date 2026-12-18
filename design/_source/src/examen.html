@@ -1,0 +1,87 @@
+<style>
+.exam{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.ex-top{display:flex;align-items:center;gap:16px;padding:16px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-title{margin-right:auto}
+.ex-title h1{font-size:19px}
+.ex-title p{font-size:13px;color:var(--text-2)}
+.ex-total{display:flex;align-items:center;gap:6px;font-weight:600}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:18px 28px 0;max-width:1100px;width:100%;margin:0 auto}
+.step{display:flex;flex-direction:column;gap:8px}
+.step .track{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.step .track span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.step-l{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-3);font-weight:600}
+.step-l .n{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.step.done .step-l{color:var(--text-2)}
+.step.done .n{background:var(--agave);border-color:var(--agave);color:#10241A}
+.step.done .track span{background:var(--agave)}
+.step.now .step-l{color:var(--text)}
+.step.now .n{border-color:var(--accent);color:var(--accent)}
+.step .left{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--accent);display:inline-flex;align-items:center;gap:4px}
+.ex-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px}
+.ex-ava{position:relative;width:210px;height:210px;display:flex;align-items:center;justify-content:center}
+.ex-ava .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:ring 1.8s ease-out infinite}
+.ex-ava .ring.r2{animation-delay:.6s} .ex-ava .ring.r3{animation-delay:1.2s}
+@keyframes ring{from{transform:scale(.72);opacity:.55}to{transform:scale(1.06);opacity:0}}
+.ex-ava .avatar{width:148px;height:148px;border-radius:50%;background:var(--terracotta);color:#FBF7F0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:66px}
+.ex-state{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text-2)}
+.ex-state .dot{background:var(--accent)}
+.task{max-width:600px;text-align:center;font-size:17px;line-height:1.55}
+.task .es{color:var(--text-2)}
+.subs-off{display:flex;align-items:center;gap:14px;max-width:600px;width:100%;border:1.5px dashed var(--line);border-radius:18px;padding:16px 18px;color:var(--text-2);font-size:14px}
+.subs-off .i{color:var(--text-3)}
+.subs-off .btn{margin-left:auto}
+.rules{display:flex;gap:10px;align-items:center;justify-content:center;font-size:13px;color:var(--text-3);padding:0 24px 10px;text-align:center}
+.ex-bar{display:flex;justify-content:center;gap:18px;padding:16px 28px 22px;border-top:1px solid var(--line)}
+.cbtn{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px;padding:0;border:0;background:transparent;color:var(--text-2);font-size:12.5px;font-weight:500;cursor:pointer}
+.cbtn .disc{width:56px;height:56px;border-radius:50%;background:var(--raised);color:var(--text);display:flex;align-items:center;justify-content:center}
+.cbtn.quit .disc{width:72px;border-radius:28px;background:var(--rojo);color:#fff}
+.rail-now{display:none;padding:10px 16px 0;font-size:14px;font-weight:600;text-align:center}
+.rail-now span{color:var(--accent);font-variant-numeric:tabular-nums}
+@container app (max-width:760px){
+  .ex-top{padding:12px 16px}
+  .ex-title p{display:none}
+  .rail{padding:14px 16px 0;gap:6px}
+  .step-l{font-size:12px}
+  .step-l .t,.step .left{display:none}
+  .step-l{justify-content:center}
+  .step-l .n{width:20px;height:20px;font-size:11px}
+  .rail-now{display:block}
+  .ex-ava{width:170px;height:170px}
+  .ex-ava .avatar{width:118px;height:118px;font-size:52px}
+  .task{font-size:15.5px}
+  .subs-off{flex-wrap:wrap}
+  .subs-off .btn{margin-left:0}
+}
+</style>
+<div class="exam">
+  <header class="ex-top">
+    <div class="ex-title">
+      <h1>Examen de départ</h1>
+      <p>Profe te situe : pas d'aide ni de correction pendant l'examen</p>
+    </div>
+    <div class="ex-total" aria-label="Temps écoulé">[[i:clock:i-sm]]<span class="num">06:48</span><span class="faint" style="font-weight:500">/ ~20 min</span></div>
+  </header>
+
+  <ol class="rail" aria-label="Épreuves de l'examen">
+    <li class="step done"><div class="track"><span style="width:100%"></span></div><div class="step-l"><span class="n">[[i:check:i-sm]]</span><span class="t">Charla</span></div></li>
+    <li class="step now" aria-current="step"><div class="track"><span style="width:36%"></span></div><div class="step-l"><span class="n">2</span><span class="t">Comprensión</span><span class="left">[[i:clock:i-sm]]03:12</span></div></li>
+    <li class="step"><div class="track"><span style="width:0"></span></div><div class="step-l"><span class="n">3</span><span class="t">Gramática</span></div></li>
+    <li class="step"><div class="track"><span style="width:0"></span></div><div class="step-l"><span class="n">4</span><span class="t">Juego de rol</span></div></li>
+    <li class="step"><div class="track"><span style="width:0"></span></div><div class="step-l"><span class="n">5</span><span class="t">Opinión</span></div></li>
+  </ol>
+  <p class="rail-now">Épreuve 2 sur 5 · Comprensión · <span>03:12</span></p>
+
+  <section class="ex-stage" aria-label="Épreuve en cours">
+    <div class="ex-ava"><span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><span class="ring r3" aria-hidden="true"></span><div class="avatar" aria-hidden="true">P</div></div>
+    <p class="ex-state"><span class="dot" aria-hidden="true"></span>Profe lit un message vocal…</p>
+    <p class="task">Écoute le message d'une amie de Medellín, puis réponds à ses questions.<br><span class="es">« Si no entendiste algo, dime: ¿me lo repites, por favor? »</span></p>
+    <div class="subs-off">[[i:cc-off]]<span>Sous-titres masqués pendant l'épreuve de compréhension.</span><button class="btn btn-sm" type="button">Afficher quand même</button></div>
+  </section>
+
+  <p class="rules">[[i:lock:i-sm]]Pas de panneau de corrections ni d'aide en français pendant l'examen.</p>
+  <footer class="ex-bar" aria-label="Contrôles de l'examen">
+    <button class="cbtn" type="button" aria-pressed="false"><span class="disc">[[i:mic]]</span>Couper le micro</button>
+    <button class="cbtn" type="button" aria-pressed="false"><span class="disc">[[i:cc-off]]</span>Sous-titres</button>
+    <button class="cbtn quit" type="button"><span class="disc">[[i:hangup:i-lg]]</span>Quitter l'examen</button>
+  </footer>
+</div>

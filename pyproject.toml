@@ -35,7 +35,7 @@ asyncio_default_fixture_loop_scope = "function"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = [".venv", "web"]
+extend-exclude = [".venv", "web", "design"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]

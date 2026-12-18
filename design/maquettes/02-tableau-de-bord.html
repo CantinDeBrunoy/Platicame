@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platícame — Tableau de bord</title>
+<style>
+body{margin:0}
+/* ===== Platícame — système visuel des maquettes ===== */
+.app{
+  --sable-50:#FBF7F0; --sable-100:#F4ECDF; --sable-200:#E8DBC6; --sable-300:#D6C3A6;
+  --encre:#2A1F1A; --encre-2:#66544A; --encre-3:#8A7A6E;
+  --terracotta:#B4502D; --terracotta-700:#8F3B1E; --terracotta-100:#F6E0D5;
+  --agave:#2F6E55; --agave-700:#1F5F3F; --agave-100:#DCEBE2;
+  --maiz:#E3AE2F; --maiz-100:#FAEBC4;
+  --turquesa:#1A6E75; --turquesa-100:#D7ECEC;
+  --rojo:#C0281F;
+  --bg:var(--sable-100); --surface:var(--sable-50); --raised:#FFFFFF; --line:var(--sable-200);
+  --text:var(--encre); --text-2:var(--encre-2); --text-3:var(--encre-3);
+  --accent:var(--terracotta); --on-accent:#FFFFFF;
+  --mark-bg:#F9D9C9; --mark-text:#7A2E14;
+  --font-display:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --font-text:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r-sm:8px; --r-md:14px; --r-lg:22px;
+  container-type:inline-size; container-name:app;
+  box-sizing:border-box; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:var(--font-text); font-size:15px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.app.theme-noche{
+  --bg:#17120F; --surface:#211A16; --raised:#2E2520; --line:#43372F;
+  --text:#F4EADD; --text-2:#BFAE9F; --text-3:#9E8D80;
+  --accent:#E27A52; --on-accent:#1A120E;
+  --agave:#7BC09B; --maiz:#F0C44E; --turquesa:#6FC3C8;
+  --mark-bg:#5A2A18; --mark-text:#FFD9C7;
+}
+.app *,.app *::before,.app *::after{box-sizing:border-box}
+:where(.app) :is(h1,h2,h3,h4,p,ul,ol,figure){margin:0}
+:where(.app) :is(ul,ol){padding:0;list-style:none}
+:where(.app) :is(h1,h2,h3,.display){font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+:where(.app) h1{font-size:30px} :where(.app) h2{font-size:20px} :where(.app) h3{font-size:16px}
+:where(.app) a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+:where(.app) :is(button,select,input){font:inherit;color:inherit}
+.app .muted{color:var(--text-2)} .app .faint{color:var(--text-3)}
+.app .es{font-style:normal}
+.app .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.app .num{font-variant-numeric:tabular-nums}
+.i{width:20px;height:20px;flex:none;display:block}
+.i-sm{width:16px;height:16px}
+.i-lg{width:26px;height:26px}
+
+/* ----- Boutons ----- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--raised);color:var(--text);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-agave{background:var(--agave);border-color:var(--agave);color:#fff}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text-2)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px}
+.app.theme-noche .btn-agave{color:#10241A}
+
+/* ----- Cartes ----- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-head h2,.card-head h3{display:flex;align-items:center;gap:8px}
+
+/* ----- Niveaux CECR (même code couleur partout) ----- */
+.lv{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 9px;border-radius:7px;font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:.02em;color:#fff;white-space:nowrap}
+.lv-A1{background:#D9A441;color:#2A1F1A} .lv-A2{background:#C27A2C;color:#2A1F1A}
+.lv-B1{background:#B4502D} .lv-B2{background:#8A4466}
+.lv-C1{background:#1E7380} .lv-C2{background:#2E4A7A}
+.lv-xl{height:auto;min-width:0;padding:10px 16px;font-size:34px;border-radius:14px;line-height:1}
+
+/* ----- Notes sur 20 ----- */
+.g{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px;border-radius:7px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-rouge{background:#FBE3E0;color:#A3211A}
+.g-orange{background:#FCEBD7;color:#9A5410}
+.g-vert{background:#E1F0E5;color:#2F7148}
+.g-top{background:#1F5F3F;color:#fff}
+.g-top .i{width:13px;height:13px}
+.g-xl{height:auto;padding:10px 16px;font-family:var(--font-display);font-size:44px;border-radius:16px;line-height:1}
+.g-xl small{font-size:20px;font-weight:600;opacity:.75;margin-left:2px}
+.app.theme-noche .g-rouge{background:#4A1E1A;color:#FFB4AB}
+.app.theme-noche .g-orange{background:#47301A;color:#FFC98F}
+.app.theme-noche .g-vert{background:#1E3A2A;color:#9AD9B0}
+.app.theme-noche .g-top{background:#9AD9B0;color:#10241A}
+
+/* ----- Tendances ----- */
+.tr{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:600}
+.tr .i{width:15px;height:15px}
+.tr-up{color:#2F7148} .tr-down{color:#A3211A} .tr-flat{color:var(--text-3)}
+.app.theme-noche .tr-up{color:#9AD9B0} .app.theme-noche .tr-down{color:#FFB4AB}
+
+/* ----- Barres ----- */
+.bar{height:8px;border-radius:99px;background:var(--sable-200);overflow:hidden}
+.app.theme-noche .bar{background:#43372F}
+.bar > span{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar-agave > span{background:var(--agave)}
+.bar-maiz > span{background:var(--maiz)}
+
+/* ----- Étiquettes ----- */
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;background:var(--sable-200);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap}
+.chip-cat{background:var(--turquesa-100);color:#155A60}
+.app.theme-noche .chip{background:#3A2F28;color:var(--text)}
+.app.theme-noche .chip-cat{background:#163D40;color:#A9E0E3}
+.sev{display:inline-flex;gap:3px;align-items:center}
+.sev i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.sev i.on{background:var(--accent)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--agave);display:inline-block}
+
+/* ----- Surlignage d'erreur ----- */
+.err{background:var(--mark-bg);color:var(--mark-text);border-radius:4px;padding:0 3px;text-decoration:underline wavy;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+.fix{color:var(--agave);font-weight:600}
+
+/* ----- Coquille : barre latérale / barre du bas ----- */
+.shell{display:flex;min-height:100vh}
+.side{width:244px;flex:none;padding:24px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px;background:var(--surface)}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:-.02em;padding:0 10px;color:var(--text)}
+.wordmark b{color:var(--accent);font-weight:800}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;color:var(--text-2);text-decoration:none;font-weight:500}
+.nav a[aria-current="page"]{background:var(--terracotta-100);color:var(--terracotta-700);font-weight:700}
+.l-short{display:none}
+.nav .count{margin-left:auto;min-width:24px;height:22px;padding:0 7px;border-radius:99px;background:var(--maiz);color:#2A1F1A;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--bg)}
+.avatar-me{width:36px;height:36px;border-radius:50%;background:var(--agave);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.main{flex:1;min-width:0;padding:32px 40px 48px}
+.main-inner{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@container app (max-width:760px){
+  .shell{flex-direction:column}
+  .side{width:auto;order:2;position:sticky;bottom:0;z-index:5;flex-direction:row;padding:6px 4px;gap:0;border-right:0;border-top:1px solid var(--line)}
+  .side .wordmark,.side .side-foot{display:none}
+  .nav{flex-direction:row;flex:1;justify-content:space-around;gap:0}
+  .nav a{flex-direction:column;gap:2px;min-height:52px;min-width:52px;padding:6px 4px;font-size:10.5px;border-radius:10px;position:relative;justify-content:center;text-align:center;line-height:1.15}
+  .nav a[aria-current="page"]{background:transparent;color:var(--terracotta)}
+  .l-full{display:none} .l-short{display:inline}
+  .nav .count{position:absolute;top:2px;right:2px;margin:0;min-width:18px;height:17px;font-size:10.5px;padding:0 5px}
+  .main{padding:20px 16px 28px}
+  :where(.app) h1{font-size:25px}
+  .card{padding:18px;border-radius:18px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .app *,.app *::before,.app *::after{animation:none !important;transition:none !important}
+}
+
+/* ----- écran ----- */
+
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.s7{grid-column:span 7} .s5{grid-column:span 5} .s6{grid-column:span 6}
+.stack{display:flex;flex-direction:column;gap:20px}
+.hero{background:#8F3B1E;border-color:#8F3B1E;color:#FBF7F0;padding:30px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;border:38px solid rgba(251,247,240,.07)}
+.hero .eyebrow{color:#F6E0D5}
+.hero-quote{font-family:var(--font-display);font-size:26px;font-weight:600;line-height:1.25;max-width:460px}
+.hero-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.call-btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 28px 0 22px;border-radius:999px;border:0;background:#FBF7F0;color:#8F3B1E;font-family:var(--font-display);font-weight:800;font-size:20px;cursor:pointer}
+.call-btn .ph{width:38px;height:38px;border-radius:50%;background:#B4502D;color:#fff;display:flex;align-items:center;justify-content:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;font-weight:600;color:#F6E0D5}
+.select{appearance:none;min-height:48px;padding:0 42px 0 16px;border-radius:14px;border:1px solid rgba(251,247,240,.35);background:rgba(251,247,240,.1);color:#FBF7F0;font-weight:600;min-width:220px}
+.select option{color:#2A1F1A}
+.sel-wrap{position:relative;display:block}
+.sel-wrap .i{position:absolute;right:14px;top:50%;margin-top:-8px;pointer-events:none;color:#FBF7F0}
+.hero-meta{font-size:13.5px;color:#F6E0D5;position:relative;z-index:1}
+.level{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.level-top{display:flex;align-items:center;gap:16px}
+.level-top .muted{font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.kpi .i{color:var(--terracotta)}
+.kpi b{font-family:var(--font-display);font-size:22px;display:block;line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--text-2)}
+.prog-label{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);margin-bottom:6px}
+.skills-card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:center}
+.radar{width:100%;height:auto;display:block}
+.sk-list{display:flex;flex-direction:column;gap:2px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sk:last-child{border-bottom:0}
+.sk .lv{min-width:34px;height:22px;font-size:12px;padding:0 6px}
+.small-head{display:flex;align-items:center;gap:10px}
+.small-head .i{color:var(--terracotta)}
+.mission p{font-size:15.5px;margin:4px 0 14px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-2)}
+.big-num{font-family:var(--font-display);font-size:44px;font-weight:800;line-height:1}
+.rev-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.last{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.last-info{flex:1;min-width:180px}
+.conds{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.conds li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.conds .mk{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.conds .ok .mk{background:var(--agave-100);color:var(--agave)}
+.conds .ko .mk{background:var(--sable-200);color:var(--text-3)}
+.conds .ko{color:var(--text-2)}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-2);background:var(--bg);padding:4px 10px;border-radius:99px}
+@container app (max-width:1100px){
+  .s7,.s5,.s6{grid-column:span 12}
+}
+@container app (max-width:760px){
+  .dash{gap:14px}
+  .stack{gap:14px}
+  .hero{padding:22px}
+  .hero-quote{font-size:21px}
+  .call-btn{width:100%;justify-content:center}
+  .field,.select,.sel-wrap{width:100%}
+  .skills-card{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="shell">
+  <aside class="side"><div class="wordmark">Plat<b>í</b>came</div><nav class="nav" aria-label="Navigation principale"><a href="#" aria-current="page"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="l-full">Accueil</span><span class="l-short">Accueil</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg><span class="l-full">Parcours</span><span class="l-short">Parcours</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg><span class="l-full">Révisions</span><span class="l-short">Révisions</span><span class="count" aria-label="14 à réviser">14</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="l-full">Scénarios</span><span class="l-short">Scénarios</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><span class="l-full">Carnet de notes</span><span class="l-short">Carnet</span></a><a href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="l-full">Paramètres</span><span class="l-short">Réglages</span></a></nav><div class="side-foot"><div class="avatar-me" aria-hidden="true">C</div><div><div style="font-weight:600">Camille</div><div class="faint" style="font-size:13px">B1.1 · Latino neutre</div></div></div></aside>
+  <main class="main">
+    <div class="main-inner">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Jeudi 17 décembre</p>
+          <h1>¡Hola, Camille!</h1>
+        </div>
+      </header>
+
+      <div class="dash">
+        <section class="card hero s7" aria-label="Appeler Profe">
+          <p class="eyebrow">Profe est disponible</p>
+          <p class="hero-quote es">« ¿Qué onda, Camille? ¿Platicamos un rato de tu viaje a Oaxaca? »</p>
+          <div class="hero-row">
+            <button class="call-btn" type="button"><span class="ph"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>Appeler Profe</button>
+            <div class="field">
+              <label for="mode">Mode de l'appel</label>
+              <span class="sel-wrap"><select class="select" id="mode">
+                <option>Conversation libre</option>
+                <option>Jeu de rôle</option>
+                <option>Débat</option>
+                <option>Révision ciblée</option>
+              </select><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </div>
+          </div>
+          <p class="hero-meta">Objectif du jour : 20 min · appelle aujourd'hui pour garder ta série</p>
+        </section>
+
+        <section class="card level s5" aria-label="Ton niveau">
+          <div class="level-top">
+            <span class="lv lv-B1 lv-xl">B1.1</span>
+            <div>
+              <h2>Niveau global</h2>
+              <p class="muted">Seuil — tu racontes, tu donnes ton avis</p>
+            </div>
+          </div>
+          <div>
+            <div class="prog-label"><span>Vers B1.2</span><span class="num">62 %</span></div>
+            <div class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Progression vers B1.2"><span style="width:62%"></span></div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><svg class="i i-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .8 1.2 1.5 1.6 2.3 1.8C11 7.5 11.5 5 12 3z"/></svg><div><b class="num">9</b><span>jours d'affilée</span></div></div>
+            <div class="kpi"><svg class="i i-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><div><b class="num">2 340</b><span>points d'XP</span></div></div>
+          </div>
+        </section>
+
+        <section class="card s7" aria-label="Compétences">
+          <div class="card-head" style="flex-wrap:wrap"><h2>Tes 6 compétences</h2><span class="faint" style="font-size:13px">notes sur 20 · pointillés : 12, niveau maîtrisé</span></div>
+          <div class="skills-card">
+            <svg class="radar" viewBox="0 0 440 300" role="img" aria-label="Radar des six compétences sur 20 : Compréhension 13,5, Aisance 11,2, Grammaire 10,4, Vocabulaire 12,8, Prononciation 12,1, Interaction 14,2"><polygon points="220.0,122.0 244.2,136.0 244.2,164.0 220.0,178.0 195.8,164.0 195.8,136.0" fill="none" stroke="var(--line)" stroke-width="1"/><polygon points="220.0,94.0 268.5,122.0 268.5,178.0 220.0,206.0 171.5,178.0 171.5,122.0" fill="none" stroke="var(--line)" stroke-width="1"/><polygon points="220.0,66.0 292.7,108.0 292.7,192.0 220.0,234.0 147.3,192.0 147.3,108.0" fill="none" stroke="var(--line)" stroke-width="1"/><polygon points="220.0,38.0 317.0,94.0 317.0,206.0 220.0,262.0 123.0,206.0 123.0,94.0" fill="none" stroke="var(--line)" stroke-width="1"/><line x1="220" y1="150" x2="220.0" y2="38.0" stroke="var(--line)" stroke-width="1"/><line x1="220" y1="150" x2="317.0" y2="94.0" stroke="var(--line)" stroke-width="1"/><line x1="220" y1="150" x2="317.0" y2="206.0" stroke="var(--line)" stroke-width="1"/><line x1="220" y1="150" x2="220.0" y2="262.0" stroke="var(--line)" stroke-width="1"/><line x1="220" y1="150" x2="123.0" y2="206.0" stroke="var(--line)" stroke-width="1"/><line x1="220" y1="150" x2="123.0" y2="94.0" stroke="var(--line)" stroke-width="1"/><polygon points="220.0,82.8 278.2,116.4 278.2,183.6 220.0,217.2 161.8,183.6 161.8,116.4" fill="none" stroke="var(--agave)" stroke-width="1.2" stroke-dasharray="3 4"/><polygon points="220.0,74.4 274.3,118.6 270.4,179.1 220.0,221.7 161.3,183.9 151.1,110.2" fill="rgba(180,80,45,.18)" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="220.0" cy="74.4" r="4" fill="var(--accent)"/><text x="220.0" y="19.4" text-anchor="middle" font-size="15" fill="var(--text-2)">Compréhension</text><circle cx="274.3" cy="118.6" r="4" fill="var(--accent)"/><text x="329.6" y="82.7" text-anchor="start" font-size="15" fill="var(--text-2)">Aisance</text><circle cx="270.4" cy="179.1" r="4" fill="var(--accent)"/><text x="329.6" y="227.3" text-anchor="start" font-size="15" fill="var(--text-2)">Grammaire</text><circle cx="220.0" cy="221.7" r="4" fill="var(--accent)"/><text x="220.0" y="290.6" text-anchor="middle" font-size="15" fill="var(--text-2)">Vocabulaire</text><circle cx="161.3" cy="183.9" r="4" fill="var(--accent)"/><text x="110.4" y="227.3" text-anchor="end" font-size="15" fill="var(--text-2)">Prononciation</text><circle cx="151.1" cy="110.2" r="4" fill="var(--accent)"/><text x="110.4" y="82.7" text-anchor="end" font-size="15" fill="var(--text-2)">Interaction</text></svg>
+            <ul class="sk-list">
+              <li class="sk"><span>Compréhension orale</span><span class="lv lv-B1">B1</span><span class="g g-vert">13,5</span><span class="tr tr-up" aria-label="en hausse"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></li>
+              <li class="sk"><span>Aisance à l'oral</span><span class="lv lv-A2">A2</span><span class="g g-orange">11,2</span><span class="tr tr-up" aria-label="en hausse"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></li>
+              <li class="sk"><span>Grammaire</span><span class="lv lv-A2">A2</span><span class="g g-orange">10,4</span><span class="tr tr-flat" aria-label="stable"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></span></li>
+              <li class="sk"><span>Vocabulaire</span><span class="lv lv-B1">B1</span><span class="g g-vert">12,8</span><span class="tr tr-up" aria-label="en hausse"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></li>
+              <li class="sk"><span>Prononciation</span><span class="lv lv-B1">B1</span><span class="g g-vert">12,1</span><span class="tr tr-down" aria-label="en baisse"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></li>
+              <li class="sk"><span>Interaction</span><span class="lv lv-B1">B1</span><span class="g g-vert">14,2</span><span class="tr tr-up" aria-label="en hausse"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="stack s5">
+          <section class="card mission" aria-label="Mission du jour">
+            <div class="small-head"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg><h3>Mission du jour</h3><span class="status" style="margin-left:auto">À faire</span></div>
+            <p>Utilise 3 fois le subjonctif pendant un appel <span class="muted es">(ojalá…, quiero que…, es importante que…)</span>.</p>
+            <div class="bar bar-maiz"><span style="width:0%"></span></div>
+          </section>
+          <section class="card" aria-label="Révisions à faire">
+            <div class="small-head"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg><h3>Révisions à faire</h3></div>
+            <div class="rev-row" style="margin-top:12px">
+              <div><span class="big-num num">14</span> <span class="muted">éléments dus aujourd'hui</span></div>
+              <a class="btn btn-agave" href="#">Réviser</a>
+            </div>
+          </section>
+        </div>
+
+        <section class="card s6" aria-label="Dernier appel">
+          <div class="card-head"><h2>Dernier appel</h2><a href="#" style="font-weight:600;font-size:14px">Voir le bilan</a></div>
+          <div class="last">
+            <span class="g g-vert g-xl num">13,4<small>/20</small></span>
+            <div class="last-info">
+              <p style="font-weight:600">Conversation libre · niveau visé <span class="lv lv-B1" style="height:22px;min-width:0;font-size:12px">B1.1</span></p>
+              <p class="muted" style="font-size:14px">Mercredi 16 décembre · 12 min 40 · +120 XP</p>
+              <p class="muted" style="font-size:14px;margin-top:6px">« Bel appel : tu racontes ton voyage avec aisance. Attention à <i>ser / estar</i>. »</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card s6" aria-label="Prochain examen de passage">
+          <div class="card-head"><h2>Prochain examen <span class="lv lv-B2">B2</span></h2><span class="lock"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Verrouillé</span></div>
+          <ul class="conds">
+            <li class="ok"><span class="mk"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>Examen de départ passé</span></li>
+            <li class="ko"><span class="mk"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Moyenne d'au moins 14/20 sur les 5 derniers appels — <b class="num">12,2</b> actuellement</span></li>
+            <li class="ko"><span class="mk"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Compétences du niveau B1 validées — <b class="num">5 sur 8</b></span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</body>
+</html>
