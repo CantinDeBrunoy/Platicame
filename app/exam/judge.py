@@ -1,0 +1,165 @@
+"""Juge de l'escalier adaptatif : classe une réplique de l'élève par rapport au niveau estimé.
+
+Deux étages :
+1. des règles en code, sans appel au LLM : réplique vide ou de moins de 3 mots → `sin_datos` ;
+   réplique surtout en français (au moins 3 mots, au moins la moitié en français) →
+   `por_debajo` ;
+2. sinon, un appel LLM court en JSON (prompt « Juge de l'escalier adaptatif » de
+   `prompts/02_examinador.md`), avec quelques indicateurs calculés en code (temps verbaux,
+   part de français, demandes d'aide ou de répétition).
+
+Le juge ne lève jamais d'exception : en cas d'erreur du LLM, il renvoie `sin_datos` (le
+niveau ne bouge pas) avec la raison.
+"""
+
+import json
+import re
+from dataclasses import dataclass
+from typing import Any, Literal, Protocol
+
+from pydantic import BaseModel
+
+from app.exam.prompt import judge_prompt
+from app.exam.staircase import Verdict
+from app.grading.metrics import TENSE_ORDER, detect_tenses, is_french_word, tokenize
+from app.llm.ollama import LLMClient, LLMError
+from app.shared.types import ExamSectionId
+
+MIN_WORDS_TO_JUDGE = 3
+FRENCH_RATIO_FAIL = 0.5
+JUDGE_TEMPERATURE = 0.0
+JUDGE_MAX_TOKENS = 120
+
+# Demandes d'aide et de répétition (mêmes idées que app.grading.metrics, version courte).
+_HELP_RE = re.compile(
+    r"c[oó]mo se dice|qu[eé] significa|qu[eé] quiere decir|comment on dit|c'est quoi",
+    re.IGNORECASE,
+)
+_REPEAT_RE = re.compile(
+    r"no entiendo|no entend[ií]|no comprendo|puedes? repetir|repite|m[aá]s despacio|"
+    r"otra vez,? por favor|je ne comprends pas|pardon\?",
+    re.IGNORECASE,
+)
+
+
+def asks_help(text: str) -> bool:
+    return bool(_HELP_RE.search(text))
+
+
+def asks_repeat(text: str) -> bool:
+    return bool(_REPEAT_RE.search(text))
+
+
+class JudgeOutput(BaseModel):
+    """Sortie JSON du juge (prompt « Juge de l'escalier adaptatif »)."""
+
+    veredicto: Literal["por_encima", "al_nivel", "por_debajo", "sin_datos"]
+    motivo: str = ""
+
+
+JUDGE_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "veredicto": {
+            "type": "string",
+            "enum": ["por_encima", "al_nivel", "por_debajo", "sin_datos"],
+        },
+        "motivo": {"type": "string"},
+    },
+    "required": ["veredicto", "motivo"],
+}
+
+
+@dataclass(frozen=True)
+class JudgeRequest:
+    """Ce que le juge reçoit : la réplique de l'élève et son contexte."""
+
+    level: str  # niveau estimé au moment de la réplique
+    section: ExamSectionId
+    question: str  # dernière réplique de Profe
+    answer: str  # réplique de l'élève
+    turn_index: int  # indice de la réplique de l'élève dans la transcription
+
+
+@dataclass(frozen=True)
+class JudgeResult:
+    verdict: Verdict
+    reason: str
+    source: str  # « codigo » (règle en code) ou « juez » (LLM)
+
+
+class Judge(Protocol):
+    """Interface d'un juge (le LLM, ou un faux juge dans les tests)."""
+
+    async def judge(self, request: JudgeRequest) -> JudgeResult: ...
+
+
+def indicators(answer: str) -> dict[str, Any]:
+    """Indicateurs calculés en code, donnés au juge."""
+    tokens = tokenize(answer)
+    french = sum(1 for t in tokens if is_french_word(t))
+    tenses = detect_tenses(answer)
+    return {
+        "palabras": len(tokens),
+        "tiempos_verbales": [t for t in TENSE_ORDER if t in tenses],
+        "porcentaje_frances": round(100 * french / len(tokens), 1) if tokens else 0.0,
+        "pide_ayuda": asks_help(answer),
+        "pide_repeticion": asks_repeat(answer),
+    }
+
+
+def code_verdict(answer: str) -> JudgeResult | None:
+    """Verdict décidé en code sans appeler le LLM, ou None s'il faut le LLM."""
+    tokens = tokenize(answer)
+    if len(tokens) < MIN_WORDS_TO_JUDGE:
+        return JudgeResult("sin_datos", "réplique trop courte", "codigo")
+    french = sum(1 for t in tokens if is_french_word(t))
+    if french / len(tokens) >= FRENCH_RATIO_FAIL:
+        return JudgeResult("por_debajo", "réplique surtout en français", "codigo")
+    return None
+
+
+class LlmJudge:
+    """Juge par un appel LLM court en JSON (par défaut le modèle de l'examinateur).
+
+    `options` doit garder le même `num_ctx` que l'examinateur quand c'est le même modèle :
+    Ollama recharge le modèle à chaque changement de `num_ctx`.
+    """
+
+    def __init__(
+        self,
+        llm: LLMClient,
+        *,
+        model: str | None = None,
+        options: dict[str, Any] | None = None,
+    ) -> None:
+        self.llm = llm
+        self.model = model
+        self.options = {"temperature": JUDGE_TEMPERATURE, "num_predict": JUDGE_MAX_TOKENS}
+        self.options.update(options or {})
+
+    async def judge(self, request: JudgeRequest) -> JudgeResult:
+        decided = code_verdict(request.answer)
+        if decided is not None:
+            return decided
+        system = judge_prompt(
+            level=request.level,
+            section=request.section,
+            question=request.question.strip() or "(sin pregunta)",
+            answer=request.answer.strip(),
+            indicators=json.dumps(indicators(request.answer), ensure_ascii=False),
+        )
+        try:
+            output = await self.llm.chat_json(
+                [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": "Devuelve solo el JSON."},
+                ],
+                JudgeOutput,
+                model=self.model,
+                options=self.options,
+                schema=JUDGE_SCHEMA,
+            )
+        except LLMError as exc:
+            return JudgeResult("sin_datos", f"juge indisponible : {exc}"[:200], "juez")
+        return JudgeResult(output.veredicto, output.motivo.strip(), "juez")
