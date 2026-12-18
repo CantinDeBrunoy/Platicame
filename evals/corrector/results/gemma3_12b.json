@@ -1,0 +1,3176 @@
+[
+ {
+  "phrase": "Ayer fui al mercado con mi hermana y compramos muchas frutas.",
+  "nivel": "A2.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito indefinido para acciones pasadas (ayer).",
+   "Estructura de frase sencilla y clara: sujeto + verbo + complemento."
+  ],
+  "latency_s": 2.546,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Eh, pues, me gusta mucho cocinar, sobre todo platos mexicanos.",
+  "nivel": "A2.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza el verbo 'gustar' correctamente, una estructura común en español.",
+   "La expresión 'sobre todo' es precisa y muestra un vocabulario variado."
+  ],
+  "latency_s": 1.529,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Vivo en Lyon desde hace cinco años, pero soy de Marsella.",
+  "nivel": "A2.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno usa correctamente el pretérito perfecto compuesto 'he vivido' para indicar una acción que comenzó en el pasado y continúa en el presente.",
+   "La estructura 'ser de' para indicar origen es correcta y común en español latinoamericano."
+  ],
+  "latency_s": 2.431,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Cuando era niño, pasaba los veranos en la casa de mis abuelos.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito imperfecto 'cuando era niño'.",
+   "Estructura de frase clara y sencilla, típica de un nivel B1."
+  ],
+  "latency_s": 2.313,
+  "llm_failed": false
+ },
+ {
+  "phrase": "si tuviera mas tiempo aprenderia a tocar la guitarra",
+  "nivel": "B1.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del condicional para expresar una hipótesis: 'si tuviera'.",
+   "La estructura 'aprendería a tocar' es correcta y muestra un buen manejo del vocabulario musical."
+  ],
+  "latency_s": 2.485,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ojalá que mañana haga buen tiempo, porque queremos ir a la playa.",
+  "nivel": "B1.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto de 'ojalá' para expresar un deseo.",
+   "La estructura 'queremos ir a la playa' es clara y natural."
+  ],
+  "latency_s": 1.399,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Estoy un poco cansado porque anoche me acosté muy tarde.",
+  "nivel": "A2.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del tiempo pretérito indefinido para expresar una acción pasada puntual: 'me acosté'."
+  ],
+  "latency_s": 1.718,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mi hermano es ingeniero y trabaja en una empresa de energía solar.",
+  "nivel": "A2.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del verbo 'ser' para describir la profesión.",
+   "Vocabulario específico (ingeniero, energía solar) demuestra interés y conocimiento."
+  ],
+  "latency_s": 1.889,
+  "llm_failed": false
+ },
+ {
+  "phrase": "No creo que sea una buena idea salir con esta lluvia.",
+  "nivel": "B1.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza correctamente el verbo 'creer' en una construcción impersonal.",
+   "La expresión 'una buena idea' es natural y común en español latinoamericano."
+  ],
+  "latency_s": 1.656,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Hoy desayuné temprano y después tomé el metro para ir a la oficina.",
+  "nivel": "A2.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno usa correctamente el pretérito perfecto compuesto 'desayuné' para referirse a una acción reciente.",
+   "La estructura 'después tomé el metro' es clara y correcta."
+  ],
+  "latency_s": 2.123,
+  "llm_failed": false
+ },
+ {
+  "phrase": "La verdad es que me cuesta entender a la gente cuando habla muy rápido.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza una expresión idiomática común 'me cuesta' para expresar dificultad, lo cual es apropiado para su nivel."
+  ],
+  "latency_s": 1.75,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Me encantan las películas de terror, aunque a veces me dan miedo.",
+  "nivel": "A2.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto de 'me encantan' para expresar gusto.",
+   "Uso de 'aunque' para introducir una concesión, mostrando cierta complejidad en la expresión."
+  ],
+  "latency_s": 1.959,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Es que, es que no sé cómo decirlo, pero creo que tienes razón.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza la expresión 'tienes razón' de forma correcta y natural."
+  ],
+  "latency_s": 1.42,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Le dije a mi jefe que necesitaba unos días de vacaciones.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza correctamente el tiempo verbal 'dije' para expresar una acción pasada.",
+   "La frase es clara y concisa, transmitiendo la información de manera efectiva."
+  ],
+  "latency_s": 1.506,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Hace dos semanas que estoy buscando departamento en el centro.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del tiempo presente perfecto compuesto para indicar una acción que comenzó en el pasado y continúa en el presente.",
+   "La expresión 'buscando departamento' es precisa y común en Latinoamérica."
+  ],
+  "latency_s": 1.626,
+  "llm_failed": false
+ },
+ {
+  "phrase": "me gustaria viajar a colombia el año que viene para conocer cartagena",
+  "nivel": "A2.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza correctamente la estructura 'me gustaría + infinitivo' para expresar un deseo.",
+   "El alumno emplea el futuro 'el año que viene' de forma adecuada."
+  ],
+  "latency_s": 2.088,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Si hubiera sabido que venías, te habría preparado algo de comer.",
+  "nivel": "C1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del condicional perfecto para expresar una acción pasada que no se realizó.",
+   "La estructura 'Si + hubiera + participio pasado' es precisa y demuestra un buen dominio de la gramática condicional."
+  ],
+  "latency_s": 2.53,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Por más que lo intento, no logro acostumbrarme al horario de aquí.",
+  "nivel": "B2.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El uso de 'por más que' para expresar dificultad es preciso y natural.",
+   "La expresión 'no logro acostumbrarme' demuestra un buen manejo del vocabulario y la gramática."
+  ],
+  "latency_s": 3.063,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mis padres se conocieron en la universidad cuando estudiaban medicina.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del tiempo pretérito perfecto simple para narrar un evento pasado.",
+   "La frase es clara y concisa."
+  ],
+  "latency_s": 1.647,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Tengo que llamar a mi mamá porque hoy es su cumpleaños.",
+  "nivel": "A2.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza correctamente el tiempo presente para expresar una obligación futura ('Tengo que llamar').",
+   "La estructura 'porque hoy es su cumpleaños' es clara y precisa."
+  ],
+  "latency_s": 2.115,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Para mí, lo más importante en un trabajo es el buen ambiente.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza una expresión común y apropiada para expresar su opinión: 'Para mí...'.",
+   "La frase es clara y concisa, transmitiendo el mensaje de forma efectiva."
+  ],
+  "latency_s": 1.805,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Busco a alguien que me pueda ayudar con la mudanza el sábado.",
+  "nivel": "B1.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del condicional 'pueda' para expresar una posibilidad."
+  ],
+  "latency_s": 1.369,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Pues mira, yo pienso que las redes sociales tienen cosas buenas y cosas malas.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza expresiones idiomáticas como 'cosas buenas y cosas malas', lo cual demuestra un buen manejo del lenguaje coloquial.",
+   "La estructura 'yo pienso que...' es correcta y común en español latinoamericano."
+  ],
+  "latency_s": 1.99,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Anoche estuve viendo una serie argentina y me quedé despierto hasta las dos.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito perfecto compuesto 'estuve viendo' para una acción pasada con relevancia en el presente (el alumno aún recuerda haber visto la serie).",
+   "Uso natural de la expresión 'me quedé despierto'"
+  ],
+  "latency_s": 1.881,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Dudo que el gobierno cambie esa ley antes de las elecciones.",
+  "nivel": "B2.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto de 'dudo que' + subjuntivo.",
+   "La frase es clara y concisa."
+  ],
+  "latency_s": 1.656,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Cuando llegué al aeropuerto, el avión ya había salido.",
+  "nivel": "B1.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito perfecto compuesto para indicar una acción pasada con relevancia en el presente (el avión ya había salido cuando llegó al aeropuerto)."
+  ],
+  "latency_s": 1.653,
+  "llm_failed": false
+ },
+ {
+  "phrase": "¿Me podrías repetir la pregunta, por favor? No la entendí bien.",
+  "nivel": "A2.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza la fórmula de cortesía 'por favor' de forma correcta y apropiada."
+  ],
+  "latency_s": 1.765,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Vos tenés razón, el asado de ayer estuvo buenísimo.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del voseo ('vos tenés').",
+   "Uso del pretérito perfecto compuesto ('estuvo') para referirse a una acción pasada reciente (el asado de ayer)."
+  ],
+  "latency_s": 2.381,
+  "llm_failed": false
+ },
+ {
+  "phrase": "A mi novia le encanta bailar salsa, pero a mí no se me da muy bien.",
+  "nivel": "B1.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto de la perífrasis 'no se me da muy bien' para expresar dificultad en una actividad."
+  ],
+  "latency_s": 1.398,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Siempre he querido aprender a manejar, pero nunca he tenido tiempo.",
+  "nivel": "B1.1",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza el pretérito perfecto compuesto ('he querido', 'he tenido') de forma correcta para expresar acciones pasadas con relevancia en el presente, lo cual es apropiado para su nivel."
+  ],
+  "latency_s": 2.069,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Llevo tres meses estudiando español con una aplicación en mi celular.",
+  "nivel": "A2.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del tiempo 'llevo + gerundio' para expresar una acción que comenzó en el pasado y continúa en el presente.",
+   "Uso del vocabulario 'celular' que es común en Latinoamérica."
+  ],
+  "latency_s": 2.198,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ya me di cuenta de que había olvidado las llaves en el carro.",
+  "nivel": "B1.2",
+  "expected": [],
+  "missed": [],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito perfecto compuesto 'había olvidado' para indicar una acción pasada con relevancia en el presente."
+  ],
+  "latency_s": 1.459,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ayer cogí el autobús para ir al centro.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "cogí",
+    "correction": "tomé",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Ayer cogí",
+    "correction": "Ayer tomé",
+    "category": "variante_espana",
+    "severity": 1,
+    "explanation": "En Amérique latine, on dit plutôt « Ayer tomé » ; « Ayer cogí » est une forme d'Espagne, pas une faute. Attention : « coger » est vulgaire dans plusieurs pays d'Amérique latine.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.681,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mi ordenador es muy viejo y va muy lento.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "ordenador",
+    "correction": "computadora",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [
+   {
+    "original": "ordenador",
+    "correction": "computadora",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza el vocabulario básico 'ordenador' y 'viejo' de forma correcta."
+  ],
+  "latency_s": 1.11,
+  "llm_failed": false
+ },
+ {
+  "phrase": "¿Vosotros vais a venir a la fiesta el sábado?",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "Vosotros vais",
+    "correction": "Ustedes van",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Vosotros vais a venir a la fiesta el sábado",
+    "correction": "¿Ustedes van a venir a la fiesta el sábado?",
+    "category": "variante_espana",
+    "severity": 1,
+    "explanation": "En Amérique latine, on dit plutôt « ¿Ustedes van a venir a la fiesta el sábado? » ; « ¿Vosotros vais a venir a la fiesta el sábado? » est une forme d'Espagne, pas une faute.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.461,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Esta mañana he ido al gimnasio con un amigo y estoy muerto.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "he ido",
+    "correction": "fui",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Esta mañana he ido",
+    "correction": "Esta mañana fui",
+    "category": "variante_espana",
+    "severity": 1,
+    "explanation": "En Amérique latine, on dit plutôt « Esta mañana fui » ; « Esta mañana he ido » est une forme d'Espagne, pas une faute.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto de la expresión 'estar muerto' para expresar cansancio."
+  ],
+  "latency_s": 4.569,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Vale, entonces nos vemos a las ocho delante del cine.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "Vale",
+    "correction": "Está bien",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [
+   {
+    "original": "Vale",
+    "correction": "Está bien",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza el futuro simple 'nos vemos' de forma correcta y natural para expresar una acción futura.",
+   "La expresión 'delante de' es precisa y adecuada para indicar una ubicación."
+  ],
+  "latency_s": 1.765,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Perdí mi móvil en el metro y no lo encontré.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "móvil",
+    "correction": "celular",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [
+   {
+    "original": "móvil",
+    "correction": "celular",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito perfecto compuesto 'Perdí' para indicar una acción pasada con relevancia en el presente (no se tiene el móvil)."
+  ],
+  "latency_s": 1.425,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Quiero comprarme un coche nuevo, pero es muy caro.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "coche",
+    "correction": "carro",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [
+   {
+    "original": "coche",
+    "correction": "carro",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza el verbo 'querer' correctamente para expresar un deseo.",
+   "La estructura 'es muy caro' es precisa y natural."
+  ],
+  "latency_s": 1.395,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Alquilé un piso pequeño cerca de la universidad.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "piso",
+    "correction": "departamento",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [
+   {
+    "original": "piso",
+    "correction": "departamento",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza el pretérito perfecto compuesto ('Alquilé') de forma correcta para indicar una acción reciente con relevancia en el presente.",
+   "La expresión 'cerca de' es precisa y común en español latinoamericano."
+  ],
+  "latency_s": 3.61,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Tengo que conducir dos horas para ir al trabajo.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "conducir",
+    "correction": "manejar",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [
+   {
+    "original": "conducir",
+    "correction": "manejar",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza el tiempo presente perfecto de forma correcta para indicar una acción habitual o que tiene relevancia en el presente ('Tengo que conducir')."
+  ],
+  "latency_s": 2.609,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Fuimos a la playa y bebimos zumo de naranja.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "zumo",
+    "correction": "jugo",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [
+   {
+    "original": "zumo",
+    "correction": "jugo",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito perfecto simple 'fuimos' para describir una acción pasada completada."
+  ],
+  "latency_s": 4.102,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mis amigos son muy majos, te van a caer bien.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "majos",
+    "correction": "buena onda",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [
+   {
+    "original": "majos",
+    "correction": "buena onda",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso de 'majos' para describir a las personas es una expresión coloquial y apropiada.",
+   "La estructura 'te van a caer bien' es correcta y natural."
+  ],
+  "latency_s": 2.015,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Vale, pero tenéis que traer algo de beber.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "Vale",
+    "correction": "Está bien",
+    "category": "variante_espana"
+   },
+   {
+    "original": "tenéis",
+    "correction": "tienen",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [
+   {
+    "original": "Vale",
+    "correction": "Está bien",
+    "category": "variante_espana"
+   },
+   {
+    "original": "tenéis",
+    "correction": "tienen",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza el imperativo 'traer' de forma correcta y natural en un contexto de invitación."
+  ],
+  "latency_s": 1.433,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Esta tarde he visto a Laura en el centro y me ha contado que se casa.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "he visto",
+    "correction": "vi",
+    "category": "variante_espana"
+   },
+   {
+    "original": "me ha contado",
+    "correction": "me contó",
+    "category": "variante_espana"
+   }
+  ],
+  "missed": [
+   {
+    "original": "me ha contado",
+    "correction": "me contó",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [
+   {
+    "original": "Esta tarde he visto",
+    "correction": "Esta tarde vi",
+    "category": "variante_espana",
+    "severity": 1,
+    "explanation": "En Amérique latine, on dit plutôt « Esta tarde vi » ; « Esta tarde he visto » est une forme d'Espagne, pas une faute.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.48,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mi ordenador es roto desde ayer.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "ordenador",
+    "correction": "computadora",
+    "category": "variante_espana"
+   },
+   {
+    "original": "es roto",
+    "correction": "está roto",
+    "category": "ser_estar"
+   }
+  ],
+  "missed": [
+   {
+    "original": "ordenador",
+    "correction": "computadora",
+    "category": "variante_espana"
+   }
+  ],
+  "predicted": [
+   {
+    "original": "Mi ordenador es roto desde ayer",
+    "correction": "Mi computadora se rompió ayer.",
+    "category": "preterito_imperfecto",
+    "severity": 3,
+    "explanation": "En espagnol, pour exprimer une action passée et ponctuelle, on utilise le prétérito indefinido (passé simple) et non le présent de l'indicatif avec 'desde'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.812,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Hoy soy muy nervioso porque tengo una entrevista de trabajo.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "soy muy nervioso",
+    "correction": "estoy muy nervioso",
+    "category": "ser_estar"
+   }
+  ],
+  "missed": [
+   {
+    "original": "soy muy nervioso",
+    "correction": "estoy muy nervioso",
+    "category": "ser_estar"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza correctamente el verbo 'ser' para expresar un estado de ánimo."
+  ],
+  "latency_s": 1.002,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mi hermana es embarazada de seis meses.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "es embarazada",
+    "correction": "está embarazada",
+    "category": "ser_estar"
+   }
+  ],
+  "missed": [
+   {
+    "original": "es embarazada",
+    "correction": "está embarazada",
+    "category": "ser_estar"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del verbo 'ser' para expresar una característica permanente."
+  ],
+  "latency_s": 0.964,
+  "llm_failed": false
+ },
+ {
+  "phrase": "La reunión está en la sala tres a las diez.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "está en la sala",
+    "correction": "es en la sala",
+    "category": "ser_estar"
+   }
+  ],
+  "missed": [
+   {
+    "original": "está en la sala",
+    "correction": "es en la sala",
+    "category": "ser_estar"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto de la preposición 'en' para indicar lugar."
+  ],
+  "latency_s": 1.121,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Lyon está una ciudad muy bonita.",
+  "nivel": "A2.1",
+  "expected": [
+   {
+    "original": "está una ciudad",
+    "correction": "es una ciudad",
+    "category": "ser_estar"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Lyon está una ciudad muy bonita",
+    "correction": "Lyon es una ciudad muy bonita.",
+    "category": "ser_estar",
+    "severity": 2,
+    "explanation": "On utilise 'être' pour décrire les caractéristiques permanentes d'une ville, pas 'avoir'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.775,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Gracias para todo, me ayudaste mucho.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "Gracias para todo",
+    "correction": "Gracias por todo",
+    "category": "por_para"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Gracias para todo",
+    "correction": "Gracias por todo",
+    "category": "preposiciones",
+    "severity": 2,
+    "explanation": "On utilise 'por' pour exprimer la gratitude : 'gracias por...'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno usa 'mucho' para expresar intensidad, lo cual es apropiado para su nivel."
+  ],
+  "latency_s": 3.555,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Estudio español por poder trabajar en México.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "por poder",
+    "correction": "para poder",
+    "category": "por_para"
+   }
+  ],
+  "missed": [
+   {
+    "original": "por poder",
+    "correction": "para poder",
+    "category": "por_para"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza correctamente la preposición 'por' para expresar la finalidad de estudiar español."
+  ],
+  "latency_s": 1.256,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Pagué veinte dólares para esta camisa.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "para esta camisa",
+    "correction": "por esta camisa",
+    "category": "por_para"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Pagué veinte dólares para esta camisa",
+    "correction": "Pagué veinte dólares por esta camisa.",
+    "category": "preposiciones",
+    "severity": 2,
+    "explanation": "On utilise 'por' pour indiquer le prix ou le coût de quelque chose.  En français, on dirait 'au prix de'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.238,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Salimos para la noche a bailar.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "para la noche",
+    "correction": "por la noche",
+    "category": "por_para"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Salimos para la noche a bailar",
+    "correction": "Salimos por la noche a bailar.",
+    "category": "preposiciones",
+    "severity": 2,
+    "explanation": "On utilise 'por' pour indiquer une durée ou un moment précis, comme 'pour une heure' ou 'pour la nuit'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.307,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Cuando fui pequeño, vivía en un pueblo cerca de Grenoble.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "Cuando fui pequeño",
+    "correction": "Cuando era pequeño",
+    "category": "preterito_imperfecto"
+   }
+  ],
+  "missed": [
+   {
+    "original": "Cuando fui pequeño",
+    "correction": "Cuando era pequeño",
+    "category": "preterito_imperfecto"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito imperfecto 'vivía' para describir una acción habitual en el pasado.",
+   "La frase es clara y comprensible, demostrando una buena capacidad de expresión."
+  ],
+  "latency_s": 1.814,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ayer estaba en el cine cuando me llamaba mi madre.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "me llamaba",
+    "correction": "me llamó",
+    "category": "preterito_imperfecto"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "me llamaba mi madre",
+    "correction": "mi madre me llamó",
+    "category": "preterito_imperfecto",
+    "severity": 2,
+    "explanation": "Pour exprimer une action ponctuelle et terminée dans le passé, on utilise le prétérito perfecto simple (llamó), pas le imperfecto (llamaba).",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.274,
+  "llm_failed": false
+ },
+ {
+  "phrase": "El año pasado iba a Perú y fue un viaje increíble.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "iba a Perú",
+    "correction": "fui a Perú",
+    "category": "preterito_imperfecto"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "iba a Perú",
+    "correction": "fui a Perú",
+    "category": "preterito_imperfecto",
+    "severity": 2,
+    "explanation": "Pour exprimer un voyage effectué dans le passé, on utilise le prétérit simple (fui) et non l'imparfait (iba).",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [
+   {
+    "original": "y fue un viaje increíble",
+    "correction": "y fue un viaje increíble",
+    "reason": "no_change"
+   }
+  ],
+  "good_points": [],
+  "latency_s": 5.955,
+  "llm_failed": false
+ },
+ {
+  "phrase": "La casa de mis abuelos fue grande y tuvo un jardín enorme.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "fue grande",
+    "correction": "era grande",
+    "category": "preterito_imperfecto"
+   },
+   {
+    "original": "tuvo un jardín",
+    "correction": "tenía un jardín",
+    "category": "preterito_imperfecto"
+   }
+  ],
+  "missed": [
+   {
+    "original": "fue grande",
+    "correction": "era grande",
+    "category": "preterito_imperfecto"
+   }
+  ],
+  "predicted": [
+   {
+    "original": "tuvo un jardín enorme",
+    "correction": "tenía un jardín enorme",
+    "category": "preterito_imperfecto",
+    "severity": 2,
+    "explanation": "Pour exprimer une caractéristique permanente dans le passé, on utilise l'imparfait (tenía) et non le passé simple (tuvo).",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito perfecto simple para describir la casa (fue grande)."
+  ],
+  "latency_s": 3.722,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ayer he visto una película muy buena en Netflix.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "Ayer he visto",
+    "correction": "Ayer vi",
+    "category": "preterito_perfecto"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Ayer he visto",
+    "correction": "Ayer vi",
+    "category": "preterito_perfecto",
+    "severity": 3,
+    "explanation": "En espagnol, pour un action passée et terminée dans le passé (hier), on utilise le prétérito indefinido, pas le passé composé.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.39,
+  "llm_failed": false
+ },
+ {
+  "phrase": "En 2019 he viajado a Chile con mis amigos.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "he viajado",
+    "correction": "viajé",
+    "category": "preterito_perfecto"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "En 2019 he viajado a Chile con mis amigos",
+    "correction": "En 2019 viajé a Chile con mis amigos.",
+    "category": "preterito_perfecto",
+    "severity": 3,
+    "explanation": "En espagnol, pour exprimer une action passée et achevée dans le passé, on utilise le prétérito indefinido (voyé) et non le passé composé (he viajado).",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 4.057,
+  "llm_failed": false
+ },
+ {
+  "phrase": "El sábado pasado hemos ido a un concierto de rock.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "hemos ido",
+    "correction": "fuimos",
+    "category": "preterito_perfecto"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "hemos ido",
+    "correction": "fuimos",
+    "category": "preterito_perfecto",
+    "severity": 2,
+    "explanation": "Pour exprimer une action passée et achevée dans le passé, on utilise le prétérito perfecto simple (fuimos), pas le prétérito perfecto compuesto (hemos ido).",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del tiempo verbal 'pasado' para referirse a un momento específico en el tiempo."
+  ],
+  "latency_s": 4.117,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Hace tres años he empezado a estudiar español.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "he empezado",
+    "correction": "empecé",
+    "category": "preterito_perfecto"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Hace tres años he empezado",
+    "correction": "Hace tres años empecé",
+    "category": "preterito_perfecto",
+    "severity": 3,
+    "explanation": "En espagnol, pour exprimer une action passée et achevée dans le passé, on utilise le prétérito indefinido (passé simple), pas le passé composé.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.521,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Quiero que vienes a mi casa el domingo.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "que vienes",
+    "correction": "que vengas",
+    "category": "subjuntivo"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Quiero que vienes",
+    "correction": "Quiero que vengas",
+    "category": "subjuntivo",
+    "severity": 2,
+    "explanation": "Après 'Querer' + subjuntif, on utilise la forme de vouvoiement du verbe 'venir' : 'venir'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.239,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Es importante que todos los alumnos hablan mucho en clase.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "alumnos hablan",
+    "correction": "alumnos hablen",
+    "category": "subjuntivo"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "hablan",
+    "correction": "hablen",
+    "category": "subjuntivo",
+    "severity": 2,
+    "explanation": "Après «es importante que», on utilise le subjonctif.  Comme en français, on utilise le subjonctif après «il faut que».",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto de la construcción 'es importante que'."
+  ],
+  "latency_s": 3.593,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Cuando tendré tiempo, voy a visitar Machu Picchu.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "Cuando tendré",
+    "correction": "Cuando tenga",
+    "category": "subjuntivo"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Cuando tendré tiempo",
+    "correction": "Cuando tenga tiempo",
+    "category": "subjuntivo",
+    "severity": 2,
+    "explanation": "En espagnol, on utilise le subjonctif après 'cuando' pour exprimer une action future incertaine.  Comme en français, on utilise le subjonctif pour exprimer une hypothèse.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.363,
+  "llm_failed": false
+ },
+ {
+  "phrase": "No pienso que es una buena solución.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "no pienso que es",
+    "correction": "no pienso que sea",
+    "category": "subjuntivo"
+   }
+  ],
+  "missed": [
+   {
+    "original": "no pienso que es",
+    "correction": "no pienso que sea",
+    "category": "subjuntivo"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza una estructura gramatical correcta y común para expresar una opinión: 'No pienso que...'."
+  ],
+  "latency_s": 1.155,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Te llamo en cuanto llego a casa.",
+  "nivel": "B2.1",
+  "expected": [
+   {
+    "original": "en cuanto llego",
+    "correction": "en cuanto llegue",
+    "category": "subjuntivo"
+   }
+  ],
+  "missed": [
+   {
+    "original": "en cuanto llego",
+    "correction": "en cuanto llegue",
+    "category": "subjuntivo"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso natural de la expresión 'en cuanto llego'."
+  ],
+  "latency_s": 1.705,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Me extraña que no me ha llamado todavía.",
+  "nivel": "C1.1",
+  "expected": [
+   {
+    "original": "no me ha llamado",
+    "correction": "no me haya llamado",
+    "category": "subjuntivo"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Me extraña que no me ha llamado todavía",
+    "correction": "Me extraña que no me haya llamado todavía.",
+    "category": "subjuntivo",
+    "severity": 2,
+    "explanation": "En espagnol, après «extrañar», on utilise le subjonctif parfait: «Me extraña que + subjuntif parfait».",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 4.118,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Si tendría dinero, compraría una casa en la playa.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "Si tendría",
+    "correction": "Si tuviera",
+    "category": "condicional"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Si tendría dinero",
+    "correction": "Si tuviera dinero",
+    "category": "subjuntivo",
+    "severity": 2,
+    "explanation": "Après «si», on utilise le subjonctif, pas l'indicatif.  Ex: Si tengo tiempo, voy al cine.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.265,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Si sería tú, aceptaría el trabajo.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "Si sería tú",
+    "correction": "Si yo fuera tú",
+    "category": "condicional"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Si sería tú",
+    "correction": "Si fuera tú",
+    "category": "subjuntivo",
+    "severity": 2,
+    "explanation": "Après «si», on utilise le subjonctif.  Exemple : Si je savais…",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 2.863,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Me gustaría que me ayudarías con la tarea.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "me ayudarías",
+    "correction": "me ayudaras",
+    "category": "condicional"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "que me ayudarías",
+    "correction": "que me ayudaras",
+    "category": "subjuntivo",
+    "severity": 2,
+    "explanation": "Après une expression de souhait ou de demande polie, on utilise le subjonctif imparfait (imparfait de subjuntivo).",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.033,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ayer me dijo que vendrá hoy, pero no vino.",
+  "nivel": "B2.1",
+  "expected": [
+   {
+    "original": "que vendrá",
+    "correction": "que vendría",
+    "category": "condicional"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "vendrá hoy",
+    "correction": "vendría hoy",
+    "category": "condicional",
+    "severity": 2,
+    "explanation": "Pour exprimer une action future dans le passé, on utilise le conditionnel passé : 'il/elle/ça vendría'.",
+    "correct": true
+   },
+   {
+    "original": "no vino",
+    "correction": "no venía",
+    "category": "preterito_imperfecto",
+    "severity": 2,
+    "explanation": "Dans ce contexte, on utilise l'imparfait pour décrire une action habituelle ou en cours dans le passé : 'il/elle/ça ne venía pas'.",
+    "correct": false
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 6.213,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ayer hací mucho deporte y ahora me duele todo.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "hací",
+    "correction": "hice",
+    "category": "conjugacion"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "hací",
+    "correction": "hice",
+    "category": "preterito_imperfecto",
+    "severity": 2,
+    "explanation": "«Hacer» signifie faire quelque chose. Ici, il faut utiliser le prétérit de «hacer» pour parler d'une action passée et terminée.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.507,
+  "llm_failed": false
+ },
+ {
+  "phrase": "No sabo cómo se dice en español.",
+  "nivel": "A2.1",
+  "expected": [
+   {
+    "original": "No sabo",
+    "correction": "No sé",
+    "category": "conjugacion"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "No sabo",
+    "correction": "No sé",
+    "category": "conjugacion",
+    "severity": 2,
+    "explanation": "En espagnol, on utilise 'saber' pour exprimer la connaissance d'un fait ou d'une information. Ici, il faut utiliser la forme conjuguée 'sé' (je sais).",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 4.011,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mis padres me decieron que no.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "decieron",
+    "correction": "dijeron",
+    "category": "conjugacion"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "decieron",
+    "correction": "dijeron",
+    "category": "conjugacion",
+    "severity": 2,
+    "explanation": "En espagnol, le verbe 'dire' se conjugue avec 'decir'.  'Decir' est un verbe irrégulier, il faut donc connaître sa conjugaison.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.9,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mañana yo pono la mesa y tú lavas los platos.",
+  "nivel": "A2.1",
+  "expected": [
+   {
+    "original": "yo pono",
+    "correction": "yo pongo",
+    "category": "conjugacion"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "pono",
+    "correction": "pondré",
+    "category": "conjugacion",
+    "severity": 2,
+    "explanation": "Pour exprimer une action future, on utilise le futur simple : 'Je mangerai' (Je mangerais en français).",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.261,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ellos no podieron venir a la reunión.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "podieron",
+    "correction": "pudieron",
+    "category": "conjugacion"
+   }
+  ],
+  "missed": [
+   {
+    "original": "podieron",
+    "correction": "pudieron",
+    "category": "conjugacion"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito perfecto simple 'podieron' para expresar una acción pasada y puntual."
+  ],
+  "latency_s": 1.309,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Tengo un problema muy grande con la sistema de mi trabajo.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "la sistema",
+    "correction": "el sistema",
+    "category": "concordancia"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "la sistema",
+    "correction": "el sistema",
+    "category": "articulos",
+    "severity": 2,
+    "explanation": "En espagnol, 'sistema' est un mot masculin, il faut donc utiliser l'article 'el' et non 'la'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 2.869,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Las playas de Cancún son muy bonitos.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "bonitos",
+    "correction": "bonitas",
+    "category": "concordancia"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "son muy bonitos",
+    "correction": "son muy bonitas",
+    "category": "concordancia",
+    "severity": 2,
+    "explanation": "En espagnol, les adjectifs s'accordent en genre et en nombre avec le nom qu'ils qualifient. Ici, 'playas' est féminin pluriel.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.266,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mi mejor amiga es muy simpático y divertida.",
+  "nivel": "A2.1",
+  "expected": [
+   {
+    "original": "simpático",
+    "correction": "simpática",
+    "category": "concordancia"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "es muy simpático",
+    "correction": "es muy simpática",
+    "category": "concordancia",
+    "severity": 2,
+    "explanation": "En espagnol, les adjectifs s'accordent en genre et en nombre avec le nom qu'ils qualifient. Ici, 'simpática' s'accorde avec 'amiga' (féminin singulier).",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso de 'simpático/a' para describir la personalidad."
+  ],
+  "latency_s": 4.559,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Tuve una día muy largo en el trabajo.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "una día",
+    "correction": "un día",
+    "category": "concordancia"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Tuve una día muy largo en el trabajo",
+    "correction": "Tuve un día muy largo en el trabajo.",
+    "category": "articulos",
+    "severity": 2,
+    "explanation": "En espagnol, les noms communs (jours, tables, etc.) sont généralement précédés de l'article 'un' au singulier.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.365,
+  "llm_failed": false
+ },
+ {
+  "phrase": "La gente son muy amables aquí.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "La gente son muy amables",
+    "correction": "La gente es muy amable",
+    "category": "concordancia"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "La gente son muy amables aquí",
+    "correction": "La gente es muy amable aquí.",
+    "category": "ser_estar",
+    "severity": 2,
+    "explanation": "En espagnol, 'gente' est un nom indénombrable, donc on utilise le verbe 'ser' au singulier, pas 'son'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.689,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mi hermano es un médico en un hospital de Lille.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "es un médico",
+    "correction": "es médico",
+    "category": "articulos"
+   }
+  ],
+  "missed": [
+   {
+    "original": "es un médico",
+    "correction": "es médico",
+    "category": "articulos"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del verbo 'ser' para describir la profesión.",
+   "Mención de la ciudad de Lille, demostrando conocimiento de lugares geográficos."
+  ],
+  "latency_s": 1.561,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Tengo un otro problema con mi computadora.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "un otro problema",
+    "correction": "otro problema",
+    "category": "articulos"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Tengo un otro problema",
+    "correction": "Tengo otro problema",
+    "category": "articulos",
+    "severity": 1,
+    "explanation": "En espagnol, on n'utilise pas d'article indéfini devant l'adjectif possessif 'otro'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.354,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Me duele mi cabeza desde esta mañana.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "Me duele mi cabeza",
+    "correction": "Me duele la cabeza",
+    "category": "articulos"
+   }
+  ],
+  "missed": [
+   {
+    "original": "Me duele mi cabeza",
+    "correction": "Me duele la cabeza",
+    "category": "articulos"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza correctamente el pretérito perfecto compuesto 'me duele' para expresar un dolor que comenzó en el pasado y continúa en el presente.",
+   "La expresión 'desde esta mañana' es precisa y natural para indicar el inicio del dolor."
+  ],
+  "latency_s": 2.233,
+  "llm_failed": false
+ },
+ {
+  "phrase": "El próximo año quiero ser un traductor.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "ser un traductor",
+    "correction": "ser traductor",
+    "category": "articulos"
+   }
+  ],
+  "missed": [
+   {
+    "original": "ser un traductor",
+    "correction": "ser traductor",
+    "category": "articulos"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza el futuro simple de manera correcta y apropiada para expresar una intención.",
+   "La elección del vocabulario ('traductor') es precisa y demuestra un buen dominio del léxico."
+  ],
+  "latency_s": 2.032,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Pienso mucho de mi familia cuando estoy lejos.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "Pienso mucho de",
+    "correction": "Pienso mucho en",
+    "category": "preposiciones"
+   }
+  ],
+  "missed": [
+   {
+    "original": "Pienso mucho de",
+    "correction": "Pienso mucho en",
+    "category": "preposiciones"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El uso del verbo 'pensar' en este contexto es preciso y natural.",
+   "La estructura de la frase es clara y correcta."
+  ],
+  "latency_s": 1.291,
+  "llm_failed": false
+ },
+ {
+  "phrase": "El mes que viene voy en Bogotá para ver a mi novia.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "voy en Bogotá",
+    "correction": "voy a Bogotá",
+    "category": "preposiciones"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "voy en Bogotá",
+    "correction": "voy a Bogotá",
+    "category": "preposiciones",
+    "severity": 2,
+    "explanation": "On utilise 'aller à' pour indiquer une destination.  En français, on dit 'je vais à Paris'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del tiempo presente para expresar una acción futura ('voy').",
+   "Uso de 'para' para indicar el propósito del viaje."
+  ],
+  "latency_s": 3.91,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mi casa está cerca la estación.",
+  "nivel": "A2.1",
+  "expected": [
+   {
+    "original": "cerca la estación",
+    "correction": "cerca de la estación",
+    "category": "preposiciones"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "cerca la estación",
+    "correction": "cerca de la estación",
+    "category": "preposiciones",
+    "severity": 2,
+    "explanation": "On utilise la préposition « de » après « cerca » : « cerca de… » comme en français « près de… ».",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del verbo 'estar' para indicar ubicación."
+  ],
+  "latency_s": 3.824,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Visité mis abuelos el fin de semana.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "Visité mis abuelos",
+    "correction": "Visité a mis abuelos",
+    "category": "preposiciones"
+   }
+  ],
+  "missed": [
+   {
+    "original": "Visité mis abuelos",
+    "correction": "Visité a mis abuelos",
+    "category": "preposiciones"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del tiempo pasado (pretérito indefinido) para describir una acción completada en el fin de semana.",
+   "Uso de 'visité' en lugar de un verbo más simple como 'fui'."
+  ],
+  "latency_s": 1.94,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Soñé de ti anoche.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "Soñé de ti",
+    "correction": "Soñé contigo",
+    "category": "preposiciones"
+   }
+  ],
+  "missed": [
+   {
+    "original": "Soñé de ti",
+    "correction": "Soñé contigo",
+    "category": "preposiciones"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El uso del tiempo verbal 'soñé' es correcto y demuestra un buen manejo del pretérito indefinido."
+  ],
+  "latency_s": 1.377,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mi hermano se llama Paul y yo veo a él cada semana.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "yo veo a él",
+    "correction": "lo veo",
+    "category": "pronombres"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "yo veo a él",
+    "correction": "yo lo veo",
+    "category": "pronombres",
+    "severity": 2,
+    "explanation": "En espagnol, on utilise les pronoms compléments directs (le, la, lo, les) après les verbes. Ici, 'él' est le complément direct, donc on utilise 'lo'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del tiempo presente para expresar una acción habitual.",
+   "La elección del nombre 'Paul' es natural y comprensible."
+  ],
+  "latency_s": 4.191,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Me levanto a las siete y ducho rápido.",
+  "nivel": "A2.1",
+  "expected": [
+   {
+    "original": "y ducho",
+    "correction": "y me ducho",
+    "category": "pronombres"
+   }
+  ],
+  "missed": [
+   {
+    "original": "y ducho",
+    "correction": "y me ducho",
+    "category": "pronombres"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del tiempo presente para describir una rutina diaria."
+  ],
+  "latency_s": 1.322,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Compré un regalo para mi mamá y voy a darle mañana.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "voy a darle",
+    "correction": "voy a dárselo",
+    "category": "pronombres"
+   }
+  ],
+  "missed": [
+   {
+    "original": "voy a darle",
+    "correction": "voy a dárselo",
+    "category": "pronombres"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del tiempo verbal 'voy a darle' para expresar una acción futura cercana."
+  ],
+  "latency_s": 1.814,
+  "llm_failed": false
+ },
+ {
+  "phrase": "A mi padre lo dije la verdad.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "lo dije",
+    "correction": "le dije",
+    "category": "pronombres"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "A mi padre lo dije la verdad",
+    "correction": "Le dije la verdad a mi padre.",
+    "category": "orden_palabras",
+    "severity": 2,
+    "explanation": "En espagnol, on place généralement le complément d'objet indirect avant le verbe.  Ex: Je l'ai donné à Marie -> Se lo di a Marie.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.518,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Yo gusto mucho el chocolate.",
+  "nivel": "A2.1",
+  "expected": [
+   {
+    "original": "Yo gusto mucho el chocolate",
+    "correction": "Me gusta mucho el chocolate",
+    "category": "gustar"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Yo gusto mucho el chocolate",
+    "correction": "A mí me gusta mucho el chocolate.",
+    "category": "gustar",
+    "severity": 2,
+    "explanation": "En espagnol, on utilise la structure impersonnelle «à + pronom personnel» pour exprimer ses goûts : «à moi, à toi, à lui…».",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.739,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Me gusta los deportes de equipo.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "Me gusta los deportes",
+    "correction": "Me gustan los deportes",
+    "category": "gustar"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Me gusta los deportes de equipo",
+    "correction": "Me gustan los deportes de equipo",
+    "category": "concordancia",
+    "severity": 2,
+    "explanation": "Avec 'gustar', le verbe est toujours au pluriel, car il exprime une affinité pour un ensemble de choses.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.22,
+  "llm_failed": false
+ },
+ {
+  "phrase": "A mi hermana gusta bailar.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "A mi hermana gusta",
+    "correction": "A mi hermana le gusta",
+    "category": "gustar"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "A mi hermana gusta bailar",
+    "correction": "A mi hermana le gusta bailar.",
+    "category": "gustar",
+    "severity": 2,
+    "explanation": "En espagnol, on utilise la construction impersonnelle 'gustar' : le/les + verbe + sujet.  Ex: A María le gusta bailar.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.153,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Yo encanto viajar.",
+  "nivel": "A2.1",
+  "expected": [
+   {
+    "original": "Yo encanto",
+    "correction": "Me encanta",
+    "category": "gustar"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Yo encanto viajar",
+    "correction": "Me encanta viajar.",
+    "category": "uso_frances",
+    "severity": 3,
+    "explanation": "On utilise 'encantar' avec la structure 'me encanta + infinitif' pour exprimer qu'on adore faire quelque chose.  Ex: 'Je déteste fumer' -> 'Me detesto fumar'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.972,
+  "llm_failed": false
+ },
+ {
+  "phrase": "No hablas tan rápido, por favor, no entiendo.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "No hablas",
+    "correction": "No hables",
+    "category": "imperativo"
+   }
+  ],
+  "missed": [
+   {
+    "original": "No hablas",
+    "correction": "No hables",
+    "category": "imperativo"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza una expresión de cortesía ('por favor') que es apropiada para el nivel A2."
+  ],
+  "latency_s": 1.331,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Dime la verdad y no me mientes.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "no me mientes",
+    "correction": "no me mientas",
+    "category": "imperativo"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Dime la verdad y no me mientes",
+    "correction": "Dime la verdad y no me estás mintiendo.",
+    "category": "ser_estar",
+    "severity": 2,
+    "explanation": "En espagnol, après un verbe d'action au présent, on utilise la forme continue (estar + participe passé) pour exprimer une action en cours.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.902,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Profe, repetes la pregunta, por favor.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "repetes",
+    "correction": "repite",
+    "category": "imperativo"
+   }
+  ],
+  "missed": [
+   {
+    "original": "repetes",
+    "correction": "repite",
+    "category": "imperativo"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza la fórmula de cortesía 'Profe' de forma apropiada."
+  ],
+  "latency_s": 1.185,
+  "llm_failed": false
+ },
+ {
+  "phrase": "No olvida llamarme cuando llegues.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "No olvida",
+    "correction": "No olvides",
+    "category": "imperativo"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "No olvida llamarme",
+    "correction": "No olvides llamarme",
+    "category": "imperativo",
+    "severity": 2,
+    "explanation": "En espagnol, on utilise la forme de l'impératif négatif en utilisant 'no' + verbe à l'infinitif (olvidar -> olvida).",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.831,
+  "llm_failed": false
+ },
+ {
+  "phrase": "No he nunca visto el mar.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "he nunca visto",
+    "correction": "nunca he visto",
+    "category": "orden_palabras"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "No he nunca visto el mar",
+    "correction": "Nunca he visto el mar.",
+    "category": "orden_palabras",
+    "severity": 2,
+    "explanation": "En espagnol, on ne place pas les adverbes de fréquence (jamais, souvent, toujours) après le verbe 'avoir'. Ils se placent avant.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [
+   {
+    "original": "No he nunca visto el mar.",
+    "correction": "No he visto nunca el mar.",
+    "reason": "duplicate_in_turn"
+   }
+  ],
+  "good_points": [],
+  "latency_s": 6.518,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Es una película muy buena, la mejor que he jamás visto.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "he jamás visto",
+    "correction": "jamás he visto",
+    "category": "orden_palabras"
+   }
+  ],
+  "missed": [
+   {
+    "original": "he jamás visto",
+    "correction": "jamás he visto",
+    "category": "orden_palabras"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [
+   {
+    "original": "he jamás visto",
+    "correction": "he jamás visto",
+    "reason": "no_change"
+   }
+  ],
+  "good_points": [
+   "Uso de 'muy buena' para expresar intensidad."
+  ],
+  "latency_s": 3.692,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Quiero lo hacer mañana.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "Quiero lo hacer",
+    "correction": "Quiero hacerlo",
+    "category": "orden_palabras"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Quiero lo hacer mañana",
+    "correction": "Quiero hacerlo mañana.",
+    "category": "pronombres",
+    "severity": 2,
+    "explanation": "En espagnol, on utilise le pronom personnel 'lo' avec les verbes qui demandent un complément d'objet direct, comme 'hacer'. Ici, 'lo' devient 'lo + verbo' = 'lo hago'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 4.046,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Estoy muy embarazado porque olvidé el nombre de mi jefe.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "embarazado",
+    "correction": "avergonzado",
+    "category": "falsos_amigos"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Estoy muy embarazado",
+    "correction": "Estoy muy avergonzado",
+    "category": "falsos_amigos",
+    "severity": 3,
+    "explanation": "«Embarazada» signifie enceinte. Pour exprimer la gêne ou la honte, on utilise «avergonzado/a».",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.144,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ayer realicé que había perdido mi cartera.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "realicé",
+    "correction": "me di cuenta",
+    "category": "falsos_amigos"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Ayer realicé que había perdido mi cartera",
+    "correction": "Ayer, me di cuenta de que había perdido mi cartera.",
+    "category": "uso_frances",
+    "severity": 2,
+    "explanation": "En espagnol, on utilise 'me di cuenta de' pour exprimer la prise de conscience, comme 'je me suis rendu compte de'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.856,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Quiero quitar mi trabajo porque no me gusta.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "quitar mi trabajo",
+    "correction": "dejar mi trabajo",
+    "category": "falsos_amigos"
+   }
+  ],
+  "missed": [
+   {
+    "original": "quitar mi trabajo",
+    "correction": "dejar mi trabajo",
+    "category": "falsos_amigos"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza un vocabulario sencillo y directo para expresar su deseo de dejar el trabajo."
+  ],
+  "latency_s": 1.212,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mis parientes viven en Burdeos, mi papá es profesor y mi mamá es enfermera.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "Mis parientes",
+    "correction": "Mis padres",
+    "category": "falsos_amigos"
+   }
+  ],
+  "missed": [
+   {
+    "original": "Mis parientes",
+    "correction": "Mis padres",
+    "category": "falsos_amigos"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del vocabulario 'enfermera'.",
+   "Estructura simple y clara para describir la profesión de los padres."
+  ],
+  "latency_s": 1.329,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ahora estoy en tren de preparar la cena.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "estoy en tren de preparar",
+    "correction": "estoy preparando",
+    "category": "galicismo"
+   }
+  ],
+  "missed": [
+   {
+    "original": "estoy en tren de preparar",
+    "correction": "estoy preparando",
+    "category": "galicismo"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza el presente continuo 'estoy preparando' de forma correcta, mostrando dominio de una estructura gramatical relevante para expresar acciones en progreso."
+  ],
+  "latency_s": 1.367,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Hay que hacer atención cuando cruzas la calle.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "hacer atención",
+    "correction": "poner atención",
+    "category": "galicismo"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Hay que hacer atención",
+    "correction": "Hay que prestar atención",
+    "category": "lexico_impreciso",
+    "severity": 2,
+    "explanation": "En espagnol, on utilise l'expression 'prestar atención' pour signifier 'faire attention'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 2.911,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Vengo de terminar mi trabajo.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "Vengo de terminar",
+    "correction": "Acabo de terminar",
+    "category": "galicismo"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Vengo de terminar mi trabajo",
+    "correction": "Acabo de terminar mi trabajo.",
+    "category": "galicismo",
+    "severity": 2,
+    "explanation": "L'expression 'venir de + infinitif' est utilisée pour exprimer une action qui vient de se terminer. On utilise plutôt 'acabar de + infinitif'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.284,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Me hice mal en la rodilla jugando fútbol.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "Me hice mal en la rodilla",
+    "correction": "Me lastimé la rodilla",
+    "category": "galicismo"
+   }
+  ],
+  "missed": [
+   {
+    "original": "Me hice mal en la rodilla",
+    "correction": "Me lastimé la rodilla",
+    "category": "galicismo"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito perfecto compuesto para indicar una acción reciente.",
+   "La expresión 'jugando fútbol' es natural y precisa."
+  ],
+  "latency_s": 1.35,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Al nivel de la comida, prefiero la comida peruana.",
+  "nivel": "B2.1",
+  "expected": [
+   {
+    "original": "Al nivel de la comida",
+    "correction": "En cuanto a la comida",
+    "category": "galicismo"
+   }
+  ],
+  "missed": [
+   {
+    "original": "Al nivel de la comida",
+    "correction": "En cuanto a la comida",
+    "category": "galicismo"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza correctamente la expresión 'a nivel de' para expresar una preferencia específica."
+  ],
+  "latency_s": 1.789,
+  "llm_failed": false
+ },
+ {
+  "phrase": "En la fiesta había mucho de gente.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "mucho de gente",
+    "correction": "mucha gente",
+    "category": "galicismo"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "había mucho de gente",
+    "correction": "había mucha gente",
+    "category": "lexico_impreciso",
+    "severity": 2,
+    "explanation": "En espagnol, on utilise 'mucha' pour quantifier les noms féminins singuliers comme 'gente'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.469,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Voy a hacer una carta a mi abuela para su cumpleaños.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "hacer una carta",
+    "correction": "escribir una carta",
+    "category": "lexico_impreciso"
+   }
+  ],
+  "missed": [
+   {
+    "original": "hacer una carta",
+    "correction": "escribir una carta",
+    "category": "lexico_impreciso"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza correctamente la estructura 'voy a + infinitivo' para expresar una acción futura.",
+   "La expresión 'para su cumpleaños' es correcta y natural."
+  ],
+  "latency_s": 1.612,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Te voy a decir una historia muy divertida.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "decir una historia",
+    "correction": "contar una historia",
+    "category": "lexico_impreciso"
+   }
+  ],
+  "missed": [
+   {
+    "original": "decir una historia",
+    "correction": "contar una historia",
+    "category": "lexico_impreciso"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno utiliza una expresión idiomática común ('una historia muy divertida') que demuestra un buen manejo del vocabulario."
+  ],
+  "latency_s": 1.218,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Este fin de semana voy a mirar a mis abuelos.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "mirar a mis abuelos",
+    "correction": "visitar a mis abuelos",
+    "category": "lexico_impreciso"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "voy a mirar a mis abuelos",
+    "correction": "voy a visitar a mis abuelos",
+    "category": "lexico_impreciso",
+    "severity": 2,
+    "explanation": "«Mirar» peut vouloir dire «regarder», mais ici, il faut utiliser un verbe qui exprime une visite : «visiter».",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.318,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Pues mira, güey, necesito el trabajo porque me interesa mucho el sector.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "Pues mira, güey",
+    "correction": "Pues mire",
+    "category": "registro"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Pues mira, güey",
+    "correction": "Pues mira",
+    "category": "galicismo",
+    "severity": 2,
+    "explanation": "En espagnol, 'güey' est un terme familier mexicain qui peut être perçu comme impoli. Il est préférable de l'éviter dans un contexte formel.",
+    "correct": true
+   },
+   {
+    "original": "necesito el trabajo porque me interesa mucho el sector",
+    "correction": "necesito el trabajo porque el sector me interesa mucho",
+    "category": "orden_palabras",
+    "severity": 1,
+    "explanation": "En espagnol, quand on parle de ce qui nous intéresse, on utilise la structure 'X me interesa'.",
+    "correct": false
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 6.621,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Hola, ¿qué onda? Quiero abrir una cuenta.",
+  "nivel": "B1.2",
+  "expected": [
+   {
+    "original": "¿qué onda?",
+    "correction": "buenas tardes",
+    "category": "registro"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "qué onda",
+    "correction": "¿qué tal?",
+    "category": "galicismo",
+    "severity": 1,
+    "explanation": "«¿Qué onda?» est une expression familière, surtout utilisée au Mexique. En Amérique latine, on utilise plutôt «¿Qué tal?» pour saluer de manière informelle.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso de 'abrir' para expresar la intención de crear una cuenta."
+  ],
+  "latency_s": 3.775,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Estimado Diego, le agradezco su amable invitación, con gusto asistiré.",
+  "nivel": "B2.1",
+  "expected": [
+   {
+    "original": "Estimado Diego, le agradezco su amable invitación",
+    "correction": "¡Gracias, Diego!",
+    "category": "registro"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Estimado Diego, le agradezco su amable invitación, con gusto asistiré",
+    "correction": "Diego, te agradezco tu amable invitación, con gusto asistiré.",
+    "category": "uso_frances",
+    "severity": 1,
+    "explanation": "En un contexte informel avec un ami, on utilise 'tú' et le pronom 'te' au lieu de 'usted' et 'le'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del vocabulario de cortesía ('agradezco', 'amable invitación').",
+   "Expresión de aceptación ('con gusto asistiré') es clara y adecuada."
+  ],
+  "latency_s": 5.573,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Ayer compré una voiture nueva y estoy muy contento.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "una voiture nueva",
+    "correction": "un carro nuevo",
+    "category": "uso_frances"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "una voiture nueva",
+    "correction": "un carro nuevo",
+    "category": "galicismo",
+    "severity": 2,
+    "explanation": "’Voiture’ est un gallicisme. En Amérique latine, on dit ‘carro’ ou ‘auto’ pour désigner une voiture.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [
+   {
+    "original": "estoy muy contento",
+    "correction": "estoy muy contento",
+    "reason": "no_change"
+   }
+  ],
+  "good_points": [],
+  "latency_s": 9.954,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Mi hermano trabaja como plombier en Lyon.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "plombier",
+    "correction": "plomero",
+    "category": "uso_frances"
+   }
+  ],
+  "missed": [
+   {
+    "original": "plombier",
+    "correction": "plomero",
+    "category": "uso_frances"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "Uso correcto del pretérito imperfecto 'trabaja' para describir una ocupación habitual."
+  ],
+  "latency_s": 1.182,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Me gusta mucho ir al bord de mer en verano.",
+  "nivel": "A2.1",
+  "expected": [
+   {
+    "original": "al bord de mer",
+    "correction": "a la playa",
+    "category": "uso_frances"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Me gusta mucho ir al bord de mer en verano",
+    "correction": "Me gusta mucho ir a la orilla del mar en verano.",
+    "category": "galicismo",
+    "severity": 2,
+    "explanation": "«'Bord de mer' est une expression française. En espagnol, on dit 'la orilla del mar' pour désigner le rivage.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 7.086,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Tengo que ir al pressing para recoger mi chaqueta.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "pressing",
+    "correction": "tintorería",
+    "category": "uso_frances"
+   }
+  ],
+  "missed": [
+   {
+    "original": "pressing",
+    "correction": "tintorería",
+    "category": "uso_frances"
+   }
+  ],
+  "predicted": [],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [
+   "El alumno usa el verbo 'tener que' correctamente para expresar una obligación."
+  ],
+  "latency_s": 2.183,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Nadie no vino a la fiesta.",
+  "nivel": "B1.1",
+  "expected": [
+   {
+    "original": "Nadie no vino",
+    "correction": "Nadie vino",
+    "category": "otro"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Nadie no vino",
+    "correction": "Nadie vino",
+    "category": "falsos_amigos",
+    "severity": 2,
+    "explanation": "En espagnol, on n'utilise pas la double négation. On dit 'nadie vino' et non 'nadie no vino'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.152,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Este libro es más mejor que el otro.",
+  "nivel": "A2.2",
+  "expected": [
+   {
+    "original": "más mejor",
+    "correction": "mejor",
+    "category": "otro"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Este libro es más mejor que el otro",
+    "correction": "Este libro es mejor que el otro.",
+    "category": "lexico_impreciso",
+    "severity": 2,
+    "explanation": "En espagnol, on n'utilise pas deux superlatifs ensemble. On dit 'más bueno', 'más grande', mais pas 'más mejor'.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.503,
+  "llm_failed": false
+ },
+ {
+  "phrase": "Cuantos más estudio, más aprendo.",
+  "nivel": "B2.1",
+  "expected": [
+   {
+    "original": "Cuantos más estudio",
+    "correction": "Cuanto más estudio",
+    "category": "otro"
+   }
+  ],
+  "missed": [],
+  "predicted": [
+   {
+    "original": "Cuantos más estudio, más aprendo",
+    "correction": "Cuanto más estudio, más aprendo.",
+    "category": "falsos_amigos",
+    "severity": 1,
+    "explanation": "En espagnol, on utilise 'cuanto' sans le 's' quand il introduit une proportion ou une comparaison.",
+    "correct": true
+   }
+  ],
+  "doubtful": [],
+  "rejected": [],
+  "good_points": [],
+  "latency_s": 3.615,
+  "llm_failed": false
+ }
+]

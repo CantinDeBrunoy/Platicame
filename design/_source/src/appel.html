@@ -1,0 +1,169 @@
+<style>
+.pc{--round:"Nunito","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-family:var(--round);min-height:100vh;display:flex;flex-direction:column;background:#FBF7F0;color:#2A1F1A}
+.pc h1,.pc h2{font-family:var(--round);font-weight:900;letter-spacing:0}
+/* Boutons en relief */
+.kb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;border:2px solid #E8DBC6;border-radius:18px;background:#FFFFFF;color:#2A1F1A;font-family:var(--round);font-weight:800;font-size:16px;box-shadow:0 4px 0 #E8DBC6;cursor:pointer;transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.kb:active{transform:translateY(4px);box-shadow:0 0 0 #E8DBC6}
+.kb[aria-pressed="true"]{background:#DCEBE2;border-color:#9CC7A8;color:#1F5F3F;box-shadow:0 4px 0 #9CC7A8}
+.kb-icon{width:48px;min-height:48px;padding:0;border-radius:14px}
+.kb-hang{background:#C0281F;border-color:#C0281F;color:#fff;box-shadow:0 4px 0 #8E1C15}
+.kb-hang:active{box-shadow:0 0 0 #8E1C15}
+.mic{position:relative;width:76px;height:76px;border-radius:50%;border:0;background:#2F6E55;color:#fff;box-shadow:0 5px 0 #1F5F3F;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mic .i{width:30px;height:30px}
+.mic .lvl{position:absolute;inset:-8px;border-radius:50%;border:4px solid rgba(47,110,85,.35);opacity:0}
+.pc[data-state="listening"] .mic .lvl{opacity:1;animation:lvl .9s ease-in-out infinite}
+.pc[data-state="waiting_patiently"] .mic .lvl{opacity:1;border-color:rgba(227,174,47,.55)}
+@keyframes lvl{0%,100%{transform:scale(1)}40%{transform:scale(1.12)}70%{transform:scale(1.04)}}
+/* Haut */
+.pc-top{display:flex;align-items:center;gap:14px;padding:14px 24px}
+.pc-title{margin-right:auto;display:flex;flex-direction:column}
+.pc-title h1{font-size:19px;line-height:1.2}
+.pc-title span{font-size:13.5px;font-weight:700;color:#66544A}
+.pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:99px;background:#FFFFFF;border:2px solid #E8DBC6;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.lat{font-size:12.5px;font-weight:700;color:#8A7A6E;display:inline-flex;align-items:center;gap:6px}
+.lat .dot{width:8px;height:8px;border-radius:50%;background:#2F6E55;display:inline-block}
+/* Scène */
+.pc-body{flex:1;display:flex;gap:20px;padding:0 24px 16px;min-height:0}
+.scene{position:relative;flex:1;min-width:0;min-height:560px}
+.art{position:absolute;inset:0;border-radius:32px;overflow:hidden;background:#F6E7D6;border:2px solid #E8DBC6;box-shadow:0 6px 0 #E8DBC6}
+.art > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st-chip{position:absolute;top:18px;left:18px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;background:#FFFFFF;font-weight:800;font-size:15px;box-shadow:0 3px 0 rgba(42,31,26,.12)}
+.st-chip .dot{width:10px;height:10px;border-radius:50%;background:#B4502D;display:inline-block}
+.pc[data-state="listening"] .st-chip .dot{background:#2F6E55}
+.pc[data-state="waiting_patiently"] .st-chip .dot{background:#E3AE2F}
+.pc[data-state="thinking"] .st-chip .dot{background:#1A6E75}
+.caps{position:absolute;left:24px;right:24px;bottom:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.bub{max-width:640px;background:#FFFFFF;border-radius:22px;padding:14px 18px;box-shadow:0 4px 0 rgba(42,31,26,.10);font-size:20px;line-height:1.4;font-weight:700}
+.bub small{display:block;font-size:12.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#B4502D;margin-bottom:2px}
+.bub.me{align-self:flex-end;background:#DCEBE2}
+.bub.me small{color:#1F5F3F}
+.bub .said{color:#2A1F1A}
+.bub .now{background:#FAEBC4;border-radius:6px;padding:0 3px;box-shadow:inset 0 -3px 0 #E3AE2F}
+.bub .next{color:#B9A897}
+.bub .err{background:#F9D9C9;color:#7A2E14;border-radius:6px;padding:0 4px;text-decoration:underline wavy #B4502D;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.caret{display:inline-block;width:3px;height:1em;background:#2F6E55;border-radius:2px;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.only-speaking,.only-listening,.only-thinking,.only-waiting{display:none}
+.pc[data-state="speaking"] .only-speaking,.pc[data-state="listening"] .only-listening,.pc[data-state="thinking"] .only-thinking,.pc[data-state="waiting_patiently"] .only-waiting{display:flex}
+.patience{font-size:15px;font-weight:700;color:#66544A;background:#FAEBC4;border-radius:14px;padding:8px 14px;align-self:flex-end}
+[[profe-css]]
+/* Corrections */
+.pc-corr{width:360px;flex:none;display:flex;flex-direction:column;gap:12px}
+.pc-corr-head{display:flex;align-items:center;gap:10px}
+.pc-corr-head h2{font-size:20px}
+.cnt{min-width:28px;height:28px;padding:0 9px;border-radius:99px;background:#E3AE2F;color:#2A1F1A;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.cc{background:#FFFFFF;border:2px solid #E8DBC6;border-radius:22px;box-shadow:0 4px 0 #E8DBC6;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.cc.new{border-color:#E27A52;box-shadow:0 4px 0 #E27A52}
+.cc-top{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#8A7A6E}
+.cc-cat{height:26px;padding:0 10px;border-radius:99px;background:#D7ECEC;color:#155A60;display:inline-flex;align-items:center;font-size:13px;font-weight:800}
+.cc-top .when{margin-left:auto}
+.cc p{font-size:16px;font-weight:700;line-height:1.4}
+.cc .o{color:#66544A}
+.cc .o s{text-decoration:none;background:#F9D9C9;color:#7A2E14;border-radius:6px;padding:0 4px}
+.cc .f{display:flex;gap:8px;align-items:flex-start;color:#1F5F3F}
+.cc .f .i{margin-top:3px;flex:none}
+.cc .x{font-size:14px;font-weight:600;color:#66544A}
+.cc-more{font-size:13.5px;font-weight:700;color:#8A7A6E;padding:0 4px}
+/* Barre du bas */
+.pc-bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 24px 24px}
+.pc-bar .grp{display:flex;gap:12px}
+.l-s{display:none}
+@container app (max-width:760px){
+  .pc-top{padding:10px 14px;gap:10px}
+  .pc-title span{display:none}
+  .pc-title h1{font-size:17px}
+  .lat{display:none}
+  .pill{height:34px;font-size:14px;padding:0 12px}
+  .pc-body{padding:0 10px 8px;flex-direction:column;gap:10px}
+  .scene{min-height:0;display:flex;flex-direction:column;gap:10px}
+  .art{position:relative;inset:auto;height:330px;border-radius:26px}
+  .caps{position:static;gap:8px}
+  .st-chip{top:14px;left:14px}
+  .bub{font-size:17px;padding:12px 14px;border-radius:18px}
+  .pc-corr{width:auto}
+  .pc-corr .cc:not(.new),.pc-corr .cc-more,.pc-corr-head{display:none}
+  .cc{padding:10px 14px;border-radius:18px}
+  .cc p{font-size:15px}
+  .cc .x{display:none}
+  .pc-bar{gap:8px;padding:6px 10px 16px}
+  .pc-bar .grp{gap:8px}
+  .l-f{display:none} .l-s{display:inline}
+  .pc-bar .grp{flex:1;min-width:0}
+  .pc-bar .kb{flex:1;min-width:0;flex-direction:column;gap:2px;padding:6px 2px;font-size:12px;min-height:60px;border-radius:16px}
+  .mic{width:68px;height:68px;flex:none}
+}
+@media (prefers-reduced-motion: reduce){.pc *{animation:none !important}}
+</style>
+<div class="pc" data-state="%STATE%">
+  <header class="pc-top">
+    <button class="kb kb-icon" type="button" aria-label="Quitter l'appel">[[i:x]]</button>
+    <div class="pc-title"><h1>Appel avec Profe</h1><span>Conversation libre · niveau visé B1.1</span></div>
+    <span class="lat" title="Latence de la dernière réponse"><span class="dot" aria-hidden="true"></span>182 ms</span>
+    <span class="pill" aria-label="Durée de l'appel">[[i:clock:i-sm]]07:42</span>
+  </header>
+
+  <div class="pc-body">
+    <section class="scene" aria-label="Profe en appel">
+      <div class="art">
+      [[profe]]
+      </div>
+      <span class="st-chip only-speaking"><span class="dot" aria-hidden="true"></span>Profe parle</span>
+      <span class="st-chip only-listening"><span class="dot" aria-hidden="true"></span>Profe t'écoute</span>
+      <span class="st-chip only-thinking"><span class="dot" aria-hidden="true"></span>Profe réfléchit…</span>
+      <span class="st-chip only-waiting"><span class="dot" aria-hidden="true"></span>Prends ton temps</span>
+
+      <div class="caps only-speaking" aria-live="polite">
+        <p class="bub me"><small>Toi</small><span class="err">Soy muy cansado</span> ahora, pero fue increíble.</p>
+        <p class="bub"><small>Profe</small><span class="said">¡Ah, estás cansado! Me imagino. ¿Qué fue lo que más te </span><span class="now">gustó</span><span class="next">, la comida o el centro histórico?</span></p>
+      </div>
+      <div class="caps only-listening" aria-live="polite">
+        <p class="bub"><small>Profe</small>¿Qué fue lo que más te gustó, la comida o el centro histórico?</p>
+        <p class="bub me"><small>Toi</small>Me gustó mucho la comida, sobre todo el mole negro<span class="caret" aria-hidden="true"></span></p>
+      </div>
+      <div class="caps only-thinking" aria-live="polite">
+        <p class="bub"><small>Profe</small>¿Qué fue lo que más te gustó, la comida o el centro histórico?</p>
+        <p class="bub me"><small>Toi</small>Me gustó mucho la comida, sobre todo el mole negro.</p>
+      </div>
+      <div class="caps only-waiting" aria-live="polite">
+        <p class="bub"><small>Profe</small>¿Qué fue lo que más te gustó, la comida o el centro histórico?</p>
+        <p class="bub me"><small>Toi</small>Me gustó mucho la comida… eh… el mole negro y<span class="caret" aria-hidden="true"></span></p>
+        <p class="patience">Pas de pression : Profe attend que tu finisses ta phrase.</p>
+      </div>
+    </section>
+
+    <aside class="pc-corr" aria-label="Corrections">
+      <div class="pc-corr-head"><h2>Corrections</h2><span class="cnt">3</span></div>
+      <article class="cc new">
+        <div class="cc-top"><span class="cc-cat">ser / estar</span><span class="when">à l'instant</span></div>
+        <p class="o">« <s>Soy</s> muy cansado »</p>
+        <p class="f">[[i:check]]<span>Estoy muy cansado</span></p>
+        <p class="x">La fatigue est un état passager : <b>estar</b>.</p>
+      </article>
+      <article class="cc">
+        <div class="cc-top"><span class="cc-cat">pretérito</span><span class="when">il y a 2 min</span></div>
+        <p class="o">« <s>He visitado</s> Monte Albán el sábado »</p>
+        <p class="f">[[i:check]]<span>Visité Monte Albán el sábado</span></p>
+        <p class="x">Moment daté et terminé : passé simple.</p>
+      </article>
+      <article class="cc">
+        <div class="cc-top"><span class="cc-cat">subjuntivo</span><span class="when">il y a 4 min</span></div>
+        <p class="o">« Quería que mis amigos <s>vienen</s> »</p>
+        <p class="f">[[i:check]]<span>Quería que mis amigos vinieran</span></p>
+        <p class="x">Après <b>querer que</b> au passé : subjonctif imparfait.</p>
+      </article>
+      <p class="cc-more">Profe reformule à l'oral sans t'interrompre ; tout est repris dans le bilan.</p>
+    </aside>
+  </div>
+
+  <footer class="pc-bar" aria-label="Contrôles de l'appel">
+    <div class="grp">
+      <button class="kb" type="button">[[i:help]]<span class="l-f">Aide en français</span><span class="l-s">Aide</span></button>
+      <button class="kb" type="button" aria-pressed="true">[[i:cc]]<span class="l-f">Sous-titres</span><span class="l-s">Texte</span></button>
+    </div>
+    <button class="mic" type="button" aria-label="Couper le micro" aria-pressed="false"><span class="lvl" aria-hidden="true"></span>[[i:mic]]</button>
+    <div class="grp">
+      <button class="kb" type="button" aria-pressed="true">[[i:panel]]<span class="l-f">Corrections</span><span class="l-s">Fautes</span></button>
+      <button class="kb kb-hang" type="button">[[i:hangup]]<span class="l-f">Raccrocher</span><span class="l-s">Fin</span></button>
+    </div>
+  </footer>
+</div>

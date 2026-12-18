@@ -1,0 +1,69 @@
+<style>
+.states{--round:"Nunito","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-family:var(--round);max-width:1280px;margin:0 auto;padding:48px 40px;display:flex;flex-direction:column;gap:28px;color:#2A1F1A}
+.states h1,.states h2{font-family:var(--round);font-weight:900;letter-spacing:0}
+.states-head p{color:#66544A;font-weight:600;max-width:760px;margin-top:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.st{background:#FFFFFF;border:2px solid #E8DBC6;border-radius:28px;box-shadow:0 5px 0 #E8DBC6;padding:12px 12px 20px;display:flex;flex-direction:column;gap:10px}
+.mini{position:relative;height:240px;border-radius:20px;overflow:hidden;background:#F6E7D6}
+.mini > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chip-st{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:99px;background:#FFFFFF;font-weight:800;font-size:13.5px;box-shadow:0 3px 0 rgba(42,31,26,.12)}
+.chip-st .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.st-txt{padding:4px 8px 0;display:flex;flex-direction:column;gap:8px}
+.st h2{font-size:21px}
+.st code{align-self:flex-start;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:12.5px;color:#155A60;background:#D7ECEC;padding:2px 8px;border-radius:8px}
+.st p{font-size:14.5px;font-weight:600;color:#66544A;line-height:1.5}
+.st .say{font-size:14px;font-weight:700;color:#2A1F1A;background:#F4ECDF;border-radius:14px;padding:9px 12px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px;font-weight:700;color:#66544A}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend b{width:14px;height:14px;border-radius:5px;display:inline-block}
+[[profe-css]]
+@container app (max-width:1100px){ .grid4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@container app (max-width:560px){ .states{padding:24px 14px} .grid4{grid-template-columns:minmax(0,1fr)} .mini{height:260px} }
+</style>
+<main class="states">
+  <header class="states-head">
+    <p class="eyebrow">Écran d'appel · personnage de Profe</p>
+    <h1>Les quatre états de Profe</h1>
+    <p>Chaque pose correspond à l'événement temps réel <code style="font-family:ui-monospace,Consolas,monospace;font-size:13px">{ type: "state", value }</code>. Les animations restent douces (clignement, souffle, hochement), sans compte à rebours, et s'arrêtent si le système demande moins de mouvement.</p>
+  </header>
+  <div class="grid4">
+    <section class="st" data-state="listening">
+      <div class="mini">[[profe]]<span class="chip-st"><span class="dot" style="background:#2F6E55" aria-hidden="true"></span>Profe t'écoute</span></div>
+      <div class="st-txt">
+        <h2>Écoute</h2><code>listening</code>
+        <p>Tête penchée, petits hochements, sourire. L'anneau vert du micro suit <b>ta</b> voix et tes sous-titres s'écrivent au fil de la phrase.</p>
+        <p class="say es">Toi : « Ayer fui al mercado de… »</p>
+      </div>
+    </section>
+    <section class="st" data-state="thinking">
+      <div class="mini">[[profe]]<span class="chip-st"><span class="dot" style="background:#1A6E75" aria-hidden="true"></span>Profe réfléchit…</span></div>
+      <div class="st-txt">
+        <h2>Réfléchit</h2><code>thinking</code>
+        <p>Regard en l'air, un sourcil levé, bulle à trois points. Dure en général moins d'une seconde.</p>
+        <p class="say">Libellé : « Profe réfléchit… »</p>
+      </div>
+    </section>
+    <section class="st" data-state="speaking">
+      <div class="mini">[[profe]]<span class="chip-st"><span class="dot" style="background:#B4502D" aria-hidden="true"></span>Profe parle</span></div>
+      <div class="st-txt">
+        <h2>Parle</h2><code>speaking</code>
+        <p>La bouche bouge avec sa voix, la tête balance. Le mot prononcé est surligné dans la bulle. Tu peux lui couper la parole à tout moment.</p>
+        <p class="say es">Profe : « ¡Qué padre! ¿Y qué comiste? »</p>
+      </div>
+    </section>
+    <section class="st" data-state="waiting_patiently">
+      <div class="mini">[[profe]]<span class="chip-st"><span class="dot" style="background:#E3AE2F" aria-hidden="true"></span>Prends ton temps</span></div>
+      <div class="st-txt">
+        <h2>Attend patiemment</h2><code>waiting_patiently</code>
+        <p>Tu cherches tes mots : Profe sourit et respire lentement, l'anneau du micro passe au jaune maïs. Aucune pression, aucun minuteur.</p>
+        <p class="say">Libellé : « Prends ton temps »</p>
+      </div>
+    </section>
+  </div>
+  <div class="legend" aria-label="Couleurs des états">
+    <span><b style="background:#2F6E55"></b>Agave : ta voix</span>
+    <span><b style="background:#1A6E75"></b>Turquoise : Profe réfléchit</span>
+    <span><b style="background:#B4502D"></b>Terracotta : la voix de Profe</span>
+    <span><b style="background:#E3AE2F"></b>Maïs : patience</span>
+  </div>
+</main>

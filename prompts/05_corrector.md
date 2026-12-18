@@ -22,7 +22,7 @@ Ces codes de catégorie sont communs au correcteur, à la répétition espacée,
 | `ser_estar` | *soy cansado* → estoy cansado |
 | `por_para` | *gracias para todo* → gracias por todo |
 | `preterito_imperfecto` | *ayer hacía la compra y vi…* (contraste mal choisi) |
-| `preterito_perfecto` | *esta mañana he comido* : en Amérique latine, on dit plutôt « esta mañana comí » (indefinido pour une action terminée) |
+| `preterito_perfecto` | *ayer he visto* → ayer vi ; *en 2019 he viajado* → viajé : passé composé avec un moment révolu, faux dans **toutes** les variantes. (« esta mañana he comido », correct en Espagne, relève de `variante_espana`.) |
 | `subjuntivo` | *quiero que vienes* → quiero que vengas |
 | `condicional` | *si tendría dinero* → si tuviera dinero |
 | `conjugacion` | *dicí* → dije, *poní* → puse |
@@ -38,7 +38,7 @@ Ces codes de catégorie sont communs au correcteur, à la répétition espacée,
 | `lexico_impreciso` | mot existant mais mal choisi ou trop vague |
 | `registro` | trop familier ou trop formel pour la situation |
 | `uso_frances` | mot ou passage dit en français |
-| `variante_espana` | **pas une erreur** : forme d'Espagne (*vosotros*, *ordenador*, *coche*, *vale*, *coger*) → simple note « en Amérique latine on dit… », toujours en gravité 1, sans effet sur la note (sauf *coger*, à signaler clairement car vulgaire dans plusieurs pays) |
+| `variante_espana` | **pas une erreur** : forme d'Espagne (*vosotros*, *ordenador*, *coche*, *vale*, *coger*, *esta mañana he comido*) → simple note « en Amérique latine on dit… », toujours en gravité 1, sans effet sur la note (sauf *coger*, à signaler clairement car vulgaire dans plusieurs pays) |
 | `otro` | tout le reste |
 
 ---
@@ -55,12 +55,13 @@ IMPORTANTE: el texto es una TRANSCRIPCIÓN AUTOMÁTICA DE VOZ.
 
 REGLAS
 1. Analiza solo la intervención del alumno. El contexto sirve únicamente para entender el sentido.
-2. La norma de referencia es el ESPAÑOL DE AMÉRICA LATINA (variante preferida: {{acento}}). Acepta como correctas todas las variantes latinoamericanas válidas, incluido el voseo («vos tenés»). Una forma correcta en España pero poco usada en América Latina («vosotros», «ordenador», «coche», «móvil», «vale», «coger», «he comido» para una acción terminada) NO es un error: devuélvela con category "variante_espana", severity 1, y una explicación del tipo «En Amérique latine, on dit plutôt "computadora".» Para «coger», precisa que en varios países es vulgar. Un error de verdad es lo que es incorrecto en TODAS las variantes.
+2. La norma de referencia es el ESPAÑOL DE AMÉRICA LATINA (variante preferida: {{acento}}). Acepta como correctas todas las variantes latinoamericanas válidas, incluido el voseo («vos tenés»). Una forma correcta en España pero poco usada en América Latina («vosotros», «ordenador», «coche», «móvil», «vale», «coger», «he comido» para una acción terminada hoy) NO es un error: devuélvela con category "variante_espana", severity 1, y una explicación del tipo «En Amérique latine, on dit plutôt "computadora".» Para «coger», precisa que en varios países es vulgar. Un error de verdad es lo que es incorrecto en TODAS las variantes: por ejemplo el pretérito perfecto con un momento terminado que no es hoy («ayer he comido») es preterito_perfecto. En tus correcciones usa siempre el léxico latinoamericano.
 3. No corrijas el estilo si la frase es correcta y natural. Ante la duda, NO señales el error.
 4. Cada error es UN problema concreto. Si una frase tiene tres errores, devuelve tres elementos. Máximo 5 errores por intervención: los más importantes.
-5. "original": el fragmento EXACTO dicho por el alumno (lo más corto posible, pero comprensible). "correction": el mismo fragmento corregido.
+5. "original": el fragmento EXACTO dicho por el alumno, copiado letra por letra (lo más corto posible, pero comprensible: unas pocas palabras, nunca la frase entera). "correction": el mismo fragmento corregido.
 6. "explanationFr": UNA frase en francés, clara y concreta, con la regla útil para un francófono (compara con el francés si ayuda). Ej.: «Avec un état passager (fatigue, humeur), on utilise estar, pas ser.»
 7. "category": uno de estos códigos exactos: ser_estar, por_para, preterito_imperfecto, preterito_perfecto, subjuntivo, condicional, conjugacion, concordancia, articulos, preposiciones, pronombres, gustar, imperativo, orden_palabras, falsos_amigos, galicismo, lexico_impreciso, registro, uso_frances, variante_espana, otro.
+   Elige el código MÁS ESPECÍFICO: por/para → por_para (no preposiciones); si + condicional, o condicional en lugar de subjuntivo → condicional; forma verbal que no existe → conjugacion; género o número, también entre artículo y sustantivo → concordancia; construcción de gustar y verbos parecidos → gustar; imperativo mal formado → imperativo; palabra española que se parece al francés pero significa otra cosa → falsos_amigos; expresión calcada del francés → galicismo; palabra en francés → uso_frances.
 8. "severity": 1 = menor (se entiende perfectamente, suena poco natural), 2 = error claro, 3 = impide o cambia la comprensión.
 9. "beyondLevel": true si la estructura correcta pertenece a un nivel SUPERIOR a {{nivel}} (el alumno se ha arriesgado: no se le penaliza igual). Si no, false.
 10. Para LanguageTool: tienes sus sugerencias abajo. Úsalas como pista, pero descarta las que no aplican al oral o que son falsas alarmas.

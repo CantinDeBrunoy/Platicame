@@ -188,3 +188,28 @@ async def test_ollama_stream_non_object_json_line_raises_llm_error() -> None:
         with pytest.raises(LLMError, match="objet JSON"):
             async for _ in c.chat_stream(MESSAGES):
                 pass
+
+
+async def test_ollama_think_is_sent_only_when_given() -> None:
+    bodies: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json={"message": {"content": json.dumps(CORRECTOR_JSON)}})
+
+    async with mock_client(handler) as client:
+        await client.chat(MESSAGES)
+        await client.chat(MESSAGES, think=False)
+        await client.chat_json(MESSAGES, CorrectorOutput, think=False)
+        await client.chat_json(MESSAGES, CorrectorOutput, think=True)
+    assert "think" not in bodies[0]
+    assert bodies[1]["think"] is False
+    assert bodies[2]["think"] is False and "format" in bodies[2]
+    assert bodies[3]["think"] is True
+
+
+async def test_fake_llm_records_think() -> None:
+    llm = FakeLLM(["Hola", CORRECTOR_JSON])
+    await llm.chat(MESSAGES, think=False)
+    await llm.chat_json(MESSAGES, CorrectorOutput, think=False)
+    assert [c["think"] for c in llm.calls] == [False, False]

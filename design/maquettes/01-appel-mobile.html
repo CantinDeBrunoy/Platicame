@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platícame — Appel — mobile</title>
+<style>
+body{margin:0}
+/* ===== Platícame — système visuel des maquettes ===== */
+.app{
+  --sable-50:#FBF7F0; --sable-100:#F4ECDF; --sable-200:#E8DBC6; --sable-300:#D6C3A6;
+  --encre:#2A1F1A; --encre-2:#66544A; --encre-3:#8A7A6E;
+  --terracotta:#B4502D; --terracotta-700:#8F3B1E; --terracotta-100:#F6E0D5;
+  --agave:#2F6E55; --agave-700:#1F5F3F; --agave-100:#DCEBE2;
+  --maiz:#E3AE2F; --maiz-100:#FAEBC4;
+  --turquesa:#1A6E75; --turquesa-100:#D7ECEC;
+  --rojo:#C0281F;
+  --bg:var(--sable-100); --surface:var(--sable-50); --raised:#FFFFFF; --line:var(--sable-200);
+  --text:var(--encre); --text-2:var(--encre-2); --text-3:var(--encre-3);
+  --accent:var(--terracotta); --on-accent:#FFFFFF;
+  --mark-bg:#F9D9C9; --mark-text:#7A2E14;
+  --font-display:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --font-text:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r-sm:8px; --r-md:14px; --r-lg:22px;
+  container-type:inline-size; container-name:app;
+  box-sizing:border-box; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:var(--font-text); font-size:15px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.app.theme-noche{
+  --bg:#17120F; --surface:#211A16; --raised:#2E2520; --line:#43372F;
+  --text:#F4EADD; --text-2:#BFAE9F; --text-3:#9E8D80;
+  --accent:#E27A52; --on-accent:#1A120E;
+  --agave:#7BC09B; --maiz:#F0C44E; --turquesa:#6FC3C8;
+  --mark-bg:#5A2A18; --mark-text:#FFD9C7;
+}
+.app *,.app *::before,.app *::after{box-sizing:border-box}
+:where(.app) :is(h1,h2,h3,h4,p,ul,ol,figure){margin:0}
+:where(.app) :is(ul,ol){padding:0;list-style:none}
+:where(.app) :is(h1,h2,h3,.display){font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+:where(.app) h1{font-size:30px} :where(.app) h2{font-size:20px} :where(.app) h3{font-size:16px}
+:where(.app) a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+:where(.app) :is(button,select,input){font:inherit;color:inherit}
+.app .muted{color:var(--text-2)} .app .faint{color:var(--text-3)}
+.app .es{font-style:normal}
+.app .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.app .num{font-variant-numeric:tabular-nums}
+.i{width:20px;height:20px;flex:none;display:block}
+.i-sm{width:16px;height:16px}
+.i-lg{width:26px;height:26px}
+
+/* ----- Boutons ----- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--raised);color:var(--text);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-agave{background:var(--agave);border-color:var(--agave);color:#fff}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text-2)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px}
+.app.theme-noche .btn-agave{color:#10241A}
+
+/* ----- Cartes ----- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-head h2,.card-head h3{display:flex;align-items:center;gap:8px}
+
+/* ----- Niveaux CECR (même code couleur partout) ----- */
+.lv{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 9px;border-radius:7px;font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:.02em;color:#fff;white-space:nowrap}
+.lv-A1{background:#D9A441;color:#2A1F1A} .lv-A2{background:#C27A2C;color:#2A1F1A}
+.lv-B1{background:#B4502D} .lv-B2{background:#8A4466}
+.lv-C1{background:#1E7380} .lv-C2{background:#2E4A7A}
+.lv-xl{height:auto;min-width:0;padding:10px 16px;font-size:34px;border-radius:14px;line-height:1}
+
+/* ----- Notes sur 20 ----- */
+.g{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px;border-radius:7px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-rouge{background:#FBE3E0;color:#A3211A}
+.g-orange{background:#FCEBD7;color:#9A5410}
+.g-vert{background:#E1F0E5;color:#2F7148}
+.g-top{background:#1F5F3F;color:#fff}
+.g-top .i{width:13px;height:13px}
+.g-xl{height:auto;padding:10px 16px;font-family:var(--font-display);font-size:44px;border-radius:16px;line-height:1}
+.g-xl small{font-size:20px;font-weight:600;opacity:.75;margin-left:2px}
+.app.theme-noche .g-rouge{background:#4A1E1A;color:#FFB4AB}
+.app.theme-noche .g-orange{background:#47301A;color:#FFC98F}
+.app.theme-noche .g-vert{background:#1E3A2A;color:#9AD9B0}
+.app.theme-noche .g-top{background:#9AD9B0;color:#10241A}
+
+/* ----- Tendances ----- */
+.tr{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:600}
+.tr .i{width:15px;height:15px}
+.tr-up{color:#2F7148} .tr-down{color:#A3211A} .tr-flat{color:var(--text-3)}
+.app.theme-noche .tr-up{color:#9AD9B0} .app.theme-noche .tr-down{color:#FFB4AB}
+
+/* ----- Barres ----- */
+.bar{height:8px;border-radius:99px;background:var(--sable-200);overflow:hidden}
+.app.theme-noche .bar{background:#43372F}
+.bar > span{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar-agave > span{background:var(--agave)}
+.bar-maiz > span{background:var(--maiz)}
+
+/* ----- Étiquettes ----- */
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;background:var(--sable-200);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap}
+.chip-cat{background:var(--turquesa-100);color:#155A60}
+.app.theme-noche .chip{background:#3A2F28;color:var(--text)}
+.app.theme-noche .chip-cat{background:#163D40;color:#A9E0E3}
+.sev{display:inline-flex;gap:3px;align-items:center}
+.sev i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.sev i.on{background:var(--accent)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--agave);display:inline-block}
+
+/* ----- Surlignage d'erreur ----- */
+.err{background:var(--mark-bg);color:var(--mark-text);border-radius:4px;padding:0 3px;text-decoration:underline wavy;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+.fix{color:var(--agave);font-weight:600}
+
+/* ----- Coquille : barre latérale / barre du bas ----- */
+.shell{display:flex;min-height:100vh}
+.side{width:244px;flex:none;padding:24px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px;background:var(--surface)}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:24px;letter-spacing:-.02em;padding:0 10px;color:var(--text)}
+.wordmark b{color:var(--accent);font-weight:800}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;color:var(--text-2);text-decoration:none;font-weight:500}
+.nav a[aria-current="page"]{background:var(--terracotta-100);color:var(--terracotta-700);font-weight:700}
+.l-short{display:none}
+.nav .count{margin-left:auto;min-width:24px;height:22px;padding:0 7px;border-radius:99px;background:var(--maiz);color:#2A1F1A;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--bg)}
+.avatar-me{width:36px;height:36px;border-radius:50%;background:var(--agave);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.main{flex:1;min-width:0;padding:32px 40px 48px}
+.main-inner{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@container app (max-width:760px){
+  .shell{flex-direction:column}
+  .side{width:auto;order:2;position:sticky;bottom:0;z-index:5;flex-direction:row;padding:6px 4px;gap:0;border-right:0;border-top:1px solid var(--line)}
+  .side .wordmark,.side .side-foot{display:none}
+  .nav{flex-direction:row;flex:1;justify-content:space-around;gap:0}
+  .nav a{flex-direction:column;gap:2px;min-height:52px;min-width:52px;padding:6px 4px;font-size:10.5px;border-radius:10px;position:relative;justify-content:center;text-align:center;line-height:1.15}
+  .nav a[aria-current="page"]{background:transparent;color:var(--terracotta)}
+  .l-full{display:none} .l-short{display:inline}
+  .nav .count{position:absolute;top:2px;right:2px;margin:0;min-width:18px;height:17px;font-size:10.5px;padding:0 5px}
+  .main{padding:20px 16px 28px}
+  :where(.app) h1{font-size:25px}
+  .card{padding:18px;border-radius:18px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .app *,.app *::before,.app *::after{animation:none !important;transition:none !important}
+}
+
+/* ----- écran ----- */
+
+.pc{--round:"Nunito","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-family:var(--round);min-height:100vh;display:flex;flex-direction:column;background:#FBF7F0;color:#2A1F1A}
+.pc h1,.pc h2{font-family:var(--round);font-weight:900;letter-spacing:0}
+/* Boutons en relief */
+.kb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;border:2px solid #E8DBC6;border-radius:18px;background:#FFFFFF;color:#2A1F1A;font-family:var(--round);font-weight:800;font-size:16px;box-shadow:0 4px 0 #E8DBC6;cursor:pointer;transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.kb:active{transform:translateY(4px);box-shadow:0 0 0 #E8DBC6}
+.kb[aria-pressed="true"]{background:#DCEBE2;border-color:#9CC7A8;color:#1F5F3F;box-shadow:0 4px 0 #9CC7A8}
+.kb-icon{width:48px;min-height:48px;padding:0;border-radius:14px}
+.kb-hang{background:#C0281F;border-color:#C0281F;color:#fff;box-shadow:0 4px 0 #8E1C15}
+.kb-hang:active{box-shadow:0 0 0 #8E1C15}
+.mic{position:relative;width:76px;height:76px;border-radius:50%;border:0;background:#2F6E55;color:#fff;box-shadow:0 5px 0 #1F5F3F;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mic .i{width:30px;height:30px}
+.mic .lvl{position:absolute;inset:-8px;border-radius:50%;border:4px solid rgba(47,110,85,.35);opacity:0}
+.pc[data-state="listening"] .mic .lvl{opacity:1;animation:lvl .9s ease-in-out infinite}
+.pc[data-state="waiting_patiently"] .mic .lvl{opacity:1;border-color:rgba(227,174,47,.55)}
+@keyframes lvl{0%,100%{transform:scale(1)}40%{transform:scale(1.12)}70%{transform:scale(1.04)}}
+/* Haut */
+.pc-top{display:flex;align-items:center;gap:14px;padding:14px 24px}
+.pc-title{margin-right:auto;display:flex;flex-direction:column}
+.pc-title h1{font-size:19px;line-height:1.2}
+.pc-title span{font-size:13.5px;font-weight:700;color:#66544A}
+.pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:99px;background:#FFFFFF;border:2px solid #E8DBC6;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.lat{font-size:12.5px;font-weight:700;color:#8A7A6E;display:inline-flex;align-items:center;gap:6px}
+.lat .dot{width:8px;height:8px;border-radius:50%;background:#2F6E55;display:inline-block}
+/* Scène */
+.pc-body{flex:1;display:flex;gap:20px;padding:0 24px 16px;min-height:0}
+.scene{position:relative;flex:1;min-width:0;min-height:560px}
+.art{position:absolute;inset:0;border-radius:32px;overflow:hidden;background:#F6E7D6;border:2px solid #E8DBC6;box-shadow:0 6px 0 #E8DBC6}
+.art > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st-chip{position:absolute;top:18px;left:18px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;background:#FFFFFF;font-weight:800;font-size:15px;box-shadow:0 3px 0 rgba(42,31,26,.12)}
+.st-chip .dot{width:10px;height:10px;border-radius:50%;background:#B4502D;display:inline-block}
+.pc[data-state="listening"] .st-chip .dot{background:#2F6E55}
+.pc[data-state="waiting_patiently"] .st-chip .dot{background:#E3AE2F}
+.pc[data-state="thinking"] .st-chip .dot{background:#1A6E75}
+.caps{position:absolute;left:24px;right:24px;bottom:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.bub{max-width:640px;background:#FFFFFF;border-radius:22px;padding:14px 18px;box-shadow:0 4px 0 rgba(42,31,26,.10);font-size:20px;line-height:1.4;font-weight:700}
+.bub small{display:block;font-size:12.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#B4502D;margin-bottom:2px}
+.bub.me{align-self:flex-end;background:#DCEBE2}
+.bub.me small{color:#1F5F3F}
+.bub .said{color:#2A1F1A}
+.bub .now{background:#FAEBC4;border-radius:6px;padding:0 3px;box-shadow:inset 0 -3px 0 #E3AE2F}
+.bub .next{color:#B9A897}
+.bub .err{background:#F9D9C9;color:#7A2E14;border-radius:6px;padding:0 4px;text-decoration:underline wavy #B4502D;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.caret{display:inline-block;width:3px;height:1em;background:#2F6E55;border-radius:2px;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.only-speaking,.only-listening,.only-thinking,.only-waiting{display:none}
+.pc[data-state="speaking"] .only-speaking,.pc[data-state="listening"] .only-listening,.pc[data-state="thinking"] .only-thinking,.pc[data-state="waiting_patiently"] .only-waiting{display:flex}
+.patience{font-size:15px;font-weight:700;color:#66544A;background:#FAEBC4;border-radius:14px;padding:8px 14px;align-self:flex-end}
+/* Personnage de Profe : la pose suit data-state sur un ancêtre (listening, thinking, speaking, waiting_patiently) */
+.eyes{transform-box:fill-box;transform-origin:center;animation:blinkeye 4.5s infinite}
+@keyframes blinkeye{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.look,.brow{transition:transform .3s}
+.head{transform-box:fill-box;transform-origin:50% 100%}
+.body{animation:breath 4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+.mouth-talk,.mouth-smile,.mouth-o,.think{display:none}
+/* écoute : tête penchée, hoche doucement, sourit */
+[data-state="listening"] .head{transform:rotate(-4deg);animation:nod 3s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(4px)}}
+[data-state="listening"] .mouth-smile{display:block}
+/* réfléchit : regard en l'air, un sourcil levé, bouche en « o », bulle à trois points */
+[data-state="thinking"] .look{transform:translate(6px,-7px)}
+[data-state="thinking"] .brow-r{transform:translateY(-7px)}
+[data-state="thinking"] .head{transform:rotate(3deg)}
+[data-state="thinking"] .mouth-o,[data-state="thinking"] .think{display:block}
+.think .td{animation:td 1.2s ease-in-out infinite}
+.think .td:nth-child(5){animation-delay:.2s} .think .td:nth-child(6){animation-delay:.4s}
+@keyframes td{0%,100%{opacity:.3}50%{opacity:1}}
+/* parle : bouche qui bouge, tête qui balance */
+[data-state="speaking"] .head{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg) translateY(-2px)}}
+[data-state="speaking"] .mouth-talk{display:block}
+.mouth-talk ellipse{transform-box:fill-box;transform-origin:center;animation:talk .32s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+/* attend patiemment : sourire, sourcils détendus, respiration très lente */
+[data-state="waiting_patiently"] .mouth-smile{display:block}
+[data-state="waiting_patiently"] .brow{transform:translateY(-3px)}
+[data-state="waiting_patiently"] .head{animation:wait 5s ease-in-out infinite}
+@keyframes wait{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion: reduce){[data-state] .eyes,[data-state] .head,[data-state] .body,[data-state] .td,[data-state] .mouth-talk ellipse{animation:none !important}}
+
+/* Corrections */
+.pc-corr{width:360px;flex:none;display:flex;flex-direction:column;gap:12px}
+.pc-corr-head{display:flex;align-items:center;gap:10px}
+.pc-corr-head h2{font-size:20px}
+.cnt{min-width:28px;height:28px;padding:0 9px;border-radius:99px;background:#E3AE2F;color:#2A1F1A;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.cc{background:#FFFFFF;border:2px solid #E8DBC6;border-radius:22px;box-shadow:0 4px 0 #E8DBC6;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.cc.new{border-color:#E27A52;box-shadow:0 4px 0 #E27A52}
+.cc-top{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#8A7A6E}
+.cc-cat{height:26px;padding:0 10px;border-radius:99px;background:#D7ECEC;color:#155A60;display:inline-flex;align-items:center;font-size:13px;font-weight:800}
+.cc-top .when{margin-left:auto}
+.cc p{font-size:16px;font-weight:700;line-height:1.4}
+.cc .o{color:#66544A}
+.cc .o s{text-decoration:none;background:#F9D9C9;color:#7A2E14;border-radius:6px;padding:0 4px}
+.cc .f{display:flex;gap:8px;align-items:flex-start;color:#1F5F3F}
+.cc .f .i{margin-top:3px;flex:none}
+.cc .x{font-size:14px;font-weight:600;color:#66544A}
+.cc-more{font-size:13.5px;font-weight:700;color:#8A7A6E;padding:0 4px}
+/* Barre du bas */
+.pc-bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 24px 24px}
+.pc-bar .grp{display:flex;gap:12px}
+.l-s{display:none}
+@container app (max-width:760px){
+  .pc-top{padding:10px 14px;gap:10px}
+  .pc-title span{display:none}
+  .pc-title h1{font-size:17px}
+  .lat{display:none}
+  .pill{height:34px;font-size:14px;padding:0 12px}
+  .pc-body{padding:0 10px 8px;flex-direction:column;gap:10px}
+  .scene{min-height:0;display:flex;flex-direction:column;gap:10px}
+  .art{position:relative;inset:auto;height:330px;border-radius:26px}
+  .caps{position:static;gap:8px}
+  .st-chip{top:14px;left:14px}
+  .bub{font-size:17px;padding:12px 14px;border-radius:18px}
+  .pc-corr{width:auto}
+  .pc-corr .cc:not(.new),.pc-corr .cc-more,.pc-corr-head{display:none}
+  .cc{padding:10px 14px;border-radius:18px}
+  .cc p{font-size:15px}
+  .cc .x{display:none}
+  .pc-bar{gap:8px;padding:6px 10px 16px}
+  .pc-bar .grp{gap:8px}
+  .l-f{display:none} .l-s{display:inline}
+  .pc-bar .grp{flex:1;min-width:0}
+  .pc-bar .kb{flex:1;min-width:0;flex-direction:column;gap:2px;padding:6px 2px;font-size:12px;min-height:60px;border-radius:16px}
+  .mic{width:68px;height:68px;flex:none}
+}
+@media (prefers-reduced-motion: reduce){.pc *{animation:none !important}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="pc" data-state="waiting_patiently">
+  <header class="pc-top">
+    <button class="kb kb-icon" type="button" aria-label="Quitter l'appel"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="pc-title"><h1>Appel avec Profe</h1><span>Conversation libre · niveau visé B1.1</span></div>
+    <span class="lat" title="Latence de la dernière réponse"><span class="dot" aria-hidden="true"></span>182 ms</span>
+    <span class="pill" aria-label="Durée de l'appel"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>07:42</span>
+  </header>
+
+  <div class="pc-body">
+    <section class="scene" aria-label="Profe en appel">
+      <div class="art">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect width="800" height="600" fill="#F6E7D6"></rect>
+  <rect x="0" y="470" width="800" height="130" fill="#EBD5BC"></rect>
+  <g>
+    <rect x="500" y="64" width="220" height="230" rx="30" fill="#CFE7EA"></rect>
+    <circle cx="660" cy="128" r="26" fill="#F0C44E"></circle>
+    <path d="M500 230 Q560 190 620 215 T720 205 V264 A30 30 0 0 1 690 294 H530 A30 30 0 0 1 500 264 Z" fill="#9CC7A8"></path>
+    <path d="M540 294 L548 240 L556 294 Z M552 294 L572 248 L566 294 Z M528 294 L530 252 L542 294 Z M640 294 L652 232 L660 294 Z M656 294 L680 250 L670 294 Z M628 294 L626 256 L642 294 Z" fill="#2F6E55"></path>
+    <rect x="500" y="64" width="220" height="230" rx="30" fill="none" stroke="#FBF7F0" stroke-width="12"></rect>
+    <rect x="604" y="64" width="12" height="230" fill="#FBF7F0"></rect>
+  </g>
+  <g>
+    <rect x="70" y="190" width="220" height="14" rx="7" fill="#C9A27A"></rect>
+    <rect x="92" y="130" width="22" height="60" rx="5" fill="#B4502D"></rect>
+    <rect x="118" y="142" width="18" height="48" rx="5" fill="#2F6E55"></rect>
+    <rect x="140" y="124" width="24" height="66" rx="5" fill="#E3AE2F"></rect>
+    <rect x="168" y="146" width="16" height="44" rx="5" fill="#1E7380"></rect>
+    <path d="M230 190 h44 l-6 -38 h-32 Z" fill="#B4502D"></path>
+    <path d="M252 152 C240 120 220 112 214 96 C236 104 250 118 254 150 Z M254 150 C262 116 276 104 296 100 C284 116 268 128 258 152 Z M252 152 C250 128 254 108 262 90 C266 112 262 132 256 152 Z" fill="#2F6E55"></path>
+  </g>
+  <g class="char" transform="translate(180 116) scale(1.1)">
+    <path class="body" d="M40 440 C40 352 110 312 200 312 C290 312 360 352 360 440 Z" fill="#B4502D"></path>
+    <path d="M168 314 L200 356 L232 314 Z" fill="#FBF7F0"></path>
+    <g class="head">
+      <rect x="176" y="262" width="48" height="60" rx="20" fill="#B97C50"></rect>
+      <circle cx="120" cy="212" r="17" fill="#C98B5E"></circle>
+      <circle cx="280" cy="212" r="17" fill="#C98B5E"></circle>
+      <ellipse cx="200" cy="200" rx="82" ry="92" fill="#D69A6A"></ellipse>
+      <g fill="#2A1F1A">
+        <circle cx="138" cy="140" r="38"></circle><circle cx="178" cy="116" r="42"></circle><circle cx="226" cy="116" r="42"></circle><circle cx="264" cy="142" r="36"></circle><circle cx="118" cy="178" r="22"></circle><circle cx="284" cy="180" r="22"></circle><circle cx="200" cy="104" r="40"></circle>
+      </g>
+      <rect class="brow brow-l" x="146" y="174" width="36" height="9" rx="4.5" fill="#2A1F1A"></rect>
+      <rect class="brow brow-r" x="218" y="174" width="36" height="9" rx="4.5" fill="#2A1F1A"></rect>
+      <g class="look"><g class="eyes" fill="#2A1F1A"><ellipse cx="165" cy="212" rx="6.5" ry="8.5"></ellipse><ellipse cx="235" cy="212" rx="6.5" ry="8.5"></ellipse></g></g>
+      <g fill="rgba(255,255,255,.16)" stroke="#2A1F1A" stroke-width="5"><circle cx="165" cy="210" r="25"></circle><circle cx="235" cy="210" r="25"></circle></g>
+      <path d="M190 210 Q200 202 210 210" fill="none" stroke="#2A1F1A" stroke-width="5" stroke-linecap="round"></path>
+      <path d="M200 226 Q192 244 204 248" fill="none" stroke="#A96C43" stroke-width="5" stroke-linecap="round"></path>
+      <circle cx="146" cy="250" r="12" fill="#E08A6A" opacity=".45"></circle>
+      <circle cx="254" cy="250" r="12" fill="#E08A6A" opacity=".45"></circle>
+      <g class="mouth-talk"><ellipse cx="200" cy="268" rx="19" ry="12" fill="#7A2E14"></ellipse></g>
+      <ellipse class="mouth-o" cx="206" cy="266" rx="8" ry="9" fill="#7A2E14"></ellipse>
+      <path class="mouth-smile" d="M178 262 Q200 282 222 262" fill="none" stroke="#7A2E14" stroke-width="6" stroke-linecap="round"></path>
+    </g>
+  </g>
+  <g class="think">
+    <circle cx="486" cy="262" r="9" fill="#FFFFFF"></circle>
+    <circle cx="510" cy="230" r="14" fill="#FFFFFF"></circle>
+    <rect x="520" y="150" width="128" height="64" rx="32" fill="#FFFFFF"></rect>
+    <circle class="td" cx="556" cy="182" r="8" fill="#B4502D"></circle>
+    <circle class="td" cx="584" cy="182" r="8" fill="#B4502D"></circle>
+    <circle class="td" cx="612" cy="182" r="8" fill="#B4502D"></circle>
+  </g>
+</svg>
+      </div>
+      <span class="st-chip only-speaking"><span class="dot" aria-hidden="true"></span>Profe parle</span>
+      <span class="st-chip only-listening"><span class="dot" aria-hidden="true"></span>Profe t'écoute</span>
+      <span class="st-chip only-thinking"><span class="dot" aria-hidden="true"></span>Profe réfléchit…</span>
+      <span class="st-chip only-waiting"><span class="dot" aria-hidden="true"></span>Prends ton temps</span>
+
+      <div class="caps only-speaking" aria-live="polite">
+        <p class="bub me"><small>Toi</small><span class="err">Soy muy cansado</span> ahora, pero fue increíble.</p>
+        <p class="bub"><small>Profe</small><span class="said">¡Ah, estás cansado! Me imagino. ¿Qué fue lo que más te </span><span class="now">gustó</span><span class="next">, la comida o el centro histórico?</span></p>
+      </div>
+      <div class="caps only-listening" aria-live="polite">
+        <p class="bub"><small>Profe</small>¿Qué fue lo que más te gustó, la comida o el centro histórico?</p>
+        <p class="bub me"><small>Toi</small>Me gustó mucho la comida, sobre todo el mole negro<span class="caret" aria-hidden="true"></span></p>
+      </div>
+      <div class="caps only-thinking" aria-live="polite">
+        <p class="bub"><small>Profe</small>¿Qué fue lo que más te gustó, la comida o el centro histórico?</p>
+        <p class="bub me"><small>Toi</small>Me gustó mucho la comida, sobre todo el mole negro.</p>
+      </div>
+      <div class="caps only-waiting" aria-live="polite">
+        <p class="bub"><small>Profe</small>¿Qué fue lo que más te gustó, la comida o el centro histórico?</p>
+        <p class="bub me"><small>Toi</small>Me gustó mucho la comida… eh… el mole negro y<span class="caret" aria-hidden="true"></span></p>
+        <p class="patience">Pas de pression : Profe attend que tu finisses ta phrase.</p>
+      </div>
+    </section>
+
+    <aside class="pc-corr" aria-label="Corrections">
+      <div class="pc-corr-head"><h2>Corrections</h2><span class="cnt">3</span></div>
+      <article class="cc new">
+        <div class="cc-top"><span class="cc-cat">ser / estar</span><span class="when">à l'instant</span></div>
+        <p class="o">« <s>Soy</s> muy cansado »</p>
+        <p class="f"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Estoy muy cansado</span></p>
+        <p class="x">La fatigue est un état passager : <b>estar</b>.</p>
+      </article>
+      <article class="cc">
+        <div class="cc-top"><span class="cc-cat">pretérito</span><span class="when">il y a 2 min</span></div>
+        <p class="o">« <s>He visitado</s> Monte Albán el sábado »</p>
+        <p class="f"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Visité Monte Albán el sábado</span></p>
+        <p class="x">Moment daté et terminé : passé simple.</p>
+      </article>
+      <article class="cc">
+        <div class="cc-top"><span class="cc-cat">subjuntivo</span><span class="when">il y a 4 min</span></div>
+        <p class="o">« Quería que mis amigos <s>vienen</s> »</p>
+        <p class="f"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Quería que mis amigos vinieran</span></p>
+        <p class="x">Après <b>querer que</b> au passé : subjonctif imparfait.</p>
+      </article>
+      <p class="cc-more">Profe reformule à l'oral sans t'interrompre ; tout est repris dans le bilan.</p>
+    </aside>
+  </div>
+
+  <footer class="pc-bar" aria-label="Contrôles de l'appel">
+    <div class="grp">
+      <button class="kb" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="l-f">Aide en français</span><span class="l-s">Aide</span></button>
+      <button class="kb" type="button" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg><span class="l-f">Sous-titres</span><span class="l-s">Texte</span></button>
+    </div>
+    <button class="mic" type="button" aria-label="Couper le micro" aria-pressed="false"><span class="lvl" aria-hidden="true"></span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
+    <div class="grp">
+      <button class="kb" type="button" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span class="l-f">Corrections</span><span class="l-s">Fautes</span></button>
+      <button class="kb kb-hang" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(135 12 12)" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="l-f">Raccrocher</span><span class="l-s">Fin</span></button>
+    </div>
+  </footer>
+</div>
+</div>
+</body>
+</html>
