@@ -20,6 +20,10 @@ Fichiers **JSONL** (UTF-8, un objet JSON par ligne). Une ligne = une interventio
 | `erreurs_attendues[].correction` | texte | une correction acceptable |
 | `erreurs_attendues[].category` | code | une des 21 catégories de `prompts/05_corrector.md` |
 
+Lancement : `python evals/run_corrector.py --model gemma3:12b` (Ollama et LanguageTool lancés, voir `scripts/languagetool.ps1`). Résumés et détails dans `evals/corrector/results/`.
+
+**Scores optimistes.** Le prompt v4 du correcteur et le lexique du garde-fou des formes d'Espagne (`app/corrector/spain.py`) ont été réglés sur `dataset.jsonl` lui-même. Ses scores surestiment donc la qualité sur des phrases nouvelles. Pour les prochains réglages, il faudra une partie mise de côté (environ 30 phrases, écrites par quelqu'un d'autre que la personne qui règle le prompt), utilisée seulement pour la mesure finale.
+
 ## `evals/evaluador/` — l'évaluateur (T04)
 
 Un fichier **JSON** par transcription, avec les notes de référence par compétence et la tolérance admise :
