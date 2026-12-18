@@ -154,6 +154,7 @@ class PlaticameWhisperSTT(WhisperSTTService):
             ),
             device=voice.whisper_device,
             compute_type=voice.whisper_compute_type,
+            ttfs_p99_latency=voice.stt_ttfs_p99_secs,
             **kwargs,
         )
 

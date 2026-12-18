@@ -63,6 +63,13 @@ class VoiceSettings(BaseSettings):
     # Durée de voix au-delà de laquelle un segment jeté, quand Profe attendait, devient
     # « [INAUDIBLE] » (Profe demande de répéter) au lieu d'être ignoré.
     unclear_min_secs: float = 0.15
+    # Délai de sécurité de Pipecat entre la fin de la parole et la transcription finale :
+    # passé ce délai, le tour se ferme avec le texte déjà reçu. La valeur par défaut (1 s)
+    # était trop courte pour la retranscription du tour entier (0,4–1 s + attente du VAD) :
+    # le tour se fermait sur l'ancien texte et la transcription complète en ouvrait un
+    # second (texte en double, mesure du 18/12). Le cas normal reste immédiat : le tour se
+    # ferme dès que la transcription arrive.
+    stt_ttfs_p99_secs: float = 2.5
 
     # Texte → parole
     tts_engine: TtsEngine = "kokoro"

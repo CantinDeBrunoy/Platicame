@@ -195,3 +195,9 @@ async def test_unclear_short_answer_asks_profe_to_have_it_repeated(make_stt) -> 
     # Si l'élève continue, sa vraie phrase remplace le marqueur.
     [frame] = await transcribe(stt, speech(1.0))
     assert frame.text == "¿Y tú? Bien."
+
+
+async def test_turn_end_waits_for_the_whole_turn_transcription(make_stt) -> None:
+    # Le délai de sécurité couvre la retranscription du tour entier (défaut Pipecat : 1 s).
+    stt, _ = make_stt([])
+    assert stt.service_metadata_frame().ttfs_p99_latency == 2.5
