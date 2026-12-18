@@ -23,3 +23,18 @@ correction (`ayuda_correccion`), pas de jugement (`juicio`, à relire : faux pos
 d'annonce attendus au début des épreuves, pas de mots d'une autre épreuve). Critère final :
 niveau estimé à ± 1 sous-niveau de `nivel_esperado` dans au moins 2 cas sur 3. Résultats
 dans `results/`.
+
+## Résultats (gemma3:12b, 2026-12-18)
+
+| Run | Changement | Niveau final a2 / b1 / b2 (attendu A2.1 / B1.1 / B2.1) | À ± 1 | Problèmes (après garde-fou) |
+|---|---|---|---|---|
+| v1 | prompt et juge d'origine | A1.2 / A2.1 / B1.2 | 2/3 | 14 doubles questions, 1 aide, 6 « juicio » (dont « has usado el condicional »), 1 délai dépassé |
+| v2 | juge sans ancrage (niveau montré, verdict en code) ; prompt : une question, pas de commentaire de grammaire | A2.2 / B1.1 / B1.2 | 3/3 | 6 doubles questions, 1 aide (« ¿Te refieres a la bollería? »), 1 délai dépassé |
+| v3 | prompt : pas de formules finales interrogatives, pas d'aide au vocabulaire dans le jeu de rôle | A2.2 / B1.1 / B1.2 | 3/3 | 8 doubles questions, 2 « juicio » (faux positifs) , 1 délai dépassé |
+| v4 | garde-fou « une seule question » en code ; délai maximal de 30 s par tour | A2.2 / B1.1 / B1.2 | 3/3 | 0 double question (8 dans la sortie brute), 1 « ayuda » et 1 « juicio » (faux positifs, voir ci-dessous), 3 délais dépassés |
+
+Relecture des signalements de v4 : « ayuda_correccion » = Profe, serveur au jeu de rôle, répète
+la question de l'élève (« ¿Cómo se dice croissant? ») sans donner le mot ; « juicio » =
+l'ouverture annonce un examen « para ver cuál es tu nivel de español ». `fallo_tecnico` = un
+appel à Ollama resté sans réponse (aucune trace dans le journal du serveur) : Profe a dit la
+phrase de secours après 30 s.

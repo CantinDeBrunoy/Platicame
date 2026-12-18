@@ -8,6 +8,7 @@
 - **Compréhension** : l'histoire est tirée de la banque `data/comprension/<niveau>.json` (histoires originales avec réponses attendues). L'annonce, l'histoire et les 3 questions sont dites **par le code**, mot pour mot (phrases fixes ci-dessous) ; le LLM ne prend la main qu'après les 3 questions, pour des questions de suivi.
 - **Escalier adaptatif** (examen de départ seulement) : après chacune de tes réponses, un petit juge (prompt « Juge de l'escalier » ci-dessous, sortie JSON) classe la dernière réplique de l'élève, en tâche de fond ; le code met à jour `{{nivel_estimado}}` au tour suivant (on monte d'un cran sur « por_encima », on redescend d'un cran sur « por_debajo »).
 - **Fin** : la clôture de l'examen est une phrase fixe dite par le code quand le temps de l'épreuve `opinion` est écoulé.
+- **Garde-fous en code** sur ta réponse : markdown, émojis et acotaciones entre parenthèses sont retirés ; les formules finales interrogatives (« ¿verdad? ») et les questions écho sont retirées, et tout ce qui suit la première vraie question est coupé (`app/exam/textguard.py`).
 - Toutes les transcriptions et indicateurs sont stockés pour l'évaluateur final (voir `03_evaluador.md`).
 
 | Variable | Exemple | Rempli par |
