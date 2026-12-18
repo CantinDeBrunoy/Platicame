@@ -1,5 +1,6 @@
 """Construit les maquettes Platícame : HTML autonomes (dépôt) + planches .dc.html (canevas)."""
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -8,7 +9,7 @@ HERE = Path(__file__).parent
 SRC = HERE / "src"
 REPO = Path(sys.argv[1])
 OUT_HTML = REPO / "design" / "maquettes"
-OUT_DC = HERE / "canvas" / "project"
+OUT_DC = Path(os.environ.get("CANVAS_OUT", str(HERE / "canvas"))) / "project"
 OUT_HTML.mkdir(parents=True, exist_ok=True)
 OUT_DC.mkdir(parents=True, exist_ok=True)
 
