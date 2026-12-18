@@ -53,10 +53,72 @@ USTEDES_FOR_PRONOUN = frozenset({"ustedes"})
 USTEDES_FOR_OS = frozenset({"les", "los", "las", "se"})
 POSSESSIVE_RE = re.compile(r"^vuestr[oa]s?$")
 USTEDES_FOR_POSSESSIVE = frozenset({"su", "sus", "suyo", "suya", "suyos", "suyas", "ustedes"})
-# Verbe à la 3e personne du pluriel : -an, -en, -on (fueron), ou futur en -án / -én.
-# « -ón » accentué (razón, canción) est un nom, pas un verbe.
-THIRD_PLURAL_RE = re.compile(r"^\w+(?:an|en|on|án|én)$")
 VOSOTROS = "vosotros"
+# Mots grammaticaux sans contenu qu'une correction peut ajouter autour d'une forme d'Espagne
+# (« coche » → « el carro »).
+ARTICLES: frozenset[str] = frozenset({"el", "la", "los", "las", "un", "una", "unos", "unas"})
+
+# Verbes irréguliers fréquents : forme de « vosotros » → 3e personne du pluriel du MÊME verbe
+# (formes normalisées, sans accents). Présent, subjonctif présent, imparfait, indefinido,
+# futur et conditionnel. Pour un verbe de cette table, seules ces formes sont acceptées.
+_IRREGULAR_PAIRS: dict[str, str] = {
+    # ir
+    "vais": "van", "vayais": "vayan", "ibais": "iban", "fuisteis": "fueron",
+    "ireis": "iran", "iriais": "irian",
+    # ser
+    "sois": "son", "seais": "sean", "erais": "eran", "sereis": "seran", "seriais": "serian",
+    # estar
+    "estais": "estan", "esteis": "esten", "estabais": "estaban", "estuvisteis": "estuvieron",
+    "estareis": "estaran", "estariais": "estarian",
+    # tener
+    "teneis": "tienen", "tengais": "tengan", "teniais": "tenian", "tuvisteis": "tuvieron",
+    "tendreis": "tendran", "tendriais": "tendrian",
+    # haber
+    "habeis": "han", "hayais": "hayan", "habiais": "habian", "hubisteis": "hubieron",
+    "habreis": "habran", "habriais": "habrian",
+    # hacer
+    "haceis": "hacen", "hagais": "hagan", "haciais": "hacian", "hicisteis": "hicieron",
+    "hareis": "haran", "hariais": "harian",
+    # poder
+    "podeis": "pueden", "podais": "puedan", "podiais": "podian", "pudisteis": "pudieron",
+    "podreis": "podran", "podriais": "podrian",
+    # querer
+    "quereis": "quieren", "querais": "quieran", "queriais": "querian",
+    "quisisteis": "quisieron", "querreis": "querran", "querriais": "querrian",
+    # venir
+    "venis": "vienen", "vengais": "vengan", "veniais": "venian", "vinisteis": "vinieron",
+    "vendreis": "vendran", "vendriais": "vendrian",
+    # decir
+    "decis": "dicen", "digais": "digan", "deciais": "decian", "dijisteis": "dijeron",
+    "direis": "diran", "diriais": "dirian",
+    # saber
+    "sabeis": "saben", "sepais": "sepan", "sabiais": "sabian", "supisteis": "supieron",
+    "sabreis": "sabran", "sabriais": "sabrian",
+    # poner
+    "poneis": "ponen", "pongais": "pongan", "poniais": "ponian", "pusisteis": "pusieron",
+    "pondreis": "pondran", "pondriais": "pondrian",
+    # salir
+    "salis": "salen", "salgais": "salgan", "saliais": "salian", "salisteis": "salieron",
+    "saldreis": "saldran", "saldriais": "saldrian",
+    # dar
+    "dais": "dan", "deis": "den", "dabais": "daban", "disteis": "dieron",
+    "dareis": "daran", "dariais": "darian",
+    # ver
+    "veis": "ven", "veais": "vean", "veiais": "veian", "visteis": "vieron",
+    "vereis": "veran", "veriais": "verian",
+}
+# « fuisteis » est à la fois « ir » et « ser » : mêmes 3e personnes, une seule entrée suffit.
+
+# Verbes réguliers : terminaison de « vosotros » (sans accents) → terminaison de la 3e
+# personne du pluriel, à appliquer au radical. Du plus long au plus court : le premier qui
+# convient gagne (« -asteis » avant « -eis »).
+_REGULAR_ENDINGS: tuple[tuple[str, str], ...] = (
+    ("asteis", "aron"), ("isteis", "ieron"),  # indefinido
+    ("ariais", "arian"), ("eriais", "erian"), ("iriais", "irian"),  # conditionnel
+    ("areis", "aran"), ("ereis", "eran"), ("ireis", "iran"),  # futur
+    ("abais", "aban"), ("iais", "ian"),  # imparfait
+    ("ais", "an"), ("eis", "en"), ("is", "en"),  # présent et subjonctif présent
+)
 
 # Terminaisons de « vosotros » : -áis, -éis, -ís (accentuées), ou -ais / -eis sans accent
 # (les accents se perdent à la transcription), sauf quelques mots courants.
@@ -127,6 +189,35 @@ def is_spain_word(word: str) -> bool:
     return spain_family(word) is not None
 
 
+def _regular_third_plurals(vosotros_form: str) -> set[str]:
+    """3e personne du pluriel d'un verbe régulier, déduite de la forme de « vosotros »
+    (normalisée) : « hablais » → « hablan », « vivis » → « viven ». S'y ajoutent les variantes
+    de radical des verbes à diphtongue (« pensais » → « piensan », « volveis » → « vuelven »,
+    « pedis » → « piden ») : e → ie / i, o → ue sur la dernière voyelle du radical."""
+    for ending, third_ending in _REGULAR_ENDINGS:
+        if vosotros_form.endswith(ending) and len(vosotros_form) > len(ending):
+            stem = vosotros_form[: -len(ending)]
+            forms = {stem + third_ending}
+            for index in range(len(stem) - 1, -1, -1):
+                if stem[index] in "eo":
+                    changes = ("ie", "i") if stem[index] == "e" else ("ue",)
+                    forms |= {
+                        stem[:index] + c + stem[index + 1 :] + third_ending for c in changes
+                    }
+                    break
+            return forms
+    return set()
+
+
+def _is_third_plural_of(vosotros_form: str, word: str) -> bool:
+    """Vrai si `word` est la 3e personne du pluriel du même verbe, au même temps, que
+    `vosotros_form` (les deux normalisés). Table pour les irréguliers fréquents, règle de
+    radical pour les réguliers : un verbe hors table ne passe que s'il suit la règle."""
+    if vosotros_form in _IRREGULAR_PAIRS:
+        return word == _IRREGULAR_PAIRS[vosotros_form]
+    return word in _regular_third_plurals(vosotros_form)
+
+
 def _is_latam_replacement(spain_word: str, word: str) -> bool:
     """Vrai si `word` est un équivalent d'Amérique latine de la forme d'Espagne `spain_word`."""
     family = spain_family(spain_word)
@@ -139,8 +230,8 @@ def _is_latam_replacement(spain_word: str, word: str) -> bool:
         if POSSESSIVE_RE.match(spain_plain):
             return plain in USTEDES_FOR_POSSESSIVE
         # Verbe (« vais » → « van », « tenéis » → « tienen ») : 3e personne du pluriel du
-        # même verbe, approchée par la même initiale.
-        return bool(THIRD_PLURAL_RE.match(word.casefold())) and plain[:1] == spain_plain[:1]
+        # MÊME verbe.
+        return _is_third_plural_of(spain_plain, plain)
     if family is None:
         return False
     return bool(SPAIN_FAMILIES[family][1].match(plain))
@@ -148,7 +239,8 @@ def _is_latam_replacement(spain_word: str, word: str) -> bool:
 
 def _is_spain_lexicon(removed: list[str], added: list[str], sentence: str) -> bool:
     """Chaque mot changé est une forme d'Espagne, remplacée par SON équivalent latino : les
-    remplaçants sont appariés un à un, mot par mot (« os sois » → « son » ne passe pas)."""
+    remplaçants sont appariés un à un, mot par mot (« os sois » → « son » ne passe pas), et
+    tout mot ajouté non apparié est refusé, sauf article ou suite d'une expression latino."""
     if any(spain_family(w) is None for w in removed):
         return False
     # Rester dans la même famille (« vale » → « valen », « conduzo » → « conduzco ») est
@@ -165,7 +257,13 @@ def _is_spain_lexicon(removed: list[str], added: list[str], sentence: str) -> bo
         if match is None:
             return False
         unused.remove(match)
-    return True
+    # Un mot ajouté qui ne sert à aucun appariement est une autre correction (« coche » →
+    # « carro y fue »). Restent tolérés : les articles, sans contenu, et les mots d'une
+    # expression de remplacement en plusieurs mots (« vale » → « está bien »).
+    return all(
+        normalize(w) in ARTICLES or any(_is_latam_replacement(s, w) for s in removed)
+        for w in unused
+    )
 
 
 def _words(text: str) -> list[str]:
