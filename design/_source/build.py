@@ -145,12 +145,14 @@ def expand(text):
 
 
 BASE = (SRC / "base.css").read_text(encoding="utf-8")
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">'
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">'
 
 # (fichier source, slug HTML, nom .dc, titre, thème, style racine dc, remplacements)
 SCREENS = [
     ("appel.html", "01-appel-desktop", "Main", "Appel — desktop", "noche", "", {"%STATE%": "speaking"}),
     ("appel.html", "01-appel-mobile", "Appel-mobile", "Appel — mobile", "noche", "width:390px", {"%STATE%": "waiting_patiently"}),
+    ("appel-perso.html", "01b-perso-desktop", "Appel-perso", "Appel version personnage — desktop", "", "", {"%STATE%": "speaking"}),
+    ("appel-perso.html", "01b-perso-mobile", "Appel-perso-mobile", "Appel version personnage — mobile", "", "width:390px", {"%STATE%": "listening"}),
     ("etats.html", "01-appel-etats", "Appel-etats", "Appel — états de Profe", "noche", "", {}),
     ("accueil.html", "02-tableau-de-bord", "Tableau-de-bord", "Tableau de bord", "", "", {}),
     ("bilan.html", "03-bilan-appel", "Bilan-appel", "Bilan d'appel", "", "", {}),

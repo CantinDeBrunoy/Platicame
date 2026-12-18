@@ -14,12 +14,16 @@ Direction visuelle de l'interface, à valider puis à donner à GPT comme réfé
 | 1 | Appel — desktop, état « parle », sous-titres, panneau des corrections, barre du bas | [Main](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Main) | `01-appel-desktop.html` | `01-appel-desktop.png` |
 | 1 | Appel — mobile, état « attend patiemment », corrections en tiroir | [Appel-mobile](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Appel-mobile) | `01-appel-mobile.html` | `01-appel-mobile.png` |
 | 1 | Appel — les 4 états de Profe (écoute, réfléchit, parle, attend patiemment) | [Appel-etats](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Appel-etats) | `01-appel-etats.html` | `01-appel-etats(-mobile).png` |
+| 1b | Appel version personnage — desktop, Profe dessiné dans son salon, bulles de sous-titres, cartes de correction, boutons en relief | [Appel-perso](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Appel-perso) | `01b-perso-desktop.html` | `01b-perso-desktop.png` |
+| 1b | Appel version personnage — mobile, état « écoute » | [Appel-perso-mobile](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Appel-perso-mobile) | `01b-perso-mobile.html` | `01b-perso-mobile.png` |
 | 2 | Tableau de bord | [Tableau-de-bord](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Tableau-de-bord) | `02-tableau-de-bord.html` | `02-tableau-de-bord(-mobile).png` |
 | 3 | Bilan d'appel | [Bilan-appel](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Bilan-appel) | `03-bilan-appel.html` | `03-bilan-appel(-mobile).png` |
 | 4 | Carnet de notes — onglet Notes | [Carnet-notes](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Carnet-notes) | `04-carnet-notes.html` | `04-carnet-notes(-mobile).png` |
 | 4 | Bulletin de la semaine (onglet Bulletins) | [Bulletin](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Bulletin) | `04-bulletin.html` | `04-bulletin(-mobile).png` |
 | 5 | Examen de départ — en cours (épreuve Comprensión) | [Examen](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Examen) | `05-examen.html` | `05-examen(-mobile).png` |
 | 5 | Bulletin d'examen | [Bulletin-examen](https://claude.ai/artifact/5yJcctT9qT3jo91vu7y29C#artboard-Bulletin-examen) | `05-bulletin-examen.html` | `05-bulletin-examen(-mobile).png` |
+
+**Version personnage (1b).** Variante de l'écran d'appel demandée par l'utilisateur : une scène illustrée, plus ludique et plus finie, à comparer avec la version 1. Profe est un personnage original, dessiné en SVG (cheveux bouclés, lunettes rondes, pull terracotta) dans un salon aux couleurs de la palette : fenêtre, agaves, étagère. Il est animé en CSS selon l'état : clignement des yeux, bouche qui parle, tête qui hoche en écoutant. Ces animations se coupent si le système demande moins de mouvement. Les sous-titres sont des bulles posées sur la scène : le mot prononcé est surligné en maïs, la faute de l'élève est soulignée en terracotta. À droite, les corrections sont des cartes en relief. En bas, des boutons « 3D » (ombre pleine de 4 px, enfoncés au clic) entourent un gros bouton micro, avec un anneau de niveau quand Profe écoute. Les textes utilisent *Nunito* (arrondie). Rien n'est repris d'une application existante : ni personnage, ni marque, ni couleur, ni police.
 
 Pas encore maquettés : onboarding, parcours de compétences, révisions, scénarios, paramètres (écrans 6 à 10 du brief).
 
@@ -83,6 +87,7 @@ En mode sombre : `#4A1E1A`/`#FFB4AB`, `#47301A`/`#FFC98F`, `#1E3A2A`/`#9AD9B0`, 
 - **Titres** : *Bricolage Grotesque* (600, 700, 800), une grotesque avec du caractère, chaleureuse sans être folklorique. Grands chiffres des notes, initiale de l'avatar, logotype.
 - **Texte** : *Inter* (400 à 700), chiffres tabulaires pour les notes, les durées et les minuteurs.
 - Les deux sont des Google Fonts, chargées dans le canevas. Les fichiers locaux n'utilisent pas le réseau : ils retombent sur Segoe UI ou la police système, donc les captures PNG montrent cette police de repli.
+- Version personnage (1b) : *Nunito* (600 à 900), arrondie, pour tout l'écran d'appel ; repli Segoe UI hors ligne.
 - Échelle : titre de page 30 px (25 px en mobile), titre de carte 20 px, texte 15 px, libellés en petites capitales 12 px espacées de 0,08 em. Sous-titres d'appel : 22 px pour la ligne en cours, 19 px pour la précédente, 16 px pour les anciennes.
 
 ### Formes et composants clés
