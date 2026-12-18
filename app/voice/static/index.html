@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Platícame — appel de test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1d1d1f; }
+  h1 { font-size: 1.4rem; }
+  .bar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+  button { font-size: 1rem; padding: .55rem 1.1rem; border-radius: 999px; border: 0; cursor: pointer; }
+  #call { background: #1f9d55; color: #fff; }
+  #call.active { background: #d64545; }
+  #help { background: #eee; }
+  button:disabled { opacity: .5; cursor: default; }
+  .pill { padding: .25rem .7rem; border-radius: 999px; background: #eee; font-size: .9rem; }
+  .state-listening { background: #dbeafe; } .state-thinking { background: #fde68a; }
+  .state-speaking { background: #bbf7d0; } .state-waiting_patiently { background: #e9d5ff; }
+  #lines { border: 1px solid #ddd; border-radius: 8px; padding: .8rem; min-height: 16rem; max-height: 55vh; overflow-y: auto; }
+  .line { margin: .35rem 0; } .line b { display: inline-block; min-width: 4.2rem; }
+  .interim { color: #888; font-style: italic; }
+  .teacher b { color: #1f6feb; } .user b { color: #b45309; }
+  #log { font-family: ui-monospace, monospace; font-size: .75rem; color: #666; white-space: pre-wrap; max-height: 8rem; overflow-y: auto; }
+</style>
+</head>
+<body>
+<h1>Platícame — appel de test avec Profe</h1>
+<p>Appel mains libres : parle quand tu veux, Profe attend la fin de ta phrase. Mets un casque si possible.</p>
+<div class="bar">
+  <label>Niveau
+    <select id="level">
+      <option>A1.1</option><option>A2.1</option><option selected>B1.1</option>
+      <option>B2.1</option><option>C1.1</option><option>C2.1</option>
+    </select>
+  </label>
+  <label>Prénom <input id="name" value="Cantin" size="10"></label>
+  <button id="call">Appeler</button>
+  <button id="help" disabled>Aide (français)</button>
+</div>
+<div class="bar">
+  <span>État : <span id="state" class="pill">raccroché</span></span>
+  <span>Latence : <span id="latency" class="pill">—</span></span>
+  <span>Médiane : <span id="median" class="pill">—</span></span>
+</div>
+<div id="lines"></div>
+<h3>Journal</h3>
+<div id="log"></div>
+<audio id="remote" autoplay></audio>
+
+<script>
+// Client WebRTC minimal, sans dépendance : il parle le même protocole que le client JS de
+// Pipecat avec le transport SmallWebRTC (offre SDP sur POST /api/offer, messages RTVI sur
+// le canal de données, « ping » de maintien en vie).
+const RTVI_VERSION = "2.4.0";
+const STATE_FR = { listening: "écoute", thinking: "réfléchit", speaking: "parle",
+                   waiting_patiently: "attend la suite" };
+const $ = (id) => document.getElementById(id);
+let pc = null, dc = null, mic = null, pingTimer = null;
+const latencies = [];
+const lines = new Map();  // turnIndex -> élément
+
+function log(msg) {
+  const el = $("log");
+  el.textContent += `${new Date().toLocaleTimeString()}  ${msg}\n`;
+  el.scrollTop = el.scrollHeight;
+}
+
+function rtvi(type, data) {
+  if (dc && dc.readyState === "open") {
+    dc.send(JSON.stringify({ label: "rtvi-ai", type, id: crypto.randomUUID(), data }));
+  }
+}
+
+function setState(value) {
+  const el = $("state");
+  el.textContent = STATE_FR[value] || value;
+  el.className = `pill state-${value}`;
+}
+
+function showTranscript(ev) {
+  let el = lines.get(ev.turnIndex);
+  if (!el) {
+    el = document.createElement("div");
+    lines.set(ev.turnIndex, el);
+    $("lines").appendChild(el);
+  }
+  el.className = `line ${ev.speaker}${ev.final ? "" : " interim"}`;
+  el.innerHTML = "";
+  const who = document.createElement("b");
+  who.textContent = ev.speaker === "teacher" ? "Profe" : "Toi";
+  el.append(who, document.createTextNode(ev.text));
+  $("lines").scrollTop = $("lines").scrollHeight;
+}
+
+function onLiveEvent(ev) {
+  switch (ev.type) {
+    case "state": setState(ev.value); break;
+    case "transcript": showTranscript(ev); break;
+    case "latency": {
+      latencies.push(ev.ms);
+      const sorted = [...latencies].sort((a, b) => a - b);
+      const mid = sorted[Math.floor((sorted.length - 1) / 2)];
+      $("latency").textContent = `${Math.round(ev.ms)} ms`;
+      $("median").textContent = `${Math.round(mid)} ms (${latencies.length})`;
+      log(`latence ${Math.round(ev.ms)} ms`);
+      break;
+    }
+    case "correction": log(`correction : ${ev.error.original} → ${ev.error.correction}`); break;
+    case "call_ended": log("appel terminé par le serveur"); hangUp(); break;
+  }
+}
+
+function onMessage(raw) {
+  let msg;
+  try { msg = JSON.parse(raw); } catch { return; }
+  if (msg.label !== "rtvi-ai") return;
+  if (msg.type === "server-message") onLiveEvent(msg.data);
+  else if (msg.type === "bot-ready") log("Profe est prêt");
+  else if (msg.type === "error" || msg.type === "error-response") log(`erreur : ${JSON.stringify(msg.data)}`);
+}
+
+async function waitIceGathering(peer) {
+  if (peer.iceGatheringState === "complete") return;
+  await new Promise((resolve) => {
+    const check = () => { if (peer.iceGatheringState === "complete") resolve(); };
+    peer.addEventListener("icegatheringstatechange", check);
+    setTimeout(resolve, 2000);  // en local, les candidats arrivent vite
+  });
+}
+
+async function call() {
+  $("call").disabled = true;
+  try {
+    mic = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    });
+    pc = new RTCPeerConnection();
+    pc.addTransceiver(mic.getAudioTracks()[0], { direction: "sendrecv" });
+    pc.ontrack = (e) => { $("remote").srcObject = e.streams[0] || new MediaStream([e.track]); };
+    pc.onconnectionstatechange = () => {
+      log(`connexion : ${pc?.connectionState}`);
+      if (["failed", "closed"].includes(pc?.connectionState)) hangUp();
+    };
+    dc = pc.createDataChannel("rtvi", { ordered: true });
+    dc.onopen = () => {
+      pingTimer = setInterval(() => dc.readyState === "open" && dc.send("ping"), 1000);
+      rtvi("client-ready", { version: RTVI_VERSION, about: { library: "platicame-test-page" } });
+    };
+    dc.onmessage = (e) => onMessage(e.data);
+
+    await pc.setLocalDescription(await pc.createOffer());
+    await waitIceGathering(pc);
+    const res = await fetch("/api/offer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sdp: pc.localDescription.sdp, type: pc.localDescription.type,
+        requestData: { level: $("level").value, name: $("name").value },
+      }),
+    });
+    if (!res.ok) throw new Error(`/api/offer : ${res.status} ${await res.text()}`);
+    await pc.setRemoteDescription(await res.json());
+    $("call").textContent = "Raccrocher";
+    $("call").classList.add("active");
+    $("help").disabled = false;
+    $("lines").innerHTML = ""; lines.clear(); latencies.length = 0;
+    log("appel lancé");
+  } catch (err) {
+    log(`échec : ${err.message || err}`);
+    hangUp();
+  } finally {
+    $("call").disabled = false;
+  }
+}
+
+function hangUp() {
+  if (dc && dc.readyState === "open") rtvi("client-message", { t: "hang_up", d: {} });
+  clearInterval(pingTimer);
+  setTimeout(() => {
+    dc?.close(); pc?.close(); mic?.getTracks().forEach((t) => t.stop());
+    dc = pc = mic = null;
+  }, 300);
+  $("call").textContent = "Appeler";
+  $("call").classList.remove("active");
+  $("help").disabled = true;
+  setState("raccroché");
+}
+
+$("call").onclick = () => (pc ? hangUp() : call());
+$("help").onclick = () => rtvi("client-message", { t: "help_request", d: {} });
+</script>
+</body>
+</html>
