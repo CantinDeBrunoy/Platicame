@@ -87,7 +87,8 @@ def test_wrong_answers_are_not_counted() -> None:
 # Réponses qui ne disent rien de l'histoire : elles ne doivent jamais compter.
 NON_ANSWERS = ["No sé.", "No entiendo nada.", "No recuerdo la historia.", "No me acuerdo.",
                "¿Puedes repetir?", "No sé, la verdad, no me acuerdo de nada.",
-               "Perdón, no entendí la pregunta. ¿Puede repetir, por favor?"]  # fmt: skip
+               "Perdón, no entendí la pregunta. ¿Puede repetir, por favor?",
+               "No comprendo.", "No comprendí.", "Muy bien, gracias.", "No me gusta."]  # fmt: skip
 
 
 @pytest.mark.parametrize("story", ALL_STORIES, ids=lambda s: s.id)
@@ -112,6 +113,26 @@ def test_non_answers_never_count(story, answer: str) -> None:
 )
 def test_too_general_keys_are_gone(story_id: str, index: int, answer: str) -> None:
     assert not is_correct(answer, find_story(story_id).preguntas[index])
+
+
+@pytest.mark.parametrize(
+    ("story_id", "index", "answer"),
+    [
+        ("a1_autobus", 1, "El autobús no vino."),
+        ("a1_autobus", 1, "El autobús se retrasó."),
+        ("c1_caleta", 2, "Que son tercos."),
+        ("a2_mercado", 1, "Porque eran carísimas."),
+        ("a2_mercado", 1, "Porque costaban mucho."),
+        ("a2_hotel", 2, "Que es bueno."),
+        ("a2_hotel", 2, "Le dan las gracias porque encontró las maletas."),
+        ("a1_autobus", 2, "Para darle las gracias."),
+        ("a2_mercado", 2, "Le gustaron mucho."),
+        ("c1_editorial", 0, "Un grupo grande quiere comprar la editorial."),
+        ("c1_editorial", 0, "Una oferta de compra."),
+    ],
+)
+def test_plausible_answers_are_counted(story_id: str, index: int, answer: str) -> None:
+    assert is_correct(answer, find_story(story_id).preguntas[index])
 
 
 def test_whole_word_stems() -> None:

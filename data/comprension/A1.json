@@ -15,8 +15,8 @@
     "texto": "Andrés es un estudiante de Lima, en Perú. Todas las mañanas toma el autobús para ir a la universidad. El viaje dura cuarenta minutos. En el autobús escucha música y lee un libro. Hoy hay un problema: el autobús no llega. Andrés espera veinte minutos. Después llama a su amiga Carla. Ella tiene carro y lo lleva a la universidad. Andrés está muy contento y le compra un café a Carla.",
     "preguntas": [
       {"tipo": "literal", "pregunta": "¿Cómo va Andrés a la universidad normalmente?", "respuesta": "En autobús.", "claves": [["autobus"], ["=bus"], ["camion"]]},
-      {"tipo": "secuencia", "pregunta": "¿Qué problema hay hoy?", "respuesta": "El autobús no llega.", "claves": [["=no", "lleg"], ["=no", "vien"], ["=no", "pasa"], ["=no", "=paso"], ["tarde"]]},
-      {"tipo": "inferencia", "pregunta": "¿Por qué le compra un café a Carla?", "respuesta": "Para darle las gracias, porque ella lo lleva a la universidad en su carro.", "claves": [["graci"], ["llev"], ["ayud"], ["carro"], ["=auto"]]}
+      {"tipo": "secuencia", "pregunta": "¿Qué problema hay hoy?", "respuesta": "El autobús no llega.", "claves": [["=no", "lleg"], ["=no", "vien"], ["=no", "=vino"], ["=no", "pasa"], ["=no", "=paso"], ["retras"], ["tarde"]]},
+      {"tipo": "inferencia", "pregunta": "¿Por qué le compra un café a Carla?", "respuesta": "Para darle las gracias, porque ella lo lleva a la universidad en su carro.", "claves": [["darle", "graci"], ["agradec"], ["llev"], ["ayud"], ["carro"], ["=auto"]]}
     ]
   }
 ]
