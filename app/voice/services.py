@@ -338,17 +338,21 @@ def create_tts(voice: VoiceSettings, speed: float) -> TTSService:
         return KokoroLatamTTS(voice=voice, speed=speed, text_transforms=transforms)
     try:
         from pipecat.services.piper.tts import PiperTTSService
-    except ImportError as exc:
-        raise ImportError(
-            "Moteur Piper non installé : il est optionnel (licence GPL-3.0). "
-            "Installez-le avec : pip install -e .[voice,voice-piper]"
-        ) from exc
+    except ImportError:
+        logger.warning(
+            "Moteur Piper non installé (optionnel, licence GPL-3.0) : voix Kokoro à la "
+            "place. Pour Piper : pip install -e .[voice,voice-piper]"
+        )
+        return KokoroLatamTTS(voice=voice, speed=speed, text_transforms=transforms)
 
     model_dir = voice.models_dir / "piper"
     if not (model_dir / f"{voice.piper_voice}.onnx").is_file():
         raise FileNotFoundError(f"Voix Piper absente : {model_dir / voice.piper_voice}.onnx")
     return PiperTTSService(
-        settings=PiperTTSService.Settings(voice=voice.piper_voice),
+        # Vitesse par niveau : Piper allonge les phonèmes (length_scale = 1 / vitesse).
+        settings=PiperTTSService.Settings(
+            voice=voice.piper_voice, length_scale=round(1 / speed, 3)
+        ),
         download_dir=model_dir,
         use_cuda=voice.tts_use_cuda,
         text_transforms=transforms,

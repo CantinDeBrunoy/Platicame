@@ -79,8 +79,10 @@ class VoiceSettings(BaseSettings):
     # rien n'est enregistré (par défaut : la voix de l'élève ne quitte pas la mémoire).
     record_dir: Path | None = None
 
-    # Texte → parole
-    tts_engine: TtsEngine = "kokoro"
+    # Texte → parole. Piper es_MX-claude-high : voix choisie par l'utilisateur après
+    # écoute (18/12) ; es_MX-ald-medium lui plaît aussi. Si Piper n'est pas installé
+    # (extra `voice-piper`, GPL-3.0), l'appel passe sur Kokoro avec un avertissement.
+    tts_engine: TtsEngine = "piper"
     kokoro_voice: str = "em_alex"
     # Code espeak-ng : « es-419 » = espagnol d'Amérique latine (seseo, pas de « θ »).
     kokoro_lang: str = "es-419"
