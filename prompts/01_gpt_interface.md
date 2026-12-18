@@ -1,4 +1,6 @@
-# Prompt à coller dans GPT — Interface de « Platícame »
+# Cahier des charges de l'interface de « Platícame »
+
+> Depuis le 2026-12-18, le front est codé par une session Claude (tâche T07) d'après ce document et les maquettes de `design/`. GPT ne fait plus que proposer des maquettes : voir `06_gpt_maquettes.md`. Le texte ci-dessous, écrit à l'origine pour GPT, reste la spécification.
 
 > Copie tout ce qui est sous la ligne dans GPT. Si GPT coupe sa réponse, dis-lui « continue » ou demande-lui un écran à la fois (« fais maintenant l'écran 4 »).
 
