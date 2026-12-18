@@ -9,6 +9,7 @@ from app.curriculum.validation import (
     load_curriculum,
     spain_forms,
     validate,
+    voseo_forms,
 )
 from app.db.catalog import SCENARIOS
 from tests.curriculum.factories import make_roleplay, make_unit
@@ -179,3 +180,67 @@ def test_real_data_reuses_every_catalogue_scenario(real):
 def test_real_data_has_no_spain_forms(real):
     # Déjà couvert par validate(), mais explicite : c'est un critère d'acceptation.
     assert not [p for p in validate(real) if "forme d'Espagne" in p]
+
+
+# ---------------------------------------------------------------------------
+# Corrections après relecture
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("position", [0, 3])
+def test_roleplay_id_equal_to_a_unit_id_is_reported(position):
+    """Que l'unité au même id vienne avant (u1) ou après (u4) le jeu de rôle."""
+    units = valid_block().units
+    clash = "u4" if position == 0 else "u1"
+    rp = units[position].roleplays[0].model_copy(update={"id": clash})
+    units[position] = units[position].model_copy(
+        update={"roleplays": [rp, *units[position].roleplays[1:]]}
+    )
+    assert any("égal à un identifiant d'unité" in p for p in problems_of(block(units)))
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["¿Vos sos de acá?", "Si tenés tiempo, vení a casa.", "Mirá, ¿querés un café?"],
+)
+def test_voseo_forms_are_found(text):
+    assert voseo_forms(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "El viernes salí con amigos.",
+        "¿Tienes tiempo? Ven a casa.",
+        "Después del curso de inglés, Tomás ve a los bebés.",
+    ],
+)
+def test_tu_and_common_words_are_not_voseo(text):
+    assert voseo_forms(text) == []
+
+
+def test_voseo_in_texts_before_a2_2_is_refused():
+    units = valid_block().units
+    rp = units[0].roleplays[0].model_copy(update={"situation_es": "¿Vos sos de acá?"})
+    units[0] = units[0].model_copy(update={"roleplays": [rp, *units[0].roleplays[1:]]})
+    assert any("voseo avant" in p for p in problems_of(block(units)))
+
+
+@pytest.mark.parametrize(
+    ("voice", "country", "ok"),
+    [
+        ("es-MX-male-1", "Mexique", True),
+        ("es-MX-male-1", "Chili", False),
+        ("es-CO-female-1", "Pérou", False),
+        ("es-AR-female-1", "Uruguay", True),
+        ("es-LA-neutral-1", "Chili", True),
+    ],
+)
+def test_national_voice_only_for_its_country(voice, country, ok):
+    units = valid_block().units
+    rp = units[0].roleplays[0]
+    character = rp.character.model_copy(update={"voice": voice})
+    changed = rp.model_copy(update={"character": character, "country": country})
+    units[0] = units[0].model_copy(update={"roleplays": [changed, *units[0].roleplays[1:]]})
+    reported = any(f"voix {voice}" in p for p in problems_of(block(units)))
+    assert reported is not ok

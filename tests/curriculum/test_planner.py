@@ -4,7 +4,7 @@ from datetime import timedelta
 
 import pytest
 
-from app.curriculum.models import Mission
+from app.curriculum.models import Curriculum, Mission
 from app.curriculum.planner import (
     ROLEPLAY_GUARD,
     CallChoice,
@@ -316,3 +316,79 @@ def test_due_srs_cards_go_into_repasos():
     plan = plan_next_call(state, START, curriculum=CUR)
     assert "agotado" in plan.repasos
     assert plan.review_keys == (card.key,)
+
+
+# ---------------------------------------------------------------------------
+# Corrections après relecture : élève en échec, garde-fou, replis
+# ---------------------------------------------------------------------------
+
+
+def test_failing_student_never_loops_mission_roleplay_mission():
+    """Un élève à 5/20 ne tourne pas sans fin entre mission et jeu de rôle : entre deux
+    missions, il y a toujours une leçon de reprise."""
+    plans, state = simulate(CUR, lambda i, p: 5, 60)
+    assert not state.is_validated("u1")
+    u1 = [p.kind for p in plans if p.unit_id == "u1"]
+    assert u1.count("mission") >= 2
+    missions = [i for i, kind in enumerate(u1) if kind == "mission"]
+    for first, second in zip(missions, missions[1:], strict=False):
+        assert "lesson" in u1[first:second]
+
+
+def test_failed_mission_and_weak_roleplay_bring_the_lesson_back():
+    grades = iter([15, 15, 15, 9, 9])
+    plans, _ = simulate(CUR, lambda i, p: next(grades), 5)
+    assert [p.kind for p in plans] == ["lesson", "roleplay", "roleplay", "mission", "roleplay"]
+    _, state = simulate(CUR, lambda i, p: [15, 15, 15, 9, 9][i], 5)
+    nxt = plan_next_call(state, START + timedelta(days=5), curriculum=CUR)
+    assert nxt.kind == "lesson" and nxt.step_fr == "Leçon de reprise"
+
+
+def test_two_failed_missions_bring_the_lesson_back():
+    grades = [15, 15, 15, 9, 15, 9]
+    plans, state = simulate(CUR, lambda i, p: grades[i], len(grades))
+    assert [p.kind for p in plans] == [
+        "lesson", "roleplay", "roleplay", "mission", "roleplay", "mission"
+    ]
+    nxt = plan_next_call(state, START + timedelta(days=6), curriculum=CUR)
+    assert nxt.kind == "lesson" and "Deux missions ratées" in nxt.reason_fr
+
+
+def test_guard_comes_before_the_reprise_lesson():
+    """Après 6 jeux de rôle, la mission passe avant la leçon de reprise, même si les deux
+    derniers appels sont sous 10/20."""
+    grades = [11, 11, 11, 11, 11, 9, 9]  # leçon puis 6 jeux de rôle
+    plans, state = simulate(CUR, lambda i, p: grades[i], len(grades))
+    assert [p.kind for p in plans] == ["lesson"] + ["roleplay"] * ROLEPLAY_GUARD
+    nxt = plan_next_call(state, START + timedelta(days=7), curriculum=CUR)
+    assert nxt.kind == "mission"
+
+
+def test_guard_mission_validates_on_the_grade_alone():
+    """Au garde-fou, `mision_cumplida=false` n'empêche pas de valider à ≥ 10/20."""
+    _, state = simulate(CUR, lambda i, p: 11, 1 + ROLEPLAY_GUARD)
+    now = START + timedelta(days=1 + ROLEPLAY_GUARD)
+    mission = plan_next_call(state, now, curriculum=CUR)
+    assert mission.kind == "mission"
+    update = record_call(state, mission, 11, now, mission_done=False, curriculum=CUR)
+    assert update.unit_validated and update.state.is_validated("u1")
+
+
+def test_placement_beyond_the_data_reviews_acquired_units():
+    """Élève placé en C1 : tout est acquis ; plan_next_call ne lève pas d'exception et fait
+    réviser les unités acquises à tour de rôle."""
+    state = apply_placement(LearnerState(), "C1.1", curriculum=CUR)
+    assert state.cefr_level == "C1"
+    plans, _ = simulate(CUR, lambda i, p: 16, 10, state=state)
+    assert all(p.kind == "unit_review" for p in plans)
+    assert {p.unit_id for p in plans} == {"u1", "u2", "u3", "p1", "u4"}
+    ids = [p.roleplay.id for p in plans]
+    assert all(a != b for a, b in zip(ids, ids[1:], strict=False))
+
+
+def test_empty_programme_falls_back_to_free_conversation():
+    empty = Curriculum(sub_levels=[])
+    plan = plan_next_call(LearnerState(), START, curriculum=empty)
+    assert plan.kind == "free" and plan.tutor_mode == "free" and plan.unit_id == ""
+    update = record_call(LearnerState(), plan, 14, START, curriculum=empty)
+    assert update.record.kind == "free" and not update.state.units

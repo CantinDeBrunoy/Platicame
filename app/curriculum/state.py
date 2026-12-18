@@ -17,7 +17,8 @@ from app.shared.types import CefrLevel, Grade20
 from app.srs import SrsCard
 from app.srs.cards import UtcDatetime, to_utc
 
-CallKind = Literal["lesson", "roleplay", "mission", "unit_review"]
+# `free` : conversation libre, dernier recours quand le programme n'a rien à proposer.
+CallKind = Literal["lesson", "roleplay", "mission", "unit_review", "free"]
 
 # Planificateur des cartes « unité » : pas d'étapes en minutes (une unité ne se révise pas
 # dix minutes après sa mission) et pas d'aléa (plans déterministes).
@@ -40,7 +41,7 @@ class CallRecord(StateModel):
 
     at: UtcDatetime
     kind: CallKind
-    unit_id: str
+    unit_id: str  # vide pour une conversation libre
     roleplay_id: str | None = None  # jeu de rôle, scène ou mission joué
     grade20: Grade20
     mission_done: bool | None = None  # `mision_cumplida` de l'évaluateur, s'il y en a

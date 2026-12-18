@@ -11,7 +11,9 @@ Règles vérifiées :
 - au moins 3 jeux de rôle par unité, exactement 3 scènes par projet ;
 - 20 à 40 mots par unité, dont 8 à 12 mots essentiels, chacun avec un exemple ;
 - vocabulaire visé d'un jeu de rôle pris dans l'unité ou dans ses prérequis directs ;
-- voix connue ; voseo seulement à partir de A2.2 ;
+- voix connue ; voix d'un pays (es-MX, es-CO…) seulement pour un personnage de ce pays ;
+- voseo seulement à partir de A2.2 : ni personnage marqué `voseo`, ni forme de voseo (vos,
+  sos, tenés, querés, mirá…) dans les textes en espagnol avant ce sous-niveau ;
 - scénarios existants repris par un identifiant connu ;
 - aucune forme d'Espagne dans les textes en espagnol (via app/corrector/spain.py).
 """
@@ -55,6 +57,36 @@ KNOWN_VOICES: frozenset[str] = frozenset(
         "es-LA-neutral-1",
     }
 )
+
+# Pays des voix nationales (champ `country` des jeux de rôle, en français). es-LA-neutral-1
+# sert partout. Les Uruguayens partagent la voix rioplatense.
+VOICE_COUNTRIES: dict[str, frozenset[str]] = {
+    "es-MX": frozenset({"Mexique"}),
+    "es-CO": frozenset({"Colombie"}),
+    "es-AR": frozenset({"Argentine", "Uruguay"}),
+    "es-CL": frozenset({"Chili"}),
+    "es-PE": frozenset({"Pérou"}),
+}
+
+# Voseo : pronoms, présent et impératif. Le présent en -ís est déjà pris par la recherche des
+# formes d'Espagne (même terminaison que vosotros). Comparaison sur le mot d'origine, accents
+# compris (« tenés » est du voseo, « tenes » n'existe pas, « Tomás » est un prénom).
+# Pas de « salí » ni de formes identiques à un prétérit de « yo » (« salí con amigos »).
+VOSEO_WORDS: frozenset[str] = frozenset(
+    {
+        "vos", "sos",
+        "tenés", "querés", "podés", "sabés", "hacés", "creés", "comés", "leés",
+        "volvés", "entendés", "conocés", "parecés", "ponés", "debés", "bebés",
+        "hablás", "pensás", "trabajás", "llamás", "buscás", "necesitás", "mirás", "tomás",
+        "estudiás", "viajás", "preguntás", "contás", "jugás", "andás",
+        "mirá", "vení", "decime", "contame", "fijate", "andá", "tomá", "escuchá", "esperá",
+        "pasá", "sentate", "poné", "hacé", "tené", "decí", "dejame", "avisame",
+        "llamame", "esperame", "mandame", "pedile", "preguntale", "acordate",
+    }
+)
+# « bebés » (des bébés) et « tomás » (le prénom Tomás en début de phrase) sont aussi de
+# l'espagnol commun : ils ne comptent comme voseo qu'avec « vos » dans le même texte.
+_VOSEO_AMBIGUOUS: frozenset[str] = frozenset({"bebés", "tomás"})
 
 # Formes correctes en Amérique latine que le lexique d'Espagne attraperait à tort. On les
 # retire du texte avant la recherche (texte normalisé : minuscules, sans accents).
@@ -143,11 +175,31 @@ def spain_forms(text: str) -> list[str]:
     return found
 
 
+def voseo_forms(text: str) -> list[str]:
+    """Formes de voseo de `text` (vos, sos, tenés, mirá…), dans l'ordre, sans doublon."""
+    words = re.findall(r"\w+", text)
+    has_vos = any(w.lower() == "vos" for w in words)
+    found: list[str] = []
+    for word in words:
+        lowered = word.lower()
+        if lowered in _VOSEO_AMBIGUOUS and not has_vos:
+            continue
+        if lowered in VOSEO_WORDS and lowered not in found:
+            found.append(lowered)
+    return found
+
+
 def _check_roleplay(unit: Unit, rp: Roleplay, allowed_words: set[str]) -> list[str]:
     problems: list[str] = []
     where = f"{unit.id}/{rp.id}"
     if rp.character.voice not in KNOWN_VOICES:
         problems.append(f"{where} : voix inconnue {rp.character.voice!r}")
+    countries = VOICE_COUNTRIES.get(rp.character.voice[:5])
+    if countries is not None and rp.country not in countries:
+        problems.append(
+            f"{where} : voix {rp.character.voice} pour un personnage de {rp.country} "
+            "(es-LA-neutral-1 si le pays n'a pas de voix)"
+        )
     if rp.character.voseo and SUB_LEVELS.index(unit.sub_level) < SUB_LEVELS.index(VOSEO_FROM):
         problems.append(f"{where} : voseo avant {VOSEO_FROM}")
     known_scenarios = {s.id for s in SCENARIOS}
@@ -211,9 +263,12 @@ def validate(curriculum: Curriculum, *, partial: bool = False) -> list[str]:
             problems.append(f"{unit.id} : code {unit.code} en double")
         seen_codes.add(unit.code)
         for rp in [*unit.roleplays, unit.mission]:
-            if rp.id in seen_roleplays or rp.id in seen_units:
+            if rp.id in seen_roleplays:
                 problems.append(f"{unit.id}/{rp.id} : identifiant de jeu de rôle en double")
             seen_roleplays.add(rp.id)
+    # Un id de jeu de rôle égal à un id d'unité, que l'unité vienne avant ou après.
+    for rp_id in sorted(seen_roleplays & seen_units):
+        problems.append(f"{rp_id} : identifiant de jeu de rôle égal à un identifiant d'unité")
 
     # Forme de chaque sous-niveau.
     for block in curriculum.sub_levels:
@@ -270,10 +325,14 @@ def validate(curriculum: Curriculum, *, partial: bool = False) -> list[str]:
         for rp in [*unit.roleplays, unit.mission]:
             problems.extend(_check_roleplay(unit, rp, allowed))
 
+        before_voseo = SUB_LEVELS.index(unit.sub_level) < SUB_LEVELS.index(VOSEO_FROM)
         for where, text in _spanish_texts(unit):
             forms = spain_forms(text)
             if forms:
                 problems.append(f"{where} : forme d'Espagne {forms} dans « {text} »")
+            vos = voseo_forms(text) if before_voseo else []
+            if vos:
+                problems.append(f"{where} : voseo avant {VOSEO_FROM} {vos} dans « {text} »")
 
     return problems
 

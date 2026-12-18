@@ -223,8 +223,8 @@ CREATE TABLE curriculum_calls (
     id                  INTEGER PRIMARY KEY AUTOINCREMENT,
     at                  TEXT    NOT NULL,              -- ISO 8601, UTC
     kind                TEXT    NOT NULL
-                        CHECK (kind IN ('lesson', 'roleplay', 'mission', 'unit_review')),
-    unit_id             TEXT    NOT NULL,              -- id d'unité de data/curriculum/
+                        CHECK (kind IN ('lesson', 'roleplay', 'mission', 'unit_review', 'free')),
+    unit_id             TEXT    NOT NULL,              -- id d'unité ('' : conversation libre)
     roleplay_id         TEXT,                          -- jeu de rôle, scène ou mission joué
     grade20             REAL    NOT NULL CHECK (grade20 BETWEEN 0 AND 20),
     mission_done        INTEGER CHECK (mission_done IN (0, 1)),

@@ -1,5 +1,6 @@
 """Tests de la persistance SQLite (migration V3), du raccord avec l'API et avec le prompt."""
 
+import logging
 import sqlite3
 from collections.abc import Iterator
 from datetime import timedelta
@@ -8,6 +9,7 @@ import pytest
 
 from app.curriculum import store
 from app.curriculum.bridge import scenarios, skills_tree
+from app.curriculum.models import Curriculum
 from app.curriculum.planner import apply_placement, plan_next_call, record_call
 from app.curriculum.state import LearnerState
 from app.db.connection import connect
@@ -82,3 +84,26 @@ def test_plan_fills_the_tutor_prompt(calls):
         assert plan.roleplay.character.name in prompt
     else:
         assert plan.tutor_extra["competencia"] in prompt
+
+
+def test_free_conversation_prompt_and_round_trip(conn):
+    empty = Curriculum(sub_levels=[])
+    plan = plan_next_call(LearnerState(), START, curriculum=empty)
+    profile = TutorProfile(repasos=plan.repasos, mision=plan.mision, extra=plan.tutor_extra)
+    assert "CONVERSACIÓN LIBRE" in build_tutor_prompt(profile, plan.tutor_mode)
+    update = record_call(LearnerState(), plan, 14, START, curriculum=empty)
+    store.save_update(conn, update)
+    assert store.load_state(conn) == update.state
+
+
+def test_corrupted_unit_card_is_ignored_and_recreated(conn, caplog):
+    _, state = simulate(CUR, lambda i, p: 16, 4)  # u1 validée, avec sa carte
+    store.save_units(conn, state, START)
+    with conn:
+        conn.execute("UPDATE curriculum_units SET card_state = '{cassé' WHERE unit_id = 'u1'")
+    with caplog.at_level(logging.WARNING, logger="app.curriculum.store"):
+        loaded = store.load_state(conn)
+    assert "illisible" in caplog.text
+    card = loaded.units["u1"].card
+    assert card is not None and card.due > state.units["u1"].validated_at
+    plan_next_call(loaded, START + timedelta(days=30), curriculum=CUR)  # ne plante pas

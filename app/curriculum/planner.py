@@ -11,7 +11,13 @@ Règle de choix, dans l'ordre (la première qui s'applique gagne) :
    d'unité → révision de l'unité la plus en retard (au plus 1 appel sur 4) ;
 3. sinon l'unité en cours avance : leçon, jeux de rôle, mission (voir `_unit_step`) ;
 4. plus aucune unité ouverte (examen de passage à passer, ou fin du programme) → révision
-   de l'unité dont l'échéance est la plus proche.
+   de l'unité dont l'échéance est la plus proche ;
+5. aucune unité validée avec une carte (élève placé au-delà des données, en C1 par ex.) →
+   révision d'une unité acquise, la moins récemment jouée ;
+6. dernier recours (programme vide) → conversation libre.
+
+`plan_next_call` ne lève jamais d'exception pour un état valide : seul un choix impossible
+de l'élève (`CallChoice`) en lève une.
 
 Jamais deux fois de suite le même jeu de rôle quand c'est le programme qui propose.
 """
@@ -41,7 +47,7 @@ MAX_TARGET_WORDS = 10
 
 CEFR_ORDER: tuple[CefrLevel, ...] = ("A1", "A2", "B1", "B2", "C1", "C2")
 
-TutorMode = Literal["skill", "roleplay"]
+TutorMode = Literal["skill", "roleplay", "free"]
 NO_MISSION = "ninguna"
 NO_VOCABULARY = "nada en particular"
 
@@ -50,6 +56,7 @@ _STEP_LABELS_FR: dict[CallKind, str] = {
     "roleplay": "Jeu de rôle",
     "mission": "Mission",
     "unit_review": "Révision d'unité",
+    "free": "Conversation libre",
 }
 
 
@@ -75,8 +82,10 @@ class CallPlan(PlanModel):
     """Contenu d'un appel du programme, prêt pour le tuteur (prompts/04_tutor.md)."""
 
     kind: CallKind
-    tutor_mode: TutorMode  # bloc du tuteur : `skill` pour la leçon, `roleplay` sinon
-    unit_id: str
+    # bloc du tuteur : `skill` pour la leçon, `free` pour la conversation libre de dernier
+    # recours, `roleplay` sinon
+    tutor_mode: TutorMode
+    unit_id: str  # vide pour la conversation libre (`kind == "free"`)
     unit_code: str
     unit_title_fr: str
     sub_level: str
@@ -226,7 +235,7 @@ def _roleplay_step(unit: Unit, state: LearnerState, reason: str) -> _Step:
 
 
 def _failed_mission_step(unit: Unit, state: LearnerState, calls: list[CallRecord]) -> _Step | None:
-    """Après une mission ratée : un jeu de rôle, puis une nouvelle tentative."""
+    """Projet, après une mission ratée : une scène, puis une nouvelle tentative."""
     missions = [i for i, c in enumerate(calls) if c.kind == "mission"]
     if not missions:
         return None
@@ -268,8 +277,40 @@ def _project_step(unit: Unit, state: LearnerState, calls: list[CallRecord]) -> _
     return _mission_step(unit, "Les trois scènes sont jouées : place à la mission finale.")
 
 
+def _struggling(calls: list[CallRecord]) -> bool:
+    """Les deux derniers appels de l'unité sont sous 10/20, sans leçon entre eux."""
+    last_two = calls[-2:]
+    return (
+        len(last_two) == 2
+        and all(c.grade20 < STRUGGLING for c in last_two)
+        and not any(c.kind == "lesson" for c in last_two)
+    )
+
+
+_REPRISE = _Step(
+    kind="lesson",
+    step_fr="Leçon de reprise",
+    reason_fr="Deux appels sous 10/20 : on reprend la leçon, plus lentement.",
+)
+
+
 def _unit_step(unit: Unit, state: LearnerState) -> _Step:
-    """Étape suivante d'une unité ouverte (non validée)."""
+    """Étape suivante d'une unité ouverte (non validée).
+
+    Dans l'ordre :
+    1. pas encore de leçon → leçon ;
+    2. mission ratée au dernier appel → leçon de reprise si c'est la 2e mission ratée depuis
+       la dernière leçon, sinon un jeu de rôle ;
+    3. mission ratée plus tôt (depuis la dernière leçon) → leçon de reprise si les deux
+       derniers appels sont sous 10/20, sinon nouvelle tentative de la mission ;
+    4. garde-fou : 6 jeux de rôle faits et le dernier appel est un jeu de rôle → mission
+       (avant la leçon de reprise) ;
+    5. deux derniers appels sous 10/20 → leçon de reprise ;
+    6. au moins 2 jeux de rôle et moyenne des deux derniers appels ≥ 12/20 → mission ;
+    7. sinon un jeu de rôle.
+    Un élève qui rate tout tourne donc entre leçon de reprise, jeu de rôle et mission, sans
+    jamais enchaîner mission ratée, jeu de rôle, mission ratée…
+    """
     calls = unit_calls(state, unit.id)
     if unit.kind == "project":
         return _project_step(unit, state, calls)
@@ -281,24 +322,28 @@ def _unit_step(unit: Unit, state: LearnerState) -> _Step:
             step_fr="Leçon",
             reason_fr="Nouvelle unité : on commence par la leçon.",
         )
-    retry = _failed_mission_step(unit, state, calls)
-    if retry is not None:
-        return retry
+    since_lesson = calls[lessons[-1] + 1 :]
+    failed_missions = sum(1 for c in since_lesson if c.kind == "mission")
+    if since_lesson and since_lesson[-1].kind == "mission":
+        if failed_missions >= 2:
+            return _Step(
+                kind="lesson",
+                step_fr="Leçon de reprise",
+                reason_fr="Deux missions ratées : on reprend la leçon, plus lentement.",
+            )
+        return _roleplay_step(unit, state, "Mission pas encore réussie : un jeu de rôle d'abord.")
+    if failed_missions:
+        if _struggling(calls):
+            return _REPRISE
+        return _mission_step(unit, "Nouvelle tentative de la mission.")
 
     roleplays = sum(1 for c in calls[lessons[0] :] if c.kind == "roleplay")
-    last_two = calls[-2:]
-    if (
-        len(last_two) == 2
-        and all(c.grade20 < STRUGGLING for c in last_two)
-        and not any(c.kind == "lesson" for c in last_two)
-    ):
-        return _Step(
-            kind="lesson",
-            step_fr="Leçon de reprise",
-            reason_fr="Deux appels sous 10/20 : on reprend la leçon, plus lentement.",
-        )
-    if roleplays >= ROLEPLAY_GUARD:
+    last_is_roleplay = calls[-1].kind == "roleplay"
+    if roleplays >= ROLEPLAY_GUARD and last_is_roleplay:
         return _mission_step(unit, f"{ROLEPLAY_GUARD} jeux de rôle faits : mission proposée.")
+    if _struggling(calls):
+        return _REPRISE
+    last_two = calls[-2:]
     if roleplays >= MIN_ROLEPLAYS_BEFORE_MISSION and _mean([c.grade20 for c in last_two]) >= (
         MASTERED
     ):
@@ -325,6 +370,26 @@ def _reviewable(curriculum: Curriculum, state: LearnerState) -> list[tuple[UnitC
         if progress.card is not None and unit_id in curriculum.by_id
     ]
     return sorted(items, key=lambda item: (item[0].due, curriculum.order[item[1].id]))
+
+
+def _acquired_fallback(curriculum: Curriculum, state: LearnerState) -> Unit | None:
+    """Unité acquise (examen de départ) la moins récemment jouée ; à égalité, la plus avancée
+    dans le programme. Sert quand aucune unité n'est ouverte ni révisable (élève placé en C1,
+    par ex.)."""
+    acquired = [
+        curriculum.unit(unit_id)
+        for unit_id, progress in state.units.items()
+        if progress.validated and unit_id in curriculum.by_id
+    ]
+    if not acquired:
+        return None
+    last_played: dict[str, int] = {}
+    for index, call in enumerate(state.history):
+        last_played[call.unit_id] = index
+    return min(
+        acquired,
+        key=lambda unit: (last_played.get(unit.id, -1), -curriculum.order[unit.id]),
+    )
 
 
 def _recent_review(state: LearnerState) -> bool:
@@ -429,6 +494,29 @@ def _build_plan(
     )
 
 
+def _free_plan(state: LearnerState, now: datetime, reason: str) -> CallPlan:
+    """Conversation libre : dernier recours quand le programme n'a rien à proposer."""
+    picked = pick_for_call(state.review_cards, now)
+    tema = "conversación libre"
+    return CallPlan(
+        kind="free",
+        tutor_mode="free",
+        unit_id="",
+        unit_code="",
+        unit_title_fr="",
+        sub_level="",
+        step_fr=_STEP_LABELS_FR["free"],
+        reason_fr=reason,
+        duration_min=10,
+        vocabulario=NO_VOCABULARY,
+        review_keys=tuple(card.key for card in picked),
+        repasos=repasos(picked),
+        mision=NO_MISSION,
+        tema=tema,
+        tutor_extra={"tema": tema, "vocabulario": NO_VOCABULARY},
+    )
+
+
 def _chosen_step(curriculum: Curriculum, state: LearnerState, choice: CallChoice) -> _Step:
     unit = curriculum.unit(choice.unit_id)
     validated = state.is_validated(unit.id)
@@ -474,9 +562,9 @@ def plan_next_call(
 ) -> CallPlan:
     """Contenu de l'appel suivant. Fonction pure et déterministe.
 
-    Lève ValueError si le choix de l'élève est impossible (unité fermée, jeu de rôle
-    inconnu, mission pas encore ouverte), ou s'il n'y a rien à proposer (aucune unité
-    ouverte ni validée).
+    Ne lève jamais d'exception pour un état valide (voir les replis en tête du module).
+    Lève ValueError seulement si le choix de l'élève est impossible (unité inconnue ou
+    fermée, jeu de rôle inconnu, mission pas encore ouverte).
     """
     curriculum = curriculum or load_curriculum()
     now = to_utc(now)
@@ -506,7 +594,14 @@ def plan_next_call(
         )
         step = _review_step(unit, state, reason)
         return _build_plan(curriculum, state, unit, step, now, chosen=False)
-    raise ValueError("rien à proposer : aucune unité ouverte ni validée")
+
+    unit = _acquired_fallback(curriculum, state)
+    if unit is not None:
+        step = _review_step(
+            unit, state, "Rien de nouveau à ce niveau : révision d'une unité déjà acquise."
+        )
+        return _build_plan(curriculum, state, unit, step, now, chosen=False)
+    return _free_plan(state, now, "Rien à proposer dans le programme : conversation libre.")
 
 
 # ---------------------------------------------------------------------------
@@ -535,14 +630,27 @@ def record_call(
 
     - Première leçon d'une unité → ses mots essentiels sont renvoyés dans `new_vocab`, pour
       en faire des cartes FSRS (`app.srs.new_vocab_card`).
-    - Mission d'une unité ouverte réussie (≥ 12/20 et `mission_done` pas False ; ≥ 10/20 après
-      le garde-fou des 6 jeux de rôle) → unité validée et première carte « unité »
-      (≥ 14 → GOOD, sinon HARD ; validée par le garde-fou → AGAIN : elle revient vite).
+    - Mission d'une unité ouverte réussie (≥ 12/20 et `mission_done` pas False) → unité
+      validée et première carte « unité » (≥ 14 → GOOD, sinon HARD). Après le garde-fou des
+      6 jeux de rôle, la note seule compte : ≥ 10/20 suffit, même si l'évaluateur répond
+      `mision_cumplida=false` (sous 12 → AGAIN : l'unité revient vite).
+    - Conversation libre (`kind == "free"`) → seulement ajoutée à l'historique.
     - Révision d'unité (ou mission d'une unité déjà validée) → la carte « unité » est notée :
       ≥ 14 → GOOD, 10 à 14 → HARD, < 10 → AGAIN.
     """
     curriculum = curriculum or load_curriculum()
     now = to_utc(now)
+    if plan.kind == "free":
+        record = CallRecord(
+            at=now,
+            kind="free",
+            unit_id="",
+            grade20=grade20,
+            chosen=plan.chosen,
+            session_id=session_id,
+        )
+        new_state = state.model_copy(update={"history": (*state.history, record)})
+        return CallUpdate(state=new_state, record=record)
     unit = curriculum.unit(plan.unit_id)
     record = CallRecord(
         at=now,
@@ -568,10 +676,14 @@ def record_call(
             units[unit.id] = progress.model_copy(
                 update={"card": progress.card.rate(_rating(grade20), now)}
             )
-    elif plan.kind == "mission" and mission_done is not False:
+    elif plan.kind == "mission":
         roleplays = sum(1 for c in previous_calls if c.kind == "roleplay")
         guard = unit.kind == "unit" and roleplays >= ROLEPLAY_GUARD
-        if grade20 >= MASTERED or (guard and grade20 >= STRUGGLING):
+        if guard:  # garde-fou : la note seule compte
+            passed = grade20 >= STRUGGLING
+        else:
+            passed = grade20 >= MASTERED and mission_done is not False
+        if passed:
             rating = (
                 fsrs.Rating.Again
                 if grade20 < MASTERED

@@ -500,10 +500,11 @@ Le mode conversation libre et la « révision express » de l'écran Révisions 
    - pas encore de leçon → **leçon** ;
    - leçon faite → **jeu de rôle** suivant ;
    - la **mission** s'ouvre quand la leçon est faite, qu'au moins 2 jeux de rôle sont faits, et que la moyenne des 2 derniers appels de l'unité atteint au moins **12/20** (le seuil « niveau maîtrisé » déjà utilisé par les notes) ;
-   - si les 2 derniers appels de l'unité sont sous **10/20** → on refait une **leçon de reprise** (plus lente), puis les jeux de rôle reprennent ;
-   - garde-fou : après 6 jeux de rôle, la mission est proposée quand même, pour ne pas tourner en rond ; elle valide alors l'unité dès 10/20, et l'unité revient très vite en révision (note AGAIN).
-4. **Mission réussie** (note ≥ 12/20, et l'évaluateur ne dit pas `mision_cumplida = false`) → l'unité est **validée** et l'unité suivante s'ouvre : la première, dans l'ordre du programme, dont les prérequis sont validés. Mission ratée → un jeu de rôle, puis une nouvelle tentative.
+   - garde-fou : après 6 jeux de rôle, la mission est proposée quand même (dès que le dernier appel est un jeu de rôle), pour ne pas tourner en rond. Il passe **avant** la leçon de reprise. Au garde-fou, la note seule compte : la mission valide l'unité dès 10/20, même si l'évaluateur répond `mision_cumplida = false`, et l'unité revient très vite en révision (note AGAIN) ;
+   - si les 2 derniers appels de l'unité sont sous **10/20** → on refait une **leçon de reprise** (plus lente), puis les jeux de rôle reprennent.
+4. **Mission réussie** (note ≥ 12/20, et l'évaluateur ne dit pas `mision_cumplida = false`) → l'unité est **validée** et l'unité suivante s'ouvre : la première, dans l'ordre du programme, dont les prérequis sont validés. **Mission ratée** → un jeu de rôle ; puis, si les 2 derniers appels sont sous 10/20, la leçon de reprise, sinon une nouvelle tentative. Après 2 missions ratées depuis la dernière leçon → leçon de reprise. Un élève qui rate tout tourne donc entre leçon de reprise, jeu de rôle et mission, jamais entre mission et jeu de rôle seuls.
 5. **Projets** : pas de leçon ; les 3 scènes dans l'ordre, puis la mission finale, validée comme une mission d'unité. Une scène sous 10/20 est rejouée une fois, juste après la scène suivante ; la 3e n'est pas rejouée, la mission la reprend.
+6. **Replis** : `plan_next_call` ne lève jamais d'exception pour un état valide. Si aucune unité n'est ouverte ni révisable (élève placé au-delà des données, en C1 par ex., où tout est acquis sans carte de révision) → révision d'une unité acquise, la moins récemment jouée. En dernier recours (programme vide) → **conversation libre** (sorte d'appel `free`, bloc `free` du tuteur). Seul un choix impossible de l'élève (unité fermée, jeu de rôle inconnu) est refusé.
 
 **Choix du jeu de rôle** : on prend, dans l'ordre de la liste de l'unité, le moins joué, sans jamais reprendre celui de l'appel précédent (même pour une révision). Il n'y a pas de tirage au hasard : à état égal et à date égale, on obtient le même plan.
 
@@ -569,12 +570,12 @@ Rien n'est modifié par T13. Voici ce que propose le programme ; le branchement 
 3. **Le voseo** à partir de A2.2 ; avant, les personnages argentins et uruguayens disent tú.
 4. **Les révisions d'unité** : au plus 1 appel sur 4.
 5. **Le vocabulaire visé** est un champ séparé du plan (`vocabulario`, une chaîne prête pour le prompt, plus la liste) ; la variable `{{vocabulario}}` sera ajoutée au prompt du tuteur en T09.
-6. **Le type de session** (`SessionMode`, gelé) ne change pas : le plan porte sa propre sorte d'appel (`lesson`, `roleplay`, `mission`, `unit_review`). Correspondance proposée, à trancher en T09 : la leçon utilise le bloc `skill` du tuteur, tout le reste le bloc `roleplay` (et `SessionMode` « roleplay »).
+6. **Le type de session** (`SessionMode`, gelé) ne change pas : le plan porte sa propre sorte d'appel (`lesson`, `roleplay`, `mission`, `unit_review`, et `free` pour la conversation libre de dernier recours). Correspondance proposée, à trancher en T09 : la leçon utilise le bloc `skill` du tuteur, tout le reste le bloc `roleplay` (et `SessionMode` « roleplay »).
 
 ## 5. Le code (pour T09)
 
 - `data/curriculum/a1_1.json` … `b2_2.json` : les unités, chacune avec son vocabulaire (espagnol, français, mots essentiels avec un exemple), ses jeux de rôle complets (personnage, situation, but, complications, mots visés) et sa mission (objectifs). Les jeux de rôle marqués ★ reprennent un scénario du catalogue (`scenario_id`).
-- `app/curriculum/validation.py` : `load_curriculum()` lit et valide tout (prérequis sans cycle, identifiants uniques, au moins 3 jeux de rôle, mots visés existants, voix connues, voseo pas avant A2.2, aucune forme d'Espagne). `python -m app.curriculum.validation` affiche les problèmes.
+- `app/curriculum/validation.py` : `load_curriculum()` lit et valide tout (prérequis sans cycle, identifiants uniques, au moins 3 jeux de rôle, mots visés existants, voix connues, voix nationale seulement pour un personnage de ce pays (es-MX pour le Mexique, es-AR pour l'Argentine et l'Uruguay… ; es-LA-neutral-1 ailleurs), voseo pas avant A2.2 (ni personnage marqué, ni forme de voseo dans les textes), id de jeu de rôle jamais égal à un id d'unité, aucune forme d'Espagne). `python -m app.curriculum.validation` affiche les problèmes.
 - `app/curriculum/planner.py` : `plan_next_call(state, now, choice=None) -> CallPlan` (pur et déterministe) et `record_call(state, plan, grade20, now, mission_done=…) -> CallUpdate` ; `apply_placement` après l'examen de départ ; `exam_ready` pour la condition « Compétences du parcours validées ».
 - `app/curriculum/store.py` : lecture et écriture de l'avancement (migration V3 : tables `curriculum_calls` et `curriculum_units`).
 - `app/curriculum/bridge.py` : les unités en `SkillNode` (parcours) et les jeux de rôle en `Scenario`, sans changer le contrat d'API.

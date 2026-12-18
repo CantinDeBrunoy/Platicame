@@ -10,9 +10,13 @@ Usage type (branchement prévu en T09) :
     # update.new_vocab : mots essentiels à mettre en cartes FSRS (app.srs.new_vocab_card)
 """
 
+import logging
 import sqlite3
 from collections.abc import Iterable
 from datetime import UTC, datetime
+
+import fsrs
+from pydantic import ValidationError
 
 from app.curriculum.planner import CallUpdate
 from app.curriculum.state import CallRecord, LearnerState, UnitCard, UnitProgress
@@ -24,8 +28,31 @@ def _iso(moment: datetime) -> str:
     return moment.astimezone(UTC).isoformat()
 
 
+logger = logging.getLogger(__name__)
+
+
 def _parse(value: str | None) -> datetime | None:
     return datetime.fromisoformat(value) if value else None
+
+
+def _load_card(row: sqlite3.Row) -> UnitCard | None:
+    """Carte « unité » de la ligne. Un `card_state` illisible (JSON cassé, champ inconnu…) est
+    ignoré avec un avertissement : pour une unité validée, une carte neuve est recréée (notée
+    HARD à la date de validation, donc vite due) ; elle sera réenregistrée au prochain appel
+    de l'unité."""
+    raw = row["card_state"]
+    if not raw:
+        return None
+    try:
+        return UnitCard.model_validate_json(raw)
+    except ValidationError:
+        logger.warning(
+            "curriculum_units.card_state illisible pour %s : carte recréée", row["unit_id"]
+        )
+    validated_at = _parse(row["validated_at"])
+    if validated_at is None:
+        return None
+    return UnitCard.first(fsrs.Rating.Hard, validated_at)
 
 
 def load_state(
@@ -53,7 +80,7 @@ def load_state(
             unit_id=row["unit_id"],
             acquired=bool(row["acquired"]),
             validated_at=_parse(row["validated_at"]),
-            card=UnitCard.model_validate_json(row["card_state"]) if row["card_state"] else None,
+            card=_load_card(row),
         )
         for row in conn.execute("SELECT * FROM curriculum_units ORDER BY unit_id")
     }
