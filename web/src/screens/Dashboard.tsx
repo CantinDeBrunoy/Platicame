@@ -46,14 +46,17 @@ export function Dashboard() {
             title={<span id="skills-title">Tes 6 compétences</span>}
             aside={<span className="text-[13px] text-ink-3">notes sur 20 · pointillés : 12, niveau maîtrisé</span>}
           />
-          <div className="grid items-center gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
-            <SkillRadar skills={profile.skills} />
-            <ul className="m-0 list-none p-0 sm:min-w-[250px]">
-              {SKILL_ORDER.map((id) => {
-                const s = profile.skills.find((x) => x.skill === id);
-                return s ? <SkillRow key={id} score={s} target={profile.globalLevel} /> : null;
-              })}
-            </ul>
+          {/* La disposition suit la largeur de la carte, pas celle de l'écran : radar au-dessus de la liste si la carte est étroite. */}
+          <div className="@container">
+            <div className="grid items-center gap-2 @[560px]:grid-cols-[minmax(0,1fr)_auto]">
+              <SkillRadar skills={profile.skills} />
+              <ul className="m-0 list-none p-0 @[560px]:min-w-[250px]">
+                {SKILL_ORDER.map((id) => {
+                  const s = profile.skills.find((x) => x.skill === id);
+                  return s ? <SkillRow key={id} score={s} target={profile.globalLevel} /> : null;
+                })}
+              </ul>
+            </div>
           </div>
         </Card>
         <div className="flex flex-col gap-6">
