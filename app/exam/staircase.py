@@ -4,7 +4,10 @@ Règle : on monte d'un cran (un sous-niveau) quand l'élève réussit nettement 
 on redescend d'un cran sur un échec net (`por_debajo`), on ne bouge pas sinon. Bornes :
 A1.1 et C2.2. Le niveau estimé FINAL est lissé : moyenne (arrondie) des niveaux atteints après
 les `SMOOTHING_WINDOW` derniers verdicts qui ont compté, pour ne pas dépendre du tout dernier
-cran quand l'escalier oscille entre deux sous-niveaux.
+cran quand l'escalier oscille entre deux sous-niveaux. Le lissage ne commence qu'au PREMIER
+CHANGEMENT DE SENS de l'escalier (une descente après une montée, ou l'inverse) : tant que
+l'escalier n'a fait que monter (ou que descendre), il cherche encore le niveau et la moyenne
+ramènerait vers le niveau de départ ; le niveau final est alors le niveau courant.
 """
 
 from dataclasses import dataclass, field
@@ -58,10 +61,26 @@ class Staircase:
         self.history.append(StepRecord(verdict, before, self.level, turn_index, source, reason))
         return self.level
 
+    def first_reversal(self) -> int | None:
+        """Indice dans `history` du premier cran qui change le sens de l'escalier, ou None."""
+        direction = 0
+        for i, record in enumerate(self.history):
+            step = level_to_index(record.after) - level_to_index(record.before)
+            if step == 0:
+                continue
+            sign = 1 if step > 0 else -1
+            if direction and sign != direction:
+                return i
+            direction = sign
+        return None
+
     def final_level(self, window: int = SMOOTHING_WINDOW) -> str:
-        """Niveau estimé final, lissé sur les derniers verdicts informatifs (pas `sin_datos`)."""
-        informative = [r.after for r in self.history if r.verdict != "sin_datos"]
-        if not informative:
+        """Niveau estimé final : avant le premier changement de sens, le niveau courant ;
+        ensuite, la moyenne des niveaux atteints après les `window` derniers verdicts
+        informatifs (pas `sin_datos`) depuis ce changement de sens."""
+        start = self.first_reversal()
+        if start is None:
             return self.level
+        informative = [r.after for r in self.history[start:] if r.verdict != "sin_datos"]
         last = informative[-window:]
         return index_to_level(sum(level_to_index(lvl) for lvl in last) / len(last))

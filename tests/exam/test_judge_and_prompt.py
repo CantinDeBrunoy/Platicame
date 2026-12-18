@@ -155,6 +155,24 @@ def test_final_level_is_smoothed_over_recent_informative_verdicts() -> None:
     assert climbing.final_level() == "B2.1"
 
 
+def test_no_smoothing_before_the_first_reversal() -> None:
+    # Montée sans retour : la moyenne ramènerait vers le départ ; on garde le niveau courant.
+    s = Staircase("A2.1")
+    for verdict in ["por_encima", "al_nivel", "por_encima", "por_encima", "por_encima"]:
+        s.apply(verdict)
+    assert s.first_reversal() is None
+    assert s.final_level() == s.level == "B2.1"
+    # Premier changement de sens : la montée n'entre plus dans la moyenne.
+    s.apply("por_debajo")  # B1.2
+    s.apply("por_encima")  # B2.1
+    assert s.first_reversal() == 5
+    # Moyenne de B1.2 et B2.1 (6,5 arrondi à B2.1). Sans la règle, la fenêtre de 6 aurait
+    # repris la montée (A2.2, B1.1, B1.2, B2.1, B1.2, B2.1 : 5,83 → B1.2).
+    assert s.final_level() == "B2.1"
+    s.apply("sin_datos")
+    assert s.final_level() == "B2.1"
+
+
 # --- prompt ---------------------------------------------------------------------------------
 
 
