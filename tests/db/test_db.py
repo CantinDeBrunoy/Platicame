@@ -402,6 +402,42 @@ def test_migration_v1_to_v2_keeps_data(tmp_path: Path) -> None:
         conn.close()
 
 
+def test_failed_migration_rolls_back_and_restores_foreign_keys(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import app.db.schema as schema
+
+    path = tmp_path / "failing.db"
+    conn = connect(path)
+    conn.close()
+
+    # Migration factice : elle crée une table, puis échoue sur une table inexistante.
+    broken = "CREATE TABLE half_done (x INTEGER);\nINSERT INTO missing_table VALUES (1);"
+    monkeypatch.setattr(schema, "MIGRATIONS", [*MIGRATIONS, broken])
+    monkeypatch.setattr(schema, "SCHEMA_VERSION", SCHEMA_VERSION + 1)
+    raw = sqlite3.connect(path)
+    raw.execute("PRAGMA foreign_keys = ON")
+    try:
+        with pytest.raises(sqlite3.OperationalError):
+            schema.migrate(raw)
+        assert not raw.in_transaction  # transaction annulée, pas laissée ouverte
+        assert raw.execute("PRAGMA foreign_keys").fetchone()[0] == 1
+        assert current_version(raw) == SCHEMA_VERSION  # ancienne version
+        tables = {r[0] for r in raw.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        assert "half_done" not in tables
+    finally:
+        raw.close()
+    monkeypatch.undo()
+
+    forget_initialized()
+    reopened = connect(path)  # la base reste utilisable
+    try:
+        assert current_version(reopened) == SCHEMA_VERSION
+        assert reopened.execute("PRAGMA foreign_keys").fetchone()[0] == 1
+    finally:
+        reopened.close()
+
+
 def test_initialization_happens_once_per_file(tmp_path: Path, monkeypatch) -> None:
     import app.db.connection as connection
 
