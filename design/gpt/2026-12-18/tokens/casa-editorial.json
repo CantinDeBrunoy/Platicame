@@ -1,0 +1,10 @@
+{
+  "name": "Casa Editorial",
+  "fonts": { "display": "Fraunces", "body": "Manrope", "numeric": "Manrope" },
+  "radius": { "sm": "6px", "md": "12px", "lg": "20px", "pill": "999px" },
+  "shadow": { "sm": "0 2px 6px rgba(41,37,31,.05)", "md": "0 8px 24px rgba(41,37,31,.07)", "lg": "0 18px 48px rgba(41,37,31,.10)" },
+  "light": { "bg": "#F7F3EA", "surface": "#FFFEFA", "surface2": "#EEE8DC", "text": "#29251F", "text2": "#6D665D", "border": "#DCD4C6", "accent": "#A9472C", "accentText": "#FFFFFF", "success": "#287653", "warning": "#986000", "danger": "#B83232" },
+  "dark": { "bg": "#201D19", "surface": "#2D2924", "surface2": "#39342E", "text": "#F7F1E7", "text2": "#C2B8A9", "border": "#51483E", "accent": "#E17B55", "accentText": "#241A15", "success": "#75C49A", "warning": "#F0BF65", "danger": "#F08078" },
+  "levels": { "A1": "#647C9B", "A2": "#568C88", "B1": "#39836A", "B2": "#B17A32", "C1": "#A95740", "C2": "#825C91" },
+  "grades": { "low": "#B83232", "mid": "#986000", "good": "#287653", "top": "#176044" }
+}

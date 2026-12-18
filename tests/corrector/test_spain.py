@@ -114,3 +114,76 @@ def test_existing_variante_gets_severity_one() -> None:
     fixed = reclassify_spain_form(err("coche", "carro", "variante_espana", 3), "Mi coche.")
     assert fixed.severity == 1
     assert fixed.explanationFr == "Calque du français."  # explication du LLM gardée
+
+
+@pytest.mark.parametrize(
+    ("sentence", "original", "correction"),
+    [
+        ("¿Vosotros vais a la playa?", "vais", "van"),
+        ("Vosotros tenéis razón.", "tenéis", "tienen"),
+        ("Vosotros sois amables.", "sois", "son"),
+        ("Vosotros habláis muy rápido.", "habláis", "hablan"),
+        ("Vosotros vivís cerca.", "vivís", "viven"),
+        ("Vosotros comisteis mucho.", "comisteis", "comieron"),
+        ("Vosotros pensáis lo mismo.", "pensáis", "piensan"),  # diphtongue hors table
+        ("Vosotros podéis venir.", "podéis", "pueden"),
+        ("Vosotros decís la verdad.", "decís", "dicen"),
+        ("Vosotros habéis llegado tarde.", "habéis", "han"),
+        ("Vosotros fuisteis al cine.", "fuisteis", "fueron"),
+        ("Vosotros vendréis mañana.", "vendréis", "vendrán"),
+    ],
+)
+def test_vosotros_verb_matches_its_own_third_plural(sentence, original, correction) -> None:
+    fixed = reclassify_spain_form(err(original, correction, "conjugacion"), sentence)
+    assert fixed.category == ErrorCategory.VARIANTE_ESPANA
+
+
+@pytest.mark.parametrize(
+    ("sentence", "original", "correction"),
+    [
+        # Même initiale, mais pas le même verbe.
+        ("¿Vosotros vais a venir?", "vais", "vienen"),
+        ("Vosotros habláis mucho.", "habláis", "comen"),
+        ("Vosotros tenéis hambre.", "tenéis", "tomen"),
+        ("Vosotros sois altos.", "sois", "salen"),
+        # Bon verbe mais forme ou temps qui ne correspond pas.
+        ("Vosotros tenéis frío.", "tenéis", "tengan"),
+        ("Vosotros vais al cine.", "vais", "iban"),
+        ("Vosotros habláis español.", "habláis", "hablaron"),
+        ("Vosotros vivís aquí.", "vivís", "vivan"),
+    ],
+)
+def test_vosotros_verb_with_another_verb_is_a_real_error(sentence, original, correction) -> None:
+    error = err(original, correction, "conjugacion")
+    assert reclassify_spain_form(error, sentence) == error
+
+
+@pytest.mark.parametrize(
+    ("sentence", "original", "correction"),
+    [
+        ("Mi coche es rojo.", "coche", "el carro"),
+        ("Tengo un coche.", "un coche", "un carro"),
+        ("Vale, nos vemos.", "Vale", "Está bien"),
+        ("Mi coche.", "coche", "carro carro"),
+    ],
+)
+def test_added_articles_and_multiword_replacements_are_tolerated(
+    sentence, original, correction
+) -> None:
+    fixed = reclassify_spain_form(err(original, correction, "otro"), sentence)
+    assert fixed.category == ErrorCategory.VARIANTE_ESPANA
+
+
+@pytest.mark.parametrize(
+    ("sentence", "original", "correction"),
+    [
+        # Mots ajoutés qui ne servent à aucun appariement : autre correction.
+        ("Ayer mi coche.", "coche", "carro y fue"),
+        ("Mi coche.", "coche", "carro roto"),
+        ("Mi zumo.", "zumo", "jugo de naranja"),
+        ("Vosotros vais.", "vais", "van rápido"),
+    ],
+)
+def test_extra_added_words_keep_the_error(sentence, original, correction) -> None:
+    error = err(original, correction, "otro")
+    assert reclassify_spain_form(error, sentence) == error

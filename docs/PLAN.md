@@ -29,7 +29,8 @@ FastAPI (app/api/) ◄──► SQLite (profil, sessions, erreurs, vocabulaire, 
 
 | Fichier | Rôle | Quand | Contrainte |
 |---|---|---|---|
-| `01_gpt_interface.md` | Prompt pour GPT, qui construit l'interface | une fois | contrat d'API = frontière avec le backend |
+| `01_gpt_interface.md` | Cahier des charges de l'interface (écrit d'abord pour GPT ; c'est maintenant une session Claude qui code le front) | une fois | contrat d'API = frontière avec le backend |
+| `06_gpt_maquettes.md` | Prompt pour GPT : propositions de directions visuelles et de maquettes, avec des tokens de thème | à chaque refonte du style | GPT ne code pas l'app |
 | `02_examinador.md` | Examinateur (examen de départ et examens de passage) | examens | ne corrige pas, n'aide pas |
 | `03_evaluador.md` | Évaluateur (notes, bilans, bulletins) | après l'appel | JSON strict, gros modèle possible |
 | `04_tutor.md` | Tuteur (les appels) | temps réel | rapide, parole seulement |
@@ -45,7 +46,7 @@ FastAPI (app/api/) ◄──► SQLite (profil, sessions, erreurs, vocabulaire, 
 - Examen de départ : environ 20 minutes, 5 épreuves adaptatives (charla, comprensión, gramática, juego de rol, opinión).
 
 ## Stack
-Python 3.11, FastAPI, Pipecat, Ollama, faster-whisper, Kokoro ou Piper, LanguageTool (Docker), SQLite. Front : React, TypeScript, Vite, Tailwind, shadcn/ui, Recharts, SDK client Pipecat (généré par GPT).
+Python 3.11, FastAPI, Pipecat, Ollama, faster-whisper, Kokoro ou Piper, LanguageTool (Docker), SQLite. Front : React, TypeScript, Vite, Tailwind, shadcn/ui, Recharts, client WebRTC Pipecat ; codé par Claude, style dans un seul fichier de thème (tokens) pour appliquer les maquettes proposées par GPT.
 
 ## Feuille de route
 1. **Mise au point du tuteur en texte** : choisir le modèle et régler les prompts.
