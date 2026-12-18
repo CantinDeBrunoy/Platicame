@@ -66,8 +66,10 @@ from app.llm.ollama import ChatMessage, LLMClient, LLMError
 from app.shared.types import ExamSectionEvent, ExamSectionId, ExamType
 
 # Options d'Ollama pour Profe. Le juge reprend le même `num_ctx` : un `num_ctx` différent pour
-# le même modèle ferait recharger le modèle par Ollama à chaque alternance.
-NUM_CTX = 8192
+# le même modèle ferait recharger le modèle par Ollama à chaque alternance. 4096 comme le
+# tuteur (T05) : le prompt d'un tour fait environ 2 500 jetons au plus, et la carte graphique
+# n'a qu'environ 1 Go de marge pendant un appel (mesure de T05).
+NUM_CTX = 4096
 TEACHER_OPTIONS: dict[str, Any] = {"temperature": 0.6, "num_predict": 200, "num_ctx": NUM_CTX}
 JUDGE_OPTIONS: dict[str, Any] = {"num_ctx": NUM_CTX}
 TEACHER_WORDS_PER_SEC = 2.5  # débit de la synthèse vocale, pour estimer la fin d'un tour

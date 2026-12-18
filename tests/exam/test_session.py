@@ -317,7 +317,7 @@ async def test_no_placeholder_left_in_any_prompt_sent() -> None:
             assert "{{" not in message["content"] and "}}" not in message["content"]
         assert "Léa" in system_of(call) or "estudiante" in system_of(call)
     assert "acento y léxico de mexicano" in system_of(llm.calls[0])
-    assert all(c["options"]["num_ctx"] == 8192 for c in llm.calls)
+    assert all(c["options"]["num_ctx"] == 4096 for c in llm.calls)
 
 
 async def test_history_keeps_section_opening_and_recent_messages() -> None:

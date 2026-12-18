@@ -53,12 +53,12 @@ def test_indicators() -> None:
 
 async def test_llm_judge_sends_schema_and_parses_verdict() -> None:
     llm = FakeLLM([{"veredicto": "por_encima", "motivo": "usa bien el imperfecto"}])
-    judge = LlmJudge(llm, model="gemma3:12b", options={"num_ctx": 8192})
+    judge = LlmJudge(llm, model="gemma3:12b", options={"num_ctx": 4096})
     result = await judge.judge(request("Ayer fui al cine con mi hermana y vimos una película"))
     assert (result.verdict, result.source) == ("por_encima", "juez")
     call = llm.calls[0]
     assert call["method"] == "chat_json" and call["model"] == "gemma3:12b"
-    assert call["options"] == {"temperature": 0.0, "num_predict": 120, "num_ctx": 8192}
+    assert call["options"] == {"temperature": 0.0, "num_predict": 120, "num_ctx": 4096}
     system = call["messages"][0]["content"]
     assert "Nivel que se está comprobando: B1.1" in system
     assert "«Ayer fui al cine con mi hermana y vimos una película»" in system
