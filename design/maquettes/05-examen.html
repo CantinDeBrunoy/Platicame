@@ -169,7 +169,41 @@ body{margin:0}
 .ex-ava .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:ring 1.8s ease-out infinite}
 .ex-ava .ring.r2{animation-delay:.6s} .ex-ava .ring.r3{animation-delay:1.2s}
 @keyframes ring{from{transform:scale(.72);opacity:.55}to{transform:scale(1.06);opacity:0}}
-.ex-ava .avatar{width:148px;height:148px;border-radius:50%;background:var(--terracotta);color:#FBF7F0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:66px}
+.ex-ava .portrait{position:relative;width:168px;height:168px;border-radius:50%;overflow:hidden;background:#F6E7D6;border:4px solid #2E2520;box-shadow:0 5px 0 #0E0B09}
+.ex-ava .portrait > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Personnage de Profe : la pose suit data-state sur un ancêtre (listening, thinking, speaking, waiting_patiently) */
+.eyes{transform-box:fill-box;transform-origin:center;animation:blinkeye 4.5s infinite}
+@keyframes blinkeye{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.look,.brow{transition:transform .3s}
+.head{transform-box:fill-box;transform-origin:50% 100%}
+.body{animation:breath 4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+.mouth-talk,.mouth-smile,.mouth-o,.think{display:none}
+/* écoute : tête penchée, hoche doucement, sourit */
+[data-state="listening"] .head{transform:rotate(-4deg);animation:nod 3s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(4px)}}
+[data-state="listening"] .mouth-smile{display:block}
+/* réfléchit : regard en l'air, un sourcil levé, bouche en « o », bulle à trois points */
+[data-state="thinking"] .look{transform:translate(6px,-7px)}
+[data-state="thinking"] .brow-r{transform:translateY(-7px)}
+[data-state="thinking"] .head{transform:rotate(3deg)}
+[data-state="thinking"] .mouth-o,[data-state="thinking"] .think{display:block}
+.think .td{animation:td 1.2s ease-in-out infinite}
+.think .td:nth-child(5){animation-delay:.2s} .think .td:nth-child(6){animation-delay:.4s}
+@keyframes td{0%,100%{opacity:.3}50%{opacity:1}}
+/* parle : bouche qui bouge, tête qui balance */
+[data-state="speaking"] .head{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg) translateY(-2px)}}
+[data-state="speaking"] .mouth-talk{display:block}
+.mouth-talk ellipse{transform-box:fill-box;transform-origin:center;animation:talk .32s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+/* attend patiemment : sourire, sourcils détendus, respiration très lente */
+[data-state="waiting_patiently"] .mouth-smile{display:block}
+[data-state="waiting_patiently"] .brow{transform:translateY(-3px)}
+[data-state="waiting_patiently"] .head{animation:wait 5s ease-in-out infinite}
+@keyframes wait{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion: reduce){[data-state] .eyes,[data-state] .head,[data-state] .body,[data-state] .td,[data-state] .mouth-talk ellipse{animation:none !important}}
+
 .ex-state{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text-2)}
 .ex-state .dot{background:var(--accent)}
 .task{max-width:600px;text-align:center;font-size:17px;line-height:1.55}
@@ -194,7 +228,7 @@ body{margin:0}
   .step-l .n{width:20px;height:20px;font-size:11px}
   .rail-now{display:block}
   .ex-ava{width:170px;height:170px}
-  .ex-ava .avatar{width:118px;height:118px;font-size:52px}
+  .ex-ava .portrait{width:130px;height:130px}
   .task{font-size:15.5px}
   .subs-off{flex-wrap:wrap}
   .subs-off .btn{margin-left:0}
@@ -222,7 +256,59 @@ body{margin:0}
   <p class="rail-now">Épreuve 2 sur 5 · Comprensión · <span>03:12</span></p>
 
   <section class="ex-stage" aria-label="Épreuve en cours">
-    <div class="ex-ava"><span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><span class="ring r3" aria-hidden="true"></span><div class="avatar" aria-hidden="true">P</div></div>
+    <div class="ex-ava"><span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><span class="ring r3" aria-hidden="true"></span><div class="portrait" data-state="speaking"><svg viewBox="220 120 360 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="800" height="600" fill="#F6E7D6"></rect>
+  <rect x="0" y="470" width="800" height="130" fill="#EBD5BC"></rect>
+  <g>
+    <rect x="500" y="64" width="220" height="230" rx="30" fill="#CFE7EA"></rect>
+    <circle cx="660" cy="128" r="26" fill="#F0C44E"></circle>
+    <path d="M500 230 Q560 190 620 215 T720 205 V264 A30 30 0 0 1 690 294 H530 A30 30 0 0 1 500 264 Z" fill="#9CC7A8"></path>
+    <path d="M540 294 L548 240 L556 294 Z M552 294 L572 248 L566 294 Z M528 294 L530 252 L542 294 Z M640 294 L652 232 L660 294 Z M656 294 L680 250 L670 294 Z M628 294 L626 256 L642 294 Z" fill="#2F6E55"></path>
+    <rect x="500" y="64" width="220" height="230" rx="30" fill="none" stroke="#FBF7F0" stroke-width="12"></rect>
+    <rect x="604" y="64" width="12" height="230" fill="#FBF7F0"></rect>
+  </g>
+  <g>
+    <rect x="70" y="190" width="220" height="14" rx="7" fill="#C9A27A"></rect>
+    <rect x="92" y="130" width="22" height="60" rx="5" fill="#B4502D"></rect>
+    <rect x="118" y="142" width="18" height="48" rx="5" fill="#2F6E55"></rect>
+    <rect x="140" y="124" width="24" height="66" rx="5" fill="#E3AE2F"></rect>
+    <rect x="168" y="146" width="16" height="44" rx="5" fill="#1E7380"></rect>
+    <path d="M230 190 h44 l-6 -38 h-32 Z" fill="#B4502D"></path>
+    <path d="M252 152 C240 120 220 112 214 96 C236 104 250 118 254 150 Z M254 150 C262 116 276 104 296 100 C284 116 268 128 258 152 Z M252 152 C250 128 254 108 262 90 C266 112 262 132 256 152 Z" fill="#2F6E55"></path>
+  </g>
+  <g class="char" transform="translate(180 116) scale(1.1)">
+    <path class="body" d="M40 440 C40 352 110 312 200 312 C290 312 360 352 360 440 Z" fill="#B4502D"></path>
+    <path d="M168 314 L200 356 L232 314 Z" fill="#FBF7F0"></path>
+    <g class="head">
+      <rect x="176" y="262" width="48" height="60" rx="20" fill="#B97C50"></rect>
+      <circle cx="120" cy="212" r="17" fill="#C98B5E"></circle>
+      <circle cx="280" cy="212" r="17" fill="#C98B5E"></circle>
+      <ellipse cx="200" cy="200" rx="82" ry="92" fill="#D69A6A"></ellipse>
+      <g fill="#2A1F1A">
+        <circle cx="138" cy="140" r="38"></circle><circle cx="178" cy="116" r="42"></circle><circle cx="226" cy="116" r="42"></circle><circle cx="264" cy="142" r="36"></circle><circle cx="118" cy="178" r="22"></circle><circle cx="284" cy="180" r="22"></circle><circle cx="200" cy="104" r="40"></circle>
+      </g>
+      <rect class="brow brow-l" x="146" y="174" width="36" height="9" rx="4.5" fill="#2A1F1A"></rect>
+      <rect class="brow brow-r" x="218" y="174" width="36" height="9" rx="4.5" fill="#2A1F1A"></rect>
+      <g class="look"><g class="eyes" fill="#2A1F1A"><ellipse cx="165" cy="212" rx="6.5" ry="8.5"></ellipse><ellipse cx="235" cy="212" rx="6.5" ry="8.5"></ellipse></g></g>
+      <g fill="rgba(255,255,255,.16)" stroke="#2A1F1A" stroke-width="5"><circle cx="165" cy="210" r="25"></circle><circle cx="235" cy="210" r="25"></circle></g>
+      <path d="M190 210 Q200 202 210 210" fill="none" stroke="#2A1F1A" stroke-width="5" stroke-linecap="round"></path>
+      <path d="M200 226 Q192 244 204 248" fill="none" stroke="#A96C43" stroke-width="5" stroke-linecap="round"></path>
+      <circle cx="146" cy="250" r="12" fill="#E08A6A" opacity=".45"></circle>
+      <circle cx="254" cy="250" r="12" fill="#E08A6A" opacity=".45"></circle>
+      <g class="mouth-talk"><ellipse cx="200" cy="268" rx="19" ry="12" fill="#7A2E14"></ellipse></g>
+      <ellipse class="mouth-o" cx="206" cy="266" rx="8" ry="9" fill="#7A2E14"></ellipse>
+      <path class="mouth-smile" d="M178 262 Q200 282 222 262" fill="none" stroke="#7A2E14" stroke-width="6" stroke-linecap="round"></path>
+    </g>
+  </g>
+  <g class="think">
+    <circle cx="486" cy="262" r="9" fill="#FFFFFF"></circle>
+    <circle cx="510" cy="230" r="14" fill="#FFFFFF"></circle>
+    <rect x="520" y="150" width="128" height="64" rx="32" fill="#FFFFFF"></rect>
+    <circle class="td" cx="556" cy="182" r="8" fill="#B4502D"></circle>
+    <circle class="td" cx="584" cy="182" r="8" fill="#B4502D"></circle>
+    <circle class="td" cx="612" cy="182" r="8" fill="#B4502D"></circle>
+  </g>
+</svg></div></div>
     <p class="ex-state"><span class="dot" aria-hidden="true"></span>Profe lit un message vocal…</p>
     <p class="task">Écoute le message d'une amie de Medellín, puis réponds à ses questions.<br><span class="es">« Si no entendiste algo, dime: ¿me lo repites, por favor? »</span></p>
     <div class="subs-off"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10M3 3l18 18"/></svg><span>Sous-titres masqués pendant l'épreuve de compréhension.</span><button class="btn btn-sm" type="button">Afficher quand même</button></div>

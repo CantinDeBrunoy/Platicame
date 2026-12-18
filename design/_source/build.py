@@ -170,6 +170,7 @@ for src, slug, dc, title, theme, root_style, repl in SCREENS:
     for k, v in repl.items():
         raw = raw.replace(k, v)
     raw = raw.replace("[[profe-css]]", PROFE_CSS).replace("[[profe]]", PROFE_SVG)
+    raw = re.sub(r"\[\[profe:([\d ]+)\]\]", lambda m: PROFE_SVG.replace('viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice"', f'viewBox="{m.group(1)}" preserveAspectRatio="xMidYMid slice"', 1), raw)
     m = re.search(r"<style>(.*?)</style>", raw, re.S)
     page_css = m.group(1) if m else ""
     body = expand(raw[m.end():] if m else raw).strip()

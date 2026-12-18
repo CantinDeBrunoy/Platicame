@@ -22,7 +22,9 @@
 .ex-ava .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:ring 1.8s ease-out infinite}
 .ex-ava .ring.r2{animation-delay:.6s} .ex-ava .ring.r3{animation-delay:1.2s}
 @keyframes ring{from{transform:scale(.72);opacity:.55}to{transform:scale(1.06);opacity:0}}
-.ex-ava .avatar{width:148px;height:148px;border-radius:50%;background:var(--terracotta);color:#FBF7F0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:66px}
+.ex-ava .portrait{position:relative;width:168px;height:168px;border-radius:50%;overflow:hidden;background:#F6E7D6;border:4px solid #2E2520;box-shadow:0 5px 0 #0E0B09}
+.ex-ava .portrait > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+[[profe-css]]
 .ex-state{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text-2)}
 .ex-state .dot{background:var(--accent)}
 .task{max-width:600px;text-align:center;font-size:17px;line-height:1.55}
@@ -47,7 +49,7 @@
   .step-l .n{width:20px;height:20px;font-size:11px}
   .rail-now{display:block}
   .ex-ava{width:170px;height:170px}
-  .ex-ava .avatar{width:118px;height:118px;font-size:52px}
+  .ex-ava .portrait{width:130px;height:130px}
   .task{font-size:15.5px}
   .subs-off{flex-wrap:wrap}
   .subs-off .btn{margin-left:0}
@@ -72,7 +74,7 @@
   <p class="rail-now">Épreuve 2 sur 5 · Comprensión · <span>03:12</span></p>
 
   <section class="ex-stage" aria-label="Épreuve en cours">
-    <div class="ex-ava"><span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><span class="ring r3" aria-hidden="true"></span><div class="avatar" aria-hidden="true">P</div></div>
+    <div class="ex-ava"><span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><span class="ring r3" aria-hidden="true"></span><div class="portrait" data-state="speaking">[[profe:220 120 360 360]]</div></div>
     <p class="ex-state"><span class="dot" aria-hidden="true"></span>Profe lit un message vocal…</p>
     <p class="task">Écoute le message d'une amie de Medellín, puis réponds à ses questions.<br><span class="es">« Si no entendiste algo, dime: ¿me lo repites, por favor? »</span></p>
     <div class="subs-off">[[i:cc-off]]<span>Sous-titres masqués pendant l'épreuve de compréhension.</span><button class="btn btn-sm" type="button">Afficher quand même</button></div>
