@@ -76,6 +76,10 @@ class SessionMetrics(BaseModel):
     confianza_media_whisper: float | None
     aciertos_comprension: str | None = None  # examen seulement, ex. « 2/3 »
     datos_insuficientes: bool  # moins de MIN_WORDS mots de l'élève
+    # Index (dans la transcription complète, comme ErrorItem.turnIndex) des répliques où
+    # l'élève demande un mot. Sert aux plafonds (caps.py) pour ne pas compter deux fois un
+    # même tour ; exclu du JSON envoyé au prompt.
+    turnos_ayuda: list[int] = Field(default_factory=list, exclude=True)
 
     def to_prompt_json(self) -> str:
         return self.model_dump_json(indent=1)
@@ -318,10 +322,29 @@ _HELP_PATTERNS = (
     r"no s[eé] c[oó]mo se dice", r"no s[eé] la palabra",
 )  # fmt: skip
 _REPEAT_PATTERNS = (
-    r"no entiendo", r"no entend[ií]", r"puedes repetir", r"puede repetir", r"repite",
+    r"no entiendo", r"no entend[ií]", r"puedes repetir", r"puede repetir", r"\brepite\b",
     r"repetir,? por favor", r"m[aá]s despacio", r"otra vez,? por favor", r"perd[oó]n\?",
     r"\bc[oó]mo\?", r"je ne comprends pas", r"pardon\?",
 )  # fmt: skip
+
+
+# Une demande de répétition est une réplique courte (« No entiendo. », « ¿Perdón? ») ou une
+# question (« ¿puedes repetir más despacio? »). Sans cette condition, « no entiendo por qué la
+# gente… », « la historia se repite » ou « conduce más despacio » comptaient à tort.
+REPEAT_MAX_WORDS = 6
+_REPEAT_RES = tuple(re.compile(p, re.IGNORECASE) for p in _REPEAT_PATTERNS)
+_QUESTION_RE = re.compile(r"[^.!?…]*\?")
+
+
+def is_repeat_request(text: str) -> bool:
+    """Vrai si la réplique demande au professeur de répéter (voir REPEAT_MAX_WORDS)."""
+    if len(tokenize(text)) <= REPEAT_MAX_WORDS:
+        candidates = [text]
+    else:
+        # Seule la question elle-même compte : à partir du dernier « ¿ » s'il y en a un
+        # (« …la historia se repite siempre, ¿sabes? » → « ¿sabes? »).
+        candidates = [q[max(q.rfind("¿"), 0) :] for q in _QUESTION_RE.findall(text)]
+    return any(r.search(c) for c in candidates for r in _REPEAT_RES)
 
 
 def is_french_word(word: str) -> bool:
@@ -428,6 +451,12 @@ def compute_metrics(
 
     french = sum(1 for t in tokens if is_french_word(t))
     texts = [line.text for line in mine]
+    help_regexes = [re.compile(p, re.IGNORECASE) for p in _HELP_PATTERNS]
+    help_turns = [
+        i
+        for i, line in enumerate(lines)
+        if line.speaker == "user" and any(r.search(line.text) for r in help_regexes)
+    ]
 
     return SessionMetrics(
         palabras_usuario=n_words,
@@ -438,11 +467,12 @@ def compute_metrics(
         tiempos_verbales_usados=[t for t in TENSE_ORDER if t in tenses],
         pausas_largas=count_long_pauses(lines),
         porcentaje_frances=round(french * 100 / n_words, 1) if n_words else 0.0,
-        ayudas_pedidas=help_requests + count_patterns(texts, _HELP_PATTERNS),
-        repeticiones_pedidas=count_patterns(texts, _REPEAT_PATTERNS),
+        ayudas_pedidas=help_requests + len(help_turns),
+        repeticiones_pedidas=sum(1 for t in texts if is_repeat_request(t)),
         confianza_media_whisper=_whisper_confidence(mine),
         aciertos_comprension=(
             f"{comprehension_hits[0]}/{comprehension_hits[1]}" if comprehension_hits else None
         ),
         datos_insuficientes=n_words < MIN_WORDS,
+        turnos_ayuda=help_turns,
     )
