@@ -232,9 +232,9 @@ function ExamLive({ examType }: { examType: ExamType }) {
           {subtitlesVisible ? (
             bubbles.map((b) => <Bubble key={b.turnIndex} entry={b} className="!max-w-full !text-[17px] text-left" />)
           ) : (
-            <div className="flex items-center gap-4 rounded-card border border-dashed border-line-strong px-5 py-4 text-left text-sm text-ink-2">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-card border border-dashed border-line-strong px-5 py-4 text-left text-sm text-ink-2">
               <CaptionsOff className="size-5 flex-none" aria-hidden="true" />
-              <span className="flex-1">{comprehension ? "Sous-titres masqués pendant l'épreuve de compréhension." : "Sous-titres masqués."}</span>
+              <span className="min-w-[180px] flex-1">{comprehension ? "Sous-titres masqués pendant l'épreuve de compréhension." : "Sous-titres masqués."}</span>
               {comprehension ? (
                 <Button size="sm" onClick={() => setShowAnyway(true)}>
                   Afficher quand même
