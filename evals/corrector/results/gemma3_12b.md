@@ -1,8 +1,6 @@
 ## Correcteur — gemma3:12b (avec LanguageTool)
 
 > **Scores optimistes.** Le prompt `prompts/05_corrector.md` (v4) et le lexique du garde-fou des formes d'Espagne (`app/corrector/spain.py`) ont été réglés sur ce même jeu de test : ces chiffres surestiment la qualité sur des phrases nouvelles. Une partie mise de côté, jamais vue pendant les réglages, reste à créer.
->
-> Chiffres mesurés avant le commit 9e8691a, qui rend le garde-fou plus strict (remplaçant latino-américain exigé, mélange ustedes + vosotros laissé en faute) : à relancer.
 
 - Phrases : 129 (32 sans erreur) ; échecs du LLM : 0
 - **Précision : 0.97** (60/62 cartes justes)
@@ -11,7 +9,7 @@
 - **Fausses alertes sur les phrases « forme d'Espagne seule » : 0.0%** (0/13 avec une vraie faute affichée)
 - Catégorie juste parmi les cartes justes : 33/60
 - Corrections douteuses (écartées par la revérification LanguageTool) : 0
-- **Latence moyenne : 3.39 s** par phrase (médiane 3.27 s, max 9.25 s ; dont LanguageTool 33 ms en moyenne)
+- **Latence moyenne : 2.80 s** par phrase (médiane 2.61 s, max 9.95 s ; dont LanguageTool 19 ms en moyenne)
 
 | Catégorie | Précision | Cartes | Rappel | Attendues | Douteuses |
 |---|---|---|---|---|---|

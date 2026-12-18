@@ -47,8 +47,15 @@ SPAIN_FAMILIES: dict[str, tuple[re.Pattern[str], re.Pattern[str]]] = {
 }
 # « vosotros » : pronoms et possessifs (les verbes sont reconnus par leur terminaison).
 VOSOTROS_WORDS_RE = re.compile(r"^(?:vosotr[oa]s|os|vuestr[oa]s?|sois)$")
-# Remplaçants de « vosotros » : ustedes, pronoms de 3e personne, verbe en -n (3e pluriel).
-USTEDES_RE = re.compile(r"^(?:ustedes|les|los|las|se|sus?|suy[oa]s?|\w+n)$")
+# Remplaçants de « vosotros », selon le mot remplacé (forme normalisée sauf pour les verbes).
+VOSOTROS_PRONOUN_RE = re.compile(r"^vosotr[oa]s$")
+USTEDES_FOR_PRONOUN = frozenset({"ustedes"})
+USTEDES_FOR_OS = frozenset({"les", "los", "las", "se"})
+POSSESSIVE_RE = re.compile(r"^vuestr[oa]s?$")
+USTEDES_FOR_POSSESSIVE = frozenset({"su", "sus", "suyo", "suya", "suyos", "suyas", "ustedes"})
+# Verbe à la 3e personne du pluriel : -an, -en, -on (fueron), ou futur en -án / -én.
+# « -ón » accentué (razón, canción) est un nom, pas un verbe.
+THIRD_PLURAL_RE = re.compile(r"^\w+(?:an|en|on|án|én)$")
 VOSOTROS = "vosotros"
 
 # Terminaisons de « vosotros » : -áis, -éis, -ís (accentuées), ou -ais / -eis sans accent
@@ -120,28 +127,44 @@ def is_spain_word(word: str) -> bool:
     return spain_family(word) is not None
 
 
-def _is_latam_replacement(family: str, word: str) -> bool:
-    """Vrai si `word` est un équivalent d'Amérique latine d'un mot de la famille."""
-    plain = normalize(word)
+def _is_latam_replacement(spain_word: str, word: str) -> bool:
+    """Vrai si `word` est un équivalent d'Amérique latine de la forme d'Espagne `spain_word`."""
+    family = spain_family(spain_word)
+    spain_plain, plain = normalize(spain_word), normalize(word)
     if family == VOSOTROS:
-        return bool(USTEDES_RE.match(plain))
+        if VOSOTROS_PRONOUN_RE.match(spain_plain):
+            return plain in USTEDES_FOR_PRONOUN
+        if spain_plain == "os":
+            return plain in USTEDES_FOR_OS
+        if POSSESSIVE_RE.match(spain_plain):
+            return plain in USTEDES_FOR_POSSESSIVE
+        # Verbe (« vais » → « van », « tenéis » → « tienen ») : 3e personne du pluriel du
+        # même verbe, approchée par la même initiale.
+        return bool(THIRD_PLURAL_RE.match(word.casefold())) and plain[:1] == spain_plain[:1]
+    if family is None:
+        return False
     return bool(SPAIN_FAMILIES[family][1].match(plain))
 
 
 def _is_spain_lexicon(removed: list[str], added: list[str], sentence: str) -> bool:
-    """Chaque mot changé est une forme d'Espagne, remplacée par son équivalent latino."""
-    families = [spain_family(w) for w in removed]
-    if None in families:
+    """Chaque mot changé est une forme d'Espagne, remplacée par SON équivalent latino : les
+    remplaçants sont appariés un à un, mot par mot (« os sois » → « son » ne passe pas)."""
+    if any(spain_family(w) is None for w in removed):
         return False
     # Rester dans la même famille (« vale » → « valen », « conduzo » → « conduzco ») est
     # une correction de grammaire, pas de variante.
     if any(is_spain_word(w) for w in added):
         return False
-    for family in set(families):
-        if family == VOSOTROS and "ustedes" in normalize(sentence).split():
-            return False  # « ustedes sois » : mélange, vraie faute
-        if not any(_is_latam_replacement(family, w) for w in added):
+    if any(spain_family(w) == VOSOTROS for w in removed) and (
+        "ustedes" in normalize(sentence).split()
+    ):
+        return False  # « ustedes sois » : mélange, vraie faute
+    unused = list(added)
+    for spain_word in removed:
+        match = next((w for w in unused if _is_latam_replacement(spain_word, w)), None)
+        if match is None:
             return False
+        unused.remove(match)
     return True
 
 
