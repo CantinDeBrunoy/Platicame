@@ -163,10 +163,23 @@ async def run_case(
             print(f"  passage {n + 1} : ÉCHEC ({exc})")
             passes.append({"error": str(exc), "seconds": round(time.perf_counter() - started)})
             continue
-        grades = final_grades(output, ctx.metrics, ctx.history)
+        grades = final_grades(
+            output,
+            ctx.metrics,
+            ctx.history,
+            use_history=not ctx.is_exam,
+            errors=ctx.errors,
+            level=None if ctx.session_type == "examen_placement" else ctx.target_level,
+        )
         seconds = round(time.perf_counter() - started, 1)
         row = {
             "grades": grades.grades,
+            "llm_grades": grades.llm_grades,
+            "caps": {
+                skill: [c.cap_id for c in a.caps]
+                for skill, a in grades.adjustments.items()
+                if a.caps
+            },
             "levels": grades.levels,
             "average": grades.average,
             "global_level": global_level(grades.levels),

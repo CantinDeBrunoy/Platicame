@@ -9,10 +9,11 @@ Le LLM fournit les notes par compétence et les textes ; ce module :
 
 from collections import Counter
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from pydantic import BaseModel
 
+from app.grading.caps import GradeAdjustment, apply_caps, triggered_caps
 from app.grading.metrics import SessionMetrics, TimedLine
 from app.grading.scoring import (
     SKILLS,
@@ -57,6 +58,18 @@ class SessionGrades:
     levels: dict[SkillId, str]
     insufficient: dict[SkillId, bool]
     average: float  # moyenne pondérée sur 20
+    # Note du LLM, note retenue et plafonds déclenchés, par compétence (voir caps.py).
+    adjustments: dict[SkillId, GradeAdjustment] = field(default_factory=dict)
+
+    @property
+    def llm_grades(self) -> dict[SkillId, float]:
+        """Notes du LLM (au demi-point), avant les plafonds."""
+        return {s: a.llm_grade for s, a in self.adjustments.items()} or dict(self.grades)
+
+    def cap_reasons_fr(self) -> list[str]:
+        """Raisons des plafonds appliqués, sans doublon, pour le commentaire du bulletin."""
+        reasons = [c.reason_fr for a in self.adjustments.values() for c in a.caps]
+        return list(dict.fromkeys(reasons))
 
 
 def final_grades(
@@ -65,6 +78,8 @@ def final_grades(
     history: Sequence[Mapping[SkillId, float]] = (),
     *,
     use_history: bool = True,
+    errors: Sequence[ErrorItem] = (),
+    level: str | None = None,
 ) -> SessionGrades:
     """Notes par compétence retenues pour la session.
 
@@ -77,10 +92,17 @@ def final_grades(
       prend sa moyenne historique quand il y en a une (règle 1 du prompt, appliquée en code
       pour qu'elle soit stable) ; sans historique, la note prudente du LLM est gardée ;
     - en examen (`use_history=False`), l'historique n'est JAMAIS repris : un examen se juge
-      sur ce que l'élève y a montré (voir `build_exam_report`).
+      sur ce que l'élève y a montré (voir `build_exam_report`) ;
+    - enfin, les PLAFONDS tirés des indicateurs (caps.py) s'appliquent avant la moyenne :
+      ils ne font que baisser une note, et jamais sur une compétence en « données
+      insuffisantes ». `level` = sous-niveau visé (« A2.1 ») ; None (placement) = seuls les
+      plafonds indépendants du niveau s'appliquent. `errors` sert à compter les mots dits en
+      français (catégorie uso_frances).
     """
     by_skill = {c.skill: c for c in output.competencias}
     previous = history_means(history) if use_history else {}
+    caps = triggered_caps(metrics, tuple(errors), cefr_of(level) if level else None)
+    adjustments: dict[SkillId, GradeAdjustment] = {}
     grades: dict[SkillId, float] = {}
     levels: dict[SkillId, str] = {}
     insufficient: dict[SkillId, bool] = {}
@@ -90,10 +112,13 @@ def final_grades(
         grade = round_half(comp.nota20)
         if flagged and skill in previous:
             grade = round_half(previous[skill])
+        adjustment = apply_caps(grade, caps.get(skill, []), insufficient=flagged)
+        adjustments[skill] = adjustment
+        grade = adjustment.final_grade
         grades[skill] = grade
         levels[skill] = comp.nivel
         insufficient[skill] = flagged
-    return SessionGrades(grades, levels, insufficient, weighted_average(grades))
+    return SessionGrades(grades, levels, insufficient, weighted_average(grades), adjustments)
 
 
 def skill_scores(
@@ -208,8 +233,11 @@ def _session_fields(
     history: Sequence[Mapping[SkillId, float]],
     *,
     use_history: bool = True,
+    cap_level: str | None = None,
 ) -> tuple[SessionGrades, dict]:
-    grades = final_grades(output, metrics, history, use_history=use_history)
+    grades = final_grades(
+        output, metrics, history, use_history=use_history, errors=errors, level=cap_level
+    )
     mission = None
     if info.mission_text:
         mission = Mission(text=info.mission_text, done=bool(output.mision_cumplida))
@@ -245,7 +273,9 @@ def build_session_report(
     history: Sequence[Mapping[SkillId, float]] = (),
 ) -> SessionReport:
     """Bilan d'un appel (contrat d'API : SessionReport)."""
-    _, fields = _session_fields(info, output, metrics, lines, errors, history)
+    _, fields = _session_fields(
+        info, output, metrics, lines, errors, history, cap_level=info.target_level
+    )
     return SessionReport(**fields)
 
 
@@ -288,7 +318,15 @@ def build_exam_report(
     compétence (estimation prudente). Le commentaire commence par « Examen incomplet ».
     """
     grades, fields = _session_fields(
-        info, output, metrics, lines, errors, history, use_history=False
+        info,
+        output,
+        metrics,
+        lines,
+        errors,
+        history,
+        use_history=False,
+        # Placement : aucun niveau visé, seuls les plafonds indépendants du niveau.
+        cap_level=None if exam_type == "placement" else info.target_level,
     )
     incomplete = exam_incomplete(grades)
     if exam_type == "placement":
