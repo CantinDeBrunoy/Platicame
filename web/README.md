@@ -48,6 +48,11 @@ Tout le style passe par un seul fichier : [`src/theme/theme.css`](src/theme/them
 (couleurs, rayons, ombres, polices) du thème clair « sable » et du thème sombre « noche », puis les expose à Tailwind
 (`@theme inline`). Les composants n'utilisent aucune couleur en dur : modifier un jeton suffit.
 
+Direction actuelle : « Chaleur Humaine » (`design/gpt/2026-12-18/tokens/chaleur-humaine.json`). Polices Fraunces
+(titres) et Manrope (texte, chiffres tabulaires), embarquées par `@fontsource`. L'accent terracotta `--accent` sert aux
+boutons, icônes et grands textes ; les petits textes terracotta utilisent `--accent-strong` (contraste ≥ 4,5:1). Le
+mode sombre « noche » est un brun chaud, utilisé par l'examen.
+
 ## Organisation
 
 - `src/api/` : types du contrat, client REST, mode démo (`mocks/`), hooks de chargement.
