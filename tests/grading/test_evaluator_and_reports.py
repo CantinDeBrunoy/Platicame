@@ -465,3 +465,84 @@ def test_period_report_uses_output() -> None:
     out = EvaluatorPeriodOutput(apreciacion_fr=" A ", objetivo_fr=" B ")
     report = build_period_report("mes", [], [], out)
     assert report.appreciation_fr == "A" and report.previous_averages is None
+
+
+# --- examens : jamais d'historique, examen incomplet jamais réussi (relecture T04) ----------
+
+
+def test_level_up_exam_with_no_speech_never_uses_history_and_fails() -> None:
+    # Reproduction du relecteur : « No sé. », LLM à 5/20 partout, historique à 15.
+    lines = [
+        TimedLine(speaker="teacher", text="¿Qué harías si tuvieras un mes de vacaciones?"),
+        TimedLine(speaker="user", text="No sé."),
+    ]
+    metrics = compute_metrics(lines, [])
+    assert metrics.datos_insuficientes
+    out = EvaluatorOutput.model_validate(output_json(5, exam=True, insufficient=True))
+    history = [{s: 15.0 for s in SKILLS}] * 5
+    report = build_exam_report(
+        exam_info("B2.1"), "level_up", "B1.2", out, metrics, lines, [], history
+    )
+    assert {s.grade20 for s in report.skills} == {5.0}
+    assert report.grade20 == 5.0
+    assert report.passed is False
+    assert report.result_level == "B1.2"
+    assert report.teacher_comment_fr.startswith("Examen incomplet")
+
+
+def test_level_up_exam_with_one_insufficient_skill_is_not_passed() -> None:
+    data = output_json(14, exam=True)
+    data["competencias"][0]["datos_insuficientes"] = True  # listening
+    out = EvaluatorOutput.model_validate(data)
+    metrics = compute_metrics(LINES, ERRORS)
+    assert not metrics.datos_insuficientes
+    report = build_exam_report(
+        exam_info("B2.1"), "level_up", "B1.2", out, metrics, LINES, ERRORS,
+        [{s: 4.0 for s in SKILLS}],
+    )  # fmt: skip
+    assert report.grade20 == 14.0  # la note du LLM est gardée, pas la moyenne historique
+    assert report.passed is False
+    assert report.result_level == "B1.2"
+
+
+def test_incomplete_placement_takes_the_lowest_skill_level() -> None:
+    data = output_json(12, exam=True, level="B2.1", insufficient=True)
+    data["competencias"][2]["nivel"] = "A2.2"
+    out = EvaluatorOutput.model_validate(data)
+    report = build_exam_report(
+        exam_info("A1.1"), "placement", "A1.1", out, compute_metrics(LINES, ERRORS),
+        LINES, ERRORS, [{s: 18.0 for s in SKILLS}],
+    )  # fmt: skip
+    assert report.passed is None
+    assert report.result_level == "A2.2"
+    assert {s.grade20 for s in report.skills} == {12.0}
+
+
+def test_complete_exam_still_ignores_history_for_grades_but_keeps_trends() -> None:
+    out = EvaluatorOutput.model_validate(output_json(13, exam=True))
+    report = build_exam_report(
+        exam_info("B2.1"), "level_up", "B1.2", out, compute_metrics(LINES, ERRORS),
+        LINES, ERRORS, [{s: 10.0 for s in SKILLS}],
+    )  # fmt: skip
+    assert report.passed is True and report.result_level == "B2.1"
+    assert all(s.trend == "up" for s in report.skills)
+
+
+def test_pass_rule_uses_grades_rounded_to_half_points() -> None:
+    # 7,75 → 8,0 : la compétence n'est pas « sous 8 », l'examen est réussi.
+    out = EvaluatorOutput.model_validate(
+        output_json(13, exam=True, overrides={"pronunciation": 7.75})
+    )
+    report = build_exam_report(
+        exam_info("B2.1"), "level_up", "B1.2", out, compute_metrics(LINES, ERRORS), LINES, ERRORS
+    )
+    assert {s.skill: s.grade20 for s in report.skills}["pronunciation"] == 8.0
+    assert report.passed is True
+    # 7,7 → 7,5 : ratée.
+    out = EvaluatorOutput.model_validate(
+        output_json(13, exam=True, overrides={"pronunciation": 7.7})
+    )
+    report = build_exam_report(
+        exam_info("B2.1"), "level_up", "B1.2", out, compute_metrics(LINES, ERRORS), LINES, ERRORS
+    )
+    assert report.passed is False

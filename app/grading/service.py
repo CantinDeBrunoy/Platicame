@@ -1,6 +1,8 @@
 """Point d'entrée du module : de la transcription au bilan, en un appel.
 
-    report = await grade_session(llm, info, lines, errors, history=history)
+    report = await grade_session(
+        llm, info, lines, errors, current_level="B1.1", history=history
+    )
 
 Étapes : indicateurs en code (metrics.py) → évaluateur LLM (evaluator.py) → notes finales,
 moyenne, tendances et assemblage (reports.py).

@@ -20,6 +20,7 @@ from app.grading.scoring import (
     exam_passed,
     global_level,
     history_means,
+    level_to_index,
     mean,
     round_half,
     skill_trends,
@@ -62,18 +63,24 @@ def final_grades(
     output: EvaluatorOutput,
     metrics: SessionMetrics,
     history: Sequence[Mapping[SkillId, float]] = (),
+    *,
+    use_history: bool = True,
 ) -> SessionGrades:
     """Notes par compétence retenues pour la session.
 
-    - chaque note est ramenée au demi-point et dans [0, 20] ;
+    - chaque note est ramenée au demi-point et dans [0, 20] (`round_half` : 7,75 → 8,0).
+      C'est cette note arrondie qui sert ensuite à la moyenne et à la règle de réussite
+      d'un examen (`exam_passed`) ;
     - si la session a trop peu de mots (metrics.datos_insuficientes), toutes les compétences
       sont marquées « données insuffisantes » ;
-    - une compétence marquée « données insuffisantes » prend sa moyenne historique quand il y
-      en a une (règle 1 du prompt, appliquée en code pour qu'elle soit stable) ; sans
-      historique, la note prudente du LLM est gardée.
+    - en appel normal (`use_history=True`), une compétence marquée « données insuffisantes »
+      prend sa moyenne historique quand il y en a une (règle 1 du prompt, appliquée en code
+      pour qu'elle soit stable) ; sans historique, la note prudente du LLM est gardée ;
+    - en examen (`use_history=False`), l'historique n'est JAMAIS repris : un examen se juge
+      sur ce que l'élève y a montré (voir `build_exam_report`).
     """
     by_skill = {c.skill: c for c in output.competencias}
-    previous = history_means(history)
+    previous = history_means(history) if use_history else {}
     grades: dict[SkillId, float] = {}
     levels: dict[SkillId, str] = {}
     insufficient: dict[SkillId, bool] = {}
@@ -199,8 +206,10 @@ def _session_fields(
     lines: Sequence[TimedLine],
     errors: Sequence[ErrorItem],
     history: Sequence[Mapping[SkillId, float]],
+    *,
+    use_history: bool = True,
 ) -> tuple[SessionGrades, dict]:
-    grades = final_grades(output, metrics, history)
+    grades = final_grades(output, metrics, history, use_history=use_history)
     mission = None
     if info.mission_text:
         mission = Mission(text=info.mission_text, done=bool(output.mision_cumplida))
@@ -240,6 +249,18 @@ def build_session_report(
     return SessionReport(**fields)
 
 
+INCOMPLETE_EXAM_FR = (
+    "Examen incomplet : tu n'as pas assez parlé pour qu'on puisse évaluer toutes les "
+    "compétences, il ne peut donc pas être validé."
+)
+
+
+def exam_incomplete(grades: SessionGrades) -> bool:
+    """Un examen est incomplet si une compétence (ou la session entière, < 40 mots) manque de
+    données."""
+    return any(grades.insufficient.values())
+
+
 def build_exam_report(
     info: SessionInfo,
     exam_type: ExamType,
@@ -252,18 +273,38 @@ def build_exam_report(
 ) -> ExamReport:
     """Bulletin d'examen (contrat d'API : ExamReport).
 
+    Les notes viennent uniquement de l'examen : l'historique ne remplace jamais une note
+    (`use_history=False`) ; il ne sert qu'aux tendances. La règle de réussite s'applique aux
+    notes arrondies au demi-point (7,75 → 8,0 : la compétence n'est pas « sous 8 »).
+
     - placement : `resultLevel` = niveau global estimé à partir des niveaux par compétence,
       `passed` absent ;
     - level_up : `passed` = règle de réussite (moyenne ≥ 12, aucune compétence < 8) ;
       `resultLevel` = niveau visé (`info.target_level`) si réussi, sinon `current_level`.
+
+    Examen INCOMPLET (moins de 40 mots de l'élève, ou une compétence marquée
+    `datos_insuficientes`) : il n'est jamais réussi. En level_up, `passed` = False et
+    `resultLevel` = `current_level` ; au placement, `resultLevel` = le plus bas des niveaux par
+    compétence (estimation prudente). Le commentaire commence par « Examen incomplet ».
     """
-    grades, fields = _session_fields(info, output, metrics, lines, errors, history)
+    grades, fields = _session_fields(
+        info, output, metrics, lines, errors, history, use_history=False
+    )
+    incomplete = exam_incomplete(grades)
     if exam_type == "placement":
         passed = None
-        result_level = global_level(grades.levels)
+        result_level = (
+            min(grades.levels.values(), key=level_to_index)
+            if incomplete
+            else global_level(grades.levels)
+        )
     else:
-        passed = exam_passed(grades.grades)
+        passed = not incomplete and exam_passed(grades.grades)
         result_level = info.target_level if passed else current_level
+    if incomplete:
+        fields["teacher_comment_fr"] = (
+            INCOMPLETE_EXAM_FR + " " + fields["teacher_comment_fr"]
+        ).strip()
     sections = [
         ExamSectionResult(id=s.id, grade20=round_half(s.nota20), comment_fr=s.comentario_fr)
         for s in output.secciones or []
