@@ -283,7 +283,8 @@ async def main_async(args: argparse.Namespace) -> int:
     print(f"Passages en échec : {failed}")
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    out = RESULTS_DIR / f"{model.replace(':', '_').replace('/', '_')}.json"
+    stem = model.replace(":", "_").replace("/", "_")
+    out = RESULTS_DIR / f"{stem}{'_' + args.suffix if args.suffix else ''}.json"
     summary = {
         "model": model,
         "think": args.think,
@@ -311,6 +312,9 @@ def main() -> None:
     parser.add_argument("--timeout", type=float, default=600.0, help="délai par appel (s)")
     parser.add_argument("--think", action="store_true", help="laisser le modèle réfléchir")
     parser.add_argument("--no-lock", action="store_true", help="ne pas prendre le verrou")
+    parser.add_argument(
+        "--suffix", help="suffixe du fichier de résultats (« inedito » → qwen3_14b_inedito.json)"
+    )
     sys.exit(asyncio.run(main_async(parser.parse_args())))
 
 

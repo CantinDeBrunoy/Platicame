@@ -40,6 +40,12 @@ def test_control_set_is_marked() -> None:
     assert sets["b1"] == "ajuste"
 
 
+def test_unseen_set_is_marked() -> None:
+    sets = {f.stem: json.loads(f.read_text("utf-8")).get("conjunto", "ajuste") for f in FILES}
+    unseen = {"inedito_b1_ayuda", "inedito_a2_plus_repite", "inedito_a2_debil"}
+    assert {name for name, s in sets.items() if s == "inedito"} == unseen
+
+
 def test_summarize_by_set() -> None:
     results = [
         {"set": "ajuste", "within": 17, "total": 18, "max_spread": 1.0},

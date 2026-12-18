@@ -1,0 +1,175 @@
+{
+ "tipo_sesion": "conversacion",
+ "nivel_objetivo": "A2.2",
+ "nivel_actual": "A2.2",
+ "historial": [],
+ "mision": null,
+ "transcripcion": [
+  {
+   "speaker": "teacher",
+   "text": "¡Hola! ¿Qué tal tu fin de semana?",
+   "start": 0.6,
+   "end": 3.4
+  },
+  {
+   "speaker": "user",
+   "text": "¡Hola! Muy bien. El sábado fuimos a la montaña con unos amigos. Hicimos una caminata de cuatro horas y después comimos en un pequeño restaurante.",
+   "confianza": 0.78,
+   "start": 4.8,
+   "end": 25.1
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué padre! ¿Hacía buen tiempo?",
+   "start": 25.7,
+   "end": 27.7
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, hacía sol, pero arriba hacía mucho frío. Yo no tenía chaqueta, entonces mi amigo me prestó la suya.",
+   "confianza": 0.77,
+   "start": 29.1,
+   "end": 44.5
+  },
+  {
+   "speaker": "teacher",
+   "text": "Menos mal. ¿Y qué comieron en el restaurante?",
+   "start": 45.1,
+   "end": 48.3
+  },
+  {
+   "speaker": "user",
+   "text": "Comimos una sopa de verduras y queso de la región. Es muy rico. Mi amiga pidió un postre de chocolate, pero estaba demasiado dulce para mí.",
+   "confianza": 0.76,
+   "start": 49.7,
+   "end": 70.8
+  },
+  {
+   "speaker": "teacher",
+   "text": "Oye, ¿y no te dio pena haber subido sin chaqueta, con el pronóstico que había?",
+   "start": 71.4,
+   "end": 77.4
+  },
+  {
+   "speaker": "user",
+   "text": "Perdón, ¿puedes repetir? No entendí la pregunta.",
+   "confianza": 0.8,
+   "start": 78.8,
+   "end": 84.4
+  },
+  {
+   "speaker": "teacher",
+   "text": "Claro. ¿Sabías que iba a hacer frío arriba?",
+   "start": 85.0,
+   "end": 88.2
+  },
+  {
+   "speaker": "user",
+   "text": "Ah, no, no sabía. En la ciudad hacía calor, entonces pensé que en la montaña también. Fue un error, la próxima vez voy a llevar más ropa.",
+   "confianza": 0.79,
+   "start": 89.6,
+   "end": 111.5
+  },
+  {
+   "speaker": "teacher",
+   "text": "Buena idea. ¿Van a volver pronto?",
+   "start": 112.1,
+   "end": 114.5
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, queremos volver en verano. Mis amigos quiere dormir en una tienda de campaña, pero a mí no me gusta mucho dormir en el suelo.",
+   "confianza": 0.78,
+   "start": 115.9,
+   "end": 136.2
+  },
+  {
+   "speaker": "teacher",
+   "text": "Te entiendo. ¿Y qué haces normalmente los domingos?",
+   "start": 136.8,
+   "end": 140.0
+  },
+  {
+   "speaker": "user",
+   "text": "Los domingos normalmente descanso. Hago las compras en el mercado y en la tarde llamo a mi mamá. Ella vive lejos, entonces no la veo mucho.",
+   "confianza": 0.77,
+   "start": 141.4,
+   "end": 162.5
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y de qué hablan?",
+   "start": 163.1,
+   "end": 164.7
+  },
+  {
+   "speaker": "user",
+   "text": "De todo. Ella siempre me pregunta si como bien y si duermo suficiente. Yo le cuento de mi trabajo y de mis viajes. Es una conversación larga, una hora o más.",
+   "confianza": 0.76,
+   "start": 166.1,
+   "end": 191.2
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué bonito! Bueno, nos vemos la próxima. ¡Cuídate!",
+   "start": 191.8,
+   "end": 195.0
+  },
+  {
+   "speaker": "user",
+   "text": "Gracias, igualmente. ¡Hasta pronto!",
+   "confianza": 0.8,
+   "start": 196.4,
+   "end": 199.7
+  }
+ ],
+ "errores": [
+  {
+   "id": "e1",
+   "original": "Es muy rico",
+   "correction": "Estaba muy rico",
+   "explanationFr": "Goût d'un plat, au passé : « estaba muy rico ».",
+   "category": "ser_estar",
+   "severity": 2,
+   "turnIndex": 5
+  },
+  {
+   "id": "e2",
+   "original": "Mis amigos quiere",
+   "correction": "Mis amigos quieren",
+   "explanationFr": "Sujet pluriel : « quieren ».",
+   "category": "concordancia",
+   "severity": 2,
+   "turnIndex": 11
+  },
+  {
+   "id": "e3",
+   "original": "duermo suficiente",
+   "correction": "duermo lo suficiente",
+   "explanationFr": "On dit « lo suficiente ».",
+   "category": "lexico_impreciso",
+   "severity": 1,
+   "turnIndex": 15
+  },
+  {
+   "id": "e4",
+   "original": "le cuento de mi trabajo",
+   "correction": "le cuento sobre mi trabajo",
+   "explanationFr": "« contar sobre » ou « hablar de ».",
+   "category": "preposiciones",
+   "severity": 1,
+   "turnIndex": 15
+  }
+ ],
+ "metricas": {},
+ "notas_referencia": {
+  "listening": 12.5,
+  "fluency": 12,
+  "grammar": 12,
+  "vocabulary": 12,
+  "pronunciation": 12,
+  "interaction": 12.5
+ },
+ "tolerancia": 2.0,
+ "conjunto": "inedito"
+}

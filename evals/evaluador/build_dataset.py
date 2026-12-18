@@ -29,6 +29,9 @@ PROFILES = {
     "placement": {"wpm": 86, "gap": 1.3, "long_gap": 3.6, "conf": 0.81},
     "control_a2": {"wpm": 55, "gap": 1.9, "long_gap": 4.4, "conf": 0.68},
     "control_b2": {"wpm": 112, "gap": 0.9, "long_gap": 1.8, "conf": 0.88},
+    "inedito_b1": {"wpm": 86, "gap": 1.2, "long_gap": 2.6, "conf": 0.81},
+    "inedito_a2_plus": {"wpm": 74, "gap": 1.4, "long_gap": 3.3, "conf": 0.78},
+    "inedito_a2": {"wpm": 56, "gap": 1.9, "long_gap": 4.3, "conf": 0.67},
 }
 
 
@@ -645,6 +648,172 @@ CONTROL_B2 = {
     },
 }
 
+# ---------------------------------------------------------------------------
+# JEU INÉDIT (relecture T04b, 2026-12-18) : écrit APRÈS le choix des plafonds, notes de
+# référence fixées et commitées AVANT tout passage sur un modèle. Un seul passage d'éval,
+# résultats rapportés tels quels, sans régler les seuils ni le prompt après coup.
+# ---------------------------------------------------------------------------
+
+INEDITO_B1_AYUDA = {
+    "conjunto": "inedito",
+    "tipo_sesion": "conversacion",
+    "nivel_objetivo": "B1.1",
+    "nivel_actual": "B1.1",
+    "historial": [],
+    "mision": None,
+    "lines": [
+        T("¡Hola! ¿Cómo te fue la semana?"),
+        U("Bastante bien, gracias. Estuve muy ocupado porque estamos preparando la mudanza: nos "
+          "vamos a vivir a otro barrio, más cerca del trabajo de mi mujer."),
+        T("¡Qué cambio! ¿Por qué decidieron mudarse?"),
+        U("Sobre todo por el tiempo. Antes ella pasaba casi dos horas al día en el tren y "
+          "llegaba muy cansada. Ahora va a poder ir en bicicleta, que es mucho más sano."),
+        T("Tiene sentido. ¿Y fue difícil encontrar un departamento?"),
+        U("Sí, muy difícil. Visitamos como quince departamentos. No entiendo por qué los "
+          "alquileres son tan caros en esta ciudad, y todos los propietarios piden muchísimos "
+          "documentos."),
+        T("Es un problema en muchas ciudades. ¿Cómo es el nuevo departamento?"),
+        U("Tiene tres habitaciones y un balcón pequeño donde quiero poner plantas. La cocina "
+          "está más grande que la de ahora, entonces voy a cocinar más, espero."),
+        T("¡Qué bien! ¿Y ya organizaron el día de la mudanza?"),
+        U("Todavía no. Necesitamos alquilar un... ¿cómo se dice « camion de déménagement »?"),
+        T("Un camión de mudanza. ¿Lo van a manejar ustedes?"),
+        U("Sí, un camión de mudanza, gracias. Mi cuñado va a manejarlo porque tiene más "
+          "experiencia que yo. Yo voy a ayudar a cargar las cajas, aunque mi espalda no está "
+          "muy contenta con la idea."),
+        T("Jaja. ¿Y tus hijos, cómo viven el cambio?"),
+        U("Mi hija está triste porque va a cambiar de escuela. Le dije que puede invitar a sus "
+          "amigas los fines de semana, pero ella piensa que no es lo mismo. Creo que necesita "
+          "un poco de tiempo."),
+        T("Es normal. ¿Qué le aconsejarías a alguien que se va a mudar?"),
+        U("Le aconsejaría de empezar temprano a poner las cosas en cajas y tirar todo lo que no "
+          "usa. Nosotros guardamos demasiadas cosas inútiles durante años."),
+        T("Muy buen consejo. Bueno, ¡mucha suerte con la mudanza!"),
+        U("Gracias. La próxima vez te cuento cómo fue. ¡Hasta luego!"),
+    ],
+    "errors": [
+        E("La cocina está más grande", "La cocina es más grande", "ser_estar", 2,
+          "Caractéristique durable : « ser »."),
+        E("camion de déménagement", "camión de mudanza", "uso_frances", 1,
+          "Mot français : « camión de mudanza »."),
+        E("Le dije que puede invitar", "Le dije que podía invitar", "conjugacion", 1,
+          "Discours rapporté au passé : « podía »."),
+        E("aconsejaría de empezar", "aconsejaría empezar", "galicismo", 1,
+          "« aconsejar » se construit sans « de »."),
+        E("todo lo que no usa", "todo lo que no use", "subjuntivo", 1,
+          "Chose indéterminée : subjonctif « use »."),
+    ],
+    "notas_referencia": {
+        "listening": 13, "fluency": 12.5, "grammar": 12, "vocabulary": 12.5,
+        "pronunciation": 12, "interaction": 13,
+    },
+}
+
+INEDITO_A2_PLUS_REPITE = {
+    "conjunto": "inedito",
+    "tipo_sesion": "conversacion",
+    "nivel_objetivo": "A2.2",
+    "nivel_actual": "A2.2",
+    "historial": [],
+    "mision": None,
+    "lines": [
+        T("¡Hola! ¿Qué tal tu fin de semana?"),
+        U("¡Hola! Muy bien. El sábado fuimos a la montaña con unos amigos. Hicimos una caminata "
+          "de cuatro horas y después comimos en un pequeño restaurante."),
+        T("¡Qué padre! ¿Hacía buen tiempo?"),
+        U("Sí, hacía sol, pero arriba hacía mucho frío. Yo no tenía chaqueta, entonces mi amigo "
+          "me prestó la suya."),
+        T("Menos mal. ¿Y qué comieron en el restaurante?"),
+        U("Comimos una sopa de verduras y queso de la región. Es muy rico. Mi amiga pidió un "
+          "postre de chocolate, pero estaba demasiado dulce para mí."),
+        T("Oye, ¿y no te dio pena haber subido sin chaqueta, con el pronóstico que había?"),
+        U("Perdón, ¿puedes repetir? No entendí la pregunta."),
+        T("Claro. ¿Sabías que iba a hacer frío arriba?"),
+        U("Ah, no, no sabía. En la ciudad hacía calor, entonces pensé que en la montaña también. "
+          "Fue un error, la próxima vez voy a llevar más ropa."),
+        T("Buena idea. ¿Van a volver pronto?"),
+        U("Sí, queremos volver en verano. Mis amigos quiere dormir en una tienda de campaña, "
+          "pero a mí no me gusta mucho dormir en el suelo."),
+        T("Te entiendo. ¿Y qué haces normalmente los domingos?"),
+        U("Los domingos normalmente descanso. Hago las compras en el mercado y en la tarde "
+          "llamo a mi mamá. Ella vive lejos, entonces no la veo mucho."),
+        T("¿Y de qué hablan?"),
+        U("De todo. Ella siempre me pregunta si como bien y si duermo suficiente. Yo le cuento "
+          "de mi trabajo y de mis viajes. Es una conversación larga, una hora o más."),
+        T("¡Qué bonito! Bueno, nos vemos la próxima. ¡Cuídate!"),
+        U("Gracias, igualmente. ¡Hasta pronto!"),
+    ],
+    "errors": [
+        E("Es muy rico", "Estaba muy rico", "ser_estar", 2,
+          "Goût d'un plat, au passé : « estaba muy rico »."),
+        E("Mis amigos quiere", "Mis amigos quieren", "concordancia", 2,
+          "Sujet pluriel : « quieren »."),
+        E("duermo suficiente", "duermo lo suficiente", "lexico_impreciso", 1,
+          "On dit « lo suficiente »."),
+        E("le cuento de mi trabajo", "le cuento sobre mi trabajo", "preposiciones", 1,
+          "« contar sobre » ou « hablar de »."),
+    ],
+    "notas_referencia": {
+        "listening": 12.5, "fluency": 12, "grammar": 12, "vocabulary": 12,
+        "pronunciation": 12, "interaction": 12.5,
+    },
+}
+
+INEDITO_A2_DEBIL = {
+    "conjunto": "inedito",
+    "tipo_sesion": "conversacion",
+    "nivel_objetivo": "A2.1",
+    "nivel_actual": "A2.1",
+    "historial": [],
+    "mision": None,
+    "lines": [
+        T("¡Hola! ¿Cómo estás hoy?"),
+        U("Hola. Estoy bien... un poco cansada. Yo trabajo mucho hoy."),
+        T("¿Ah, sí? ¿Qué hiciste en el trabajo?"),
+        U("Yo trabajo en un restaurante. Hoy hay muchas personas... muchos clientes. Yo llevo "
+          "los platos a las mesas."),
+        T("¿Y te gusta tu trabajo?"),
+        U("Sí... me gusta, pero es difícil. Mi jefe es muy... ¿cómo se dice « sévère »?"),
+        T("Se dice «estricto» o «exigente». ¿Por qué es estricto?"),
+        U("Porque él quiere todo rápido. Si yo olvido una cosa, él está enojado. Ayer yo rompo "
+          "dos vasos... ¡dos!"),
+        T("¡Uy! ¿Y qué te dijo tu jefe cuando rompiste los vasos?"),
+        U("¿Qué... qué me dijo? Perdón, no entiendo bien. ¿Más despacio, por favor?"),
+        T("Claro. Tu jefe, ¿qué te dijo? ¿Estaba enojado?"),
+        U("Ah. Sí, él dice: «¡Cuidado!». Pero no es grave. Yo pago los vasos... no, no. El "
+          "restaurante paga."),
+        T("Menos mal. ¿Y qué haces después del trabajo?"),
+        U("Después yo voy a la casa en autobús. Yo como y yo miro la tele. A veces yo hablo con "
+          "mi hermana en el téléphone."),
+        T("¿Tu hermana vive lejos?"),
+        U("Sí, ella vive en Canadá, en Montreal. Ella es enfermera. Yo quiero visitar ella el "
+          "próximo año."),
+        T("¡Qué bien! ¿Ya conoces Canadá?"),
+        U("No, nunca. Pero hace mucho frío allá... muy frío. Yo no gusta el frío."),
+        T("Jaja, entonces ve en verano. Bueno, terminamos por hoy. ¡Descansa!"),
+        U("Gracias. Hasta luego."),
+    ],
+    "errors": [
+        E("Yo trabajo mucho hoy", "He trabajado mucho hoy", "preterito_perfecto", 2,
+          "Action passée dans une période pas finie (« hoy ») : passé composé."),
+        E("Hoy hay muchas personas", "Hoy hubo muchas personas", "conjugacion", 2,
+          "Au passé : « hubo »."),
+        E("sévère", "estricto", "uso_frances", 2, "Mot français : « estricto »."),
+        E("Ayer yo rompo", "Ayer rompí", "conjugacion", 2, "Action passée : prétérit « rompí »."),
+        E("él dice", "él dijo", "conjugacion", 2, "Au passé : « dijo »."),
+        E("voy a la casa", "voy a casa", "articulos", 1, "« Rentrer chez soi » : « ir a casa »."),
+        E("en el téléphone", "por teléfono", "uso_frances", 2, "Mot français : « por teléfono »."),
+        E("visitar ella", "visitarla", "pronombres", 2, "Pronom complément : « visitarla »."),
+        E("muy frío", "mucho frío", "lexico_impreciso", 1, "« frío » est un nom ici : « mucho »."),
+        E("Yo no gusta el frío", "No me gusta el frío", "gustar", 2,
+          "Avec « gustar » : « no me gusta »."),
+    ],
+    "notas_referencia": {
+        "listening": 10, "fluency": 8.5, "grammar": 8, "vocabulary": 8.5,
+        "pronunciation": 10, "interaction": 9,
+    },
+}
+
 DATASET = {
     "a2_debil": A2_DEBIL,
     "a2_plus": A2_PLUS,
@@ -654,12 +823,18 @@ DATASET = {
     "examen_placement": PLACEMENT,
     "control_a2_debil": CONTROL_A2_DEBIL,
     "control_b2": CONTROL_B2,
+    "inedito_b1_ayuda": INEDITO_B1_AYUDA,
+    "inedito_a2_plus_repite": INEDITO_A2_PLUS_REPITE,
+    "inedito_a2_debil": INEDITO_A2_DEBIL,
 }
 PROFILE_OF = {
     "b1_plus_espana": "b1_plus",
     "examen_placement": "placement",
     "control_a2_debil": "control_a2",
     "control_b2": "control_b2",
+    "inedito_b1_ayuda": "inedito_b1",
+    "inedito_a2_plus_repite": "inedito_a2_plus",
+    "inedito_a2_debil": "inedito_a2",
 }
 
 
