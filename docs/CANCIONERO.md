@@ -66,3 +66,20 @@ Il reprend tout A, et y ajoute :
 2. **Le module s'ouvre aussi sur l'iPhone**, par le wifi de la maison. Le front de Platícame doit être servi sur le réseau local, et rester lisible et utilisable au doigt sur un iPhone : lecture, karaoké, toucher un mot, révisions. Pour cela, T17 conçoit ses écrans d'abord pour le mobile, et une tâche T19 sert l'application sur le réseau local, avec l'installation en PWA sur l'écran d'accueil. Les **appels vocaux depuis l'iPhone** exigent une adresse en HTTPS pour le micro : ils font partie de T19 s'ils sont faisables simplement (certificat local), sinon ils seront une tâche à part.
 3. **Internet** est permis pour la recherche de paroles sur LRCLIB, et pour rien d'autre.
 4. À terme, **le module remplace Cancionero**.
+
+## Écouter la vraie chanson avec Spotify (demande de l'utilisateur, 19/12)
+L'utilisateur veut écouter la vraie musique, et il a **Spotify Premium**. Une tâche **T20, Lecture Spotify**, est ajoutée après T17. Elle fait les choses suivantes :
+- **Connexion du compte, une seule fois** : par OAuth avec PKCE, sans secret stocké, en demandant seulement les droits de lecture et de pilotage de la lecture. Le jeton de rafraîchissement reste sur le PC, dans la base locale.
+- **Pilotage par Spotify Connect** : Platícame lance la chanson sur l'appareil Spotify de l'élève (l'app Spotify de l'iPhone, ou le PC), avec lecture, pause et retour au début d'une ligne. Il lit la position de lecture pour faire avancer le karaoké. Le lecteur intégré au navigateur (« Web Playback SDK ») ne marche pas sur le Safari de l'iPhone, d'où le passage par l'app Spotify.
+- **Synchronisation** : les paroles LRCLIB avec horodatage sont calées sur la position de Spotify, recalée une fois par seconde, avec une interpolation entre deux lectures.
+- **Correspondance** : à l'import, on cherche la chanson sur Spotify (titre et artiste), et l'élève confirme si plusieurs résultats correspondent.
+- **Sans Spotify** (pas connecté, pas Premium, hors ligne), le karaoké garde le minuteur actuel.
+
+**À faire par l'utilisateur, le moment venu :**
+- créer une « app » sur le tableau de bord développeur de Spotify, qui donne un identifiant client à coller dans les réglages de Platícame ;
+- se connecter une fois avec son compte.
+Claude ne crée pas l'app et ne saisit aucun identifiant.
+
+**Points à vérifier par T20 avant de coder :**
+- l'adresse de retour OAuth autorisée par Spotify (adresse locale 127.0.0.1 ou HTTPS), ce qui concerne aussi T19 pour l'iPhone ;
+- les conditions d'utilisation de Spotify pour un usage personnel avec les paroles affichées à côté.
