@@ -32,6 +32,10 @@ Règles de temps :
   `silence_timeout_sec`, Profe relance (règle 7 du prompt) ;
 - après l'épreuve `opinion`, Profe dit la phrase de clôture et l'examen est terminé.
 
+Sortie du LLM : nettoyée (markdown, émojis, acotaciones) puis limitée à une seule question
+(`textguard.QuestionGuard`, phrase par phrase, donc aussi en flux) ; au-delà de
+`llm_timeout_sec` (30 s) ou en cas d'erreur, Profe dit la phrase de secours `fallo_tecnico`.
+
 Escalier (examen de départ seulement) : après chaque tour de Profe qui répond à l'élève, le
 juge classe la réplique de l'élève EN TÂCHE DE FOND (il ne retarde pas la réponse de Profe) ;
 son verdict est appliqué au tour suivant. En compréhension, pas de juge LLM : 3 bonnes réponses
@@ -60,6 +64,7 @@ from app.exam.prompt import (
     system_prompt,
 )
 from app.exam.staircase import Staircase, StepRecord, Verdict
+from app.exam.textguard import QuestionGuard, one_question
 from app.grading.metrics import TimedLine, tokenize
 from app.grading.scoring import cefr_of, level_to_index
 from app.llm.ollama import ChatMessage, LLMClient, LLMError
@@ -105,6 +110,7 @@ class ExamConfig:
     silence_timeout_sec: float = 15.0
     end_wait_sec: float = 4.0
     history_messages: int = 24
+    llm_timeout_sec: float = 30.0  # au-delà, Profe dit la phrase de secours
     story_id: str | None = None
     heard_stories: Sequence[str] = ()
     seed: int | None = None
@@ -129,6 +135,7 @@ class ExamTurn:
     finished: bool
     source: Literal["llm", "codigo"]
     line_index: int
+    raw_text: str | None = None  # sortie brute du LLM, avant nettoyage et garde-fou
 
 
 @dataclass
@@ -287,6 +294,7 @@ class ExamSession:
         self._ack_index = 0
         self._help_requests = 0
         self._comp: ComprehensionState | None = None
+        self._last_raw: str | None = None
 
     # -- État -----------------------------------------------------------------------------
 
@@ -535,27 +543,50 @@ class ExamSession:
         messages: list[ChatMessage] = [{"role": "system", "content": system}]
         messages += self._history()
         options = self.config.teacher_options
+        guard = QuestionGuard()
+        emitted: list[str] = []
+
+        async def say(sentences: list[str]) -> None:
+            for sentence in sentences:
+                cleaned = clean_teacher_text(sentence)
+                if cleaned:
+                    emitted.append(cleaned)
+                    await self._emit(sink, cleaned + " ")
+
+        pieces: list[str] = []
         try:
-            if sink is None:
-                raw = await self.llm.chat(messages, model=self.config.model, options=options)
-            else:
-                pieces: list[str] = []
-                async for piece in self.llm.chat_stream(
-                    messages, model=self.config.model, options=options
-                ):
-                    pieces.append(piece)
-                    await self._emit(sink, piece)
-                raw = "".join(pieces)
-        except LLMError:
-            text = phrase("fallo_tecnico")
-            await self._emit(sink, text)
-            return text, "codigo"
-        text = clean_teacher_text(raw)
+            async with asyncio.timeout(self.config.llm_timeout_sec):
+                if sink is None:
+                    pieces.append(
+                        await self.llm.chat(messages, model=self.config.model, options=options)
+                    )
+                else:
+                    # En flux : phrase par phrase, après nettoyage et garde-fou des questions.
+                    async for piece in self.llm.chat_stream(
+                        messages, model=self.config.model, options=options
+                    ):
+                        pieces.append(piece)
+                        await say(guard.feed(piece))
+                    await say(guard.flush())
+        except (LLMError, TimeoutError):
+            if emitted:  # coupé en plein flux : on garde ce qui a déjà été dit
+                self._last_raw = "".join(pieces)
+                return " ".join(emitted), "llm"
+            return await self._fallback(sink), "codigo"
+        self._last_raw = "".join(pieces)
+        if sink is None:
+            text = one_question(clean_teacher_text(self._last_raw))
+        else:
+            text = " ".join(emitted)
         if not text:
-            text = phrase("fallo_tecnico")
-            await self._emit(sink, text)
-            return text, "codigo"
+            return await self._fallback(sink), "codigo"
         return text, "llm"
+
+    async def _fallback(self, sink: ChunkSink | None) -> str:
+        """Phrase de secours quand le LLM ne répond pas (erreur, délai dépassé, texte vide)."""
+        text = phrase("fallo_tecnico")
+        await self._emit(sink, text)
+        return text
 
     def _history(self) -> list[ChatMessage]:
         """Historique envoyé au LLM : les 2 premiers messages de l'épreuve (consigne, mise en
@@ -579,6 +610,7 @@ class ExamSession:
         index = self._add_line(TimedLine(speaker="teacher", text=text, start=now, end=end))
         self._messages.append({"role": "assistant", "content": text})
         self._last_teacher_end = end
+        raw, self._last_raw = self._last_raw, None
         return ExamTurn(
             text=text,
             section=self.section,
@@ -587,6 +619,7 @@ class ExamSession:
             finished=False,
             source=source,
             line_index=index,
+            raw_text=raw if source == "llm" else None,
         )
 
     def _add_line(self, line: TimedLine) -> int:

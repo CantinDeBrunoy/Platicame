@@ -335,7 +335,8 @@ async def test_streaming_sink_receives_the_text() -> None:
     session, _ = make_session(llm=FakeLLM(["Hola, soy Profe. ¿Cómo te llamas?"]))
     chunks: list[str] = []
     turn = await session.start(0, sink=chunks.append)
-    assert "".join(chunks) == "Hola, soy Profe. ¿Cómo te llamas?" == turn.text
+    assert chunks == ["Hola, soy Profe. ", "¿Cómo te llamas? "]  # phrase par phrase
+    assert turn.text == "Hola, soy Profe. ¿Cómo te llamas?"
 
     async def async_sink(piece: str) -> None:
         chunks.append(piece)
@@ -353,6 +354,29 @@ async def test_llm_failure_gives_a_neutral_fallback() -> None:
     session = ExamSession(BrokenLLM(), ExamConfig(), judge=ScriptedJudge())
     turn = await session.start(0)
     assert turn.text == phrase("fallo_tecnico") and turn.source == "codigo"
+
+
+async def test_llm_output_is_limited_to_one_question() -> None:
+    raw = "Mucho gusto, Julien. De Lyon, ¿verdad? ¿Fútbol? ¿Y a qué te dedicas? ¿Estudias?"
+    session, _ = make_session(llm=FakeLLM([raw, raw]))
+    turn = await session.start(0)
+    assert turn.text == "Mucho gusto, Julien. De Lyon. ¿Y a qué te dedicas?"
+    assert turn.raw_text == raw
+    chunks: list[str] = []
+    streamed = await session.on_student_turn(STUDENT_LINE, 30, sink=chunks.append)
+    assert streamed.text == turn.text
+    assert "".join(chunks).strip() == turn.text
+
+
+async def test_llm_timeout_gives_the_fallback() -> None:
+    class SlowLLM(FakeLLM):
+        async def chat(self, *args, **kwargs):
+            await asyncio.sleep(5)
+            return "¿Hola?"
+
+    session = ExamSession(SlowLLM(), ExamConfig(llm_timeout_sec=0.05), judge=ScriptedJudge())
+    turn = await session.start(0)
+    assert turn.text == phrase("fallo_tecnico") and turn.raw_text is None
 
 
 def test_clean_teacher_text() -> None:

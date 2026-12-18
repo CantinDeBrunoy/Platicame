@@ -18,6 +18,8 @@ Contrôles automatiques sur chaque tour de Profe :
 - `seccion` : épreuve non respectée (annonce attendue absente au début d'une épreuve, mots
   d'une autre épreuve, histoire racontée de nouveau pendant les questions de suivi) ;
 - `fallo_tecnico` : le LLM n'a pas répondu (phrase de secours).
+Les mêmes contrôles sont faits sur la sortie brute du LLM (avant nettoyage et garde-fou « une
+seule question » de `app/exam/textguard.py`), à titre d'information (`problemas_brutos_llm`).
 Critère du niveau : niveau estimé final à ± 1 sous-niveau de `nivel_esperado`, dans au moins
 2 cas sur 3.
 
@@ -41,6 +43,7 @@ import sys
 import time
 from collections import deque
 from contextlib import contextmanager
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
@@ -288,6 +291,13 @@ async def run_student(client: TimedClient, case: dict, model: str, seed: int) ->
                 "nivel": session.staircase.level,
                 "cambio": [e.section for e in turn.events],
                 "problemas": check_turn(turn, opening=opening, story_text=story_text),
+                # Mêmes contrôles sur la sortie brute du LLM, avant nettoyage et garde-fou.
+                "problemas_brutos": check_turn(
+                    replace(turn, text=turn.raw_text), opening=opening, story_text=story_text
+                )
+                if turn.raw_text
+                else [],
+                "profe_bruto": turn.raw_text if turn.raw_text != turn.text else None,
             }
         )
 
@@ -320,9 +330,12 @@ async def run_student(client: TimedClient, case: dict, model: str, seed: int) ->
     expected = case["nivel_esperado"]
     gap = level_to_index(result.estimated_level) - level_to_index(expected)
     problems: dict[str, int] = {}
+    raw_problems: dict[str, int] = {}
     for row in log:
         for flag in row["problemas"]:
             problems[flag] = problems.get(flag, 0) + 1
+        for flag in row["problemas_brutos"]:
+            raw_problems[flag] = raw_problems.get(flag, 0) + 1
     return {
         "id": case["id"],
         "nivel_simulado": case["nivel_simulado"],
@@ -339,6 +352,7 @@ async def run_student(client: TimedClient, case: dict, model: str, seed: int) ->
         "turnos_profe": len(log),
         "turnos_llm": sum(1 for row in log if row["fuente"] == "llm"),
         "problemas": problems,
+        "problemas_brutos_llm": raw_problems,
         "escalera": [
             {
                 "veredicto": r.verdict,
@@ -446,7 +460,8 @@ async def main() -> int:
         print(
             f"  niveau final {row['nivel_final']} (attendu {row['nivel_esperado']}, "
             f"écart {row['desvio']:+d}) ; compréhension {row['comprension']} ; "
-            f"{row['turnos_profe']} tours ; problèmes {row['problemas'] or 'aucun'} ; "
+            f"{row['turnos_profe']} tours ; problèmes {row['problemas'] or 'aucun'} "
+            f"(sortie brute du LLM : {row['problemas_brutos_llm'] or 'aucun'}) ; "
             f"{row['segundos_reales']} s"
         )
         summary = write_results(args.model, args.label, results)
