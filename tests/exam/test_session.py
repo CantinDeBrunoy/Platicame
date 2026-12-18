@@ -239,7 +239,24 @@ async def test_comprehension_silence_repeats_then_counts_as_wrong() -> None:
     nxt = await session.tick(session.lines[repeat.line_index].end + 15)
     assert "Segunda pregunta" in nxt.text
     assert session.result().comprehension_answers[0].answer == ""
-    assert session.result().comprehension_hits == (0, 2)
+    # La 2e question est posée mais sans réponse : elle ne compte pas encore.
+    assert session.result().comprehension_asked == 2
+    assert session.result().comprehension_hits == (0, 1)
+
+
+async def test_unanswered_question_at_section_end_is_not_counted_as_wrong() -> None:
+    session, _ = make_session()
+    story = find_story("a2_mercado")
+    await session.start(0)
+    await session.on_student_turn(STUDENT_LINE, 170)  # ouvre la compréhension, pose Q1
+    second = await session.on_student_turn("Con su abuelo.", 200)  # juste, pose Q2
+    assert second.text.endswith(story.preguntas[1].pregunta)
+    # Le temps de l'épreuve finit pendant que Q2 attend sa réponse : Profe change d'épreuve.
+    turn = await session.tick(170 + 240 + 5)
+    assert turn is not None and turn.section == "gramatica"
+    result = session.result()
+    assert result.comprehension_asked == 2
+    assert result.comprehension_hits == (1, 1)  # Q2 ne compte pas comme fausse
 
 
 # --- élève muet, abandon --------------------------------------------------------------------

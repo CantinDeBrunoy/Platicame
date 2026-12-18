@@ -2,7 +2,8 @@
 
 `grade_exam_result` appelle `app.grading.service.grade_exam` tel quel, avec :
 - la transcription et l'épreuve de chaque ligne ;
-- `comprehension_hits` = (bonnes réponses, questions posées) de l'épreuve de compréhension ;
+- `comprehension_hits` = (bonnes réponses, questions qui ont reçu une réponse) de l'épreuve
+  de compréhension ;
 - `help_requests` = appuis sur le bouton d'aide ;
 - `SessionInfo.target_level` : le sous-niveau visé (level_up) ou, au placement, le niveau
   estimé final de l'escalier (T04 l'exige comme sous-niveau valide et ne s'en sert pas pour

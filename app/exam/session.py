@@ -213,7 +213,7 @@ class ExamResult:
     level_trace: list[StepRecord]
     story_id: str | None
     comprehension_answers: list[ComprehensionAnswer]
-    comprehension_asked: int
+    comprehension_asked: int  # questions posées (pour information)
     help_requests: int
     started_at: float
     ended_at: float
@@ -224,11 +224,13 @@ class ExamResult:
 
     @property
     def comprehension_hits(self) -> tuple[int, int] | None:
-        """(bonnes réponses, questions posées), ou None si aucune question n'a été posée."""
-        if not self.comprehension_asked:
+        """(bonnes réponses, questions qui ont reçu une réponse), ou None si aucune. Une
+        question encore sans réponse quand l'épreuve se ferme (temps écoulé) ne compte pas
+        comme fausse ; un silence après la répétition compte, lui, comme une réponse fausse."""
+        if not self.comprehension_answers:
             return None
         hits = sum(a.correct for a in self.comprehension_answers)
-        return hits, self.comprehension_asked
+        return hits, len(self.comprehension_answers)
 
 
 @dataclass
