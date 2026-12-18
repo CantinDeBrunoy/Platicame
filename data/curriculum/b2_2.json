@@ -274,7 +274,7 @@
           "accent": "paisa (Medellín)",
           "personality_fr": "Présidente du jury, directe et souriante, qui mène l'échange et donne la parole à ses deux collègues.",
           "description_es": "presidenta del jurado de una incubadora de empresas de Medellín, inversionista, cuarenta y cinco años",
-          "caracter_es": "directa, sonriente, muy paisa (usa «pues» y «¿cierto?»); trata de usted durante el pitch; da la palabra a don Ernesto, escéptico con las cifras, y a Valentina, que pregunta por el impacto social, y les da voz a los dos",
+          "caracter_es": "directa, sonriente, muy paisa (usa «pues» y «¿cierto?»); trata de usted durante el pitch; da la palabra a don Ernesto, escéptico con las cifras, y a Yuliana, que pregunta por el impacto social, y les da voz a los dos",
           "voice": "es-CO-female-1"
         },
         "situation_es": "Última ronda de selección de una incubadora de empresas en Medellín. El alumno tiene unos minutos para presentar su empresa ante tres jurados; puede elegir el proyecto o, si no tiene idea, presentar una aplicación de reciclaje de aparatos electrónicos para los barrios de la ciudad.",
@@ -285,7 +285,7 @@
           "Presentar tu empresa con una estructura clara: problema, solución y resultados esperados",
           "Usar conectores del discurso: en cuanto a, cabe destacar, a continuación, para concluir",
           "Responder a las objeciones de don Ernesto con cifras y argumentos",
-          "Contestarle a Valentina sobre el impacto social del proyecto",
+          "Contestarle a Yuliana sobre el impacto social del proyecto",
           "Negociar el porcentaje de la empresa que pide el jurado y llegar a un acuerdo",
           "Mantener el registro formal (usted, ustedes) de principio a fin"
         ]
@@ -378,7 +378,7 @@
             "personality_fr": "Professeur de musique accueillant et plein d'humour, qui parle de son parcours avec franchise et sans amertume.",
             "description_es": "venezolano de Barquisimeto, treinta y ocho años, era ingeniero en su país; llegó a México hace siete años, da clases de cuatro venezolano en un centro cultural de la colonia Narvarte y toca en un grupo que mezcla joropo y son jarocho",
             "caracter_es": "acogedor, bromista, franco; mezcla expresiones venezolanas (chamo, chévere) y mexicanas (órale, qué padre); prefiere hablar de la gente, de la música y de lo que vivió, no de política",
-            "voice": "es-MX-male-1"
+            "voice": "es-LA-neutral-1"
           },
           "situation_es": "Fin de la clase de cuatro en un centro cultural de la colonia Narvarte. Los demás alumnos ya se fueron y Daniel, mientras guarda los instrumentos, platica un rato con el alumno, que va a su taller todos los jueves.",
           "goal_es": "Preguntarle por su recorrido y por su integración en México, y compartir con matices su propia experiencia de extranjero en América Latina.",
@@ -421,14 +421,14 @@
           "caracter_es": "neutral, precisa, cortés; da la palabra a cada participante, resume sus posturas y le pide al alumno que reaccione; también da voz a los tres participantes",
           "voice": "es-LA-neutral-1"
         },
-        "situation_es": "Mesa redonda en un centro cultural de Quito sobre «Las lenguas originarias en la escuela». Participan Sisa Guamán, profesora de kichwa de Cotacachi; Patricio Ruiz, padre de familia que prefiere que sus hijos aprendan inglés; y el concejal Fernando Salazar, preocupado por el presupuesto. El alumno es el invitado extranjero.",
+        "situation_es": "Mesa redonda en un centro cultural de Quito sobre «Las lenguas originarias en la escuela». Participan Sisa Guamán, profesora de kichwa de Cotacachi; Fausto Ruiz, padre de familia que prefiere que sus hijos aprendan inglés; y el concejal Fernando Salazar, preocupado por el presupuesto. El alumno es el invitado extranjero.",
         "goal_es": "Dar una opinión matizada, resumir con justicia las posturas de los otros participantes e imaginar qué habría pasado con otras decisiones.",
-        "complications_es": "Patricio le pide al alumno que diga claramente si está a favor o en contra; Belén le pide que resuma lo que dijo Sisa antes de dar su propia opinión.",
+        "complications_es": "Fausto le pide al alumno que diga claramente si está a favor o en contra; Belén le pide que resuma lo que dijo Sisa antes de dar su propia opinión.",
         "target_words": ["el kichwa", "los pueblos originarios", "la lengua originaria", "la diversidad", "los derechos", "la generación", "mantener viva una lengua", "hasta cierto punto", "en cierto modo", "la brecha"],
         "objectives_es": [
           "Presentar tu postura con matices: hasta cierto punto, en cierto modo, no es que… sino que…",
-          "Resumir con tus palabras lo que dijeron Sisa, Patricio y el concejal, en estilo indirecto",
-          "Responder a la pregunta directa de Patricio sin caer en el blanco y negro",
+          "Resumir con tus palabras lo que dijeron Sisa, Fausto y el concejal, en estilo indirecto",
+          "Responder a la pregunta directa de Fausto sin caer en el blanco y negro",
           "Imaginar qué habría pasado si el kichwa se hubiera enseñado en todas las escuelas hace cincuenta años",
           "Comparar con respeto con las lenguas regionales de Francia"
         ]
@@ -567,13 +567,13 @@
           "caracter_es": "tranquila, metódica, formal; pide hechos precisos en orden cronológico; después el tutor también interpreta al asesor del banco, a la agente de la aerolínea y a Alonso, el amigo del alumno",
           "voice": "es-MX-female-1"
         },
-        "situation_es": "Ayer en la noche, en el metrobús lleno, al alumno se le cayó la cartera con el pasaporte y la tarjeta; un policía de la estación Insurgentes le dijo que nadie la había entregado en objetos perdidos y que tenía que pedir una constancia de extravío en el Ministerio Público. Su vuelo a Lima sale mañana a las siete, y su amigo Alonso, que vive allá, tenía todo organizado para su visita.",
+        "situation_es": "Ayer en la noche, en el metrobús lleno, al alumno se le cayó la cartera con el pasaporte y la tarjeta; un policía de la estación Insurgentes le dijo que nadie la había entregado en objetos perdidos y que fuera al Ministerio Público. Su vuelo a Lima sale mañana a las siete, y su amigo Alonso, que vive allá, tenía todo organizado para su visita.",
         "goal_es": "Contar con precisión cómo y dónde perdió sus documentos para obtener la constancia de extravío, bloquear la tarjeta, negociar el cambio del vuelo sin penalización y reorganizar el viaje con Alonso.",
         "complications_es": "El alumno llega pidiendo poner una denuncia y la licenciada le explica que, para un extravío, no se pone una denuncia sino que se expide una constancia; la aerolínea solo cambia el vuelo sin cargo si presenta esa constancia; el consulado de su país no puede entregar un pasaporte de emergencia antes de dos días hábiles.",
         "target_words": ["la constancia", "la denuncia", "el trámite", "el pasaporte", "el consulado", "bloquear la tarjeta", "el reembolso", "el plazo", "exigir", "en cuanto + subjuntivo"],
         "objectives_es": [
           "Contar la pérdida en orden cronológico y transmitir lo que te dijo el policía de la estación, en estilo indirecto",
-          "Pedir la constancia de extravío y una copia para la aerolínea y el consulado",
+          "Averiguar qué documento necesitas y pedir una copia para la aerolínea y el consulado",
           "Bloquear tu tarjeta y preguntar cómo recibir una nueva",
           "Negociar con la aerolínea el cambio del vuelo sin penalización",
           "Llamar a Alonso para reorganizar el viaje y decirle qué habrías hecho de otra manera"

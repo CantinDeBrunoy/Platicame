@@ -9,6 +9,7 @@
 """
 
 import argparse
+import io
 import sys
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
@@ -77,6 +78,10 @@ def simulate(curriculum: Curriculum, title: str, grades: Callable[[int], float],
 
 
 def main() -> int:
+    # Sortie en UTF-8 même redirigée vers un fichier sous Windows (sinon cp1252 : « → »,
+    # « ✔ » et les guillemets font planter print).
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--calls", type=int, default=10)
     args = parser.parse_args()

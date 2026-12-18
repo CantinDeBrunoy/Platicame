@@ -17,7 +17,7 @@
 
 ## 2. Le parcours, de A1.1 à B2.2
 
-> Les prénoms des personnages ci-dessous sont ceux du sommaire validé. Après la relecture du 18/12/2026, les données (`data/curriculum/`) font foi : un personnage a une seule identité partout (Daniela, rola de 26-27 ans, infirmière), et deux personnes différentes ne partagent plus un prénom (renommages : Areli, Emilio, Mayra, Cristian, Arturo, Bruno, Gonzalo, Citlali, Lina…). Les voix nationales (es-MX, es-CO…) ne servent qu'aux personnages de leur pays ; les autres ont es-LA-neutral-1, en attendant des voix de leur pays.
+> Les prénoms des personnages ci-dessous sont ceux du sommaire validé. Après la relecture du 18/12/2026, les données (`data/curriculum/`) font foi : un personnage a une seule identité partout (Daniela, rola de 26 ans, infirmière), et deux personnages différents joués par le tuteur ne partagent plus un prénom (renommages : Areli, Emilio, Mayra, Cristian, Arturo, Bruno, Gonzalo, Citlali, Lina, Fabiola, Fausto, Yuliana, Araceli…). Quelques prénoms de personnes seulement citées dans les textes, sans être jouées (Lucía, Tomás, Hernán, Marta, Rubén), reviennent encore d'une unité à l'autre. Les voix nationales (es-MX, es-CO…) ne servent qu'aux personnages de leur pays ; les autres ont es-LA-neutral-1, en attendant des voix de leur pays.
 
 ### Vue d'ensemble
 
@@ -209,7 +209,7 @@ Chaque unité donne, ci-dessous : l'objectif « je sais… », des exemples de m
 - **Prérequis** : U09, U12.
 - **Jeux de rôle** :
   1. ★ Hostal de San Blas, Cusco — Wilmer, réceptionniste qui parle lentement — réserver l'excursion à la Vallée sacrée (scénario `hostal-cusco`).
-  2. Agence d'excursions, San Pedro de Atacama — Rodrigo, guide — raconter ce que tu as déjà vu pour qu'il te conseille la suite.
+  2. Agence d'excursions, San Pedro de Atacama — Cristian, guide — raconter ce que tu as déjà vu pour qu'il te conseille la suite.
   3. Retour à l'aéroport de Tocumen, Ciudad de Panamá — Yariela, agente de contrôle — dire où tu as voyagé et ce que tu rapportes.
 - **Mission** : l'interview pour le blog de voyage de Ximena, à Guadalajara. Tu racontes ton tour du Pérou : les transports, le logement, la nourriture, ton mal de l'altitude (U03, U05, U09, U10), et tu recommandes un endroit.
 
@@ -220,7 +220,7 @@ Chaque unité donne, ci-dessous : l'objectif « je sais… », des exemples de m
 - **Prérequis** : U12.
 - **Jeux de rôle** :
   1. Banc d'un parc, Montevideo — Don Aurelio, 82 ans, ancien cheminot (voseo) — il raconte son quartier d'avant et te demande comment c'était chez toi.
-  2. École primaire, Cuenca — Daniela, institutrice — elle prépare un exposé « les écoles du monde » : comment était ton école ?
+  2. École primaire, Cuenca — Mayra, institutrice — elle prépare un exposé « les écoles du monde » : comment était ton école ?
   3. Museo del Juguete Antiguo, Ciudad de México — Memo, guide — reconnaître les jouets et dire à quoi tu jouais.
 - **Mission** : vingt ans plus tard chez les Quispe, à Arequipa (U02). Abuela Teodora sort des photos d'il y a quarante ans : tu décris comment c'était, tu racontes un souvenir de ton enfance, tu compares avec ta famille aujourd'hui.
 
@@ -265,7 +265,7 @@ Chaque unité donne, ci-dessous : l'objectif « je sais… », des exemples de m
 - **Jeux de rôle** :
   1. ★ Entretien d'embauche, Santiago — Francisca Rojas, recruteuse exigeante — présenter ton expérience et négocier (scénario `entrevista-santiago`).
   2. Premier jour dans une jeune entreprise, Bogotá — Juliana, la cheffe — elle présente l'équipe et tes tâches : poser des questions.
-  3. Soirée entre collègues, Ciudad de México — Rodrigo, ingénieur — échanger sur vos métiers et vos parcours.
+  3. Soirée entre collègues, Ciudad de México — Arturo, ingénieur — échanger sur vos métiers et vos parcours.
 - **Mission** : à Monterrey, ta cheffe Leticia Garza te propose une mission de trois mois à Lima. Tu parles de ton expérience, puis tu négocies le logement (U10), les transports (U09) et les dates (U15).
 
 #### U18 · Raconter une anecdote
@@ -415,7 +415,7 @@ Chaque unité donne, ci-dessous : l'objectif « je sais… », des exemples de m
 - **Scènes** :
   1. Une finca du Quindío — Doña Leonor, productrice : comprendre la production et ses difficultés.
   2. La négociation — Héctor, le gérant de la coopérative : prix, volume, délais (U26).
-  3. Le compte rendu — Rodrigo, ton associé à Ciudad de México : lui rapporter ce qui a été dit (U27).
+  3. Le compte rendu — Bruno, ton associé mexicain installé à Lyon, de passage à Ciudad de México : lui rapporter ce qui a été dit (U27).
 - **Mission finale** : devant le comité de la coopérative, tu défends le projet d'importation (U25), tu négocies les dernières conditions (U26) et tu réponds aux questions sur le marché du café (U28).
 
 ### B2.2 — Nuancer et faire face
@@ -449,7 +449,7 @@ Chaque unité donne, ci-dessous : l'objectif « je sais… », des exemples de m
 - **Prérequis** : U25, U28.
 - **Jeux de rôle** :
   1. Café, Asunción — Rocío, professeure bilingue — la place du guaraní dans la vie de tous les jours au Paraguay.
-  2. Arepera, Ciudad de México — Daniel, Vénézuélien qui a ouvert son restaurant — son parcours et son regard sur son pays d'accueil.
+  2. Centre culturel, Ciudad de México — Daniel, Vénézuélien qui enseigne le cuatro et joue dans un groupe de joropo et son jarocho — son parcours et son regard sur son pays d'accueil.
   3. Repas de famille, San Juan de Porto Rico — Abuela Nilda — l'identité portoricaine, l'espagnol et l'anglais.
 - **Mission** : une table ronde à Quito sur « les langues originaires à l'école » : une professeure kichwa, un parent d'élève et un élu. Tu argumentes en nuançant (U25), tu rapportes leurs positions (U27) et tu imagines d'autres choix (U29).
 
