@@ -280,10 +280,6 @@ def _wire_events(
         elif message.type == "toggle_subtitles":
             pass  # les sous-titres sont gérés par l'interface
 
-    @user_agg.event_handler("on_user_turn_started")
-    async def on_user_turn_started(aggregator, strategy, params):
-        reprompter.user_spoke()
-
     @user_agg.event_handler("on_user_turn_idle")
     async def on_user_turn_idle(aggregator):
         if reprompter.should_reprompt():
@@ -299,6 +295,7 @@ def _wire_events(
     @user_agg.event_handler("on_user_turn_stopped")
     async def on_user_turn_stopped(aggregator, strategy, message):
         unclear = message.content.strip() == UNCLEAR_MARKER
+        reprompter.turn_ended(message.content)
         text = "…" if unclear else message.content  # sous-titre ; rien pour le correcteur
         events, utterance = tracker.user_turn_ended(time.monotonic(), text)
         session.publish(events)

@@ -280,8 +280,18 @@ def test_learner_turn_strategies_interrupt_on_words() -> None:
 def test_idle_reprompts_are_limited_and_reset_when_the_student_speaks() -> None:
     reprompter = IdleReprompter(max_in_a_row=2)
     assert [reprompter.should_reprompt() for _ in range(3)] == [True, True, False]
-    reprompter.user_spoke()
+    reprompter.turn_ended("Sí, me gusta.")
     assert reprompter.should_reprompt()
+
+
+@pytest.mark.parametrize("text", ["", "  ", UNCLEAR_MARKER])
+def test_noise_turn_does_not_reset_idle_reprompts(text: str) -> None:
+    # Relecture : un bruit qui ouvre un tour puis est jeté (tour vide ou [INAUDIBLE]) ne
+    # doit pas remettre le compte à zéro, sinon Profe relance plus de 2 fois de suite.
+    reprompter = IdleReprompter(max_in_a_row=2)
+    assert reprompter.should_reprompt() and reprompter.should_reprompt()
+    reprompter.turn_ended(text)
+    assert not reprompter.should_reprompt()
 
 
 def test_idle_reprompt_defaults() -> None:

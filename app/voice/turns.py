@@ -40,7 +40,7 @@ from pipecat.turns.user_stop import TurnAnalyzerUserTurnStopStrategy
 from pipecat.turns.user_turn_strategies import UserTurnStrategies
 
 from app.voice.services import TurnTranscriptionFrame
-from app.voice.text import looks_unfinished
+from app.voice.text import UNCLEAR_MARKER, looks_unfinished
 
 
 class TurnUserAggregator(LLMUserAggregator):
@@ -168,6 +168,12 @@ class IdleReprompter:
         self.in_a_row += 1
         return True
 
-    def user_spoke(self) -> None:
-        """L'élève a parlé : le compte repart de zéro."""
-        self.in_a_row = 0
+    def turn_ended(self, text: str) -> None:
+        """Fin d'un tour de l'élève : le compte repart de zéro s'il a vraiment dit quelque chose.
+
+        Un bruit peut ouvrir un tour puis être jeté comme fantôme (tour vide) ou finir
+        en `[INAUDIBLE]` : ce n'est pas une réponse, le compte continue.
+        """
+        text = text.strip()
+        if text and text != UNCLEAR_MARKER:
+            self.in_a_row = 0
