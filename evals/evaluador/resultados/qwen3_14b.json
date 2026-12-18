@@ -1,10 +1,10 @@
 {
  "model": "qwen3:14b",
  "think": false,
- "date": "2026-12-18T12:03:31",
+ "date": "2026-12-18T12:44:35",
  "runs": 3,
- "accuracy": 0.648,
- "within": 70,
+ "accuracy": 0.981,
+ "within": 106,
  "total": 108,
  "max_spread": 2.0,
  "failed_passes": 0,
@@ -25,110 +25,110 @@
    "passes": [
     {
      "grades": {
-      "listening": 12.0,
-      "fluency": 14.0,
-      "grammar": 12.0,
-      "vocabulary": 14.0,
+      "listening": 11.5,
+      "fluency": 9.0,
+      "grammar": 9.5,
+      "vocabulary": 10.0,
       "pronunciation": 10.0,
-      "interaction": 14.0
+      "interaction": 12.0
      },
      "levels": {
       "listening": "A2.1",
-      "fluency": "A2.1",
-      "grammar": "A2.1",
-      "vocabulary": "A2.1",
-      "pronunciation": "A2.1",
+      "fluency": "A1.2",
+      "grammar": "A1.2",
+      "vocabulary": "A1.2",
+      "pronunciation": "A1.2",
       "interaction": "A2.1"
      },
-     "average": 12.8,
-     "global_level": "A2.1",
-     "seconds": 70.3,
+     "average": 10.3,
+     "global_level": "A1.2",
+     "seconds": 49.6,
      "sections": {},
-     "comment": "Tu conversación fue clara y mostró un buen dominio del español para el nivel A2.1. Aunque cometiste algunos errores gramaticales y usaste algunos galicismos, no afectaron la comprensión. Tu interacción fue muy buena, y mostraste interés en la conversación. ¡Sigue así!",
+     "comment": "Tu as bien répondu aux questions du professeur et tu as participé à la conversation. Cependant, attention aux erreurs de grammaire, comme « yo soy fatigué » ou « a la parc ». Tu devrais aussi pratiquer davantage pour améliorer ta fluidité et éviter les galicismes. Continue comme ça, tu progresses !",
      "justifications": {
-      "listening": "El alumno entendió la mayor parte de las preguntas, aunque pidió una repetición en el turno 11. No hubo dificultad grave en la comprensión, lo que indica un buen nivel de escucha para el nivel A2.1.",
-      "fluency": "El alumno habló con una velocidad moderada (51.8 palabras por minuto) y utilizó enunciados de longitud media (13.3 palabras). Aunque hubo algunas pausas largas (8), mantuvo el flujo de la conversación y se expresó con claridad.",
-      "grammar": "El alumno cometió errores en conjugación (e7, e8), uso de gustar (e4, e5), ser/estar (e1, e2) y uso del francés (e2, e6). Aunque algunos errores afectan la claridad, no impidieron la comprensión general. El uso de tiempos verbales como presente, preterito indefinido y futuro próximo muestra un buen manejo de estructuras gramaticales básicas.",
-      "vocabulary": "El alumno utilizó un vocabulario diverso (diversidad léxica 0.874) y mostró buen dominio de expresiones cotidianas. Hubo algunos galicismos (e3, e6), pero no afectaron la comprensión. El uso de términos como «cansado», «parque», «gustar», «pastel» y «cine» demuestra un buen nivel léxico para el nivel A2.1.",
-      "pronunciation": "La pronunciación no se evaluó con suficiente precisión debido a la baja confianza del sistema (0.659). No hubo palabras claramente mal transcritas, por lo que se asigna una nota moderada de 10.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas, formulando preguntas (turno 19) y manteniendo el flujo de la conversación. Aunque pidió una repetición (turno 11), mostró interés y participación constante."
+      "listening": "El alumno entendió la mayoría de las preguntas, aunque pidió repetir una vez (turno 11) y mostró algunas dificultades con preguntas más complejas, como la ubicación de la madre del alumno. Esto indica un buen nivel de comprensión oral, pero con margen de mejora en la comprensión de frases más largas o con matices.",
+      "fluency": "La velocidad de habla fue baja (51.8 palabras por minuto), con 8 pausas largas, lo que afecta la fluidez. Además, el alumno mostró dificultad para mantener un discurso continuo, con frases cortas y frecuentes interrupciones. Esto sugiere que aún necesita trabajar en la confianza y la capacidad de expresarse sin interrupciones.",
+      "grammar": "El alumno cometió errores en conjugaciones (e7, e8), uso de 'gustar' (e4, e5) y en el uso de 'ser/estar' (e1). Aunque los errores no son graves, su frecuencia (6.16 errores por 100 palabras) indica que aún necesita reforzar las estructuras gramaticales básicas del nivel A2.1.",
+      "vocabulary": "El alumno usó algunos galicismos (e3, e6) y palabras francesas (e2, e6), lo que afecta la precisión léxica. Además, pidió ayuda para expresar 'cansado' (turno 3) y 'restaurantes' (turno 13), lo que sugiere que aún necesita ampliar su vocabulario básico y evitar influencias francesas.",
+      "pronunciation": "La confianza_media_whisper fue de 0.659, lo que sugiere una pronunciación clara pero con cierta inseguridad. No hay evidencia de errores graves en la pronunciación, pero se puede mejorar con práctica y exposición auditiva.",
+      "interaction": "El alumno respondió a las preguntas del profesor y participó activamente en la conversación. Aunque no hizo preguntas propias, mantuvo el diálogo y mostró interés en el tema. Esto indica un buen nivel de interacción para el nivel objetivo."
+     }
+    },
+    {
+     "grades": {
+      "listening": 11.5,
+      "fluency": 9.0,
+      "grammar": 9.5,
+      "vocabulary": 11.0,
+      "pronunciation": 10.0,
+      "interaction": 12.0
+     },
+     "levels": {
+      "listening": "A2.1",
+      "fluency": "A1.2",
+      "grammar": "A1.2",
+      "vocabulary": "A2.1",
+      "pronunciation": "A1.2",
+      "interaction": "A2.1"
+     },
+     "average": 10.45,
+     "global_level": "A2.1",
+     "seconds": 37.0,
+     "sections": {},
+     "comment": "Tu as bien répondu aux questions du professeur et tu as même posé une question à la fin. Cependant, attention à l'usage de « soy » au lieu de « estoy » et à l'expression « a la parc » : on dit « al parque ». Tu as aussi besoin de pratiquer davantage la conjugaison et la fluidité de ton discours.",
+     "justifications": {
+      "listening": "El alumno entendió la mayoría de las preguntas del profesor, aunque pidió una repetición en el turno 11 y mostró cierta dificultad para comprender la pregunta sobre la ciudad donde vive su madre. Esto indica un buen nivel de comprensión oral, pero con algunos puntos de mejora en la atención a detalles.",
+      "fluency": "La velocidad de habla fue baja (51.8 palabras por minuto), con 8 pausas largas y enunciados cortos. Esto sugiere una fluidez limitada, con dificultad para mantener un ritmo constante y coherente en la conversación.",
+      "grammar": "El alumno cometió errores en conjugaciones (e7, e8), uso de gustar (e4, e5) y en la elección entre ser/estar (e1). Aunque intentó estructuras gramaticales básicas, los errores frecuentes en el uso de tiempos verbales y en la conjugación afectan la claridad de su expresión.",
+      "vocabulary": "El alumno usó un vocabulario adecuado para su nivel, aunque cometió algunos errores como «a la parc» (e3) y «es petit» (e6), que son galicismos. También pidió ayuda para expresar «fatigué» (e2), lo que indica cierta dificultad en el uso de términos específicos.",
+      "pronunciation": "La confianza media de Whisper fue de 0.659, lo que sugiere una pronunciación clara pero con cierta inseguridad. No hay evidencia de errores graves en la pronunciación, pero se puede mejorar la claridad y la naturalidad.",
+      "interaction": "El alumno respondió a las preguntas del profesor con pertinencia y mostró interés en la conversación. También formuló preguntas propias, como «¿Tú tienes hijos?», lo que indica una interacción activa y participativa."
      }
     },
     {
      "grades": {
       "listening": 12.0,
-      "fluency": 14.0,
-      "grammar": 12.0,
-      "vocabulary": 13.0,
-      "pronunciation": 10.0,
-      "interaction": 14.0
+      "fluency": 10.0,
+      "grammar": 10.0,
+      "vocabulary": 12.0,
+      "pronunciation": 11.0,
+      "interaction": 12.0
      },
      "levels": {
       "listening": "A2.1",
-      "fluency": "A2.1",
-      "grammar": "A2.1",
+      "fluency": "A1.2",
+      "grammar": "A1.2",
       "vocabulary": "A2.1",
-      "pronunciation": "A2.1",
+      "pronunciation": "A1.2",
       "interaction": "A2.1"
      },
-     "average": 12.65,
+     "average": 11.1,
      "global_level": "A2.1",
-     "seconds": 57.8,
+     "seconds": 36.4,
      "sections": {},
-     "comment": "Cantin, tu conversación fue clara y natural, con una buena capacidad de interacción. Mostraste un buen dominio de la gramática y del vocabulario, aunque cometiste algunos errores menores que es importante trabajar. Tu pronunciación aún necesita más práctica, pero ya tienes una base sólida. ¡Sigue así!",
+     "comment": "Tu as bien répondu aux questions du professeur et tu as participé activement à la conversation. Cependant, attention aux erreurs de grammaire, comme « Yo soy fatigué » ou « a la parc ». Tu as aussi utilisé quelques mots français, comme « petit » ou « fatigué ». Continue à pratiquer les temps verbaux et à utiliser des expressions espagnoles correctes.",
      "justifications": {
-      "listening": "El alumno entendió la mayor parte de las preguntas, aunque pidió una repetición en el turno 11. Esto indica un buen nivel de comprensión oral, con algunas dificultades menores en vocabulario específico (como 'departamento' en el turno 13). No hay datos suficientes para calcular aciertos_comprension, pero su interacción sugiere un buen nivel de comprensión a este nivel objetivo.",
-      "fluency": "El alumno habló con una velocidad moderada (51.8 palabras por minuto), con enunciados de longitud media (13.3 palabras). Aunque hubo algunas pausas largas (8 en total), el alumno mantuvo el flujo de la conversación y respondió con naturalidad. La interacción fue viva y participativa, con preguntas y respuestas relevantes.",
-      "grammar": "El alumno cometió errores en conjugación (e7, e8), uso de 'gustar' (e4, e5), y uso de francés (e1, e2, e6). A pesar de ello, mostró una buena capacidad para intentar estructuras gramaticales más complejas, como el pretérito indefinido y el futuro próximo. La tasa de errores por 100 palabras (6.16) es aceptable para este nivel, indicando un buen dominio general de la gramática.",
-      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.874. Hubo algunos galicismos (e3, e6) y uso de francés (e2), pero no afectaron la comprensión. El alumno demostró conocimiento de términos específicos como 'departamento', 'pastel', 'cine', 'acción', y 'gato'.",
-      "pronunciation": "La pronunciación no se evaluó con suficiente precisión debido a la baja confianza_media_whisper (0.659) y la falta de palabras claramente mal transcritas. Por lo tanto, se asigna una nota conservadora de 10, que refleja un nivel básico de pronunciación adecuado para este nivel.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas, formulando preguntas propias (turno 19), y manteniendo una conversación fluida. Aunque pidió una repetición (turno 11), mostró una buena capacidad de participación y conexión con el interlocutor."
-     }
-    },
-    {
-     "grades": {
-      "listening": 12.0,
-      "fluency": 14.0,
-      "grammar": 12.0,
-      "vocabulary": 14.0,
-      "pronunciation": 10.0,
-      "interaction": 14.0
-     },
-     "levels": {
-      "listening": "A2.1",
-      "fluency": "A2.1",
-      "grammar": "A2.1",
-      "vocabulary": "A2.1",
-      "pronunciation": "A2.1",
-      "interaction": "A2.1"
-     },
-     "average": 12.8,
-     "global_level": "A2.1",
-     "seconds": 65.8,
-     "sections": {},
-     "comment": "Tu conversación fue clara y mostró un buen dominio del español a nivel A2.1. Aunque cometiste algunos errores gramaticales y usaste algunas palabras en francés, lograste comunicar tus ideas con facilidad. Tu interacción fue muy buena, y mostraste interés en la conversación. Sigue practicando la conjugación de verbos y el uso correcto de estructuras gramaticales como «gustar» y «ser/estar».",
-     "justifications": {
-      "listening": "El alumno entendió la mayor parte de las preguntas del profesor, aunque pidió una repetición en el turno 11 cuando no entendió la pregunta sobre la ciudad donde vive su madre. Esto indica un buen nivel de comprensión oral, con algunas dificultades en vocabulario específico o estructuras complejas, pero no graves para el nivel A2.1.",
-      "fluency": "El alumno habló con una velocidad moderada (51.8 palabras por minuto) y utilizó enunciados de longitud media (13.3 palabras). Aunque hubo 8 pausas largas, lo que sugiere cierta inseguridad o búsqueda de palabras, el flujo general fue coherente y permitió mantener la conversación. El uso de expresiones en francés fue limitado (5.5% de palabras en francés), lo que indica un buen control del español.",
-      "grammar": "El alumno cometió errores en conjugación (ej. «nosotros vamos a la casa» en lugar de «fuimos a la casa»), uso incorrecto de «ser/estar» («Yo soy fatigué»), y errores en la estructura de «gustar» («Ella gusta mucho los animales»). Aunque estos errores no impidieron la comprensión, indican que aún necesita practicar la conjugación de verbos y el uso correcto de estructuras gramaticales básicas.",
-      "vocabulary": "El alumno utilizó un vocabulario diverso (diversidad léxica 0.874) y mostró capacidad para expresar ideas con precisión. Sin embargo, hubo algunos galicismos («a la parc» en lugar de «al parque») y uso de palabras en francés («petit» en lugar de «pequeño»), lo que indica que aún necesita reforzar el vocabulario específico de español latinoamericano.",
-      "pronunciation": "La pronunciación no se evaluó con suficiente precisión debido a la baja confianza del sistema (0.659) y la falta de transcripciones claras de palabras mal pronunciadas. Por lo tanto, se asigna una nota conservadora de 10, que refleja un nivel básico de pronunciación sin datos suficientes para valorar con mayor precisión.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas, formulando preguntas («¿Tú tienes hijos?») y mostrando interés en la conversación. Aunque pidió una repetición en un momento, mantuvo el flujo de la conversación y participó de manera coherente."
+      "listening": "El alumno entendió la mayor parte de las preguntas del profesor, aunque pidió una repetición en el turno 11 y mostró un malentendido inicial. Respondió con pertinencia a las preguntas, lo que indica un buen nivel de comprensión oral para el nivel A2.1.",
+      "fluency": "La velocidad de habla fue baja (51.8 palabras por minuto), con 8 pausas largas. La longitud media de los enunciados fue corta (13.3 palabras). El alumno mostró dificultad para mantener una fluidez constante, lo que afecta la nota.",
+      "grammar": "El alumno cometió errores en conjugación (e7, e8), uso de gustar (e4, e5), y ser/estar (e1). Aunque intentó estructuras del nivel A2, los errores frecuentes y graves (como el uso incorrecto de tiempos verbales) afectan la nota. La tasa de errores por 100 palabras fue alta (6.16).",
+      "vocabulary": "El alumno usó un léxico diverso y adecuado para el nivel A2.1, aunque cometió algunos galicismos (e3, e6) y usó palabras francesas (e2, e6). Sin embargo, no pidió ayuda en francés ni usó vocabulario inadecuado, lo que mantiene la nota en el nivel objetivo.",
+      "pronunciation": "La confianza media de Whisper fue de 0.659, lo que sugiere una pronunciación clara pero con algunas dificultades. No hay evidencia de errores graves en la pronunciación, pero tampoco de una alta claridad, lo que justifica una nota moderada.",
+      "interaction": "El alumno respondió a las preguntas del profesor con naturalidad y participó activamente en la conversación. Pidió ayuda en español (e3) y formuló una pregunta al final (turno 19), lo que demuestra una interacción adecuada para el nivel A2.1."
      }
     }
    ],
    "failed_passes": 0,
-   "within": 6,
+   "within": 16,
    "total": 18,
    "spread": {
-    "listening": 0.0,
-    "fluency": 0.0,
-    "grammar": 0.0,
-    "vocabulary": 1.0,
-    "pronunciation": 0.0,
+    "listening": 0.5,
+    "fluency": 1.0,
+    "grammar": 0.5,
+    "vocabulary": 2.0,
+    "pronunciation": 1.0,
     "interaction": 0.0
    },
-   "max_spread": 1.0
+   "max_spread": 2.0
   },
   {
    "file": "a2_plus.json",
@@ -146,74 +146,12 @@
    "passes": [
     {
      "grades": {
-      "listening": 16.0,
-      "fluency": 14.0,
-      "grammar": 12.0,
-      "vocabulary": 16.0,
-      "pronunciation": 10.0,
-      "interaction": 16.0
-     },
-     "levels": {
-      "listening": "A2.2",
-      "fluency": "A2.2",
-      "grammar": "A2.1",
-      "vocabulary": "A2.2",
-      "pronunciation": "A2.1",
-      "interaction": "A2.2"
-     },
-     "average": 14.2,
-     "global_level": "A2.2",
-     "seconds": 83.8,
-     "sections": {},
-     "comment": "Tu conversación fue clara y participativa, y demostraste un buen dominio del vocabulario y la interacción. Sin embargo, aún hay algunos errores gramaticales que debes trabajar, especialmente en los tiempos verbales y el uso de pronombres. ¡Sigue practicando y mejorarás aún más!",
-     "justifications": {
-      "listening": "El alumno entendió todas las preguntas del profesor sin pedir repetición, respondió con pertinencia y mantuvo una conversación fluida. No hubo errores de comprensión oral detectados, y las métricas no indican dificultades en esta competencia. La nota refleja un dominio sólido del nivel A2.2 en comprensión oral.",
-      "fluency": "El alumno habló con una velocidad moderada (75 palabras por minuto), usó enunciados de longitud media (17.5 palabras) y no tuvo pausas largas. Mantuvo un discurso coherente y participativo, mostrando buena fluidez para el nivel A2.2.",
-      "grammar": "El alumno cometió errores en tiempos verbales (preterito_imperfecto, preterito_perfecto) y uso de pronombres, lo que afectó la claridad de algunas frases. Aunque intentó estructuras gramaticales más complejas, los errores frecuentes (como en e2 y e4) indican que aún necesita consolidar el uso correcto de los tiempos verbales y los pronombres. La nota refleja un dominio básico de la gramática en este nivel.",
-      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.837. No se detectaron galicismos ni uso incorrecto de variantes regionales. El uso de expresiones como 'tacos al pastor' y 'paella' demuestra un buen manejo del léxico relacionado con la comida y viajes, adecuado para el nivel A2.2.",
-      "pronunciation": "La confianza media de Whisper fue de 0.792, lo que sugiere una pronunciación clara pero con cierta ambigüedad en algunos momentos. No hubo errores graves de pronunciación detectados, pero la nota refleja que aún hay margen de mejora en la claridad y precisión de la pronunciación.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a todas las preguntas, mostrando interés y participando en la conversación. No pidió aclaraciones ni repeticiones, lo que indica una buena capacidad de interacción para el nivel A2.2."
-     }
-    },
-    {
-     "grades": {
-      "listening": 16.0,
+      "listening": 14.0,
       "fluency": 14.0,
       "grammar": 12.0,
       "vocabulary": 14.0,
-      "pronunciation": 10.0,
-      "interaction": 16.0
-     },
-     "levels": {
-      "listening": "A2.2",
-      "fluency": "A2.2",
-      "grammar": "A2.2",
-      "vocabulary": "A2.2",
-      "pronunciation": "A2.1",
-      "interaction": "A2.2"
-     },
-     "average": 13.9,
-     "global_level": "A2.2",
-     "seconds": 64.6,
-     "sections": {},
-     "comment": "Tu conversación fue clara, fluida y muy participativa. Muestras un buen dominio del español en todas las competencias, incluso por encima del nivel A2.2. Sin embargo, aún hay algunos errores gramaticales menores que puedes mejorar con práctica. ¡Sigue así, tienes un gran potencial!",
-     "justifications": {
-      "listening": "El alumno entendió todas las preguntas del profesor sin dificultad, respondió con pertinencia y no pidió repetir ni aclaraciones. Muestra un buen nivel de comprensión oral para el nivel A2.2, incluso por encima del nivel objetivo, ya que no hubo errores de comprensión ni pausas largas que indicaran dificultad para seguir la conversación.",
-      "fluency": "El alumno habló con una velocidad moderada (75 palabras por minuto), con enunciados de longitud media (17.5 palabras), sin pausas largas. Mantiene un discurso coherente y fluido, usando correctamente el español en todos los momentos. Muestra un buen control de la fluidez para el nivel A2.2, aunque no sobresale claramente por encima del nivel objetivo.",
-      "grammar": "El alumno cometió errores menores en preposiciones, uso del pretérito imperfecto, pronombres y la construcción con 'gustar', pero estos errores no impidieron la comprensión. Usó correctamente varios tiempos verbales (presente, pretérito indefinido, pretérito imperfecto, pretérito perfecto, condicional), lo que demuestra una buena variedad de estructuras gramaticales. Para el nivel A2.2, esta nota refleja un dominio sólido, aunque con algunos errores que aún requieren atención.",
-      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.837, lo que indica un buen uso de palabras y expresiones. No se detectaron galicismos ni uso incorrecto de variantes. El alumno mencionó términos específicos como 'paella', 'tapas', 'tacos al pastor', 'Oaxaca', 'Ciudad de México', lo que demuestra un buen manejo del léxico para el nivel A2.2, incluso por encima del nivel objetivo.",
-      "pronunciation": "La nota se basa en la confianza_media_whisper de 0.792, lo que sugiere una pronunciación clara pero no destacada. No se detectaron errores graves de pronunciación ni palabras mal transcritas. Para el nivel A2.2, la nota refleja un nivel justo en el límite, ya que la pronunciación no fue claramente superior ni inferior al nivel objetivo.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a todas las preguntas, manteniendo la conversación viva y mostrando interés en el tema. No pidió aclaraciones ni ayuda, lo que indica una buena capacidad de interacción. Para el nivel A2.2, esta nota refleja un dominio sólido, incluso por encima del nivel objetivo."
-     }
-    },
-    {
-     "grades": {
-      "listening": 16.0,
-      "fluency": 14.0,
-      "grammar": 12.0,
-      "vocabulary": 16.0,
       "pronunciation": 12.0,
-      "interaction": 16.0
+      "interaction": 14.0
      },
      "levels": {
       "listening": "A2.2",
@@ -223,33 +161,95 @@
       "pronunciation": "A2.1",
       "interaction": "A2.2"
      },
-     "average": 14.4,
+     "average": 13.4,
      "global_level": "A2.2",
-     "seconds": 66.7,
+     "seconds": 45.6,
      "sections": {},
-     "comment": "Tu conversación fue clara, natural y participativa. Mostraste una buena comprensión oral y una interacción fluida con el profesor. Aunque cometiste algunos errores gramaticales, como el uso de preposiciones y el pretérito imperfecto, estos no afectaron la comprensión. Tu vocabulario fue muy adecuado y diverso, lo que es un punto fuerte. Continúa practicando las estructuras gramaticales que mencionamos, como el uso correcto del pretérito imperfecto y los pronombres, para mejorar aún más.",
+     "comment": "Tu as bien répondu aux questions du professeur et tu as participé activement à la conversation. Tu as utilisé un vocabulaire varié et tu as montré une bonne compréhension du sujet. Cependant, attention aux erreurs grammaticales, notamment dans l'utilisation des temps verbaux et des pronoms. Continue à pratiquer ces points pour progresser davantage.",
      "justifications": {
-      "listening": "El alumno entendió las preguntas del profesor sin dificultad, respondió con pertinencia y no pidió repetir ni aclaraciones. Mostró una comprensión oral sólida para el nivel A2.2, incluso con algunas estructuras gramaticales complejas como el pretérito imperfecto y el pretérito perfecto. No hubo errores de comprensión ni pausas largas que indicaran dificultad para seguir la conversación.",
-      "fluency": "El alumno habló con una velocidad moderada (75 palabras por minuto), con enunciados de longitud media (17.5 palabras). No hubo pausas largas ni interrupciones, lo que indica una buena fluidez. Mantuvo el discurso de forma coherente y natural, sin evidencia de nerviosismo o falta de confianza. La interacción fue viva y participativa.",
-      "grammar": "El alumno cometió errores en el uso de preposiciones (ej. 'fue en España' en lugar de 'fue a España'), en el uso del pretérito imperfecto vs. pretérito indefinido (ej. 'perdía su teléfono' en lugar de 'perdió su teléfono'), y en el uso de pronombres (ej. 'lo dio a la policía' en lugar de 'se lo dio a la policía'). Aunque estos errores no impidieron la comprensión, indican que aún necesita más práctica para dominar estos aspectos gramaticales. Sin embargo, el alumno intentó estructuras más complejas, lo que es positivo.",
-      "vocabulary": "El alumno utilizó un vocabulario diverso y preciso, con una diversidad léxica de 0.837, lo que indica un buen uso de palabras. Usó expresiones propias de América Latina como 'chévere' (aunque no apareció en esta sesión) y mostró conocimiento de términos específicos como 'paella', 'tapas', 'tacos al pastor', 'Oaxaca', etc. No hubo uso de galicismos ni palabras inventadas, lo que refuerza su buen nivel léxico.",
-      "pronunciation": "La pronunciación no se evaluó con suficiente precisión debido a la falta de datos claros de transcripción de palabras mal pronunciadas. Sin embargo, la confianza media de Whisper fue de 0.792, lo que sugiere una pronunciación clara pero no perfecta. El alumno no usó el francés, lo que también indica que no hubo problemas de comprensión por parte del profesor.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a todas las preguntas con claridad y profundidad. No pidió aclaraciones ni repeticiones, lo que indica una buena comprensión y participación. Además, mostró interés en el tema de los viajes y la comida, lo que enriqueció la conversación."
+      "listening": "El alumno entendió correctamente las preguntas del profesor, respondió con pertinencia y no pidió repetir ninguna pregunta. Sus respuestas fueron coherentes y mostraron una buena comprensión del contenido de la conversación.",
+      "fluency": "El alumno habló con una velocidad adecuada (75 palabras por minuto), usó enunciados de longitud media (17.5 palabras) y no tuvo pausas largas. Mantuvo un flujo natural y coherente durante toda la conversación.",
+      "grammar": "El alumno cometió algunos errores en tiempos verbales (preterito_imperfecto, preterito_perfecto) y en el uso de pronombres. Aunque los errores no impidieron la comprensión, indican que aún necesita practicar estructuras gramaticales más complejas del nivel A2.",
+      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.837. No usó palabras francesas ni pidió ayuda en francés. Su uso del léxico fue adecuado y mostró una buena comprensión del tema.",
+      "pronunciation": "La confianza media de Whisper fue de 0.792, lo que sugiere una pronunciación clara pero con algunos errores menores. No hubo palabras mal transcritas evidentes, pero aún hay margen de mejora.",
+      "interaction": "El alumno interactuó activamente con el profesor, respondió a las preguntas, hizo preguntas propias y mantuvo la conversación viva. Mostró una buena capacidad de participación y relanzamiento de la conversación."
+     }
+    },
+    {
+     "grades": {
+      "listening": 14.0,
+      "fluency": 14.0,
+      "grammar": 12.0,
+      "vocabulary": 14.0,
+      "pronunciation": 12.0,
+      "interaction": 14.0
+     },
+     "levels": {
+      "listening": "A2.2",
+      "fluency": "A2.2",
+      "grammar": "A2.1",
+      "vocabulary": "A2.2",
+      "pronunciation": "A2.1",
+      "interaction": "A2.2"
+     },
+     "average": 13.4,
+     "global_level": "A2.2",
+     "seconds": 33.7,
+     "sections": {},
+     "comment": "Tu as bien répondu aux questions du professeur et tu as participé activement à la conversation. Tu as utilisé un vocabulaire varié et adapté au niveau A2.2. Cependant, attention aux erreurs de grammaire, comme l'utilisation du passé imparfait au lieu du passé simple ou l'oubli des pronoms. Continue à pratiquer ces structures pour les maîtriser.",
+     "justifications": {
+      "listening": "El alumno entendió todas las preguntas del profesor y respondió con pertinencia, sin pedir repetición. Sus respuestas fueron coherentes y mostraron una buena comprensión del contenido de la conversación.",
+      "fluency": "El alumno habló con una velocidad adecuada para el nivel A2 (75 palabras por minuto), con enunciados de longitud media (17.5 palabras) y sin pausas largas. Mantuvo un flujo constante y natural en la conversación.",
+      "grammar": "El alumno cometió algunos errores en tiempos verbales (preterito_imperfecto, preterito_perfecto) y en el uso de pronombres. Aunque los errores no impidieron la comprensión, hubo errores en estructuras básicas del nivel A2, como el uso del preterito_imperfecto en lugar del preterito_indefinido y errores en el uso de pronombres en frases como 'me encanta los tacos' (debería ser 'me encantan los tacos').",
+      "vocabulary": "El alumno usó un vocabulario diverso y adecuado para el nivel A2.2, con una diversidad léxica de 0.837. No usó palabras francesas ni pidió ayuda en francés, lo que indica un buen dominio del léxico.",
+      "pronunciation": "La confianza media de Whisper fue de 0.792, lo que sugiere una pronunciación clara pero con algunos errores menores. No hubo palabras mal transcritas evidentes, pero no se observó un dominio avanzado de la pronunciación.",
+      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas y mostrando interés en el tema. Además, hizo preguntas propias, como '¿En México es más barato?' y '¿Qué es exactamente?', lo que indica una buena participación en la conversación."
+     }
+    },
+    {
+     "grades": {
+      "listening": 14.0,
+      "fluency": 14.0,
+      "grammar": 12.0,
+      "vocabulary": 14.0,
+      "pronunciation": 12.0,
+      "interaction": 14.0
+     },
+     "levels": {
+      "listening": "A2.2",
+      "fluency": "A2.2",
+      "grammar": "A2.1",
+      "vocabulary": "A2.2",
+      "pronunciation": "A2.1",
+      "interaction": "A2.2"
+     },
+     "average": 13.4,
+     "global_level": "A2.2",
+     "seconds": 32.8,
+     "sections": {},
+     "comment": "Tu as bien répondu aux questions du professeur et tu as participé activement à la conversation. Tu as utilisé un vocabulaire varié et tu as montré une bonne compréhension. Cependant, attention aux erreurs grammaticales comme « perdía su teléfono » au lieu de « perdió su teléfono » et à l'usage incorrect des pronoms comme dans « lo dio a la policía » au lieu de « se lo dio a la policía ». Continue à pratiquer ces structures pour les maîtriser.",
+     "justifications": {
+      "listening": "El alumno entendió todas las preguntas del profesor y respondió con pertinencia, sin pedir repetición. Su comprensión oral fue clara y adecuada para el nivel A2.2.",
+      "fluency": "El alumno habló con una velocidad de 75 palabras por minuto, lo cual es adecuado para el nivel A2.2. Sus enunciados tenían una longitud media de 17.5 palabras, y no hubo pausas largas ni uso del francés.",
+      "grammar": "El alumno cometió 3.12 errores por cada 100 palabras, principalmente en preposiciones, uso del pretérito imperfecto y pronombres. Aunque los errores no impidieron la comprensión, algunos (como el uso incorrecto del pretérito imperfecto en 'perdía su teléfono') afectaron la precisión gramatical.",
+      "vocabulary": "El alumno usó un léxico diverso y adecuado para el nivel A2.2, con una diversidad léxica de 0.837. No hubo uso de palabras francesas ni peticiones de ayuda en francés, lo que indica un buen dominio del léxico.",
+      "pronunciation": "La confianza media de Whisper fue de 0.792, lo que sugiere una pronunciación clara pero con algunos errores menores. No hubo palabras mal transcritas evidentes, pero no se alcanzó un nivel de pronunciación muy alto para el nivel A2.2.",
+      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas y mostrando interés en el tema. Además, hizo preguntas propias, como cuando preguntó sobre los tacos al pastor, lo que demuestra una buena interacción."
      }
     }
    ],
    "failed_passes": 0,
-   "within": 10,
+   "within": 18,
    "total": 18,
    "spread": {
     "listening": 0.0,
     "fluency": 0.0,
     "grammar": 0.0,
-    "vocabulary": 2.0,
-    "pronunciation": 2.0,
+    "vocabulary": 0.0,
+    "pronunciation": 0.0,
     "interaction": 0.0
    },
-   "max_spread": 2.0
+   "max_spread": 0.0
   },
   {
    "file": "b1.json",
@@ -267,95 +267,95 @@
    "passes": [
     {
      "grades": {
-      "listening": 12.0,
-      "fluency": 14.5,
-      "grammar": 12.0,
-      "vocabulary": 14.0,
-      "pronunciation": 12.0,
-      "interaction": 14.0
+      "listening": 12.5,
+      "fluency": 13.0,
+      "grammar": 11.0,
+      "vocabulary": 13.0,
+      "pronunciation": 13.0,
+      "interaction": 13.5
      },
      "levels": {
       "listening": "B1.1",
-      "fluency": "B1.2",
+      "fluency": "B1.1",
       "grammar": "B1.1",
-      "vocabulary": "B1.2",
+      "vocabulary": "B1.1",
       "pronunciation": "B1.1",
-      "interaction": "B1.2"
+      "interaction": "B1.1"
      },
-     "average": 13.1,
-     "global_level": "B1.2",
-     "seconds": 90.0,
+     "average": 12.575,
+     "global_level": "B1.1",
+     "seconds": 44.4,
      "sections": {},
-     "comment": "Tu conversación fue clara, natural y muy participativa. Has demostrado un buen dominio del vocabulario y de la interacción, lo cual es muy positivo. Sin embargo, aún debes practicar más el uso del subjuntivo y la conjugación de tiempos verbales como el pretérito imperfecto y el pretérito perfecto. Por ejemplo, en la frase «es importante que vemos» deberías decir «es importante que veamos» y en «no hemos hablado antes» deberías decir «no habíamos hablado antes». ¡Sigue trabajando en estos puntos y mejorarás aún más!",
+     "comment": "Tu as bien répondu aux questions du professeur et tu as montré une bonne capacité d'interaction. Tu as utilisé des expressions comme « ahorita » et « chévere », ce qui est très bien. Attention toutefois à l'usage du subjonctif, comme dans « es importante que vemos » ou « me deja trabajar ». Tu as aussi utilisé un galicismo avec « informaciones » au lieu de « información ». Continue à pratiquer ces structures pour les maîtriser.",
      "justifications": {
-      "listening": "El alumno entendió todas las preguntas del profesor sin pedir repetición, respondió con pertinencia y no hubo señales de dificultad en la comprensión oral. La interacción fue fluida y natural, lo que indica un buen dominio de la comprensión oral a este nivel.",
-      "fluency": "El alumno habló con una velocidad moderada (87.4 palabras por minuto) y con enunciados de longitud media (24.7 palabras). No hubo pausas largas ni uso del francés, lo que indica una buena fluidez. Además, mantuvo el discurso de forma coherente y natural, lo que sugiere un nivel de fluidez por encima del B1.1.",
-      "grammar": "El alumno cometió errores en el uso del subjuntivo (e1, e6) y en la conjugación (e4), lo que indica que aún necesita practicar estas estructuras gramaticales. Sin embargo, utilizó correctamente otros tiempos verbales y estructuras gramaticales más simples, lo que sugiere un dominio básico del nivel B1.1.",
-      "vocabulary": "El alumno utilizó un vocabulario diverso y preciso, con una diversidad léxica de 0.835. Usó expresiones propias del español latinoamericano como «ahorita» y «chévere», lo que demuestra un buen manejo del léxico. Solo hubo un galicismo leve (e3, e7), lo que no afectó la comprensión ni la nota.",
-      "pronunciation": "La pronunciación fue clara y comprensible, sin errores graves ni dificultades notables. La confianza media de Whisper fue de 0.821, lo que sugiere una pronunciación sólida para el nivel B1.1.",
-      "interaction": "El alumno interactuó de manera activa con el profesor, respondiendo a las preguntas con claridad y profundidad. También mostró interés al preguntar sobre la serie que ve el profesor. La conversación fue dinámica y natural, lo que indica un buen nivel de interacción."
+      "listening": "El alumno entendió todas las preguntas del profesor y respondió con pertinencia, sin pedir repetición. Su comprensión fue clara y adecuada para el nivel B1.1.",
+      "fluency": "La fluidez fue buena: 87.4 palabras por minuto, con enunciados de longitud media adecuada (24.7 palabras) y sin pausas largas. El alumno mantuvo un discurso coherente y natural.",
+      "grammar": "El alumno cometió 2.57 errores por 100 palabras, principalmente en subjuntivo y tiempos verbales. Aunque hubo errores, el alumno intentó estructuras gramaticales adecuadas para el nivel B1.1.",
+      "vocabulary": "El vocabulario fue adecuado y diverso, con una diversidad léxica de 0.835. El alumno usó expresiones como «ahorita» y «chévere», típicas del español latinoamericano, sin errores significativos ni uso de francés.",
+      "pronunciation": "La pronunciación fue clara y comprensible, con una confianza media de 0.821. No hubo errores evidentes ni palabras mal transcritas que afectaran la comprensión.",
+      "interaction": "El alumno interactuó de manera natural, respondiendo a las preguntas del profesor y mostrando interés. También hizo preguntas y relanzó la conversación con facilidad, lo que eleva su nota en esta competencia."
      }
     },
     {
      "grades": {
-      "listening": 12.0,
-      "fluency": 14.5,
-      "grammar": 12.0,
-      "vocabulary": 14.0,
-      "pronunciation": 12.0,
-      "interaction": 14.0
+      "listening": 14.0,
+      "fluency": 13.0,
+      "grammar": 11.0,
+      "vocabulary": 13.0,
+      "pronunciation": 13.0,
+      "interaction": 13.0
      },
      "levels": {
-      "listening": "B1.1",
-      "fluency": "B1.2",
+      "listening": "B1.2",
+      "fluency": "B1.1",
       "grammar": "B1.1",
       "vocabulary": "B1.2",
       "pronunciation": "B1.1",
       "interaction": "B1.2"
      },
-     "average": 13.1,
+     "average": 12.8,
      "global_level": "B1.2",
-     "seconds": 66.7,
+     "seconds": 38.9,
      "sections": {},
-     "comment": "Tu conversación fue clara, fluida y muy participativa. Has demostrado un buen dominio del español en situaciones cotidianas y profesionales. Tu vocabulario es rico y tu interacción con el profesor fue muy buena. Sigue trabajando en el uso del subjuntivo y en la precisión de los tiempos verbales para mejorar aún más.",
+     "comment": "Tu as parlé avec beaucoup de clarté et avec une bonne fluidité. Tu as bien répondu aux questions du professeur et tu as même posé des questions toi-même. Cependant, attention à l'utilisation du subjuntivo, comme dans « es importante que vemos ». Il faut dire « que veamos ». Tu as aussi fait quelques erreurs de conjugaison, comme dans « no hemos hablado antes ». Il faut dire « no habíamos hablado antes ». Continue à pratiquer ces structures pour les maîtriser.",
      "justifications": {
-      "listening": "El alumno entendió las preguntas del profesor sin dificultad, respondió con pertinencia y no pidió repetir ni aclaraciones. La comprensión oral fue clara y adecuada para el nivel B1.1.",
-      "fluency": "El alumno habló con fluidez, sin pausas largas, y mantuvo un ritmo constante. Usó enunciados de longitud media (24.7 palabras por enunciado) y expresó ideas con claridad. La velocidad fue adecuada (87.4 palabras por minuto).",
-      "grammar": "El alumno cometió errores menores en el uso del subjuntivo y en tiempos verbales, pero no afectaron la comprensión. Por ejemplo, usó 'vemos' en lugar de 'veamos' y 'estaba enviando' en lugar de 'envió'. Estos errores son comunes en B1.1 y muestran un buen intento de usar estructuras más complejas.",
-      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.835. Usó expresiones como 'ahorita', 'chévere', y 'platicar', que son propias del español latinoamericano y adecuadas. Solo hubo un galicismo leve ('informaciones' en lugar de 'información'), pero no afectó la comprensión.",
-      "pronunciation": "La pronunciación fue clara y comprensible. La confianza media de Whisper fue de 0.821, lo que sugiere una pronunciación correcta y natural. No hubo errores evidentes en la transcripción que indicaran problemas de pronunciación.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas, mostrando interés y manteniendo la conversación viva. También usó preguntas y expresiones como '¿Tú ves series?' para involucrar al profesor en la conversación."
+      "listening": "El alumno entendió todas las preguntas del profesor y respondió con pertinencia, sin pedir repetición. Sus respuestas fueron coherentes y mostraron comprensión de las intervenciones del profesor, incluso cuando estas eran un poco complejas. Esto indica un buen nivel de comprensión oral, por encima del B1.1.",
+      "fluency": "El alumno habló con una velocidad de 87.4 palabras por minuto, ligeramente por debajo del promedio esperado para B1 (90). Sin embargo, no hubo pausas largas, y los enunciados mostraron una buena longitud media (24.7 palabras). La fluidez fue buena, aunque no destacó por su ritmo acelerado.",
+      "grammar": "El alumno cometió 2.57 errores por 100 palabras, principalmente en el uso del subjuntivo y en tiempos verbales como el preterito imperfecto. Aunque algunos errores eran leves, como el uso de «estuvo comprensivo» en lugar de «fue comprensivo», otros, como el uso incorrecto del subjuntivo en «es importante que vemos», afectaron la corrección gramatical. El alumno intentó estructuras gramaticales más complejas, lo que le da puntos a favor.",
+      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.835. No se detectaron palabras francesas ni uso de galicismos graves. El uso de expresiones como «ahorita» y «chévere» fue adecuado y enriqueció su discurso. No pidió ayuda con palabras básicas, lo que indica un buen dominio del léxico.",
+      "pronunciation": "La confianza media de Whisper fue de 0.821, lo que sugiere una pronunciación clara y comprensible. No hubo errores obvios de pronunciación ni palabras mal transcritas. La nota refleja una pronunciación sólida, aunque no destacó por su claridad excepcional.",
+      "interaction": "El alumno respondió a todas las preguntas del profesor con naturalidad y mostró interés en la conversación. Además, hizo preguntas propias, como cuando le preguntó al profesor si veía series. La interacción fue fluida y participativa, lo que indica un buen nivel de interacción."
      }
     },
     {
      "grades": {
-      "listening": 12.0,
-      "fluency": 14.5,
-      "grammar": 12.0,
-      "vocabulary": 14.0,
-      "pronunciation": 12.0,
-      "interaction": 14.0
+      "listening": 14.0,
+      "fluency": 12.0,
+      "grammar": 11.0,
+      "vocabulary": 13.0,
+      "pronunciation": 13.0,
+      "interaction": 13.0
      },
      "levels": {
-      "listening": "B1.1",
-      "fluency": "B1.2",
+      "listening": "B1.2",
+      "fluency": "B1.1",
       "grammar": "B1.1",
       "vocabulary": "B1.2",
-      "pronunciation": "B1.1",
+      "pronunciation": "B1.2",
       "interaction": "B1.2"
      },
-     "average": 13.1,
+     "average": 12.6,
      "global_level": "B1.2",
-     "seconds": 71.3,
+     "seconds": 36.7,
      "sections": {},
-     "comment": "Tu conversación fue muy clara y natural. Has demostrado un buen dominio del español, con una fluidez sólida y una interacción activa. Aunque cometiste algunos errores gramaticales, especialmente en el uso del subjuntivo, has mostrado una buena capacidad para expresar tus ideas. Sigue practicando el subjuntivo para mejorar aún más.",
+     "comment": "Tu as bien répondu aux questions du professeur et tu as montré une bonne capacité à interagir. Tu as utilisé des structures grammaticales variées, mais attention aux erreurs de conjonction et de subjonctif. Continue à pratiquer ces points pour les maîtriser.",
      "justifications": {
-      "listening": "El alumno entendió todas las preguntas del profesor sin pedir repetición, respondió con pertinencia y no hubo señales de dificultad en la comprensión oral. La interacción fue fluida y natural, lo que indica un buen nivel de comprensión oral para el nivel B1.1.",
-      "fluency": "El alumno habló con una velocidad media de 87.4 palabras por minuto, lo que es adecuado para el nivel B1.1. Los enunciados tenían una longitud media de 24.7 palabras, lo que indica una buena capacidad para desarrollar ideas. No hubo pausas largas ni uso del francés, lo que refleja una fluidez sólida y por encima del nivel objetivo.",
-      "grammar": "El alumno cometió 2.57 errores gramaticales por cada 100 palabras, lo que es aceptable para el nivel B1.1. Los errores más frecuentes fueron en el uso del subjuntivo (2 errores) y en la conjugación (1 error). Aunque hubo errores, el alumno intentó estructuras gramaticales más complejas, lo que demuestra un buen nivel de dominio gramatical.",
-      "vocabulary": "El alumno utilizó un vocabulario diverso y preciso, con una diversidad léxica de 0.835. Usó expresiones propias del español latinoamericano como «ahorita» y «chévere», lo que es valorable. No hubo uso de galicismos que afectaran la comprensión, y el registro fue adecuado para el contexto conversacional.",
-      "pronunciation": "La pronunciación fue clara y comprensible. Aunque no se dispusieron datos de transcripción de voz, la confianza media de Whisper fue de 0.821, lo que sugiere una pronunciación correcta y natural. No hubo señales de dificultad en la articulación.",
-      "interaction": "El alumno interactuó de manera activa con el profesor, respondiendo a las preguntas con claridad y profundidad. También hizo preguntas y mantuvo una conversación viva y coherente. Mostró interés en el tema y se involucró plenamente en la interacción."
+      "listening": "El alumno entendió todas las preguntas del profesor y respondió con pertinencia, sin pedir repetición. Sus respuestas fueron coherentes y mostraron comprensión de las intervenciones del profesor, incluso cuando estas eran un poco largas o complejas. Esto indica un buen nivel de comprensión oral, por encima del nivel objetivo B1.1.",
+      "fluency": "El alumno habló con una velocidad de 87.4 palabras por minuto, ligeramente por debajo del nivel esperado para B1 (90). Sin embargo, no hubo pausas largas, y los enunciados mostraron una buena longitud media (24.7 palabras). La fluidez fue adecuada para el nivel objetivo, sin señales de dificultad para mantener el discurso.",
+      "grammar": "El alumno cometió 2.57 errores por 100 palabras, principalmente en subjuntivo (2 errores) y galicismos (1 error). Aunque hubo errores en estructuras como el subjuntivo y el pretérito imperfecto, estos no impidieron la comprensión. El alumno intentó estructuras gramaticales variadas, lo que le da un punto a favor. Sin embargo, los errores en el subjuntivo (e1, e6) y el pretérito imperfecto (e2, e4) afectaron ligeramente la nota.",
+      "vocabulary": "El alumno usó un léxico diverso y preciso, con una diversidad léxica de 0.835. No hubo uso de palabras francesas ni peticiones de ayuda en francés. Aunque hubo un galicismo (",
+      "pronunciation": "La confianza media de Whisper fue de 0.821, lo que sugiere una pronunciación clara y comprensible. No hubo errores evidentes en la transcripción ni palabras mal pronunciadas que afectaran la comprensión. La nota refleja una pronunciación sólida para el nivel objetivo.",
+      "interaction": "El alumno respondió con naturalidad a todas las preguntas del profesor, hizo preguntas propias (¿Tú ves series?), y mantuvo una conversación viva y participativa. Mostró interés y capacidad para relanzar la conversación, lo que eleva su nota por encima del nivel objetivo."
      }
     }
    ],
@@ -363,14 +363,14 @@
    "within": 18,
    "total": 18,
    "spread": {
-    "listening": 0.0,
-    "fluency": 0.0,
+    "listening": 1.5,
+    "fluency": 1.0,
     "grammar": 0.0,
     "vocabulary": 0.0,
     "pronunciation": 0.0,
-    "interaction": 0.0
+    "interaction": 0.5
    },
-   "max_spread": 0.0
+   "max_spread": 1.5
   },
   {
    "file": "b1_plus_espana.json",
@@ -388,110 +388,110 @@
    "passes": [
     {
      "grades": {
-      "listening": 18.0,
-      "fluency": 16.0,
-      "grammar": 14.0,
-      "vocabulary": 16.0,
-      "pronunciation": 12.0,
-      "interaction": 18.0
+      "listening": 14.0,
+      "fluency": 14.0,
+      "grammar": 12.0,
+      "vocabulary": 12.0,
+      "pronunciation": 13.0,
+      "interaction": 14.0
      },
      "levels": {
       "listening": "B1.2",
       "fluency": "B1.2",
-      "grammar": "B1.2",
+      "grammar": "B1.1",
       "vocabulary": "B1.2",
-      "pronunciation": "B1.1",
+      "pronunciation": "B1.2",
       "interaction": "B1.2"
      },
-     "average": 15.9,
+     "average": 13.2,
      "global_level": "B1.2",
-     "seconds": 75.6,
+     "seconds": 53.8,
      "sections": {},
-     "comment": "Tu conversación fue muy clara y natural. Has demostrado un buen dominio del español en términos de vocabulario, fluidez e interacción. Sin embargo, aún hay algunos errores menores en preposiciones y en el uso del subjuntivo que podrías trabajar para mejorar aún más. ¡Sigue así, tienes un buen nivel!",
+     "comment": "Tu as bien parlé, avec une bonne fluidité et une interaction naturelle. Tu as utilisé un vocabulaire varié et tu as compris toutes les questions. Attention à quelques erreurs de grammaire, comme le subjuntivo et les prépositions. Continue comme ça, tu es sur la bonne voie !",
      "justifications": {
-      "listening": "El alumno entendió todas las preguntas del profesor sin pedir repetición, respondió con pertinencia y mantuvo una conversación fluida. No hubo errores de comprensión oral, lo que indica un buen dominio de esta competencia a nivel B1.2.",
-      "fluency": "El alumno habló con una velocidad media de 99.3 palabras por minuto, con enunciados de longitud media de 25.6 palabras. No hubo pausas largas, y mantuvo un discurso coherente y natural. La fluidez fue sólida, lo que corresponde a un nivel B1.2.",
-      "grammar": "El alumno cometió errores menores en preposiciones (ej. 'ir en una tienda' en lugar de 'ir a una tienda') y en el uso del subjuntivo (ej. 'quiere que vamos' en lugar de 'quiere que vayamos'). Aunque estos errores no afectaron la comprensión, indican que aún hay margen de mejora en estructuras gramaticales más complejas. El uso de tiempos verbales variados (presente, pretérito indefinido, futuro, etc.) muestra un buen dominio de la gramática a nivel B1.2.",
-      "vocabulary": "El alumno utilizó un vocabulario diverso y preciso, con una diversidad léxica de 0.87. Usó términos específicos como 'senderismo', 'ramen', 'tomatillos', 'enchiladas verdes', etc. No hubo uso de galicismos ni palabras inventadas, lo que refleja un buen dominio del léxico a nivel B1.2.",
-      "pronunciation": "La pronunciación no se evaluó con suficiente precisión debido a la falta de datos claros de transcripción de palabras mal pronunciadas. Sin embargo, la confianza media de Whisper fue de 0.86, lo que sugiere una pronunciación aceptable, aunque aún con margen de mejora. Se le asigna un nivel B1.1 por la falta de datos concretos.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a sus preguntas, formulando preguntas propias (ej. '¿y vosotros, en México, hacéis mucho senderismo?'), y manteniendo una conversación dinámica. No hubo necesidad de aclaraciones ni repeticiones, lo que indica un buen nivel de interacción a nivel B1.2."
+      "listening": "El alumno entendió todas las preguntas del profesor y respondió con pertinencia, sin pedir repetición ni mostrar malentendidos. Su comprensión oral está al nivel B1.2, con capacidad para seguir conversaciones de tema general.",
+      "fluency": "El alumno habló con fluidez, sin pausas largas, a un ritmo de 99 palabras por minuto, lo cual es adecuado para el nivel B1.2. Sus enunciados tenían una longitud media de 25.6 palabras, lo que muestra una buena capacidad de desarrollo de ideas.",
+      "grammar": "El alumno cometió errores en el uso del subjuntivo (e6) y en preposiciones (e5), lo que afecta ligeramente su corrección gramatical. Aunque intentó estructuras más complejas, como el subjuntivo, algunos errores persistieron. Su nivel está en B1.1, con margen de mejora en estas áreas.",
+      "vocabulary": "El alumno usó un vocabulario diverso y adecuado, con una diversidad léxica de 0.87. No usó palabras francesas ni pidió ayuda en francés, lo que indica un buen dominio del léxico. Sin embargo, algunos errores de variante (como 'cogí' en lugar de 'tomé') no afectaron la comprensión, pero muestran áreas de mejora.",
+      "pronunciation": "La confianza media de Whisper fue de 0.86, lo que sugiere una pronunciación clara y comprensible. No hubo errores graves de pronunciación que afectaran la comprensión, y el alumno se expresó con claridad.",
+      "interaction": "El alumno interactuó de manera natural, respondiendo a las preguntas del profesor y formulando preguntas propias. Mantuvo la conversación viva y mostró interés en el tema, lo que indica un buen nivel de interacción en B1.2."
      }
     },
     {
      "grades": {
-      "listening": 18.0,
-      "fluency": 16.0,
-      "grammar": 14.0,
-      "vocabulary": 16.0,
-      "pronunciation": 12.0,
-      "interaction": 18.0
+      "listening": 14.0,
+      "fluency": 14.0,
+      "grammar": 12.0,
+      "vocabulary": 12.0,
+      "pronunciation": 13.0,
+      "interaction": 14.0
      },
      "levels": {
       "listening": "B1.2",
       "fluency": "B1.2",
-      "grammar": "B1.2",
+      "grammar": "B1.1",
       "vocabulary": "B1.2",
-      "pronunciation": "B1.1",
+      "pronunciation": "B1.2",
       "interaction": "B1.2"
      },
-     "average": 15.9,
+     "average": 13.2,
      "global_level": "B1.2",
-     "seconds": 59.4,
+     "seconds": 38.5,
      "sections": {},
-     "comment": "Tu conversación fue muy clara y natural. Muestras un buen dominio del español, con una interacción fluida y una comprensión oral excelente. Aunque cometiste algunos errores menores en preposiciones y en el uso del subjuntivo, estos no afectaron la comprensión. Tu vocabulario fue muy adecuado y diverso. ¡Sigue así!",
+     "comment": "Tu as bien parlé, avec une bonne fluidité et une interaction active. Attention à quelques erreurs de grammaire, comme le subjunctif («quiere que vamos» → «quiere que vayamos») et les prépositions («ir en una tienda» → «ir a una tienda»). Tu as aussi utilisé quelques variantes de l'Espagne, mais c'est normal. Continue à pratiquer ces structures pour les maîtriser.",
      "justifications": {
-      "listening": "El alumno entendió todas las preguntas del profesor sin pedir repetición, respondió con pertinencia y mantuvo una conversación fluida. No hubo errores de comprensión oral, lo que indica un buen dominio de esta competencia a nivel B1.2.",
-      "fluency": "El alumno habló con una velocidad media de 99.3 palabras por minuto, con enunciados de longitud media de 25.6 palabras. No hubo pausas largas, y mantuvo un discurso coherente y natural. La fluidez fue sólida, con un uso adecuado del francés en un 40% de las palabras.",
-      "grammar": "El alumno cometió errores menores en preposiciones (ej. 'ir en una tienda' → 'ir a una tienda') y en el uso del subjuntivo (ej. 'quiere que vamos' → 'quiere que vayamos'). Aunque estos errores no afectaron la comprensión, indican que aún hay margen de mejora en estructuras gramaticales más complejas.",
-      "vocabulary": "El alumno utilizó un léxico diverso y preciso, con una diversidad léxica de 0.87. Usó expresiones propias de América Latina como 'ahorita', 'chévere', y 'platicar', aunque no se mencionaron en esta sesión. No hubo uso de galicismos ni palabras inventadas que afectaran la comprensión.",
-      "pronunciation": "La pronunciación no se evaluó con suficiente precisión debido a la falta de datos claros de transcripción de palabras mal pronunciadas. Sin embargo, la confianza media de Whisper fue de 0.86, lo que sugiere una pronunciación clara pero no excelente. Se estima un nivel B1.1.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas, formulando preguntas propias, y manteniendo una conversación dinámica. No pidió aclaraciones en francés, lo que indica un buen nivel de interacción a nivel B1.2."
+      "listening": "El alumno entendió claramente las preguntas del profesor y respondió con pertinencia en todas las ocasiones. No pidió repetir ni mostró malentendidos, lo que indica un buen nivel de comprensión oral para el nivel B1.2.",
+      "fluency": "El alumno habló con una velocidad de 99.3 palabras por minuto, lo que está dentro del rango esperado para B1. Sus enunciados tenían una longitud media de 25.6 palabras, lo que muestra una buena capacidad de desarrollo de ideas. No hubo pausas largas ni uso del francés, lo que refuerza la fluidez.",
+      "grammar": "El alumno cometió errores en el uso del subjuntivo (e6) y en preposiciones (e5), lo que afecta la corrección gramatical. Aunque intentó estructuras como el pretérito perfecto y el subjuntivo, los errores presentes reducen la nota. Sin embargo, no hubo errores graves que impidieran la comprensión.",
+      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.87. No usó palabras francesas ni pidió ayuda en francés. Sin embargo, utilizó algunas variantes de España (e1, e2, e3, e4, e7), lo que no afecta la nota, pero muestra que aún hay margen para mejorar en términos de estándar latinoamericano.",
+      "pronunciation": "La confianza media de Whisper fue de 0.86, lo que sugiere una pronunciación clara y comprensible. No hubo errores graves de pronunciación ni palabras mal transcritas, lo que respalda una nota intermedia alta.",
+      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas y formulando preguntas propias (e.g., «¿y vosotros, en México, hacéis mucho senderismo?»). Mantuvo la conversación viva y mostró interés en el tema, lo que refleja una buena interacción."
      }
     },
     {
      "grades": {
-      "listening": 18.0,
-      "fluency": 16.0,
-      "grammar": 14.0,
-      "vocabulary": 16.0,
-      "pronunciation": 12.0,
-      "interaction": 18.0
+      "listening": 14.0,
+      "fluency": 14.0,
+      "grammar": 12.0,
+      "vocabulary": 14.0,
+      "pronunciation": 13.0,
+      "interaction": 14.0
      },
      "levels": {
       "listening": "B1.2",
       "fluency": "B1.2",
-      "grammar": "B1.2",
+      "grammar": "B1.1",
       "vocabulary": "B1.2",
-      "pronunciation": "B1.1",
+      "pronunciation": "B1.2",
       "interaction": "B1.2"
      },
-     "average": 15.9,
+     "average": 13.5,
      "global_level": "B1.2",
-     "seconds": 60.0,
+     "seconds": 36.6,
      "sections": {},
-     "comment": "Tu conversación fue muy clara y natural, con una buena interacción y vocabulario diverso. Aunque cometiste algunos errores menores en preposiciones y en el uso del subjuntivo, estos no afectaron la comprensión. Tu pronunciación fue clara, pero aún hay margen de mejora. ¡Sigue así, tienes un buen dominio del nivel B1.2!",
+     "comment": "Tu as parlé avec beaucoup de fluidité et avec une bonne compréhension. Tu as bien utilisé le vocabulaire et tu as interagi naturellement. Attention à l'usage du subjonctif et des prépositions, comme dans « ir en una tienda » ou « quiere que vamos ». Continue comme ça, tu as bien progressé.",
      "justifications": {
-      "listening": "El alumno entendió todas las preguntas del profesor sin pedir repetición, respondió con pertinencia y mantuvo una conversación fluida. No hubo errores de comprensión oral, lo que indica un buen dominio de esta competencia a nivel B1.2.",
-      "fluency": "El alumno habló con una velocidad media de 99.3 palabras por minuto, con enunciados de longitud media de 25.6 palabras. No hubo pausas largas, y mantuvo un discurso coherente y natural. La fluidez fue sólida, lo que corresponde a un nivel B1.2.",
-      "grammar": "El alumno cometió errores menores en preposiciones (ej. 'ir en una tienda' → 'ir a una tienda') y en el uso del subjuntivo (ej. 'quiere que vamos' → 'quiere que vayamos'). Aunque estos errores no afectaron la comprensión, indican que aún hay margen de mejora en estructuras gramaticales más complejas. El uso de tiempos verbales fue variado y correcto, lo que refleja un buen dominio de la gramática a nivel B1.2.",
-      "vocabulary": "El alumno utilizó un vocabulario diverso y preciso, con una diversidad léxica de 0.87. Usó expresiones propias de América Latina (ej. 'ahorita', 'chévere') sin errores, lo que muestra un buen dominio del léxico. No se detectaron galicismos ni palabras inventadas que afectaran la comprensión.",
-      "pronunciation": "La pronunciación no se evaluó con suficiente precisión debido a la falta de datos claros de transcripción de palabras mal pronunciadas. Sin embargo, la confianza media de Whisper fue de 0.86, lo que sugiere una pronunciación clara pero aún en desarrollo. Se estima un nivel B1.1.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas, formulando preguntas propias y manteniendo una conversación dinámica. No hubo necesidad de aclaraciones ni repeticiones, lo que indica un buen nivel de interacción a nivel B1.2."
+      "listening": "El alumno entendió todas las preguntas del profesor y respondió con pertinencia, sin pedir repetición ni mostrar malentendidos. Su comprensión oral fue clara y adecuada para el nivel B1.2.",
+      "fluency": "El alumno habló con una velocidad de 99.3 palabras por minuto, lo que está dentro del rango esperado para B1. Sus enunciados tenían una longitud media de 25.6 palabras, y no hubo pausas largas. Su fluidez fue sólida y coherente.",
+      "grammar": "El alumno cometió errores en el uso del subjuntivo (e6) y en preposiciones (e5), lo que afectó ligeramente su corrección gramatical. Aunque intentó estructuras más complejas, los errores presentes reducen la nota a 12, lo que corresponde a un nivel B1.1.",
+      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.87. No usó palabras francesas ni pidió ayuda en francés, lo que indica un buen dominio del léxico para el nivel B1.2.",
+      "pronunciation": "La confianza media de Whisper fue de 0.86, lo que sugiere una pronunciación clara y comprensible. No hubo errores graves de pronunciación que afectaran la comprensión.",
+      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas y formulando preguntas propias. Mantuvo una conversación viva y natural, lo que corresponde a un nivel B1.2."
      }
     }
    ],
    "failed_passes": 0,
-   "within": 12,
+   "within": 18,
    "total": 18,
    "spread": {
     "listening": 0.0,
     "fluency": 0.0,
     "grammar": 0.0,
-    "vocabulary": 0.0,
+    "vocabulary": 2.0,
     "pronunciation": 0.0,
     "interaction": 0.0
    },
-   "max_spread": 0.0
+   "max_spread": 2.0
   },
   {
    "file": "b2.json",
@@ -509,95 +509,95 @@
    "passes": [
     {
      "grades": {
-      "listening": 16.0,
-      "fluency": 16.5,
-      "grammar": 15.0,
+      "listening": 14.0,
+      "fluency": 16.0,
+      "grammar": 14.0,
       "vocabulary": 16.0,
       "pronunciation": 14.0,
-      "interaction": 16.5
+      "interaction": 16.0
      },
      "levels": {
-      "listening": "B2.2",
+      "listening": "B2.1",
       "fluency": "B2.2",
       "grammar": "B2.1",
       "vocabulary": "B2.2",
       "pronunciation": "B2.1",
       "interaction": "B2.2"
      },
-     "average": 15.775,
+     "average": 15.0,
      "global_level": "B2.2",
-     "seconds": 98.0,
+     "seconds": 54.7,
      "sections": {},
-     "comment": "Cantin, tu conversación fue muy clara, fluida y rica en contenido. Mostraste una gran capacidad de expresión y una comprensión sólida del tema. Tu interacción fue muy activa, lo que demuestra un dominio avanzado de esta competencia. Sigue así, pero no olvides trabajar en pequeños detalles gramaticales como 'por' vs. 'para' y 'le' vs. 'les'.",
+     "comment": "Tu as répondu avec beaucoup de clarté et de confiance. Tu as bien structuré tes idées et tu as montré une grande capacité à interagir. Attention à quelques petits détails comme « formación por eso » qui devrait être « formación para eso ». Continue comme ça, tu progresses très bien !",
      "justifications": {
-      "listening": "El alumno entendió todas las preguntas del profesor sin pedir repetición, respondió con pertinencia y mostró una comprensión clara del tema. No hubo errores en la comprensión oral, lo que indica un dominio sólido de esta competencia.",
-      "fluency": "El alumno habló con una fluidez notable, mantuvo un ritmo constante, usó enunciados de longitud media y avanzada, y no hubo pausas largas. La velocidad de habla fue adecuada (117 palabras por minuto), lo que indica una excelente capacidad de expresión.",
-      "grammar": "El alumno cometió errores menores en el uso de preposiciones ('por' vs. 'para') y pronombres ('le' vs. 'les'), pero estos no afectaron la comprensión. Usó una variedad de tiempos verbales y estructuras gramaticales, lo que demuestra un buen dominio de la gramática a este nivel.",
-      "vocabulary": "El alumno usó un léxico diverso y preciso, con expresiones propias de América Latina ('genial', 'chévere', 'platicar', 'ahorita'). No hubo uso de galicismos ni palabras inventadas, lo que indica un buen dominio del léxico a este nivel.",
-      "pronunciation": "La pronunciación fue clara y comprensible, con una confianza media de 0.9 según Whisper. No hubo errores evidentes en la transcripción, lo que sugiere una pronunciación sólida, aunque no destacada.",
-      "interaction": "El alumno interactuó de manera activa, respondió con profundidad a las preguntas, hizo preguntas al profesor, y mantuvo una conversación dinámica. Mostró interés en el tema y se involucró plenamente en la interacción."
+      "listening": "El alumno entendió todas las preguntas del profesor y respondió con pertinencia, sin pedir repetición ni mostrar malentendidos. Su comprensión fue clara y adecuada para el nivel B2.1.",
+      "fluency": "El alumno habló con una velocidad de 117 palabras por minuto, lo que supera el nivel B2 esperado (110). Sus enunciados eran largos y coherentes, sin pausas largas ni uso del francés. Muestra una fluidez sólida y por encima del nivel objetivo.",
+      "grammar": "El alumno cometió 0.45 errores por 100 palabras, principalmente en preposiciones y pronombres. Aunque hubo errores leves, no afectaron la comprensión y el alumno intentó estructuras gramaticales variadas, lo que justifica una nota sólida en B2.1.",
+      "vocabulary": "El alumno usó un léxico diverso y preciso, con expresiones como «fomentar la comparación constante», «leer mucho más», «transformar muchos trabajos». No usó palabras francesas ni pidió ayuda en francés, lo que indica un buen dominio del léxico para el nivel B2.2.",
+      "pronunciation": "La confianza media de Whisper fue de 0.9, lo que sugiere una pronunciación clara y comprensible. No hubo errores evidentes ni palabras mal transcritas, lo que justifica una nota sólida en B2.1.",
+      "interaction": "El alumno respondió con naturalidad, hizo preguntas propias, y mantuvo una conversación viva. Por ejemplo, cuando el profesor cambió de tema, el alumno respondió con entusiasmo y propuso hablar de política en la próxima sesión. Muestra una interacción claramente por encima del nivel B2.1."
      }
     },
     {
      "grades": {
-      "listening": 16.0,
-      "fluency": 16.5,
-      "grammar": 15.0,
+      "listening": 14.0,
+      "fluency": 16.0,
+      "grammar": 14.0,
       "vocabulary": 16.0,
-      "pronunciation": 14.0,
-      "interaction": 17.0
+      "pronunciation": 15.0,
+      "interaction": 16.0
      },
      "levels": {
-      "listening": "B2.2",
+      "listening": "B2.1",
       "fluency": "B2.2",
       "grammar": "B2.1",
       "vocabulary": "B2.2",
       "pronunciation": "B2.1",
       "interaction": "B2.2"
      },
-     "average": 15.85,
+     "average": 15.1,
      "global_level": "B2.2",
-     "seconds": 58.9,
+     "seconds": 38.1,
      "sections": {},
-     "comment": "Cantin, tu conversación fue muy clara, coherente y rica en contenido. Muestras un buen dominio del español, con una fluidez excelente y una interacción muy activa. Tu vocabulario es diverso y preciso, y aunque cometiste algunos errores leves en gramática, no afectaron la comprensión. ¡Sigue así y pronto estarás en el nivel B2.2!",
+     "comment": "Tu as répondu avec beaucoup de clarté et de confiance. Tu as bien structuré tes idées et tu as montré une grande capacité à interagir. Attention toutefois à quelques erreurs mineures comme « formación por eso » qui devrait être « formación para eso ». Continue comme ça, tu es sur une bonne voie !",
      "justifications": {
-      "listening": "El alumno entendió perfectamente las preguntas del profesor, no pidió repetir ni aclaraciones, y respondió con pertinencia. No hubo errores de comprensión oral, y la interacción fue fluida y natural.",
-      "fluency": "El alumno habló con una velocidad media de 117 palabras por minuto, con enunciados de longitud media de 44.7 palabras. No hubo pausas largas, y mantuvo un discurso coherente y continuo. Usó correctamente el español sin recurrir al francés.",
-      "grammar": "El alumno cometió 0.45 errores por 100 palabras, principalmente en la categoría de 'por_para' y 'pronombres'. Estos errores son leves y no afectan la comprensión. Usó una variedad de tiempos verbales, incluyendo el subjuntivo, lo que demuestra un buen dominio gramatical.",
-      "vocabulary": "El alumno usó un léxico diverso y preciso, con una diversidad léxica de 0.862. Empleó expresiones propias de América Latina, como 'ahorita', 'chévere', y 'platicar', aunque no se usaron en esta sesión. No hubo uso de galicismos ni palabras inventadas.",
-      "pronunciation": "La pronunciación fue clara y comprensible, con una confianza media de 0.9 según Whisper. No hubo errores evidentes de pronunciación ni palabras mal transcritas. Sin embargo, no se detectaron suficientes datos para subir la nota más allá de 14.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a las preguntas, haciendo comentarios, y manteniendo una conversación viva. También mostró interés en temas como la política en México, lo que demuestra una buena capacidad de interacción."
+      "listening": "El alumno entendió todas las preguntas del profesor y respondió con pertinencia, sin pedir repetición ni mostrar malentendidos. Su comprensión fue clara y adecuada al nivel B2.1.",
+      "fluency": "El alumno habló con una velocidad de 117 palabras por minuto, lo que supera el promedio esperado para B2. Sus enunciados eran largos y coherentes, sin pausas largas ni uso del francés. Muestra una fluidez sólida y claramente por encima del nivel objetivo.",
+      "grammar": "El alumno cometió 0.45 errores por 100 palabras, principalmente en preposiciones y pronombres. Aunque hubo errores leves, no afectaron la comprensión y el alumno intentó estructuras gramaticales variadas, lo que le da un buen puntaje en gramática.",
+      "vocabulary": "El alumno usó un léxico diverso y preciso, con expresiones como «fomentar la comparación constante», «leer mucho más», «transformar muchos trabajos». No usó palabras francesas ni pidió ayuda en francés, lo que indica un buen dominio del vocabulario.",
+      "pronunciation": "La confianza media de Whisper fue de 0.9, lo que sugiere una pronunciación clara y comprensible. No hubo errores evidentes ni palabras mal transcritas, lo que respalda una nota alta en pronunciación.",
+      "interaction": "El alumno respondió con naturalidad, hizo preguntas, relanzó la conversación y mostró interés en el tema. Su interacción fue activa y fluida, sin depender del profesor ni usar frases mínimas."
      }
     },
     {
      "grades": {
-      "listening": 16.0,
-      "fluency": 16.5,
-      "grammar": 15.0,
-      "vocabulary": 16.0,
+      "listening": 14.0,
+      "fluency": 16.0,
+      "grammar": 14.0,
+      "vocabulary": 15.0,
       "pronunciation": 14.0,
-      "interaction": 17.0
+      "interaction": 14.0
      },
      "levels": {
-      "listening": "B2.2",
+      "listening": "B2.1",
       "fluency": "B2.2",
       "grammar": "B2.1",
       "vocabulary": "B2.2",
       "pronunciation": "B2.1",
       "interaction": "B2.2"
      },
-     "average": 15.85,
+     "average": 14.55,
      "global_level": "B2.2",
-     "seconds": 60.6,
+     "seconds": 36.2,
      "sections": {},
-     "comment": "Cantin, tu conversación fue muy clara, coherente y rica en contenido. Muestras un dominio sólido del español, con una fluidez excelente y una interacción muy activa. Tu vocabulario es diverso y preciso, y aunque cometiste algunos errores leves en gramática, no afectaron la comprensión. ¡Sigue así y pronto estarás en B2.2!",
+     "comment": "Tu as répondu avec clarté et confiance, et tu as montré une excellente capacité à interagir. Tu as utilisé un vocabulaire riche et des structures grammaticales variées. Attention toutefois à quelques erreurs mineures comme « formación por eso » au lieu de « formación para eso ».",
      "justifications": {
-      "listening": "El alumno entendió perfectamente las preguntas del profesor sin pedir repetición ni aclaración, respondiendo con pertinencia y profundidad. No hubo errores de comprensión oral, y el historial de 14.5 se supera claramente en esta sesión.",
-      "fluency": "El alumno habló con una fluidez muy buena, con una velocidad media de 117 palabras por minuto, enunciados largos y coherentes, sin pausas largas ni uso del francés. La interacción fue dinámica y natural.",
-      "grammar": "El alumno cometió 0.45 errores por 100 palabras, principalmente en errores leves de 'por/para' y pronombres. Aunque no hay errores graves que impidan la comprensión, hay margen de mejora en la precisión gramatical. La media histórica era 14.0, por lo que se mantiene en el mismo nivel.",
-      "vocabulary": "El alumno usó un léxico diverso y preciso, con una diversidad léxica de 0.862. Usó expresiones propias de América Latina como 'ahorita', 'platicar', etc., sin errores de variante. Su vocabulario fue adecuado y enriquecedor.",
-      "pronunciation": "La pronunciación fue clara y comprensible, con una confianza media de 0.9 según Whisper. No hubo errores evidentes de transcripción, por lo que se mantiene en el nivel B2.1.",
-      "interaction": "El alumno interactuó de manera activa, respondiendo con profundidad, preguntando, y manteniendo una conversación viva. Reaccionó bien a las preguntas del profesor y mostró interés en el tema."
+      "listening": "El alumno entendió todas las preguntas del profesor y respondió con pertinencia, sin pedir repetición ni mostrar malentendidos. Su comprensión oral fue clara y adecuada para el nivel B2.1.",
+      "fluency": "El alumno habló con una velocidad de 117 palabras por minuto, lo que supera el nivel B2 esperado (110). Sus enunciados eran largos y coherentes, sin pausas largas ni uso del francés. Muestra una fluidez sólida y por encima del nivel objetivo.",
+      "grammar": "El alumno cometió 0.45 errores por 100 palabras, principalmente en preposiciones y pronombres. Aunque no son errores graves, se observa una buena dominio de estructuras gramaticales del nivel B2.1, con uso de tiempos verbales complejos como el subjuntivo.",
+      "vocabulary": "El alumno usó un léxico diverso y preciso, con expresiones como «fomentar la comparación constante», «leer mucho más», «transformar muchos trabajos». No se detectaron palabras francesas ni uso de galicismos. Su vocabulario es sólido y muestra un nivel por encima del B2.1.",
+      "pronunciation": "La confianza media de Whisper fue de 0.9, lo que sugiere una pronunciación clara y comprensible. No se detectaron errores graves de pronunciación ni palabras mal transcritas. El alumno se expresa con claridad y naturalidad.",
+      "interaction": "El alumno respondió con naturalidad a las preguntas del profesor, hizo preguntas propias («¿La próxima vez podemos hablar de política?») y mantuvo una conversación viva y participativa. Muestra una interacción fluida y por encima del nivel B2.1."
      }
     }
    ],
@@ -608,11 +608,11 @@
     "listening": 0.0,
     "fluency": 0.0,
     "grammar": 0.0,
-    "vocabulary": 0.0,
-    "pronunciation": 0.0,
-    "interaction": 0.5
+    "vocabulary": 1.0,
+    "pronunciation": 1.0,
+    "interaction": 2.0
    },
-   "max_spread": 0.5
+   "max_spread": 2.0
   },
   {
    "file": "examen_placement.json",
@@ -630,128 +630,128 @@
    "passes": [
     {
      "grades": {
-      "listening": 16.0,
-      "fluency": 14.5,
-      "grammar": 12.0,
-      "vocabulary": 15.0,
+      "listening": 12.0,
+      "fluency": 13.0,
+      "grammar": 11.0,
+      "vocabulary": 13.0,
       "pronunciation": 12.0,
-      "interaction": 16.0
+      "interaction": 13.0
      },
      "levels": {
-      "listening": "B1.2",
-      "fluency": "B1.2",
-      "grammar": "B1.1",
-      "vocabulary": "B1.2",
-      "pronunciation": "B1.1",
-      "interaction": "B1.2"
+      "listening": "B1.1",
+      "fluency": "B1.1",
+      "grammar": "A2.2",
+      "vocabulary": "B1.1",
+      "pronunciation": "A2.2",
+      "interaction": "B1.1"
      },
-     "average": 14.35,
-     "global_level": "B1.2",
-     "seconds": 168.7,
+     "average": 12.3,
+     "global_level": "B1.1",
+     "seconds": 104.5,
      "sections": {
-      "charla": 15.0,
-      "comprension": 14.0,
-      "gramatica": 13.0,
-      "rol": 16.0,
-      "opinion": 15.0
+      "charla": 13.0,
+      "comprension": 12.0,
+      "gramatica": 11.0,
+      "rol": 14.0,
+      "opinion": 13.0
      },
-     "comment": "Votre niveau est solide, avec une bonne compréhension orale et une interaction naturelle. Vous avez besoin de travailler davantage le subjonctif pour progresser davantage.",
+     "comment": "Tu as répondu avec clarté et confiance. Tu as bien compris les questions et t’es exprimé de manière fluide.",
      "justifications": {
-      "listening": "El alumno entendió bien las preguntas de comprensión oral, respondió con pertinencia y solo cometió un error en la comprensión de la última pregunta (creyó que el jefe estaba enojado, cuando en realidad no lo estaba). Aciertos_comprension: 2/3, lo que indica un buen nivel de comprensión oral.",
-      "fluency": "El alumno habló con una velocidad media (84.8 palabras por minuto), con enunciados de longitud media (24.8 palabras). Solo tuvo 2 pausas largas, lo que indica una buena fluidez. Mantuvo el tema y respondió con naturalidad.",
-      "grammar": "El alumno cometió varios errores de subjuntivo (5 errores en total), lo que indica que aún no domina esta estructura gramatical. Sin embargo, usó correctamente tiempos verbales como el futuro, el condicional y el pretérito perfecto, lo que sugiere un buen nivel de base gramatical. El uso de estructuras como el futuro de subjuntivo (\"Si tuviera un mes\") muestra un intento de usar estructuras más complejas.",
-      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.837. Usó expresiones como \"me gustó mucho el país\", \"me encanta viajar\" y \"me aburro rápidamente\", lo que muestra un buen dominio del léxico. No se detectaron galicismos ni errores graves de vocabulario.",
-      "pronunciation": "La pronunciación no se evaluó con datos claros, pero la confianza_media_whisper fue de 0.808, lo que sugiere una pronunciación clara y comprensible. No se detectaron errores graves de pronunciación en la transcripción.",
-      "interaction": "El alumno interactuó con naturalidad, respondió a todas las preguntas, mantuvo el tema y mostró interés en la conversación. No pidió ayuda ni repeticiones, lo que indica una buena capacidad de interacción."
+      "listening": "El alumno entendió bien las preguntas y respondió con pertinencia, sin pedir repetición. Aciertos de comprensión: 2/3, lo que corresponde a un nivel B1.1.",
+      "fluency": "El alumno habló con una velocidad media de 84.8 palabras por minuto, lo que está en el rango de B1. La longitud media de los enunciados fue adecuada, con solo 2 pausas largas.",
+      "grammar": "El alumno cometió 1.69 errores por 100 palabras, principalmente en el uso del subjuntivo. Aunque intentó estructuras como el futuro y el condicional, cometió errores en su uso. El nivel de las estructuras más difíciles usadas correctamente es A2.2.",
+      "vocabulary": "El alumno usó un léxico diverso y adecuado, con una diversidad léxica de 0.837. No usó palabras francesas ni pidió ayuda en francés, lo que indica un buen dominio del léxico.",
+      "pronunciation": "La confianza media de Whisper fue de 0.808, lo que corresponde a una nota de 12. La pronunciación fue clara, aunque no destacó por su precisión.",
+      "interaction": "El alumno respondió a las preguntas con naturalidad, hizo preguntas y mantuvo una conversación viva. Mostró una buena interacción con el profesor."
      }
     },
     {
      "grades": {
-      "listening": 14.0,
-      "fluency": 16.0,
-      "grammar": 12.0,
-      "vocabulary": 16.0,
+      "listening": 12.0,
+      "fluency": 13.0,
+      "grammar": 11.0,
+      "vocabulary": 13.0,
       "pronunciation": 12.0,
-      "interaction": 16.0
+      "interaction": 13.0
      },
      "levels": {
-      "listening": "B1.2",
-      "fluency": "B1.2",
-      "grammar": "B1.1",
-      "vocabulary": "B1.2",
+      "listening": "B1.1",
+      "fluency": "B1.1",
+      "grammar": "A2.2",
+      "vocabulary": "B1.1",
       "pronunciation": "B1.1",
-      "interaction": "B1.2"
+      "interaction": "B1.1"
      },
-     "average": 14.4,
-     "global_level": "B1.2",
-     "seconds": 98.1,
+     "average": 12.3,
+     "global_level": "B1.1",
+     "seconds": 98.7,
      "sections": {
-      "charla": 16.0,
-      "comprension": 14.0,
-      "gramatica": 12.0,
-      "rol": 16.0,
-      "opinion": 16.0
+      "charla": 13.0,
+      "comprension": 12.0,
+      "gramatica": 11.0,
+      "rol": 14.0,
+      "opinion": 13.0
      },
-     "comment": "Votre niveau est solide, avec une bonne maîtrise de la grammaire et de la prononciation. Vous avez montré une grande confiance et une capacité d'interaction remarquable.",
+     "comment": "Tu as répondu avec clarté et confiance. Tu as bien suivi les questions du professeur et t’es exprimé de manière naturelle.",
      "justifications": {
-      "listening": "El alumno entendió bien las preguntas de comprensión oral, respondió con pertinencia y solo cometió un error en la comprensión de la última pregunta (respondió que el jefe estaba enojado, cuando en realidad no lo estaba). Aciertos_comprension: 2/3, lo que indica un buen nivel de comprensión oral.",
-      "fluency": "El alumno habló con una velocidad media (84.8 palabras por minuto), con enunciados de longitud media (24.8 palabras) y solo dos pausas largas. Mantuvo el discurso de forma coherente y sin interrupciones, lo que indica una buena fluidez.",
-      "grammar": "El alumno cometió varios errores de subjuntivo (5 errores en total) y uno de uso de pronombres. Aunque intentó estructuras gramaticales más complejas (como el subjuntivo en oraciones de consejo y deseo), no las dominó del todo. La estructura más difícil usada correctamente fue el pretérito perfecto compuesto, lo que indica un nivel B1.1 en gramática.",
-      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.837. No se detectaron galicismos ni errores graves de léxico. Usó expresiones propias de América Latina como 'ahorita' o 'chévere' en contextos adecuados, lo que refleja un buen dominio del léxico.",
-      "pronunciation": "La pronunciación no se evaluó con datos claros, pero la confianza_media_whisper fue de 0.808, lo que sugiere una pronunciación clara pero con posibles errores menores. No se detectaron errores graves de pronunciación en la transcripción.",
-      "interaction": "El alumno interactuó activamente con el profesor, respondiendo a todas las preguntas, manteniendo el flujo de la conversación y mostrando interés en el tema. No pidió ayuda ni repeticiones, lo que indica una buena capacidad de interacción."
+      "listening": "El alumno entendió las preguntas del profesor y respondió con pertinencia, sin pedir repetición. Sin embargo, no mostró comprensión de matices ni intervenciones complejas. Aciertos de comprensión: 2/3.",
+      "fluency": "El alumno habló con una velocidad media de 84.8 palabras por minuto, lo que está cerca del nivel B1. Los enunciados tenían una longitud media de 24.8 palabras, con solo 2 pausas largas. El uso del francés fue limitado (20% de porcentaje_frances).",
+      "grammar": "El alumno cometió 1.69 errores por 100 palabras, principalmente en el uso del subjuntivo (1.27 errores por 100 palabras). Aunque usó estructuras como el futuro próximo, el condicional y el pretérito perfecto, mostró dificultades con el subjuntivo y el uso de ser/estar. El nivel de las estructuras más difíciles usadas correctamente es A2.2.",
+      "vocabulary": "El alumno usó un léxico diverso (0.837 de diversidad léxica) y expresiones como «me gustó mucho el país», «me encanta viajar», «me aburro rápidamente». No usó palabras francesas ni pidió ayuda en francés. Sin embargo, hubo algunos errores menores como «realizar» por «darse cuenta» (no presentes en la transcripción).",
+      "pronunciation": "La confianza media de Whisper fue de 0.808, lo que sugiere una pronunciación clara pero con algunos errores menores. No hay evidencia de errores graves en la transcripción, pero no se puede subir más de 12 sin datos más concretos.",
+      "interaction": "El alumno respondió a las preguntas del profesor con naturalidad, hizo preguntas y mantuvo la conversación viva. Por ejemplo, respondió a la pregunta sobre sus vacaciones y luego preguntó sobre el colega colombiano. Mostró una interacción fluida y participativa."
      }
     },
     {
      "grades": {
-      "listening": 14.0,
-      "fluency": 16.0,
-      "grammar": 12.0,
-      "vocabulary": 16.0,
+      "listening": 12.0,
+      "fluency": 13.0,
+      "grammar": 11.0,
+      "vocabulary": 13.0,
       "pronunciation": 12.0,
-      "interaction": 16.0
+      "interaction": 13.0
      },
      "levels": {
-      "listening": "B1.2",
-      "fluency": "B1.2",
-      "grammar": "B1.1",
-      "vocabulary": "B1.2",
-      "pronunciation": "B1.1",
-      "interaction": "B1.2"
+      "listening": "B1.1",
+      "fluency": "B1.1",
+      "grammar": "A2.2",
+      "vocabulary": "B1.1",
+      "pronunciation": "A2.2",
+      "interaction": "B1.1"
      },
-     "average": 14.4,
-     "global_level": "B1.2",
-     "seconds": 97.9,
+     "average": 12.3,
+     "global_level": "B1.1",
+     "seconds": 92.7,
      "sections": {
-      "charla": 16.0,
-      "comprension": 14.0,
+      "charla": 13.0,
+      "comprension": 11.0,
       "gramatica": 12.0,
-      "rol": 16.0,
-      "opinion": 16.0
+      "rol": 14.0,
+      "opinion": 13.0
      },
-     "comment": "Tu nivel de español es sólido y te permite participar en conversaciones cotidianas con cierta facilidad. Tu vocabulario es amplio y tu pronunciación clara, aunque hay margen de mejora en el uso del subjuntivo.",
+     "comment": "Tu as répondu de manière claire et pertinente à toutes les questions. Tu as montré une bonne capacité à interagir et à exprimer tes idées.",
      "justifications": {
-      "listening": "El alumno entendió bien las preguntas de comprensión oral, respondió con pertinencia y solo cometió un error en la comprensión de la última pregunta (respondió que el jefe estaba enojado, cuando en realidad no lo estaba). Aciertos_comprension: 2/3, lo que indica un buen nivel de comprensión oral.",
-      "fluency": "El alumno habló con una velocidad media de 84.8 palabras por minuto, con enunciados de longitud media de 24.8 palabras. Solo tuvo 2 pausas largas, lo que indica una buena fluidez. Mantuvo el discurso sin interrupciones ni ayuda del profesor.",
-      "grammar": "El alumno cometió 1.27 errores de subjuntivo por cada 100 palabras, lo que indica un uso incorrecto de esta estructura en contextos que requieren subjuntivo. Usó correctamente estructuras como el futuro próximo, el pretérito perfecto y el condicional, lo que sugiere un techo gramatical en B1.1.",
-      "vocabulary": "El alumno usó un vocabulario diverso y preciso, con una diversidad léxica de 0.837. No se detectaron galicismos ni uso incorrecto de variantes. Usó expresiones como 'me gustó mucho el país', 'me encanta viajar', 'me gustaría ver la Patagonia', lo que muestra un buen nivel léxico.",
-      "pronunciation": "La confianza_media_whisper fue de 0.808, lo que sugiere una pronunciación clara pero con algunos errores menores. No se detectaron errores graves de pronunciación, pero se estima que hay margen de mejora.",
-      "interaction": "El alumno respondió con naturalidad a las preguntas del profesor, mantuvo una conversación fluida y participó activamente. No pidió ayuda ni repeticiones, lo que indica una buena interacción."
+      "listening": "El alumno entendió las preguntas del profesor y respondió con pertinencia, sin pedir repetición. Sin embargo, en la sección de comprensión, cometió algunos errores en la interpretación de la historia, como pensar que el jefe de Lucía estaba enojado, lo que indica un nivel básico de comprensión oral.",
+      "fluency": "El alumno habló con una velocidad media de 84.8 palabras por minuto, lo que está dentro del rango esperado para B1. Sus enunciados tenían una longitud media de 24.8 palabras, y solo tuvo 2 pausas largas, lo que indica una buena fluidez.",
+      "grammar": "El alumno cometió 1.69 errores por 100 palabras, principalmente en el uso del subjuntivo (1.27 errores por 100 palabras). Aunque usó estructuras como el futuro próximo y el condicional, que son de nivel B1, no las dominó completamente, lo que limita su nota.",
+      "vocabulary": "El alumno usó un léxico diverso y adecuado, con una diversidad léxica de 0.837. No usó palabras francesas ni pidió ayuda en francés, lo que indica un buen manejo del léxico. Sin embargo, hubo algunos errores menores en el uso de expresiones idiomáticas.",
+      "pronunciation": "La confianza media de Whisper fue de 0.808, lo que sugiere una pronunciación clara pero con algunos errores menores. No hubo palabras mal transcritas evidentes, lo que indica un buen nivel de pronunciación para su nivel.",
+      "interaction": "El alumno respondió a las preguntas del profesor con naturalidad y participó activamente en la conversación. Además, formuló preguntas y relanzó la conversación con facilidad, lo que indica una buena interacción."
      }
     }
    ],
    "failed_passes": 0,
-   "within": 6,
+   "within": 18,
    "total": 18,
    "spread": {
-    "listening": 2.0,
-    "fluency": 1.5,
+    "listening": 0.0,
+    "fluency": 0.0,
     "grammar": 0.0,
-    "vocabulary": 1.0,
+    "vocabulary": 0.0,
     "pronunciation": 0.0,
     "interaction": 0.0
    },
-   "max_spread": 2.0
+   "max_spread": 0.0
   }
  ]
 }
