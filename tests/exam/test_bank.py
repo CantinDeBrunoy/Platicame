@@ -7,8 +7,8 @@ import pytest
 from app.exam.bank import (
     BANK_LEVELS,
     MAX_WORDS,
-    MIN_WORDS,
     MIN_STEM_LETTERS,
+    MIN_WORDS,
     WHOLE_WORD,
     Question,
     bank_level,

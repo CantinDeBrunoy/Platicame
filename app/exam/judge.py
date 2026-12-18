@@ -20,6 +20,7 @@ Le juge ne lève jamais d'exception : en cas d'erreur du LLM, il renvoie `sin_da
 niveau ne bouge pas) avec la raison.
 """
 
+import asyncio
 import json
 import re
 from dataclasses import dataclass
@@ -38,6 +39,9 @@ MIN_WORDS_TO_JUDGE = 3
 FRENCH_RATIO_FAIL = 0.5
 JUDGE_TEMPERATURE = 0.0
 JUDGE_MAX_TOKENS = 120
+# Délai propre au juge : au-delà, verdict `sin_datos`. Sans lui, un appel bloqué (vu en eval)
+# attendrait les 120 s du client et retiendrait les verdicts suivants, appliqués dans l'ordre.
+JUDGE_TIMEOUT_SEC = 15.0
 
 # Demandes d'aide et de répétition (mêmes idées que app.grading.metrics, version courte).
 _HELP_RE = re.compile(
@@ -160,9 +164,11 @@ class LlmJudge:
         *,
         model: str | None = None,
         options: dict[str, Any] | None = None,
+        timeout_sec: float = JUDGE_TIMEOUT_SEC,
     ) -> None:
         self.llm = llm
         self.model = model
+        self.timeout_sec = timeout_sec
         self.options = {"temperature": JUDGE_TEMPERATURE, "num_predict": JUDGE_MAX_TOKENS}
         self.options.update(options or {})
 
@@ -177,18 +183,21 @@ class LlmJudge:
             indicators=json.dumps(indicators(request.answer), ensure_ascii=False),
         )
         try:
-            output = await self.llm.chat_json(
-                [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": "Devuelve solo el JSON."},
-                ],
-                JudgeOutput,
-                model=self.model,
-                options=self.options,
-                schema=JUDGE_SCHEMA,
-            )
+            async with asyncio.timeout(self.timeout_sec):
+                output = await self.llm.chat_json(
+                    [
+                        {"role": "system", "content": system},
+                        {"role": "user", "content": "Devuelve solo el JSON."},
+                    ],
+                    JudgeOutput,
+                    model=self.model,
+                    options=self.options,
+                    schema=JUDGE_SCHEMA,
+                )
         except LLMError as exc:
             return JudgeResult("sin_datos", f"juge indisponible : {exc}"[:200], "juez")
+        except TimeoutError:
+            return JudgeResult("sin_datos", f"juge trop lent (> {self.timeout_sec:g} s)", "juez")
         verdict = verdict_from_output(output, request.level)
         reason = f"{output.nivel_mostrado}, evidencia {output.evidencia}"
         if output.fracaso:

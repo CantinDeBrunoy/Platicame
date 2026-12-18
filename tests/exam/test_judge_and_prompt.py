@@ -1,5 +1,6 @@
 """Tests du juge de l'escalier, de l'escalier seul et de l'assemblage du prompt."""
 
+import asyncio
 import json
 from typing import get_args
 
@@ -96,6 +97,22 @@ async def test_llm_judge_skips_llm_for_code_verdicts_and_survives_errors() -> No
     assert llm.calls == []
     failing = await judge.judge(request("Ayer fui al cine con mi hermana y vimos una película"))
     assert failing.verdict == "sin_datos" and "indisponible" in failing.reason
+
+
+class HangingLLM:
+    """Client dont l'appel ne revient jamais (comme les appels bloqués vus en eval)."""
+
+    async def chat_json(self, *args, **kwargs):
+        await asyncio.Event().wait()
+
+
+async def test_llm_judge_gives_up_after_its_own_timeout() -> None:
+    judge = LlmJudge(HangingLLM(), timeout_sec=0.05)  # type: ignore[arg-type]
+    result = await asyncio.wait_for(
+        judge.judge(request("Ayer fui al cine con mi hermana y vimos una película")), 2
+    )
+    assert result.verdict == "sin_datos" and "lent" in result.reason
+    assert LlmJudge(FakeLLM([])).timeout_sec == 15
 
 
 def test_judge_schema_matches_output_model() -> None:
