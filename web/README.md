@@ -10,10 +10,12 @@ Node 24 et npm 11.
 ```sh
 cd web
 npm ci
-npm run dev          # http://localhost:5173
+npm run dev          # http://127.0.0.1:5173
 ```
 
 Le serveur de dev relaie `/api` vers le backend (`http://127.0.0.1:8000`, ou la variable `PLATICAME_BACKEND`).
+Il n'écoute que sur la machine (`127.0.0.1`) ; pour l'ouvrir au réseau local, le demander explicitement avec
+`PLATICAME_WEB_HOST=0.0.0.0`.
 Pour voir de vraies données, lancer le backend depuis la racine du dépôt :
 
 ```sh
@@ -32,15 +34,15 @@ sont joués par un simulateur scripté ; l'écran l'indique (« Appel simulé »
 
 ## Commandes
 
-| Commande            | Rôle                                         |
-| ------------------- | -------------------------------------------- |
-| `npm run dev`       | serveur de développement                     |
-| `npm run build`     | vérification des types puis build de prod    |
-| `npm run preview`   | sert le build (avec le même relais `/api`)   |
-| `npm run lint`      | ESLint (React, hooks, accessibilité)         |
-| `npm run typecheck` | TypeScript sans émission                     |
-| `npm test`          | Vitest + Testing Library                     |
-| `npm run format`    | Prettier sur `src/`                          |
+| Commande            | Rôle                                       |
+| ------------------- | ------------------------------------------ |
+| `npm run dev`       | serveur de développement                   |
+| `npm run build`     | vérification des types puis build de prod  |
+| `npm run preview`   | sert le build (avec le même relais `/api`) |
+| `npm run lint`      | ESLint (React, hooks, accessibilité)       |
+| `npm run typecheck` | TypeScript sans émission                   |
+| `npm test`          | Vitest + Testing Library                   |
+| `npm run format`    | Prettier sur `src/`                        |
 
 ## Changer le style
 
