@@ -125,7 +125,6 @@ function ExamLive({ examType }: { examType: ExamType }) {
   const { data: profile, error: profileError } = useProfile();
   const call = useCall({ request: { kind: "exam", examType }, learner: profile ? { name: profile.name, level: profile.globalLevel } : null });
   const { start, status, sessionId, source } = call;
-  const [totals, setTotals] = useState<Partial<Record<ExamSectionId, number>>>({});
   const [showAnyway, setShowAnyway] = useState(false);
   const [lastSection, setLastSection] = useState<ExamSectionId | null>(null);
 
@@ -142,7 +141,6 @@ function ExamLive({ examType }: { examType: ExamType }) {
     setLastSection(section);
     setShowAnyway(false);
   }
-  if (section && call.examRemainingSec !== null && totals[section] === undefined) setTotals({ ...totals, [section]: call.examRemainingSec });
 
   const comprehension = section === "comprension";
   const subtitlesVisible = comprehension ? showAnyway : call.subtitles;
@@ -169,79 +167,84 @@ function ExamLive({ examType }: { examType: ExamType }) {
         </p>
       ) : null}
 
-      <ol className="mx-auto mt-4 grid w-full max-w-[1060px] list-none grid-cols-5 gap-2.5 px-6 max-md:gap-1.5 max-md:px-3" aria-label="Épreuves">
+      <ol className="mx-auto mt-6 flex w-full max-w-[860px] list-none px-6 max-md:px-3" aria-label="Épreuves">
         {SECTION_ORDER.map((s, i) => {
           const done = call.completedSections.includes(s);
           const current = s === section;
-          const total = totals[s] ?? 240;
-          const progress = current && call.examRemainingSec !== null ? 1 - call.examRemainingSec / total : done ? 1 : 0;
           return (
-            <li key={s} aria-current={current ? "step" : undefined} className="flex flex-col gap-2">
-              <span className="h-1.5 overflow-hidden rounded-full bg-line">
-                <span className={cn("block h-full rounded-full", done ? "bg-success" : "bg-accent")} style={{ width: `${Math.round(progress * 100)}%` }} />
+            <li key={s} aria-current={current ? "step" : undefined} className="relative flex flex-1 flex-col items-center gap-2 text-center">
+              {i > 0 ? (
+                <span aria-hidden="true" className={cn("absolute top-[17px] right-1/2 left-[-50%] h-0.5", done || current ? "bg-success-line" : "bg-line")} />
+              ) : null}
+              <span
+                className={cn(
+                  "relative z-10 flex size-9 flex-none items-center justify-center rounded-full border-2 text-sm font-bold num",
+                  done
+                    ? "border-success bg-success text-on-success"
+                    : current
+                      ? "border-accent bg-accent text-on-accent"
+                      : "border-line-strong bg-bg text-ink-2",
+                )}
+              >
+                {done ? <Check className="size-4" aria-hidden="true" /> : i + 1}
               </span>
-              <span className={cn("flex items-center gap-2 text-sm font-semibold", current ? "text-ink" : "text-ink-2")}>
-                <span
-                  className={cn(
-                    "flex size-[22px] flex-none items-center justify-center rounded-full border text-xs",
-                    done ? "border-success bg-success text-on-success" : current ? "border-accent text-accent" : "border-line-strong",
-                  )}
-                >
-                  {done ? <Check className="size-3.5" aria-hidden="true" /> : i + 1}
-                </span>
-                <span className="max-md:sr-only" lang="es">
-                  {SECTION_LABEL[s]}
-                </span>
-                {current && call.examRemainingSec !== null ? (
-                  <span className="ml-auto inline-flex items-center gap-1 text-accent num max-lg:hidden">
-                    <Clock className="size-3.5" aria-hidden="true" />
-                    {clock(call.examRemainingSec)}
-                  </span>
-                ) : null}
+              <span className={cn("text-sm font-semibold max-md:sr-only", current ? "text-ink" : "text-ink-2")} lang="es">
+                {SECTION_LABEL[s]}
               </span>
+              {current && call.examRemainingSec !== null ? (
+                <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent-strong num max-md:hidden">
+                  <Clock className="size-3.5" aria-hidden="true" />
+                  {clock(call.examRemainingSec)}
+                </span>
+              ) : null}
             </li>
           );
         })}
       </ol>
 
-      <main className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-8 text-center max-md:px-4">
-        <div className="portrait-rings">
-          <div className="portrait">
-            <ProfeScene />
-          </div>
-        </div>
-        <p className="m-0 flex items-center gap-2 font-semibold text-ink-2" role="status">
-          <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-          {status === "live" ? STATE_EXAM[call.state] : "Connexion…"}
-          {section ? (
-            <span className="md:hidden">
-              {" "}
-              · {SECTION_LABEL[section]} {call.examRemainingSec !== null ? clock(call.examRemainingSec) : ""}
-            </span>
-          ) : null}
-        </p>
-        {info ? (
-          <div>
-            <p className="m-0 text-lg text-ink">{info.fr}</p>
-            <p className="m-0 text-ink-2" lang="es">
-              {info.es}
-            </p>
-          </div>
-        ) : null}
-        <div className="flex w-full max-w-[640px] flex-col gap-2.5" aria-live="polite">
-          {subtitlesVisible ? (
-            bubbles.map((b) => <Bubble key={b.turnIndex} entry={b} className="!max-w-full !text-[17px] text-left" />)
-          ) : (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-card border border-dashed border-line-strong px-5 py-4 text-left text-sm text-ink-2">
-              <CaptionsOff className="size-5 flex-none" aria-hidden="true" />
-              <span className="min-w-[180px] flex-1">{comprehension ? "Sous-titres masqués pendant l'épreuve de compréhension." : "Sous-titres masqués."}</span>
-              {comprehension ? (
-                <Button size="sm" onClick={() => setShowAnyway(true)}>
-                  Afficher quand même
-                </Button>
-              ) : null}
+      <main className="relative flex flex-1 flex-col items-center justify-center px-6 py-6 text-center max-md:px-3">
+        <ExamLeaves />
+        <div className="relative flex w-full max-w-[760px] flex-col items-center gap-5 rounded-scene border border-line bg-surface px-8 py-8 shadow-scene max-md:px-4 max-md:py-6">
+          <div className="portrait-rings">
+            <div className="portrait">
+              <ProfeScene />
             </div>
-          )}
+          </div>
+          <p className="m-0 flex items-center gap-2 font-semibold text-ink-2" role="status">
+            <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
+            {status === "live" ? STATE_EXAM[call.state] : "Connexion…"}
+            {section ? (
+              <span className="md:hidden">
+                {" "}
+                · {SECTION_LABEL[section]} {call.examRemainingSec !== null ? clock(call.examRemainingSec) : ""}
+              </span>
+            ) : null}
+          </p>
+          {info ? (
+            <div>
+              <p className="m-0 text-lg text-ink">{info.fr}</p>
+              <p className="m-0 text-ink-2" lang="es">
+                {info.es}
+              </p>
+            </div>
+          ) : null}
+          <div className="flex w-full max-w-[640px] flex-col gap-2.5" aria-live="polite">
+            {subtitlesVisible ? (
+              bubbles.map((b) => <Bubble key={b.turnIndex} entry={b} className="!max-w-full !text-[17px] text-left" />)
+            ) : (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-card border border-dashed border-line-strong px-5 py-4 text-left text-sm text-ink-2">
+                <CaptionsOff className="size-5 flex-none" aria-hidden="true" />
+                <span className="min-w-[180px] flex-1">
+                  {comprehension ? "Sous-titres masqués pendant l'épreuve de compréhension." : "Sous-titres masqués."}
+                </span>
+                {comprehension ? (
+                  <Button size="sm" onClick={() => setShowAnyway(true)}>
+                    Afficher quand même
+                  </Button>
+                ) : null}
+              </div>
+            )}
+          </div>
         </div>
       </main>
 
@@ -303,5 +306,30 @@ function RoundButton({
         {label}
       </span>
     </div>
+  );
+}
+
+/** Feuillages discrets dans les coins de l'examen (motif végétal de la direction). */
+function ExamLeaves() {
+  const leaves = (
+    <>
+      <path fill="currentColor" d="M0 200C20 150 60 110 120 90 90 130 50 170 0 200Z" />
+      <path fill="currentColor" d="M0 200C10 140 10 90 40 30c10 60 0 120-40 170Z" />
+      <path fill="currentColor" d="M0 200c40-20 100-30 170-10-60 10-110 10-170 10Z" />
+    </>
+  );
+  return (
+    <>
+      <svg aria-hidden="true" viewBox="0 0 200 200" className="pointer-events-none absolute bottom-0 left-0 size-56 text-success-soft max-md:hidden">
+        {leaves}
+      </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 200"
+        className="pointer-events-none absolute right-0 bottom-0 size-56 -scale-x-100 text-success-soft max-md:hidden"
+      >
+        {leaves}
+      </svg>
+    </>
   );
 }

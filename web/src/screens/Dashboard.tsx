@@ -1,4 +1,4 @@
-import { BookCopy, Check, ChevronDown, Flame, Lock, Phone, Sparkles, Target, X } from "lucide-react";
+import { ArrowRight, BookCopy, Check, ChevronDown, Flame, Lock, Phone, Sparkles, Target, X } from "lucide-react";
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { api } from "@/api/client";
@@ -89,7 +89,13 @@ function CallHero({ profile }: { profile: Profile }) {
   const call = () => navigate(mode === "roleplay" ? "/scenarios" : `/appel?mode=${mode}`);
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden rounded-card bg-hero p-8 text-on-hero max-md:p-6">
-      <span aria-hidden="true" className="pointer-events-none absolute -top-16 -right-10 size-64 rounded-full border-[28px] border-hero-2" />
+      <svg aria-hidden="true" viewBox="0 0 200 200" className="pointer-events-none absolute -right-6 -bottom-10 size-72 text-hero-2 max-md:size-52">
+        <path fill="currentColor" d="M100 200C92 160 90 110 100 40c10 70 8 120 0 160Z" />
+        <path fill="currentColor" d="M96 200C70 170 40 140 26 96c30 24 56 56 70 104Z" />
+        <path fill="currentColor" d="M104 200c26-30 56-60 70-104-30 24-56 56-70 104Z" />
+        <path fill="currentColor" d="M92 200C62 196 28 186 4 164c30 0 60 12 88 36Z" />
+        <path fill="currentColor" d="M108 200c30-4 64-14 88-36-30 0-60 12-88 36Z" />
+      </svg>
       <p id="hero-title" className="eyebrow relative !text-on-hero-2">
         Profe est disponible
       </p>
@@ -100,12 +106,11 @@ function CallHero({ profile }: { profile: Profile }) {
         <button
           type="button"
           onClick={call}
-          className="inline-flex min-h-[60px] items-center gap-3 rounded-full bg-raised py-2 pr-7 pl-2 font-display text-[22px] font-extrabold text-accent-strong max-md:w-full"
+          className="inline-flex min-h-[60px] items-center justify-center gap-3 rounded-full bg-accent px-8 font-display text-[22px] font-bold text-on-accent shadow-key transition-colors hover:bg-accent-strong max-md:w-full"
         >
-          <span className="flex size-11 items-center justify-center rounded-full bg-accent text-on-accent" aria-hidden="true">
-            <Phone className="size-5" />
-          </span>
+          <Phone className="size-5" aria-hidden="true" />
           Appeler Profe
+          <ArrowRight className="size-5" aria-hidden="true" />
         </button>
         <label className="flex flex-col gap-1.5 text-sm font-semibold max-md:w-full">
           Mode de l'appel
@@ -113,7 +118,7 @@ function CallHero({ profile }: { profile: Profile }) {
             <select
               value={mode}
               onChange={(e) => setMode(e.target.value as CallMode)}
-              className="min-h-12 w-[220px] appearance-none rounded-[14px] border border-on-hero-2/40 bg-hero-2 px-4 pr-10 font-semibold text-on-hero max-md:w-full"
+              className="min-h-12 w-[220px] appearance-none rounded-[14px] border border-line bg-surface px-4 pr-10 font-semibold text-ink max-md:w-full"
             >
               {CALL_MODES.map((m) => (
                 <option key={m} value={m}>

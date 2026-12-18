@@ -168,7 +168,7 @@ function TopErrors({ report }: { report: SessionReport }) {
         title={<span id="errors-title">{showAll ? "Toutes les erreurs" : "Top 3 des erreurs"}</span>}
         aside={
           report.allErrors.length > report.topErrors.length ? (
-            <button type="button" className="text-sm text-accent underline underline-offset-[3px]" onClick={() => setShowAll((v) => !v)}>
+            <button type="button" className="text-sm font-semibold text-accent-strong underline underline-offset-[3px]" onClick={() => setShowAll((v) => !v)}>
               {showAll ? "Revenir au top 3" : `Voir les ${report.allErrors.length} erreurs`}
             </button>
           ) : null
@@ -245,7 +245,7 @@ function TranscriptCard({ report }: { report: SessionReport }) {
       />
       <Transcript lines={report.transcript} errors={report.allErrors} limit={all ? undefined : TRANSCRIPT_PREVIEW} />
       {more ? (
-        <button type="button" className="mt-3 text-sm text-accent underline underline-offset-[3px]" onClick={() => setAll((v) => !v)}>
+        <button type="button" className="mt-3 text-sm font-semibold text-accent-strong underline underline-offset-[3px]" onClick={() => setAll((v) => !v)}>
           {all ? "Réduire la transcription" : `Afficher toute la transcription (${report.transcript.length} répliques)`}
         </button>
       ) : null}

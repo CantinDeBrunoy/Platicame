@@ -106,7 +106,7 @@ function ScenarioCard({ s, above }: { s: Scenario; above: boolean }) {
         </p>
       </div>
       <details className="group text-sm">
-        <summary className="cursor-pointer list-none font-semibold text-accent marker:hidden">
+        <summary className="cursor-pointer list-none font-semibold text-accent-strong marker:hidden">
           <span className="inline-flex items-center gap-1">
             La situation <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
           </span>

@@ -219,7 +219,7 @@ export function NotesTab({ sessions }: { sessions: SessionReport[] }) {
                   <td className="px-3.5 py-3">
                     <Link
                       to={sessionLink(s)}
-                      className={cn("font-semibold no-underline hover:underline", s.mode === "exam" ? "text-[var(--level-b2)]" : "text-ink")}
+                      className={cn("font-semibold no-underline hover:underline", s.mode === "exam" ? "text-[var(--level-c2-ink)]" : "text-ink")}
                     >
                       {s.mode === "exam" ? "Examen de départ" : MODE_LABEL[s.mode]}
                     </Link>
@@ -292,12 +292,12 @@ export function GradeLegend() {
 // ---------------------------------------------------------------------------
 
 const LINE_COLORS: Record<SkillId, string> = {
-  listening: "var(--level-c1)",
+  listening: "var(--level-a1-solid)",
   fluency: "var(--accent)",
-  grammar: "var(--level-b2)",
+  grammar: "var(--level-b2-solid)",
   vocabulary: "var(--success)",
   pronunciation: "var(--highlight)",
-  interaction: "var(--level-c2)",
+  interaction: "var(--level-c2-solid)",
 };
 
 function ProgressionTab({ sessions }: { sessions: SessionReport[] }) {
