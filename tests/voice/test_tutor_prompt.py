@@ -57,3 +57,10 @@ def test_prompt_forbids_explicit_corrections_in_recast_mode() -> None:
     prompt = build_tutor_prompt(TutorProfile())
     assert "PROHIBIDO decir que hubo un error" in prompt
     assert "Estáis" not in prompt  # pas de vosotros dans la bouche de Profe
+
+
+def test_prompt_forbids_written_laughs_and_keeps_turns_short() -> None:
+    # Test humain : « jaja » lu à voix haute et tours de 4–5 phrases en B1.
+    prompt = build_tutor_prompt(TutorProfile(), "free")
+    assert "NUNCA escribas risas ni onomatopeyas (jaja, jeje" in prompt
+    assert "En A1, A2 y B1: una o dos frases cortas, veinte palabras" in prompt
