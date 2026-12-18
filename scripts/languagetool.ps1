@@ -4,8 +4,8 @@
 
 .DESCRIPTION
     Actions :
-      install : telecharge LanguageTool-stable.zip depuis languagetool.org (environ 250 Mo)
-                apres confirmation, puis l'extrait dans -InstallDir.
+      install : telecharge LanguageTool-<Version>.zip depuis languagetool.org (environ 250 Mo)
+                apres confirmation, verifie son empreinte SHA-256, puis l'extrait dans -InstallDir.
       start   : lance le serveur HTTP de LanguageTool sur -Port (8010 par defaut, comme
                 PLATICAME_LANGUAGETOOL_URL) et attend qu'il reponde.
       stop    : arrete le serveur lance par ce script (PID memorise).
@@ -22,11 +22,15 @@ param(
     [string]$InstallDir = (Join-Path $env:USERPROFILE ".platicame\languagetool"),
     [int]$Port = 8010,
     [string]$JavaExe = "",
-    [string]$Url = "https://languagetool.org/download/LanguageTool-stable.zip",
+    # Version figee et empreinte SHA-256 de son archive. languagetool.org ne publie pas
+    # d'empreinte : celle-ci a ete calculee le 2026-12-18 sur le fichier telecharge.
+    [string]$Version = "6.6",
+    [string]$ExpectedSha256 = "53600506b399bb5ffe1e4c8dec794fd378212f14aaf38ccef9b6f89314d11631",
     [switch]$Yes
 )
 
 $ErrorActionPreference = "Stop"
+$Url = "https://languagetool.org/download/LanguageTool-$Version.zip"
 $PidFile = Join-Path $InstallDir "server.pid"
 $LogFile = Join-Path $InstallDir "server.log"
 
@@ -83,7 +87,7 @@ function Install-LanguageTool {
         $head = Invoke-WebRequest -UseBasicParsing -Method Head $Url
         $size = "{0:N0} Mo" -f ([int64]$head.Headers["Content-Length"] / 1MB)
     } catch { }
-    Write-Host "Telechargement : LanguageTool-stable.zip"
+    Write-Host "Telechargement : LanguageTool-$Version.zip"
     Write-Host "  source : $Url"
     Write-Host "  taille : $size"
     Write-Host "  destination : $InstallDir"
@@ -92,7 +96,7 @@ function Install-LanguageTool {
         if ($answer -notmatch '^(o|oui|y|yes)$') { throw "Telechargement annule." }
     }
     New-Item -ItemType Directory -Force $InstallDir | Out-Null
-    $zip = Join-Path $InstallDir "LanguageTool-stable.zip"
+    $zip = Join-Path $InstallDir "LanguageTool-$Version.zip"
     # curl.exe (fourni avec Windows 10) est bien plus rapide qu'Invoke-WebRequest pour 250 Mo.
     $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
     if ($curl) {
@@ -102,6 +106,12 @@ function Install-LanguageTool {
         $ProgressPreference = "SilentlyContinue"
         Invoke-WebRequest -UseBasicParsing -OutFile $zip $Url
     }
+    $hash = (Get-FileHash -Algorithm SHA256 -Path $zip).Hash.ToLowerInvariant()
+    if ($hash -ne $ExpectedSha256.ToLowerInvariant()) {
+        Remove-Item $zip
+        throw "Empreinte SHA-256 inattendue ($hash) : archive supprimee, rien n'est extrait."
+    }
+    Write-Host "Empreinte SHA-256 verifiee."
     Write-Host "Extraction..."
     Expand-Archive -Path $zip -DestinationPath $InstallDir -Force
     Remove-Item $zip
@@ -118,8 +128,9 @@ function Start-LanguageTool {
     if (-not $jar) { throw "LanguageTool n'est pas installe : lancez d'abord -Action install." }
     $java = Find-Java21
     Write-Host "Java : $java"
+    # Sans --allow-origin : seul le backend (pas un navigateur) interroge LanguageTool.
     $javaArgs = @("-Xms256m", "-Xmx1g", "-cp", "`"$jar`"", "org.languagetool.server.HTTPServer",
-                  "--port", "$Port", "--allow-origin", "*")
+                  "--port", "$Port")
     $proc = Start-Process -FilePath $java -ArgumentList $javaArgs -WorkingDirectory (Split-Path $jar) `
         -WindowStyle Hidden -RedirectStandardOutput $LogFile -RedirectStandardError "$LogFile.err" `
         -PassThru
@@ -142,11 +153,15 @@ function Stop-LanguageTool {
         return
     }
     $serverPid = [int](Get-Content $PidFile)
-    try {
-        Stop-Process -Id $serverPid -Force -ErrorAction Stop
-        Write-Host "LanguageTool arrete (PID $serverPid)."
-    } catch {
+    $proc = Get-Process -Id $serverPid -ErrorAction SilentlyContinue
+    if (-not $proc) {
         Write-Host "Processus $serverPid deja arrete."
+    } elseif ($proc.ProcessName -notmatch '^javaw?$') {
+        # Le PID a pu etre reutilise par un autre programme depuis le lancement : on n'y touche pas.
+        Write-Host "Le PID $serverPid est maintenant '$($proc.ProcessName)', pas Java : rien n'est arrete."
+    } else {
+        Stop-Process -Id $serverPid -Force
+        Write-Host "LanguageTool arrete (PID $serverPid)."
     }
     Remove-Item $PidFile
 }
