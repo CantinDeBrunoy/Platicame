@@ -43,6 +43,6 @@ Palette sobre inspirée de l'Amérique latine (terracotta, sable, vert agave, ac
 ## Contraintes
 - Lisible et calme pendant un appel de 10 minutes ; aucune surcharge ; gros éléments tactiles sur mobile.
 - Tout s'affiche hors ligne : polices open source téléchargeables, pas de service externe.
-- Données d'exemple réalistes : un apprenant francophone fictif de niveau B1.1 (jamais de nom de personne réelle), notes comme 12,5/20, erreurs typiques d'un francophone (« *Estoy de acuerdo contigo* », « *Fui al mercado* » au lieu de « *He ido* »), espagnol d'Amérique latine (ustedes, carro, celular, computadora ; jamais vosotros).
+- Données d'exemple réalistes : un apprenant francophone fictif de niveau B1.1 (jamais de nom de personne réelle), notes comme 12,5/20, erreurs typiques d'un francophone (« *Estoy de acuerdo a ti* » corrigé en « *Estoy de acuerdo contigo* », « *He ido al mercado ayer* » corrigé en « *Fui al mercado ayer* »), espagnol d'Amérique latine (ustedes, carro, celular, computadora ; jamais vosotros).
 
 Commence par la critique et les trois directions (texte et tokens), puis génère les maquettes, direction par direction.
