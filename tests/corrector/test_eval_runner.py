@@ -114,3 +114,25 @@ def test_gpu_lock_is_exclusive(runner, tmp_path, monkeypatch) -> None:
         other.acquire()
     lock.release()
     assert not path.exists()
+
+
+def test_gpu_lock_being_released_is_waited_for(runner, tmp_path, monkeypatch) -> None:
+    """Verrou en cours de suppression par son détenteur (Windows : PermissionError)."""
+    path = tmp_path / "gpu.lock"
+    real_open = runner.os.open
+    attempts = []
+
+    def flaky_open(file, flags, *args):
+        attempts.append(file)
+        if len(attempts) == 1:
+            raise PermissionError(13, "delete pending")
+        return real_open(file, flags, *args)
+
+    slept = []
+    monkeypatch.setattr(runner.os, "open", flaky_open)
+    monkeypatch.setattr(runner.time, "sleep", slept.append)
+    lock = runner.GpuLock(path)
+    lock.acquire()  # le fichier n'existe pas : la lecture échoue aussi, sans planter
+    assert slept == [runner.LOCK_WAIT_S] and len(attempts) == 2
+    assert path.exists()
+    lock.release()

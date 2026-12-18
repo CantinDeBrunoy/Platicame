@@ -85,8 +85,13 @@ class GpuLock:
         while True:
             try:
                 fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            except FileExistsError:
-                holder = self.path.read_text(encoding="utf-8", errors="replace").strip()
+            except (FileExistsError, PermissionError):
+                # Sous Windows, un verrou en cours de suppression par son détenteur lève
+                # PermissionError, à l'ouverture comme à la lecture : on le traite comme pris.
+                try:
+                    holder = self.path.read_text(encoding="utf-8", errors="replace").strip()
+                except OSError:
+                    holder = "en cours de libération"
                 print(f"  carte graphique prise ({holder}) : nouvel essai dans {LOCK_WAIT_S} s")
                 time.sleep(LOCK_WAIT_S)
                 continue
