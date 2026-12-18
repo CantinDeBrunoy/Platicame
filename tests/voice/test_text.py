@@ -113,9 +113,20 @@ def test_real_short_speech_is_not_a_ghost(text: str, logprob: float, voiced: flo
 
 
 def test_prompt_copied_by_whisper_is_a_ghost() -> None:
-    prompt = whisper_prompt("Cantin")
-    assert is_ghost("Conversación en español con un estudiante.", -0.2, 3.0, prompt)
-    assert not is_ghost("Me llamo Cantin.", -0.2, 1.5, prompt)
+    prompt = whisper_prompt("Cantin", "el trabajo")
+    assert is_ghost("Conversación en español con un estudiante.", -0.2, 0.6, prompt)
+    assert is_ghost("En español con un", -0.1, 0.6, prompt)  # 4 mots entiers à la suite
+    # Avec assez de voix, ce n'est pas un fantôme, même si le texte ressemble à l'amorce.
+    assert not is_ghost("Conversación en español con un estudiante.", -0.2, 1.5, prompt)
+
+
+@pytest.mark.parametrize("text", ["No.", "Sí.", "Cantin.", "Tú.", "Es.", "Un.", "El trabajo."])
+def test_short_answers_inside_the_prompt_words_are_kept(text: str) -> None:
+    # Relecture : « no » est dans « español », « tu » dans « estudiante »… Ces réponses
+    # étaient jetées en boucle (Profe redemandait sans fin).
+    prompt = whisper_prompt("Cantin", "el trabajo")
+    assert not is_ghost(text, -0.1, 0.4, prompt)
+    assert not is_ghost(text, -0.1, 2.0, prompt)
 
 
 def test_ghost_suffix_from_a_tiny_last_segment_is_removed() -> None:

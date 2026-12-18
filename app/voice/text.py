@@ -108,6 +108,25 @@ def _bare(text: str) -> str:
     return re.sub(r"[^\w ]", "", _normalize(text)).strip()
 
 
+# Une recopie partielle de l'amorce n'est un fantôme qu'à partir de ce nombre de mots
+# entiers consécutifs : « No. », « Sí. », le prénom ou un mot du thème sont de vraies
+# réponses.
+PROMPT_COPY_MIN_WORDS = 3
+
+
+def copies_prompt(text: str, prompt: str) -> bool:
+    """Vrai si `text` est l'amorce entière ou au moins 3 mots entiers consécutifs de l'amorce."""
+    words, prompt_words = _bare(text).split(), _bare(prompt).split()
+    if not words:
+        return False
+    if words == prompt_words:
+        return True
+    n = len(words)
+    if n < PROMPT_COPY_MIN_WORDS:
+        return False
+    return any(prompt_words[i : i + n] == words for i in range(len(prompt_words) - n + 1))
+
+
 def is_ghost(
     text: str,
     avg_logprob: float,
@@ -120,17 +139,18 @@ def is_ghost(
 ) -> bool:
     """Décide si la transcription d'un segment isolé est un fantôme à jeter.
 
-    - recopie de l'amorce (Whisper la répète quand le son est flou) ;
-    - segment court où Whisper doute (log-probabilité moyenne basse) ;
-    - segment court qui donne une formule typique des fantômes, avec un léger doute.
+    Un segment d'au moins `short_secs` de voix n'est jamais jeté. Plus court, il l'est :
+    - s'il recopie l'amorce (Whisper la répète quand le son est flou), voir `copies_prompt` ;
+    - si Whisper doute (log-probabilité moyenne basse) ;
+    - s'il donne une formule typique des fantômes, avec un léger doute.
     """
     bare = _bare(text)
     if not bare:
         return True
-    if prompt and bare in _bare(prompt):
-        return True
     if voiced_secs >= short_secs:
         return False
+    if prompt and copies_prompt(text, prompt):
+        return True
     if avg_logprob < max_logprob:
         return True
     return bare in GHOST_PHRASES and avg_logprob < phrase_max_logprob
