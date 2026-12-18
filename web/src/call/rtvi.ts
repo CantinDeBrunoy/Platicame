@@ -16,6 +16,31 @@ export interface RtviHandlers {
 export interface RtviOptions {
   requestData: Record<string, unknown>;
   inputDeviceId?: string | null;
+  /** Micro déjà ouvert par l'appelant : la connexion le prend en charge et l'arrêtera. */
+  mic?: MediaStream;
+}
+
+/** Raison passée à onClosed quand la connexion tombe sans qu'on l'ait fermée. */
+export const CONNECTION_LOST = "connexion perdue";
+
+/** Levée par connect() quand close() a été appelé pendant la négociation. */
+export class RtviClosedError extends Error {
+  constructor() {
+    super("Connexion fermée pendant son ouverture.");
+    this.name = "RtviClosedError";
+  }
+}
+
+/** Ouvre le micro avec les traitements utiles à la voix. */
+export function openMicrophone(inputDeviceId?: string | null): Promise<MediaStream> {
+  return navigator.mediaDevices.getUserMedia({
+    audio: {
+      echoCancellation: true,
+      noiseSuppression: true,
+      autoGainControl: true,
+      ...(inputDeviceId ? { deviceId: { exact: inputDeviceId } } : {}),
+    },
+  });
 }
 
 async function waitIceGathering(peer: RTCPeerConnection): Promise<void> {
@@ -38,33 +63,39 @@ export class RtviConnection {
 
   constructor(private readonly handlers: RtviHandlers) {}
 
-  /** Ouvre le micro, négocie la connexion et attend la réponse SDP. Lève une erreur si échec. */
+  /**
+   * Ouvre le micro (sauf s'il est fourni), négocie la connexion et attend la réponse SDP.
+   * Lève une erreur si échec, ou RtviClosedError si close() est appelé entre-temps : tout ce
+   * qui a été ouvert ici (micro, connexion) est alors libéré, et rien de plus n'est envoyé.
+   */
   async connect(opts: RtviOptions): Promise<void> {
-    this.mic = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: true,
-        noiseSuppression: true,
-        autoGainControl: true,
-        ...(opts.inputDeviceId ? { deviceId: { exact: opts.inputDeviceId } } : {}),
-      },
-    });
+    if (opts.mic) this.mic = opts.mic;
+    this.abortIfClosed();
+    if (!this.mic) this.mic = await openMicrophone(opts.inputDeviceId);
+    this.abortIfClosed();
+
     const pc = new RTCPeerConnection();
     this.pc = pc;
     pc.addTransceiver(this.mic.getAudioTracks()[0], { direction: "sendrecv" });
     pc.ontrack = (e) => this.handlers.onRemoteStream?.(e.streams[0] ?? new MediaStream([e.track]));
     pc.onconnectionstatechange = () => {
-      if (pc.connectionState === "failed" || pc.connectionState === "closed") this.close("connexion perdue");
+      if (pc.connectionState === "failed" || pc.connectionState === "closed") this.close(CONNECTION_LOST);
     };
     const dc = pc.createDataChannel("rtvi", { ordered: true });
     this.dc = dc;
     dc.onopen = () => {
+      if (this.closed) return;
       this.ping = setInterval(() => dc.readyState === "open" && dc.send("ping"), 1000);
       this.send("client-ready", { version: RTVI_VERSION, about: { library: "platicame-web" } });
     };
     dc.onmessage = (e: MessageEvent<string>) => this.onMessage(e.data);
 
-    await pc.setLocalDescription(await pc.createOffer());
+    const offer = await pc.createOffer();
+    this.abortIfClosed();
+    await pc.setLocalDescription(offer);
+    this.abortIfClosed();
     await waitIceGathering(pc);
+    this.abortIfClosed();
     const local = pc.localDescription;
     if (!local) throw new Error("Pas d'offre SDP locale.");
     const res = await fetch("/api/offer", {
@@ -72,8 +103,28 @@ export class RtviConnection {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sdp: local.sdp, type: local.type, requestData: opts.requestData }),
     });
+    this.abortIfClosed();
     if (!res.ok) throw new Error(`/api/offer : ${res.status} ${await res.text()}`);
-    await pc.setRemoteDescription((await res.json()) as RTCSessionDescriptionInit);
+    const answer = (await res.json()) as RTCSessionDescriptionInit;
+    this.abortIfClosed();
+    await pc.setRemoteDescription(answer);
+    this.abortIfClosed();
+  }
+
+  /** Après chaque attente : si close() est passé entre-temps, libère tout de suite et abandonne. */
+  private abortIfClosed(): void {
+    if (!this.closed) return;
+    this.release();
+    throw new RtviClosedError();
+  }
+
+  /** Libère le canal, la connexion et le micro (plusieurs appels sans effet de bord). */
+  private release(): void {
+    if (this.ping) clearInterval(this.ping);
+    this.ping = null;
+    this.dc?.close();
+    this.pc?.close();
+    this.mic?.getTracks().forEach((t) => t.stop());
   }
 
   private send(type: string, data: unknown): void {
@@ -83,6 +134,7 @@ export class RtviConnection {
   }
 
   private onMessage(raw: string): void {
+    if (this.closed) return;
     let msg: { label?: string; type?: string; data?: unknown };
     try {
       msg = JSON.parse(raw) as typeof msg;
@@ -112,12 +164,9 @@ export class RtviConnection {
     if (this.closed) return;
     this.closed = true;
     if (this.ping) clearInterval(this.ping);
-    const { dc, pc, mic } = this;
-    setTimeout(() => {
-      dc?.close();
-      pc?.close();
-      mic?.getTracks().forEach((t) => t.stop());
-    }, 300);
+    this.ping = null;
+    // Court délai pour laisser partir un dernier message (hang_up) avant de couper.
+    setTimeout(() => this.release(), 300);
     this.handlers.onClosed?.(reason);
   }
 }
