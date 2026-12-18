@@ -7,7 +7,7 @@ import { GradePill, LevelBadge, TrendIcon } from "./badges";
 export function SkillRow({ score, target }: { score: SkillScore; target: SubLevel }) {
   return (
     <li className="flex items-center gap-2.5 border-b border-line py-2.5 last:border-b-0">
-      <span className="flex-1">{SKILL_LABEL[score.skill]}</span>
+      <span className="flex-1 whitespace-nowrap">{SKILL_LABEL[score.skill]}</span>
       <LevelBadge level={skillLevel(score.grade20, target)} />
       <GradePill grade={score.grade20} />
       <TrendIcon trend={score.trend} className="w-6 justify-center" />

@@ -93,9 +93,15 @@ export function CallScreen() {
           </span>
         ) : null}
         {call.notice ? (
-          <span className="pill !h-8 !border-0 !bg-highlight-soft !text-[13px] text-ink-2" title={call.notice} role="status">
+          <span
+            className="pill !h-8 !border-0 !bg-highlight-soft !text-[13px] whitespace-nowrap text-ink-2 max-md:!h-3 max-md:!w-3 max-md:!min-w-0 max-md:!p-0 max-md:!bg-highlight"
+            title={call.notice}
+            role="status"
+          >
             <span className="sr-only">{call.notice}</span>
-            <span aria-hidden="true">Appel simulé</span>
+            <span aria-hidden="true" className="max-md:hidden">
+              Appel simulé
+            </span>
           </span>
         ) : null}
         <span className="pill" aria-label="Durée de l'appel">

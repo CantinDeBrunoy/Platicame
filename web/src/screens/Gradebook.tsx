@@ -109,7 +109,7 @@ function Select<V extends string>({
   options: { value: V; label: string }[];
 }) {
   return (
-    <label className="flex flex-col gap-1.5 text-sm font-medium">
+    <label className="flex flex-col gap-1.5 text-sm font-medium max-sm:w-full">
       {label}
       <span className="relative">
         <select
@@ -176,7 +176,7 @@ export function NotesTab({ sessions }: { sessions: SessionReport[] }) {
           onChange={setSort}
           options={(Object.keys(SORT_LABEL) as Sort[]).map((s) => ({ value: s, label: SORT_LABEL[s] }))}
         />
-        <p className="m-0 ml-auto self-center text-sm text-ink-2" aria-live="polite">
+        <p className="m-0 self-center text-sm text-ink-2 sm:ml-auto" aria-live="polite">
           {rows.length} séance{rows.length > 1 ? "s" : ""} · {duration(total)} de conversation
         </p>
       </div>

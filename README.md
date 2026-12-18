@@ -4,5 +4,6 @@
 
 - Le plan complet : [docs/PLAN.md](docs/PLAN.md)
 - Les prompts des IA et le prompt de l'interface pour GPT : [prompts/](prompts/)
+- Le front web : `cd web && npm ci && npm run dev` (détails dans [web/README.md](web/README.md))
 
 Statut : conception terminée, développement pas encore commencé.
