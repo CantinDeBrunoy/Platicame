@@ -1,0 +1,32 @@
+/* Personnage de Profe : la pose suit data-state sur un ancêtre (listening, thinking, speaking, waiting_patiently) */
+.eyes{transform-box:fill-box;transform-origin:center;animation:blinkeye 4.5s infinite}
+@keyframes blinkeye{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.look,.brow{transition:transform .3s}
+.head{transform-box:fill-box;transform-origin:50% 100%}
+.body{animation:breath 4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+.mouth-talk,.mouth-smile,.mouth-o,.think{display:none}
+/* écoute : tête penchée, hoche doucement, sourit */
+[data-state="listening"] .head{transform:rotate(-4deg);animation:nod 3s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(4px)}}
+[data-state="listening"] .mouth-smile{display:block}
+/* réfléchit : regard en l'air, un sourcil levé, bouche en « o », bulle à trois points */
+[data-state="thinking"] .look{transform:translate(6px,-7px)}
+[data-state="thinking"] .brow-r{transform:translateY(-7px)}
+[data-state="thinking"] .head{transform:rotate(3deg)}
+[data-state="thinking"] .mouth-o,[data-state="thinking"] .think{display:block}
+.think .td{animation:td 1.2s ease-in-out infinite}
+.think .td:nth-child(5){animation-delay:.2s} .think .td:nth-child(6){animation-delay:.4s}
+@keyframes td{0%,100%{opacity:.3}50%{opacity:1}}
+/* parle : bouche qui bouge, tête qui balance */
+[data-state="speaking"] .head{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg) translateY(-2px)}}
+[data-state="speaking"] .mouth-talk{display:block}
+.mouth-talk ellipse{transform-box:fill-box;transform-origin:center;animation:talk .32s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+/* attend patiemment : sourire, sourcils détendus, respiration très lente */
+[data-state="waiting_patiently"] .mouth-smile{display:block}
+[data-state="waiting_patiently"] .brow{transform:translateY(-3px)}
+[data-state="waiting_patiently"] .head{animation:wait 5s ease-in-out infinite}
+@keyframes wait{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion: reduce){[data-state] .eyes,[data-state] .head,[data-state] .body,[data-state] .td,[data-state] .mouth-talk ellipse{animation:none !important}}
