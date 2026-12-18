@@ -298,3 +298,18 @@ def test_idle_reprompt_defaults() -> None:
     voice = VoiceSettings(_env_file=None)
     assert 8.0 <= voice.idle_reprompt_secs <= 10.0
     assert voice.idle_reprompt_max >= 1
+
+
+async def test_heard_audio_is_recorded_only_when_asked(make_stt, tmp_path) -> None:
+    # 2e test humain : garder ce que Whisper a entendu pour analyser la reconnaissance.
+    stt, _ = make_stt([("Hola.", -0.1)])
+    await transcribe(stt, speech(1.0))
+    assert not list(tmp_path.iterdir())
+
+    stt, _ = make_stt([("Me gusta mucho.", -0.1)])
+    stt._voice = stt._voice.model_copy(update={"record_dir": tmp_path})
+    await transcribe(stt, speech(1.0))
+    wavs = list(tmp_path.glob("*.wav"))
+    assert len(wavs) == 1
+    log = (tmp_path / "transcripts.tsv").read_text(encoding="utf-8")
+    assert wavs[0].name in log and "Me gusta mucho." in log

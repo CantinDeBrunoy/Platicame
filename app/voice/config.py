@@ -74,6 +74,10 @@ class VoiceSettings(BaseSettings):
     # au plus `idle_reprompt_max` fois de suite ; ensuite Profe attend en silence.
     idle_reprompt_secs: float = 9.0
     idle_reprompt_max: int = 2
+    # Dossier où garder ce que Whisper entend (un WAV par fenêtre transcrite + journal
+    # `transcripts.tsv`), pour analyser la reconnaissance après un test humain. Vide =
+    # rien n'est enregistré (par défaut : la voix de l'élève ne quitte pas la mémoire).
+    record_dir: Path | None = None
 
     # Texte → parole
     tts_engine: TtsEngine = "kokoro"

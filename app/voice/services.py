@@ -9,6 +9,8 @@ import asyncio
 import importlib.util
 import os
 import threading
+import time
+import wave
 from collections.abc import AsyncGenerator
 from pathlib import Path
 
@@ -158,6 +160,7 @@ class PlaticameWhisperSTT(WhisperSTTService):
         self._prompt = prompt or whisper_prompt()
         self._turn = TurnAudio()
         self._bot_speaking = False
+        self._recorded = 0
         super().__init__(
             settings=WhisperSTTService.Settings(
                 model=voice.whisper_model,
@@ -213,8 +216,10 @@ class PlaticameWhisperSTT(WhisperSTTService):
             prompt = f"{prompt} {turn.committed_text[-200:]}"
 
         await self.start_processing_metrics()
-        text, logprob = await asyncio.to_thread(self._transcribe, turn.window_audio(), prompt)
+        window = turn.window_audio()
+        text, logprob = await asyncio.to_thread(self._transcribe, window, prompt)
         await self.stop_processing_metrics()
+        self._record(window, generation, text, logprob, voiced)
         if turn.generation != generation:
             # Pipecat a clos le tour pendant la transcription (Whisper plus lent que le
             # délai de sécurité) : ce texte mêle l'ancien tour et ne doit pas ouvrir le
@@ -249,6 +254,29 @@ class PlaticameWhisperSTT(WhisperSTTService):
         if turn.text:
             logger.debug(f"Transcription du tour : [{turn.text}] (log-prob {logprob:.2f})")
             yield TurnTranscriptionFrame(turn.text, self._user_id, time_now_iso8601(), Language.ES)
+
+    def _record(
+        self, window: np.ndarray, generation: int, text: str, logprob: float, voiced: float
+    ) -> None:
+        """Garde la fenêtre entendue par Whisper et sa transcription (si `record_dir`)."""
+        folder = self._voice.record_dir
+        if not folder:
+            return
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            self._recorded += 1
+            name = f"tour{generation:03d}_{self._recorded:04d}.wav"
+            pcm = (np.clip(window, -1.0, 1.0) * 32767).astype(np.int16)
+            with wave.open(str(folder / name), "wb") as wav:
+                wav.setnchannels(1)
+                wav.setsampwidth(2)
+                wav.setframerate(self._turn.sample_rate)
+                wav.writeframes(pcm.tobytes())
+            line = f"{time.strftime('%H:%M:%S')}\t{name}\t{logprob:.2f}\t{voiced:.2f}\t{text}\n"
+            with open(folder / "transcripts.tsv", "a", encoding="utf-8") as log:
+                log.write(line)
+        except OSError:
+            logger.exception("Enregistrement de la fenêtre Whisper impossible")
 
 
 class KokoroLatamTTS(TTSService):
