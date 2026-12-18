@@ -167,7 +167,7 @@ function ExamLive({ examType }: { examType: ExamType }) {
         </p>
       ) : null}
 
-      <ol className="mx-auto mt-6 flex w-full max-w-[860px] list-none px-6 max-md:px-3" aria-label="Épreuves">
+      <ol className="mx-auto mt-4 flex w-full max-w-[860px] list-none px-6 max-md:px-3" aria-label="Épreuves">
         {SECTION_ORDER.map((s, i) => {
           const done = call.completedSections.includes(s);
           const current = s === section;
@@ -202,10 +202,10 @@ function ExamLive({ examType }: { examType: ExamType }) {
         })}
       </ol>
 
-      <main className="relative flex flex-1 flex-col items-center justify-center px-6 py-6 text-center max-md:px-3">
+      <main className="relative flex flex-1 flex-col items-center justify-center px-6 py-4 text-center max-md:px-3">
         <ExamLeaves />
-        <div className="relative flex w-full max-w-[760px] flex-col items-center gap-5 rounded-scene border border-line bg-surface px-8 py-8 shadow-scene max-md:px-4 max-md:py-6">
-          <div className="portrait-rings">
+        <div className="relative flex w-full max-w-[760px] flex-col items-center gap-3.5 rounded-scene border border-line bg-surface px-8 py-6 shadow-scene max-md:px-4 max-md:py-5">
+          <div className="portrait-rings exam-portrait">
             <div className="portrait">
               <ProfeScene />
             </div>

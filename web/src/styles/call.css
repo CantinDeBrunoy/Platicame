@@ -303,6 +303,13 @@
   padding: 14px;
   border-radius: 50%;
 }
+.exam-portrait {
+  padding: 10px;
+}
+.exam-portrait .portrait {
+  width: 132px;
+  height: 132px;
+}
 .portrait-rings::before {
   content: "";
   position: absolute;
