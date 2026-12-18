@@ -13,7 +13,7 @@ export function Transcript({ lines, errors, limit }: { lines: TranscriptLine[]; 
             <span
               className={
                 line.speaker === "teacher"
-                  ? "pt-0.5 text-xs font-bold tracking-[0.08em] text-accent"
+                  ? "pt-0.5 text-xs font-bold tracking-[0.08em] text-accent-strong"
                   : "pt-0.5 text-xs font-bold tracking-[0.08em] text-success-strong"
               }
             >
