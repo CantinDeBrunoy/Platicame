@@ -1,5 +1,8 @@
-/* Personnage de Profe : la pose suit data-state sur un ancêtre
-   (listening, thinking, speaking, waiting_patiently). Couleurs : jetons --profe-*. */
+/* Profe : illustration GPT en calques (voir ui/Profe.tsx), dans le salon en SVG.
+   L'expression suit data-state sur un ancêtre (listening, thinking, speaking, waiting_patiently).
+   Décor : jetons --profe-*. */
+
+/* ---------- Décor du salon ---------- */
 .pf-wall {
   fill: var(--profe-wall);
 }
@@ -19,20 +22,6 @@
   stroke: var(--profe-outline);
   stroke-width: 3;
   opacity: 0.6;
-}
-.pf-sweater-2 {
-  fill: var(--profe-sweater-2);
-}
-.pf-shirt-line {
-  stroke: var(--profe-outline);
-  stroke-width: 3;
-  opacity: 0.35;
-}
-/* Contour brun foncé du personnage */
-.pf-out {
-  stroke: var(--profe-outline);
-  stroke-width: 4;
-  stroke-linejoin: round;
 }
 .pf-sky {
   fill: var(--profe-sky);
@@ -72,180 +61,184 @@
 .pf-pot {
   fill: var(--profe-pot);
 }
-.pf-sweater {
-  fill: var(--profe-sweater);
+.pf-desk {
+  fill: color-mix(in srgb, var(--profe-shelf) 82%, #2a1a10);
 }
-.pf-collar {
-  fill: var(--profe-collar);
+.pf-desk-top {
+  fill: var(--profe-frame);
 }
-.pf-neck {
-  fill: var(--profe-neck);
-}
-.pf-ear {
-  fill: var(--profe-ear);
-}
-.pf-skin {
-  fill: var(--profe-skin);
-}
-.pf-hair {
-  fill: var(--profe-hair);
-}
-.pf-glasses {
-  fill: var(--profe-lens);
-  stroke: var(--profe-outline);
-  stroke-width: 6;
-}
-.pf-bridge {
+.pf-mug-handle {
   fill: none;
-  stroke: var(--profe-outline);
+  stroke: var(--profe-pot);
   stroke-width: 6;
-  stroke-linecap: round;
-}
-.pf-nose {
-  fill: none;
-  stroke: var(--profe-nose);
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-.pf-cheek {
-  fill: var(--profe-cheek);
-  opacity: 0.45;
-}
-.pf-mouth {
-  fill: var(--profe-mouth);
-}
-.pf-smile {
-  fill: none;
-  stroke: var(--profe-mouth);
-  stroke-width: 6;
-  stroke-linecap: round;
 }
 
-.profe .eyes {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pf-blink 4.5s infinite;
+/* ---------- Mise en place ---------- */
+.profe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: block;
 }
-@keyframes pf-blink {
-  0%,
-  94%,
-  100% {
-    transform: scaleY(1);
+/* Scène : le salon (800 × 600) couvre la boîte, ancré en bas au centre (comme « cover »). */
+.profe {
+  container-type: size;
+  background: var(--profe-wall);
+}
+.pf-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(100cqw, 133.334cqh);
+  aspect-ratio: 4 / 3;
+  transform: translateX(-50%);
+}
+.pf-room {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pf-front {
+  pointer-events: none;
+}
+/* Profe est assise derrière le bureau, face à la caméra, comme en visio : le bas du buste
+   (coupé droit sur l'image) passe sous le plateau, et le visage reste au-dessus des sous-titres. */
+.pf-stage > .pf-figure {
+  position: absolute;
+  left: 25%;
+  width: 50%;
+  bottom: 8.5%;
+}
+/* Scène presque carrée (mobile, où les sous-titres sont sous l'image) : Profe plus grande,
+   le bureau descend et ne garde que son bord. */
+@container (max-aspect-ratio: 5 / 4) {
+  .pf-stage > .pf-figure {
+    left: 21%;
+    width: 58%;
+    bottom: 0.5%;
   }
-  96% {
-    transform: scaleY(0.1);
+  .pf-front {
+    transform: translateY(6%);
   }
 }
-.profe .look,
-.profe .brow {
-  transition: transform 0.3s;
+/* Portrait rond (.portrait) : pas de salon, cadrage sur le visage ; le haut du chignon et les
+   épaules sortent du cadre, pour que le visage reste lisible à 120 px. */
+.portrait .pf-room {
+  display: none;
 }
-.profe .head {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transition: transform 0.3s;
+.portrait .pf-stage {
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  transform: none;
 }
-.profe .body {
-  animation: pf-breath 4s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: bottom center;
+.portrait .pf-stage > .pf-figure {
+  width: 140%;
+  left: -21%;
+  top: -27%;
+  bottom: auto;
+}
+
+/* ---------- Calques ---------- */
+.pf-figure,
+.pf-tilt,
+.pf-nod,
+.pf-sway {
+  aspect-ratio: 720 / 849;
+}
+.pf-tilt,
+.pf-nod,
+.pf-sway {
+  position: relative;
+  width: 100%;
+  /* Pivot au bas du cou */
+  transform-origin: 50% 68%;
+}
+.pf-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  /* Fondu entre les expressions : jamais de coupure sèche */
+  transition: opacity 120ms ease-in-out;
+}
+.pf-layer.pf-base,
+.pf-layer.is-on {
+  opacity: 1;
+}
+/* La bouche et les paupières vont vite : fondu plus court pour suivre le rythme. */
+.pf-layer.pf-talk,
+.pf-layer.pf-blink {
+  transition-duration: 45ms;
+}
+
+/* ---------- Mouvements (petits) ---------- */
+/* Respiration : le buste monte et descend à peine, en continu. */
+.pf-figure {
+  animation: pf-breath 4.6s ease-in-out infinite;
 }
 @keyframes pf-breath {
   0%,
   100% {
-    transform: scaleY(1);
+    transform: translateY(0);
   }
   50% {
-    transform: scaleY(1.012);
+    transform: translateY(-0.45%);
   }
 }
-.profe .mouth-talk,
-.profe .mouth-smile,
-.profe .mouth-flat {
-  display: none;
-}
-
-/* écoute : tête penchée, hoche doucement, sourit */
-[data-state="listening"] .profe .head {
-  transform: rotate(-4deg);
-  animation: pf-nod 3s ease-in-out infinite;
+/* Les mouvements de tête ne s'arrêtent jamais d'un coup : hors de leur état, ils se mettent en pause
+   là où ils en sont, et reprennent de là. */
+.pf-nod {
+  animation: pf-nod 3.4s ease-in-out infinite paused;
 }
 @keyframes pf-nod {
   0%,
   100% {
-    transform: rotate(-4deg) translateY(0);
+    transform: rotate(-0.5deg) translateY(0);
   }
   50% {
-    transform: rotate(-4deg) translateY(4px);
+    transform: rotate(0.35deg) translateY(0.35%);
   }
 }
-[data-state="listening"] .profe .mouth-smile {
-  display: block;
+[data-state="listening"] .pf-nod {
+  animation-play-state: running;
 }
-
-/* réfléchit : regard détourné, sourcils rapprochés, bouche neutre ; aucun indicateur de chargement */
-[data-state="thinking"] .profe .look {
-  transform: translate(9px, -6px);
+.pf-sway {
+  animation: pf-sway 2.8s ease-in-out infinite paused;
 }
-[data-state="thinking"] .profe .brow-l {
-  transform: translate(3px, 2px) rotate(6deg);
-}
-[data-state="thinking"] .profe .brow-r {
-  transform: translate(-3px, -3px) rotate(-4deg);
-}
-[data-state="thinking"] .profe .brow {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-[data-state="thinking"] .profe .head {
-  transform: rotate(3deg);
-}
-[data-state="thinking"] .profe .mouth-flat {
-  display: block;
-}
-
-/* parle : bouche qui bouge, tête qui balance */
-[data-state="speaking"] .profe .head {
-  animation: pf-bob 2.4s ease-in-out infinite;
-}
-@keyframes pf-bob {
+@keyframes pf-sway {
   0%,
   100% {
-    transform: rotate(-1.2deg);
+    transform: rotate(-0.4deg);
   }
   50% {
-    transform: rotate(1.4deg) translateY(-2px);
+    transform: rotate(0.45deg) translateY(-0.2%);
   }
 }
-[data-state="speaking"] .profe .mouth-talk {
-  display: block;
+[data-state="speaking"] .pf-sway {
+  animation-play-state: running;
 }
-.profe .mouth-talk ellipse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pf-talk 0.32s ease-in-out infinite alternate;
+/* Réflexion : la tête s'incline un peu, en douceur. */
+.pf-tilt {
+  transition: transform 450ms ease-in-out;
 }
-@keyframes pf-talk {
-  from {
-    transform: scaleY(0.35);
-  }
-  to {
-    transform: scaleY(1);
-  }
+[data-state="thinking"] .pf-tilt {
+  transform: rotate(1.2deg);
 }
 
-/* attend : sourire léger, sourcils détendus ; seule la respiration continue, rien ne presse */
-[data-state="waiting_patiently"] .profe .mouth-smile {
-  display: block;
-}
-[data-state="waiting_patiently"] .profe .brow {
-  transform: translateY(-3px);
-}
 @media (prefers-reduced-motion: reduce) {
-  .profe .eyes,
-  .profe .head,
-  .profe .body,
-  .profe .mouth-talk ellipse {
+  .pf-figure,
+  .pf-nod,
+  .pf-sway {
     animation: none !important;
+  }
+  .pf-tilt {
+    transition: none;
   }
 }

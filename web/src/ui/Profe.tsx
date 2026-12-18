@@ -1,8 +1,152 @@
-// Profe, personnage original dessiné en SVG, dans son salon (direction « Chaleur Humaine » :
-// contours brun foncé, formes rondes, aplats chauds, bibliothèque, plantes, fenêtre lumineuse).
-// La pose suit l'attribut data-state d'un ancêtre ; les couleurs viennent des jetons --profe-*.
+// Profe : l'illustration de GPT (proposition 2, choisie telle quelle par l'utilisateur), détourée
+// et découpée par scripts/prepare_profe_images.py. Rien n'est redessiné : on superpose des calques
+// du visage (yeux, bouche) sur l'image de base, en fondu.
+// L'expression suit l'attribut data-state d'un ancêtre (listening, thinking, speaking,
+// waiting_patiently) ; le décor du salon reste en SVG, avec les jetons --profe-*.
+import { useEffect, useRef, useState } from "react";
+import { LAYERS, PROFE_IMAGE, TIMING, expressionFor, type CallState, type ProfeLayer } from "./profeAssets";
 
-/** Le salon : bibliothèque, plante suspendue, tableau, fenêtre sur la ville, plante au sol. */
+const rand = ([a, b]: readonly [number, number]) => a + Math.random() * (b - a);
+
+function readState(el: Element | null): CallState {
+  const v = el?.getAttribute("data-state");
+  return v === "listening" || v === "thinking" || v === "speaking" || v === "waiting_patiently" ? v : null;
+}
+
+function prefersReducedMotion() {
+  return typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+/** Suit le data-state de l'ancêtre le plus proche, et la préférence de mouvement réduit. */
+function useAncestorState(ref: React.RefObject<HTMLElement | null>) {
+  const [state, setState] = useState<CallState>(null);
+  const [reduced, setReduced] = useState(prefersReducedMotion);
+  useEffect(() => {
+    const host = ref.current?.parentElement?.closest("[data-state]") ?? null;
+    setState(readState(host));
+    if (!host) return;
+    const mo = new MutationObserver(() => setState(readState(host)));
+    mo.observe(host, { attributes: true, attributeFilter: ["data-state"] });
+    return () => mo.disconnect();
+  }, [ref]);
+  useEffect(() => {
+    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!mq) return;
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+  return { state, reduced };
+}
+
+/** Bouche qui parle : alterne ouverte / fermée à un rythme un peu irrégulier, tant que Profe parle. */
+function useMouth(active: boolean) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    let timer: ReturnType<typeof setTimeout>;
+    let isOpen = false;
+    let phraseEnd = Date.now() + rand(TIMING.phrase);
+    const tick = () => {
+      if (!isOpen && Date.now() > phraseEnd) {
+        // Petite pause, bouche fermée, entre deux groupes de mots.
+        phraseEnd = Date.now() + rand(TIMING.pause) + rand(TIMING.phrase);
+        timer = setTimeout(tick, rand(TIMING.pause));
+        return;
+      }
+      isOpen = !isOpen;
+      setOpen(isOpen);
+      timer = setTimeout(tick, rand(isOpen ? TIMING.mouthOpen : TIMING.mouthClosed));
+    };
+    timer = setTimeout(tick, rand(TIMING.mouthClosed));
+    return () => {
+      clearTimeout(timer);
+      setOpen(false);
+    };
+  }, [active]);
+  return active && open;
+}
+
+/**
+ * Clignement : environ 120 ms, toutes les 3 à 6 s, à rythme irrégulier. Le minuteur tourne en continu,
+ * sans repartir à chaque changement d'état (sinon, des états qui s'enchaînent vite empêcheraient
+ * tout clignement) : au moment de cligner, on regarde l'état. Pas de clignement en réflexion ;
+ * en parlant, un clignement sur deux environ est sauté.
+ */
+function useBlink(reduced: boolean, state: CallState) {
+  const [closed, setClosed] = useState(false);
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+  useEffect(() => {
+    if (reduced) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const schedule = () => {
+      timer = setTimeout(() => {
+        const now = stateRef.current;
+        const skip = now === "thinking" || (now === "speaking" && Math.random() > TIMING.speakingBlinkChance);
+        if (skip) return schedule();
+        setClosed(true);
+        timer = setTimeout(() => {
+          setClosed(false);
+          schedule();
+        }, TIMING.blink);
+      }, rand(TIMING.blinkEvery));
+    };
+    schedule();
+    return () => {
+      clearTimeout(timer);
+      setClosed(false);
+    };
+  }, [reduced]);
+  return !reduced && closed && state !== "thinking";
+}
+
+function Layer({ name, on, sizes }: { name: ProfeLayer; on: boolean; sizes: string }) {
+  const [small, large] = LAYERS[name];
+  return (
+    <img
+      className={`pf-layer pf-${name}${on ? " is-on" : ""}`}
+      src={large}
+      srcSet={`${small} 360w, ${large} 720w`}
+      sizes={sizes}
+      width={PROFE_IMAGE.width}
+      height={PROFE_IMAGE.height}
+      alt=""
+      draggable={false}
+      decoding="async"
+      data-layer={name}
+    />
+  );
+}
+
+/** Profe elle-même : les calques empilés, dans des enveloppes qui portent les petits mouvements. */
+function Figure({ sizes }: { sizes: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { state, reduced } = useAncestorState(ref);
+  const expression = expressionFor(state);
+  const speaking = state === "speaking";
+  const mouthOpen = useMouth(speaking && !reduced);
+  const blinking = useBlink(reduced, state);
+  return (
+    <div ref={ref} className="pf-figure" data-expression={expression} data-mouth={mouthOpen ? "open" : "closed"} data-blink={blinking ? "closed" : "open"}>
+      <div className="pf-tilt">
+        <div className="pf-nod">
+          <div className="pf-sway">
+            <Layer name="base" on sizes={sizes} />
+            <Layer name="think" on={expression === "think"} sizes={sizes} />
+            <Layer name="wait" on={expression === "wait"} sizes={sizes} />
+            <Layer name="talk" on={mouthOpen} sizes={sizes} />
+            <Layer name="blink" on={blinking} sizes={sizes} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Le salon : bibliothèque, fenêtre sur la ville, plante suspendue, plante au sol. */
 function Room() {
   return (
     <g>
@@ -22,15 +166,6 @@ function Room() {
         <rect className="pf-frame" x="556" y="-10" width="16" height="480" />
         <rect className="pf-frame" x="556" y="452" width="260" height="18" rx="4" />
         <rect className="pf-frame" x="680" y="-10" width="10" height="470" />
-      </g>
-
-      {/* Tableau */}
-      <g>
-        <rect className="pf-frame" x="318" y="150" width="140" height="170" rx="6" />
-        <rect className="pf-sky" x="330" y="162" width="116" height="146" />
-        <circle className="pf-sun" cx="400" cy="214" r="16" />
-        <path className="pf-hill" d="M330 270 Q370 236 400 258 T446 250 V308 H330 Z" />
-        <path className="pf-pot" d="M330 290 Q380 262 446 286 V308 H330 Z" />
       </g>
 
       {/* Bibliothèque */}
@@ -61,8 +196,8 @@ function Room() {
         <rect className="pf-b1" x="122" y="344" width="64" height="24" rx="4" />
       </g>
 
-      {/* Plante suspendue */}
-      <g>
+      {/* Plante suspendue, devant la fenêtre (le milieu de la pièce est à Profe) */}
+      <g transform="translate(330 0)">
         <path className="pf-line" d="M290 0 V70" />
         <path className="pf-pot" d="M266 70 h48 l-8 34 h-32 Z" />
         <path
@@ -86,57 +221,37 @@ function Room() {
   );
 }
 
+/** Le bureau, au premier plan : Profe est assise derrière, il cache le bas du buste. */
+function Desk() {
+  return (
+    <g>
+      <rect className="pf-desk" x="-10" y="536" width="820" height="80" />
+      <rect className="pf-desk-top" x="-10" y="524" width="820" height="18" rx="5" />
+      {/* Deux livres et une tasse */}
+      <rect className="pf-b2" x="96" y="500" width="112" height="13" rx="3" />
+      <rect className="pf-b3" x="104" y="511" width="100" height="15" rx="3" />
+      <path className="pf-pot" d="M616 488 h40 v28 a10 10 0 0 1 -10 10 h-20 a10 10 0 0 1 -10 -10 Z" />
+      <path className="pf-mug-handle" d="M656 496 a9 9 0 0 1 0 18" />
+    </g>
+  );
+}
+
+/**
+ * Profe dans son salon. Dans une vignette ronde (.portrait), le CSS masque le salon et cadre
+ * l'image sur le visage. L'interface ne change pas : on la place sous un élément qui porte data-state.
+ */
 export function ProfeScene({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className={`profe ${className ?? ""}`}>
-      <Room />
-      <g transform="translate(150 70) scale(1.25)">
-        <g className="body">
-          <path className="pf-sweater pf-out" d="M30 450 C30 356 104 312 200 312 C296 312 370 356 370 450 Z" />
-          <path className="pf-sweater-2" d="M160 314 L200 384 L240 314 Z" />
-          <path className="pf-collar pf-out" d="M168 312 L200 366 L232 312 L222 300 L200 330 L178 300 Z" />
-          <path className="pf-shirt-line" d="M200 330 V366" />
-        </g>
-        <g className="head">
-          <rect className="pf-neck" x="176" y="262" width="48" height="56" rx="20" />
-          <circle className="pf-ear pf-out" cx="120" cy="212" r="17" />
-          <circle className="pf-ear pf-out" cx="280" cy="212" r="17" />
-          <ellipse className="pf-skin pf-out" cx="200" cy="200" rx="82" ry="92" />
-          <g className="pf-hair">
-            <circle cx="132" cy="146" r="34" />
-            <circle cx="150" cy="114" r="32" />
-            <circle cx="186" cy="98" r="36" />
-            <circle cx="226" cy="100" r="36" />
-            <circle cx="260" cy="122" r="32" />
-            <circle cx="276" cy="156" r="28" />
-            <circle cx="116" cy="180" r="20" />
-            <circle cx="288" cy="186" r="18" />
-            <circle cx="170" cy="138" r="26" />
-            <circle cx="216" cy="134" r="26" />
-          </g>
-          <rect className="brow brow-l pf-hair" x="144" y="172" width="38" height="9" rx="4.5" />
-          <rect className="brow brow-r pf-hair" x="218" y="172" width="38" height="9" rx="4.5" />
-          <g className="look">
-            <g className="eyes pf-hair">
-              <ellipse cx="165" cy="212" rx="7" ry="9" />
-              <ellipse cx="235" cy="212" rx="7" ry="9" />
-            </g>
-          </g>
-          <g className="pf-glasses">
-            <circle cx="165" cy="210" r="26" />
-            <circle cx="235" cy="210" r="26" />
-          </g>
-          <path className="pf-bridge" d="M191 210 Q200 202 209 210" />
-          <path className="pf-nose" d="M200 226 Q192 244 204 248" />
-          <circle className="pf-cheek" cx="144" cy="250" r="12" />
-          <circle className="pf-cheek" cx="256" cy="250" r="12" />
-          <g className="mouth-talk">
-            <ellipse className="pf-mouth" cx="200" cy="268" rx="20" ry="13" />
-          </g>
-          <path className="mouth-flat pf-smile" d="M186 268 Q200 272 214 268" />
-          <path className="mouth-smile pf-smile" d="M178 262 Q200 282 222 262" />
-        </g>
-      </g>
-    </svg>
+    <div aria-hidden="true" className={`profe ${className ?? ""}`}>
+      <div className="pf-stage">
+        <svg viewBox="0 0 800 600" className="pf-room">
+          <Room />
+        </svg>
+        <Figure sizes="(max-width: 767px) 260px, 560px" />
+        <svg viewBox="0 0 800 600" className="pf-room pf-front">
+          <Desk />
+        </svg>
+      </div>
+    </div>
   );
 }
