@@ -1,252 +1,315 @@
 /*
  * Thème de Platícame — LE SEUL fichier à remplacer pour changer de direction visuelle.
+ * Direction « Chaleur Humaine » (design/gpt/2026-12-18/tokens/chaleur-humaine.json).
  *
  * 1. Les jetons bruts (couleurs, polices, rayons, ombres) sont des variables CSS, en mode
- *    clair « sable » (par défaut) et en mode sombre « noche » ([data-theme="noche"]).
+ *    clair « sable » (par défaut) et en mode sombre « noche » ([data-theme="noche"]) :
+ *    brun chaud, jamais noir ; c'est aussi le thème de l'examen.
  * 2. Le bloc @theme inline les expose à Tailwind (bg-surface, text-ink-2, rounded-card…).
  * Les composants n'utilisent que ces noms : aucun code couleur en dur ailleurs.
+ *
+ * Contrastes (WCAG AA) : l'accent #C4512B ne fait que 4,07:1 sur le fond clair. Il sert aux
+ * fonds de boutons (texte blanc 4,61:1), aux icônes et aux grands textes ; le petit texte
+ * terracotta utilise --accent-strong (5,4:1). Les badges de niveau sont en texte foncé sur une
+ * teinte claire du niveau (≥ 6,4:1).
  */
 
 :root,
 [data-theme="sable"] {
   color-scheme: light;
 
-  /* Fonds et texte */
-  --bg: #f4ecdf;
-  --surface: #fbf7f0;
-  --raised: #ffffff;
-  --line: #e8dbc6;
-  --line-strong: #d6c3a6;
-  --ink: #2a1f1a;
-  --ink-2: #66544a;
-  --ink-3: #8a7a6e;
-  --track: #e8dbc6;
-  --scrim: rgb(42 31 26 / 0.45);
+  /* Fonds et texte (jetons « light ») */
+  --bg: #f7f0e4;
+  --surface: #fff9ef;
+  --raised: #fffcf6;
+  --sunken: #f0e2ce; /* surface2 */
+  --line: #dcc8b2;
+  --line-strong: #c9b095;
+  --ink: #30231c;
+  --ink-2: #6b5548;
+  --ink-3: #7a6355; /* 4,95:1 sur le fond */
+  --track: #eadbc6;
+  --scrim: rgb(48 35 28 / 0.45);
 
   /* Terracotta : action principale */
-  --accent: #b4502d;
-  --accent-strong: #8f3b1e;
-  --accent-soft: #f6e0d5;
+  --accent: #c4512b;
+  --accent-strong: #a8401f; /* petit texte terracotta, survol */
+  --accent-soft: #f6ddcf;
   --on-accent: #ffffff;
-  --accent-bright: #e27a52;
+  --accent-bright: #e0754f; /* bordure de la correction qui vient d'arriver */
 
   /* Vert agave : ta voix, réussite */
-  --success: #2f6e55;
-  --success-strong: #1f5f3f;
-  --success-soft: #dcebe2;
-  --success-line: #9cc7a8;
+  --success: #326b50;
+  --success-strong: #275a42;
+  --success-soft: #dbe8df;
+  --success-line: #a9c9b4;
   --on-success: #ffffff;
 
-  /* Jaune maïs : accent (patience, compteurs, mission) */
-  --highlight: #e3ae2f;
-  --highlight-soft: #faebc4;
-  --on-highlight: #2a1f1a;
+  /* Maïs : patience, compteurs, mission (toujours avec du texte foncé) */
+  --highlight: #e8b04b;
+  --highlight-soft: #f6e6c4;
+  --on-highlight: #30231c;
 
-  /* Turquoise : catégories d'erreurs, valeurs techniques */
-  --info: #1a6e75;
-  --info-soft: #d7ecec;
-  --info-ink: #155a60;
+  /* Avertissement (jeton « warning ») */
+  --warning: #875515;
+  --warning-soft: #f2e6d6;
 
-  /* Rouge : raccrocher */
-  --danger: #c0281f;
-  --danger-shadow: #8e1c15;
+  /* Sauge : catégories d'erreurs, valeurs techniques */
+  --info: #3f7d74;
+  --info-soft: #dcebe6;
+  --info-ink: #2b5e58;
+
+  /* Rouge : raccrocher, erreurs */
+  --danger: #a9322a;
+  --danger-soft: #f2dfdc;
+  --danger-shadow: #8a2820;
   --on-danger: #ffffff;
 
   /* Surlignage d'erreur */
-  --mark-bg: #f9d9c9;
-  --mark-ink: #7a2e14;
+  --mark-bg: #f6d8cc;
+  --mark-ink: #8e2e1f;
 
   /* Carte « Appeler Profe » et carte sombre du bulletin d'examen */
-  --hero: #8f3b1e;
-  --hero-2: #a9472a;
-  --on-hero: #ffffff;
-  --on-hero-2: #f6e0d5;
-  --inverse: #2a1f1a;
-  --on-inverse: #fbf7f0;
-  --on-inverse-2: #d9cabb;
-  --inverse-line: #4a3c33;
+  --hero: #f0e2ce;
+  --hero-2: #e7d3b9;
+  --on-hero: #30231c;
+  --on-hero-2: #6b5548;
+  --inverse: #3a2a21;
+  --on-inverse: #fff4e7;
+  --on-inverse-2: #d8c1ac;
+  --inverse-line: #5a4334;
 
-  /* Notes sur 20 : pastilles (fond / texte) et jauges */
-  --grade-low-bg: #fbe3e0;
-  --grade-low-ink: #a3211a;
-  --grade-low-fill: #c4473a;
-  --grade-mid-bg: #fcebd7;
-  --grade-mid-ink: #9a5410;
-  --grade-mid-fill: #d9822b;
-  --grade-ok-bg: #e1f0e5;
-  --grade-ok-ink: #2f7148;
-  --grade-ok-fill: #3f8f5e;
-  --grade-top-bg: #1f5f3f;
+  /* Notes sur 20 (jetons « grades ») : pastilles (fond / texte) et jauges */
+  --grade-low-bg: #f2dfdc;
+  --grade-low-ink: #a9322a;
+  --grade-low-fill: #b8463a;
+  --grade-mid-bg: #f2e6d6;
+  --grade-mid-ink: #875515;
+  --grade-mid-fill: #c58a3a;
+  --grade-ok-bg: #dbe8df;
+  --grade-ok-ink: #326b50;
+  --grade-ok-fill: #3f8160;
+  --grade-top-bg: #20583d;
   --grade-top-ink: #ffffff;
-  --grade-top-fill: #1f5f3f;
-  --trend-up: #2f7148;
-  --trend-down: #a3211a;
-  --trend-flat: #8a7a6e;
+  --grade-top-fill: #20583d;
+  --trend-up: #326b50;
+  --trend-down: #a9322a;
+  --trend-flat: #7a6355;
 
-  /* Niveaux CECR : même couleur partout */
-  --level-a1: #d9a441;
-  --level-a1-ink: #2a1f1a;
-  --level-a2: #c27a2c;
-  --level-a2-ink: #2a1f1a;
-  --level-b1: #b4502d;
-  --level-b1-ink: #ffffff;
-  --level-b2: #8a4466;
-  --level-b2-ink: #ffffff;
-  --level-c1: #1e7380;
-  --level-c1-ink: #ffffff;
-  --level-c2: #2e4a7a;
-  --level-c2-ink: #ffffff;
+  /* Niveaux CECR (jetons « levels ») : teinte claire + texte foncé pour les badges,
+     couleur pleine pour les graphiques */
+  --level-a1: #d4dbe4;
+  --level-a1-ink: #384657;
+  --level-a1-solid: #657f9f;
+  --level-a2: #cfdfde;
+  --level-a2-ink: #2e4e4b;
+  --level-a2-solid: #548d89;
+  --level-b1: #c8dbd4;
+  --level-b1-ink: #1f4637;
+  --level-b1-solid: #398064;
+  --level-b2: #eadac7;
+  --level-b2-ink: #63441e;
+  --level-b2-solid: #b47b36;
+  --level-c1: #ebd1ca;
+  --level-c1-ink: #643224;
+  --level-c1-solid: #b65b42;
+  --level-c2: #ddd3e2;
+  --level-c2-ink: #493653;
+  --level-c2-solid: #856397;
 
   /* Écran d'appel */
-  --call-bg: #fbf7f0;
-  --call-key: #ffffff;
-  --call-key-line: #e8dbc6;
-  --bubble: #ffffff;
-  --bubble-me: #dcebe2;
-  --bubble-shadow: rgb(42 31 26 / 0.1);
-  --word-now: #faebc4;
-  --word-now-line: #e3ae2f;
-  --word-next: #b9a897;
-  --mic-ring-listen: rgb(47 110 85 / 0.35);
-  --mic-ring-wait: rgb(227 174 47 / 0.55);
+  --call-bg: #f7f0e4;
+  --call-key: #fff9ef;
+  --call-key-line: #e6d6c1;
+  --bubble: #fffcf6;
+  --bubble-me: #dbe8df;
+  --bubble-shadow: rgb(48 35 28 / 0.09);
+  --chip-dark: rgb(48 35 28 / 0.72); /* pastille d'état sur la scène */
+  --on-chip-dark: #fff4e7;
+  --word-now: #f6e6c4;
+  --word-now-line: #e8b04b;
+  --word-next: #a8917f;
+  --mic-ring-listen: rgb(50 107 80 / 0.32);
+  --mic-ring-wait: rgb(232 176 75 / 0.55);
 
   /* Personnage de Profe et son salon (illustration) */
-  --profe-wall: #f6e7d6;
-  --profe-floor: #ebd5bc;
-  --profe-sky: #cfe7ea;
-  --profe-sun: #f0c44e;
-  --profe-hill: #9cc7a8;
-  --profe-plant: #2f6e55;
-  --profe-frame: #fbf7f0;
-  --profe-shelf: #c9a27a;
-  --profe-book-1: #b4502d;
-  --profe-book-2: #2f6e55;
-  --profe-book-3: #e3ae2f;
-  --profe-book-4: #1e7380;
-  --profe-pot: #b4502d;
-  --profe-sweater: #b4502d;
-  --profe-collar: #fbf7f0;
-  --profe-neck: #b97c50;
-  --profe-ear: #c98b5e;
-  --profe-skin: #d69a6a;
-  --profe-hair: #2a1f1a;
+  --profe-wall: #f3e3cc;
+  --profe-wall-2: #ecd7bb;
+  --profe-floor: #dfc4a2;
+  --profe-sky: #d4e6e4;
+  --profe-sun: #f2c36b;
+  --profe-hill: #a9c6a0;
+  --profe-city: #e9d2b4;
+  --profe-plant: #4f7f5a;
+  --profe-plant-2: #6f9c6c;
+  --profe-frame: #b98a5e;
+  --profe-shelf: #b98a5e;
+  --profe-book-1: #c4512b;
+  --profe-book-2: #326b50;
+  --profe-book-3: #e8b04b;
+  --profe-book-4: #657f9f;
+  --profe-pot: #c4512b;
+  --profe-sweater: #c4512b;
+  --profe-sweater-2: #a8401f;
+  --profe-collar: #fff9ef;
+  --profe-neck: #b9784c;
+  --profe-ear: #c98a5c;
+  --profe-skin: #d9a273;
+  --profe-hair: #3a261c;
   --profe-nose: #a96c43;
-  --profe-cheek: #e08a6a;
-  --profe-mouth: #7a2e14;
-  --profe-lens: rgb(255 255 255 / 0.16);
-  --profe-thought: #ffffff;
-  --profe-thought-dot: #b4502d;
+  --profe-cheek: #e3906f;
+  --profe-mouth: #7a2e1f;
+  --profe-outline: #30231c;
+  --profe-lens: rgb(255 255 255 / 0.18);
 
   /* Polices (embarquées via @fontsource, repli système) */
-  --ff-display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --ff-text: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --ff-call: "Nunito", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --ff-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --ff-text: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ff-call: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ff-num: "Manrope", "Segoe UI", system-ui, sans-serif;
 
   /* Rayons */
   --r-sm: 8px;
   --r-md: 14px;
   --r-lg: 22px;
-  --r-xl: 32px;
+  --r-xl: 28px;
 
-  /* Ombres (pleines, « en relief ») */
-  --sh-key: 0 4px 0 var(--line);
-  --sh-scene: 0 6px 0 var(--line);
-  --sh-chip: 0 3px 0 rgb(42 31 26 / 0.12);
-  --sh-pop: 0 10px 30px rgb(42 31 26 / 0.18);
-  --focus-ring: #1a6e75;
+  /* Ombres douces */
+  --sh-key: 0 2px 6px rgb(48 35 28 / 0.06);
+  --sh-scene: 0 8px 22px rgb(48 35 28 / 0.09);
+  --sh-chip: 0 2px 6px rgb(48 35 28 / 0.08);
+  --sh-pop: 0 18px 48px rgb(48 35 28 / 0.13);
+  --focus-ring: #326b50;
 }
 
 [data-theme="noche"] {
   color-scheme: dark;
 
-  --bg: #17120f;
-  --surface: #211a16;
-  --raised: #2e2520;
-  --line: #43372f;
-  --line-strong: #5a4b40;
-  --ink: #f4eadd;
-  --ink-2: #bfae9f;
-  --ink-3: #9e8d80;
-  --track: #43372f;
-  --scrim: rgb(0 0 0 / 0.6);
+  --bg: #241b16;
+  --surface: #33251e;
+  --raised: #3b2b23;
+  --sunken: #443128;
+  --line: #654a3a;
+  --line-strong: #7d5e4b;
+  --ink: #fff4e7;
+  --ink-2: #d8c1ac;
+  --ink-3: #b39c88;
+  --track: #4b382e;
+  --scrim: rgb(20 14 11 / 0.6);
 
-  --accent: #e27a52;
-  --accent-strong: #f09a77;
-  --accent-soft: #3d2419;
-  --on-accent: #1a120e;
-  --accent-bright: #e27a52;
+  --accent: #f0784d;
+  --accent-strong: #f49572;
+  --accent-soft: #5d3728;
+  --on-accent: #2b170f;
+  --accent-bright: #f0784d;
 
-  --success: #7bc09b;
-  --success-strong: #9ad9b0;
-  --success-soft: #1e3a2a;
-  --success-line: #3f6b52;
-  --on-success: #10241a;
+  --success: #85c69a;
+  --success-strong: #a3d6b2;
+  --success-soft: #3a4a3b;
+  --success-line: #5d8a6a;
+  --on-success: #1c2a20;
 
-  --highlight: #f0c44e;
-  --highlight-soft: #3e3218;
-  --on-highlight: #1a120e;
+  --highlight: #f0c36d;
+  --highlight-soft: #5a4630;
+  --on-highlight: #2b170f;
 
-  --info: #6fc3c8;
-  --info-soft: #163d40;
-  --info-ink: #a9e0e3;
+  --warning: #f0c36d;
+  --warning-soft: #5a4630;
 
-  --danger: #c0281f;
-  --danger-shadow: #6e140f;
-  --on-danger: #ffffff;
+  --info: #8cc7bc;
+  --info-soft: #39463f;
+  --info-ink: #bfe3db;
 
-  --mark-bg: #5a2a18;
-  --mark-ink: #ffd9c7;
+  --danger: #d94f3f;
+  --danger-soft: #633e36;
+  --danger-shadow: #8a2820;
+  --on-danger: #fff4e7;
 
-  --hero: #5a2716;
-  --hero-2: #6e331e;
-  --on-hero: #fbf0e6;
-  --on-hero-2: #f0cbb9;
-  --inverse: #0f0b09;
-  --on-inverse: #f4eadd;
-  --on-inverse-2: #bfae9f;
-  --inverse-line: #43372f;
+  --mark-bg: #6a3628;
+  --mark-ink: #ffdccd;
 
-  --grade-low-bg: #4a1e1a;
-  --grade-low-ink: #ffb4ab;
-  --grade-low-fill: #e0675b;
-  --grade-mid-bg: #47301a;
-  --grade-mid-ink: #ffc98f;
-  --grade-mid-fill: #e59b4f;
-  --grade-ok-bg: #1e3a2a;
-  --grade-ok-ink: #9ad9b0;
-  --grade-ok-fill: #5fae7d;
-  --grade-top-bg: #9ad9b0;
-  --grade-top-ink: #10241a;
-  --grade-top-fill: #9ad9b0;
-  --trend-up: #9ad9b0;
-  --trend-down: #ffb4ab;
-  --trend-flat: #9e8d80;
+  --hero: #443128;
+  --hero-2: #533b30;
+  --on-hero: #fff4e7;
+  --on-hero-2: #d8c1ac;
+  --inverse: #1c1511;
+  --on-inverse: #fff4e7;
+  --on-inverse-2: #d8c1ac;
+  --inverse-line: #4b382e;
 
-  --call-bg: #17120f;
-  --call-key: #2e2520;
-  --call-key-line: #43372f;
-  --bubble: #2e2520;
-  --bubble-me: #1e3a2a;
-  --bubble-shadow: rgb(0 0 0 / 0.35);
-  --word-now: #4a3a12;
-  --word-now-line: #f0c44e;
-  --word-next: #7d6d61;
-  --mic-ring-listen: rgb(123 192 155 / 0.4);
-  --mic-ring-wait: rgb(240 196 78 / 0.55);
+  --grade-low-bg: #633e36;
+  --grade-low-ink: #ffc2b8;
+  --grade-low-fill: #f28b7e;
+  --grade-mid-bg: #5a4630;
+  --grade-mid-ink: #f6d699;
+  --grade-mid-fill: #f0c36d;
+  --grade-ok-bg: #3a4a3b;
+  --grade-ok-ink: #b5e0c1;
+  --grade-ok-fill: #85c69a;
+  --grade-top-bg: #85c69a;
+  --grade-top-ink: #1c2a20;
+  --grade-top-fill: #a3d6b2;
+  --trend-up: #a3d6b2;
+  --trend-down: #f6a89d;
+  --trend-flat: #b39c88;
 
-  --profe-thought-dot: #b4502d;
+  --level-a1: #4a4e58;
+  --level-a1-ink: #c9d2dd;
+  --level-a1-solid: #8ea3bd;
+  --level-a2: #42544e;
+  --level-a2-ink: #c3d7d6;
+  --level-a2-solid: #84b7b2;
+  --level-b1: #364e3d;
+  --level-b1-ink: #bad3c9;
+  --level-b1-solid: #85c69a;
+  --level-b2: #6d4c29;
+  --level-b2-ink: #e5d1b9;
+  --level-b2-solid: #e0a964;
+  --level-c1: #6e3d2e;
+  --level-c1-ink: #e5c6bd;
+  --level-c1-solid: #e48b72;
+  --level-c2: #584154;
+  --level-c2-ink: #d4c8db;
+  --level-c2-solid: #b897c8;
 
-  --sh-key: 0 4px 0 #0c0907;
-  --sh-scene: 0 6px 0 #0c0907;
-  --sh-chip: 0 3px 0 rgb(0 0 0 / 0.35);
-  --sh-pop: 0 10px 30px rgb(0 0 0 / 0.5);
-  --focus-ring: #6fc3c8;
+  --call-bg: #241b16;
+  --call-key: #33251e;
+  --call-key-line: #654a3a;
+  --bubble: #3b2b23;
+  --bubble-me: #3a4a3b;
+  --bubble-shadow: rgb(20 14 11 / 0.35);
+  --chip-dark: rgb(20 14 11 / 0.7);
+  --on-chip-dark: #fff4e7;
+  --word-now: #5a4630;
+  --word-now-line: #f0c36d;
+  --word-next: #9c8470;
+  --mic-ring-listen: rgb(133 198 154 / 0.4);
+  --mic-ring-wait: rgb(240 195 109 / 0.55);
+
+  /* Le salon de Profe en soirée */
+  --profe-wall: #4a372c;
+  --profe-wall-2: #54402f;
+  --profe-floor: #3d2c23;
+  --profe-sky: #5d6f7a;
+  --profe-sun: #f0c36d;
+  --profe-hill: #4f6b55;
+  --profe-city: #6d5a4a;
+  --profe-frame: #8a6646;
+  --profe-shelf: #8a6646;
+  --profe-collar: #f3e3cc;
+
+  --sh-key: 0 2px 6px rgb(20 14 11 / 0.3);
+  --sh-scene: 0 8px 22px rgb(20 14 11 / 0.35);
+  --sh-chip: 0 2px 6px rgb(20 14 11 / 0.3);
+  --sh-pop: 0 18px 48px rgb(20 14 11 / 0.5);
+  --focus-ring: #85c69a;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
@@ -267,10 +330,13 @@
   --color-highlight: var(--highlight);
   --color-highlight-soft: var(--highlight-soft);
   --color-on-highlight: var(--on-highlight);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-info-ink: var(--info-ink);
   --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
   --color-on-danger: var(--on-danger);
   --color-mark-bg: var(--mark-bg);
   --color-mark-ink: var(--mark-ink);
@@ -282,6 +348,8 @@
   --color-on-inverse: var(--on-inverse);
   --color-on-inverse-2: var(--on-inverse-2);
   --color-inverse-line: var(--inverse-line);
+  --color-chip-dark: var(--chip-dark);
+  --color-on-chip-dark: var(--on-chip-dark);
   --color-trend-up: var(--trend-up);
   --color-trend-down: var(--trend-down);
   --color-trend-flat: var(--trend-flat);
@@ -289,6 +357,7 @@
   --font-display: var(--ff-display);
   --font-text: var(--ff-text);
   --font-call: var(--ff-call);
+  --font-num: var(--ff-num);
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
@@ -297,5 +366,6 @@
 
   --shadow-key: var(--sh-key);
   --shadow-chip: var(--sh-chip);
+  --shadow-scene: var(--sh-scene);
   --shadow-pop: var(--sh-pop);
 }

@@ -44,7 +44,7 @@
     }
   }
   a {
-    color: var(--accent);
+    color: var(--accent-strong);
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
   }

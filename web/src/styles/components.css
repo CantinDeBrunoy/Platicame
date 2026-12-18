@@ -8,6 +8,7 @@
   color: var(--ink-2);
 }
 .num {
+  font-family: var(--ff-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -20,8 +21,8 @@
   height: 26px;
   padding: 0 9px;
   border-radius: 7px;
-  font-family: var(--ff-display);
-  font-weight: 700;
+  font-family: var(--ff-num);
+  font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -101,7 +102,7 @@
 .g-xl {
   height: auto;
   padding: 12px 18px;
-  font-family: var(--ff-display);
+  font-family: var(--ff-num);
   font-size: 56px;
   font-weight: 800;
   border-radius: 16px;
@@ -119,7 +120,7 @@
 .g-lg {
   height: auto;
   padding: 8px 12px;
-  font-family: var(--ff-display);
+  font-family: var(--ff-num);
   font-size: 34px;
   font-weight: 800;
   border-radius: 14px;
