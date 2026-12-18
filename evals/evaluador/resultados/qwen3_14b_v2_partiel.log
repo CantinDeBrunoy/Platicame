@@ -1,0 +1,16 @@
+Modèle : qwen3:14b — 6 transcriptions × 3 passages
+Verrou : C:\Users\canti\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\d36268b1-d497-417b-9e8f-cc3094d8e228\42fc6b8b-a9c9-4d69-abde-6b7e6c4e3954\scratch-2026-12-17-da7d80\.manager\gpu.lock
+
+a2_debil.json
+  passage 1 (46.4 s) : list=12.0 flue=10.0 gram=10.0 voca=12.0 pron=11.0 inte=12.0 | moy 11.10
+  passage 2 (37.1 s) : list=11.5 flue= 9.0 gram=10.0 voca=12.0 pron=10.0 inte=12.0 | moy 10.70
+  passage 3 (37.9 s) : list=11.5 flue= 9.0 gram=10.0 voca=12.0 pron=10.0 inte=12.0 | moy 10.70
+
+a2_plus.json
+  passage 1 (52.5 s) : list=14.0 flue=14.0 gram=12.0 voca=14.0 pron=12.0 inte=14.0 | moy 13.40
+  passage 2 (33.4 s) : list=14.0 flue=14.0 gram=12.0 voca=14.0 pron=12.0 inte=14.0 | moy 13.40
+  passage 3 (33.8 s) : list=14.0 flue=14.0 gram=12.0 voca=14.0 pron=12.0 inte=14.0 | moy 13.40
+
+b1.json
+  passage 1 (49.9 s) : list=12.5 flue=13.0 gram=11.0 voca=13.0 pron=13.0 inte=13.5 | moy 12.57
+  passage 2 (37.5 s) : list=14.0 flue=13.0 gram=11.0 voca=13.0 pron=13.0 inte=13.0 | moy 12.80
