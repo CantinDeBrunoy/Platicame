@@ -92,34 +92,29 @@ CANDIDATES = [
     ],
     *[
         Candidate(
-            key=f"kokoro-int8-{voice}",
-            label=f"Kokoro v1.0 int8 — {voice}",
-            engine="kokoro",
-            files=[KOKORO / "kokoro-v1.0.int8.onnx", KOKORO / "voices-v1.0.bin"],
-            voice=voice,
-            size="88 Mo",
-            license="Apache-2.0",
-            source=KOKORO_SRC,
-            notes="même voix, modèle quantifié : plus rapide sur processeur",
-        )
-        for voice in ("em_alex", "ef_dora")
-    ],
-    *[
-        Candidate(
             key=f"piper-{name}",
             label=f"Piper — {name}",
             engine="piper",
             files=[PIPER / f"{name}.onnx", PIPER / f"{name}.onnx.json"],
             lang="",
             size=size,
-            license="MIT (code) ; licence de la voix : voir sa fiche",
+            license=license_,
             source=PIPER_SRC,
             notes=note,
         )
-        for name, size, note in [
-            ("es_MX-claude-high", "≈ 63 Mo", "Mexique, voix masculine"),
-            ("es_MX-ald-medium", "≈ 63 Mo", "Mexique, voix masculine"),
-            ("es_AR-daniela-high", "≈ 114 Mo", "Argentine, voix féminine"),
+        for name, size, license_, note in [
+            (
+                "es_MX-claude-high",
+                "63 Mo",
+                "code GPL-3.0 ; données Apache-2.0",
+                "Mexique, qualité « high », 22 kHz",
+            ),
+            (
+                "es_MX-ald-medium",
+                "63 Mo",
+                "code GPL-3.0 ; données Unlicense",
+                "Mexique, qualité « medium », 22 kHz",
+            ),
         ]
     ],
 ]
