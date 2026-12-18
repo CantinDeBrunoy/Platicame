@@ -283,8 +283,10 @@ async def main_async(args: argparse.Namespace) -> int:
     print(f"Passages en échec : {failed}")
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    stem = model.replace(":", "_").replace("/", "_")
-    out = RESULTS_DIR / f"{stem}{'_' + args.suffix if args.suffix else ''}.json"
+    # Nom court : le chemin du dépôt est long et Windows refuse au-delà de 260 caractères
+    # (« qwen3_14b_inedito.json » a échoué). Le modèle est noté dans le fichier.
+    stem = args.suffix or model.replace(":", "_").replace("/", "_")
+    out = RESULTS_DIR / f"{stem}.json"
     summary = {
         "model": model,
         "think": args.think,
@@ -313,7 +315,7 @@ def main() -> None:
     parser.add_argument("--think", action="store_true", help="laisser le modèle réfléchir")
     parser.add_argument("--no-lock", action="store_true", help="ne pas prendre le verrou")
     parser.add_argument(
-        "--suffix", help="suffixe du fichier de résultats (« inedito » → qwen3_14b_inedito.json)"
+        "--suffix", help="nom du fichier de résultats (« inedito » → resultados/inedito.json)"
     )
     sys.exit(asyncio.run(main_async(parser.parse_args())))
 

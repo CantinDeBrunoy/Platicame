@@ -1,0 +1,30 @@
+# Sortie de : python evals/run_evaluador.py --model qwen3:14b --only inedito_b1_ayuda inedito_a2_plus_repite inedito_a2_debil (2026-12-18, passage unique)
+# Le JSON de détail n'a pas été écrit (chemin > 260 caractères sous Windows) ; notes affichées = notes après plafonds.
+
+Modèle : qwen3:14b — 3 transcriptions × 3 passages
+
+inedito_a2_debil.json
+  passage 1 (62.7 s) : list=11.0 flue=10.0 gram=10.0 voca=10.0 pron=11.0 inte=10.0 | moy 10.30
+  passage 2 (40.2 s) : list=11.0 flue=10.0 gram=10.0 voca=10.0 pron=11.0 inte=10.0 | moy 10.30
+  passage 3 (40.0 s) : list=11.0 flue=10.0 gram=10.0 voca=10.0 pron=11.0 inte=10.0 | moy 10.30
+
+inedito_a2_plus_repite.json
+  passage 1 (63.1 s) : list=12.0 flue=13.0 gram=12.0 voca=14.0 pron=12.0 inte=13.0 | moy 12.65
+  passage 2 (44.3 s) : list=12.0 flue=13.0 gram=12.0 voca=14.0 pron=12.0 inte=13.0 | moy 12.65
+  passage 3 (48.3 s) : list=12.0 flue=13.0 gram=12.0 voca=14.0 pron=12.0 inte=13.0 | moy 12.65
+
+inedito_b1_ayuda.json
+  passage 1 (60.7 s) : list=12.0 flue=13.0 gram=11.0 voca=14.0 pron=12.0 inte=13.0 | moy 12.45
+  passage 2 (45.1 s) : list=12.0 flue=13.0 gram=11.0 voca=13.0 pron=12.0 inte=13.0 | moy 12.30
+  passage 3 (49.1 s) : list=14.0 flue=13.0 gram=12.0 voca=14.0 pron=13.0 inte=14.0 | moy 13.30
+
+=== Résumé ===
+transcription             dans la tol.  écart max  moy. réf  moy. obt.
+inedito_a2_debil.json         18/18           0.0      8.93      10.30
+inedito_a2_plus_repite.json      18/18           0.0     12.18      12.65
+inedito_b1_ayuda.json         18/18           2.0     12.53      12.68
+
+Notes dans la tolérance : 54/54 = 100% (objectif ≥ 80 %)
+Stabilité (écart maximal entre passages) : 2.0 (objectif ≤ 2)
+  jeu « inedito » : 54/54 = 100%, écart max 2.0
+Passages en échec : 0
