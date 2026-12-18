@@ -29,7 +29,7 @@ from app.curriculum.models import Curriculum  # noqa: E402
 START = datetime(2027, 1, 4, 18, 0, tzinfo=UTC)
 
 GOOD = [16, 15, 17, 16, 15, 16, 17, 15, 16, 16]
-WEAK = [9, 8, 10, 9, 11, 8, 12, 9, 10, 11]
+WEAK = [9, 8, 8, 9, 11, 13, 12, 9, 10, 11]
 
 
 def summary(curriculum: Curriculum) -> None:
