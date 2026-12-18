@@ -1,0 +1,388 @@
+{
+ "tipo_sesion": "examen_placement",
+ "nivel_objetivo": "A1.1",
+ "nivel_actual": "A1.1",
+ "historial": [],
+ "mision": null,
+ "transcripcion": [
+  {
+   "speaker": "teacher",
+   "text": "Hola, buenas tardes. Soy Profe, tu examinador. El examen dura unos veinte minutos, en cinco partes. No pasa nada si dudas. Para empezar, ¿cómo te llamas y de dónde eres?",
+   "start": 0.6,
+   "end": 12.6,
+   "seccion": "charla"
+  },
+  {
+   "speaker": "user",
+   "text": "Buenas tardes. Me llamo Cantin, soy francés, de Lyon, pero vivo en París desde hace seis años.",
+   "confianza": 0.81,
+   "start": 13.9,
+   "end": 25.8,
+   "seccion": "charla"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Muy bien, gracias. ¿A qué te dedicas?",
+   "start": 26.4,
+   "end": 29.2,
+   "seccion": "charla"
+  },
+  {
+   "speaker": "user",
+   "text": "Trabajo en una empresa de informática. Soy ingeniero, desarrollo aplicaciones para bancos. Es un trabajo interesante pero a veces estresante.",
+   "confianza": 0.8,
+   "start": 30.5,
+   "end": 44.4,
+   "seccion": "charla"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Entiendo. ¿Y por qué aprendes español?",
+   "start": 45.0,
+   "end": 47.4,
+   "seccion": "charla"
+  },
+  {
+   "speaker": "user",
+   "text": "Porque me encanta viajar y el año pasado fui a México con mi novia. Me gustó mucho el país, pero no podía hablar con la gente, entonces decidí aprender. También tengo un colega colombiano.",
+   "confianza": 0.79,
+   "start": 48.7,
+   "end": 72.4,
+   "seccion": "charla"
+  },
+  {
+   "speaker": "teacher",
+   "text": "De acuerdo. ¿Y qué hiciste en tus últimas vacaciones?",
+   "start": 73.0,
+   "end": 76.6,
+   "seccion": "charla"
+  },
+  {
+   "speaker": "user",
+   "text": "En agosto fuimos a Portugal, a Lisboa. Visitamos la ciudad, comimos mucho pescado y fuimos a la playa. Hacía mucho calor, casi cuarenta grados.",
+   "confianza": 0.83,
+   "start": 77.9,
+   "end": 94.7,
+   "seccion": "charla"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Muy bien, gracias. Ahora te voy a contar una pequeña historia. Escucha bien, después te haré unas preguntas. El año pasado, Lucía, una enfermera de Guadalajara, decidió ir a trabajar en bicicleta para ahorrar dinero. El primer día salió de casa a las siete, pero empezó a llover muy fuerte y llegó al hospital completamente mojada. Su jefe, en vez de enojarse, le prestó ropa seca y le dijo que admiraba su valor. Desde entonces, Lucía sigue yendo en bicicleta, pero siempre lleva un impermeable en la mochila. Primera pregunta: ¿por qué decidió Lucía ir al trabajo en bicicleta?",
+   "start": 95.3,
+   "end": 134.9,
+   "seccion": "comprension"
+  },
+  {
+   "speaker": "user",
+   "text": "Para ahorrar dinero.",
+   "confianza": 0.82,
+   "start": 136.2,
+   "end": 138.3,
+   "seccion": "comprension"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Vale. ¿Qué pasó el primer día?",
+   "start": 138.9,
+   "end": 141.3,
+   "seccion": "comprension"
+  },
+  {
+   "speaker": "user",
+   "text": "Eh... salió a las siete y... llovió mucho. Llegó al hospital muy... mojada. Y su jefe estaba enojado con ella.",
+   "confianza": 0.81,
+   "start": 144.9,
+   "end": 162.4,
+   "seccion": "comprension"
+  },
+  {
+   "speaker": "teacher",
+   "text": "De acuerdo. Y la última: ¿qué crees que aprendió Lucía de esa experiencia?",
+   "start": 163.0,
+   "end": 168.2,
+   "seccion": "comprension"
+  },
+  {
+   "speaker": "user",
+   "text": "Creo que aprendió que hay que estar preparada. Ahora siempre lleva un impermeable.",
+   "confianza": 0.8,
+   "start": 169.5,
+   "end": 178.6,
+   "seccion": "comprension"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Muy bien, gracias. Ahora vamos a hablar un poco de ti. ¿Cómo era tu vida cuando eras niño?",
+   "start": 179.2,
+   "end": 186.4,
+   "seccion": "gramatica"
+  },
+  {
+   "speaker": "user",
+   "text": "Cuando era niño, vivía en un pueblo cerca de Lyon. Iba a la escuela a pie y jugaba al fútbol con mis amigos todos los días después de la escuela. Mi madre era profesora y mi padre trabajaba en una fábrica.",
+   "confianza": 0.79,
+   "start": 187.7,
+   "end": 216.3,
+   "seccion": "gramatica"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Entiendo. ¿Y qué has hecho esta semana que te haya gustado?",
+   "start": 216.9,
+   "end": 221.3,
+   "seccion": "gramatica"
+  },
+  {
+   "speaker": "user",
+   "text": "Esta semana he ido al cine con mi novia. Hemos visto una película argentina muy divertida. También he empezado un libro nuevo.",
+   "confianza": 0.83,
+   "start": 222.6,
+   "end": 237.9,
+   "seccion": "gramatica"
+  },
+  {
+   "speaker": "teacher",
+   "text": "De acuerdo. Imagina que un amigo quiere visitar París. ¿Qué le recomiendas?",
+   "start": 238.5,
+   "end": 243.3,
+   "seccion": "gramatica"
+  },
+  {
+   "speaker": "user",
+   "text": "Le recomiendo que visita el barrio del Marais y que come en un pequeño restaurante. Es importante que no va a los lugares muy turísticos porque son muy caros.",
+   "confianza": 0.82,
+   "start": 244.6,
+   "end": 264.9,
+   "seccion": "gramatica"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Vale. ¿Y qué harías si tuvieras un mes de vacaciones?",
+   "start": 265.5,
+   "end": 269.5,
+   "seccion": "gramatica"
+  },
+  {
+   "speaker": "user",
+   "text": "Si tengo un mes de vacaciones, viajaría a Argentina y Chile. Me gustaría ver la Patagonia y los glaciares. También aprendería a bailar tango.",
+   "confianza": 0.81,
+   "start": 270.8,
+   "end": 287.5,
+   "seccion": "gramatica"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Muy bien. ¿Qué planes tienes para el año que viene?",
+   "start": 288.1,
+   "end": 292.1,
+   "seccion": "gramatica"
+  },
+  {
+   "speaker": "user",
+   "text": "El año que viene voy a cambiar de trabajo, creo. Y quiero mejorar mi español para poder trabajar con clientes de América Latina. Ojalá puedo ir a México otra vez.",
+   "confianza": 0.8,
+   "start": 293.4,
+   "end": 314.4,
+   "seccion": "gramatica"
+  },
+  {
+   "speaker": "teacher",
+   "text": "De acuerdo, gracias. Ahora vamos a hacer un juego de rol. Tú estás en un hotel en Cartagena y el aire acondicionado de tu habitación no funciona. Yo soy el recepcionista. Buenas noches, ¿en qué le puedo ayudar?",
+   "start": 315.0,
+   "end": 330.2,
+   "seccion": "rol"
+  },
+  {
+   "speaker": "user",
+   "text": "Buenas noches. Tengo un problema con mi habitación, la doscientos cuatro. El aire acondicionado no funciona y hace mucho calor. No puedo dormir.",
+   "confianza": 0.79,
+   "start": 331.5,
+   "end": 347.5,
+   "seccion": "rol"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Lo siento mucho, señor. El técnico ya se fue a su casa. Mañana por la mañana lo puede revisar.",
+   "start": 348.1,
+   "end": 355.7,
+   "seccion": "rol"
+  },
+  {
+   "speaker": "user",
+   "text": "Mañana es demasiado tarde, hace treinta grados en la habitación. ¿Es posible cambiar de habitación esta noche?",
+   "confianza": 0.83,
+   "start": 357.0,
+   "end": 368.9,
+   "seccion": "rol"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Déjeme ver... Solo nos queda una habitación sin vista al mar. ¿Le parece bien?",
+   "start": 369.5,
+   "end": 375.1,
+   "seccion": "rol"
+  },
+  {
+   "speaker": "user",
+   "text": "Bueno, no es ideal, porque pagué por una habitación con vista al mar. ¿Pueden hacer un descuento?",
+   "confianza": 0.82,
+   "start": 376.4,
+   "end": 388.2,
+   "seccion": "rol"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Puedo ofrecerle el desayuno gratis mañana.",
+   "start": 388.8,
+   "end": 391.2,
+   "seccion": "rol"
+  },
+  {
+   "speaker": "user",
+   "text": "Vale, está bien. Muchas gracias por su ayuda. ¿Alguien puede ayudarme con las maletas?",
+   "confianza": 0.81,
+   "start": 392.5,
+   "end": 402.3,
+   "seccion": "rol"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Muy bien, gracias. Última parte. ¿Qué es mejor, en tu opinión: vivir en una gran ciudad o en el campo?",
+   "start": 402.9,
+   "end": 410.9,
+   "seccion": "opinion"
+  },
+  {
+   "speaker": "user",
+   "text": "Para mí, es mejor vivir en una gran ciudad, por lo menos ahora. Hay más trabajo, más cultura, cines, museos... Pero también hay problemas, como la contaminación y el ruido. Y los departamentos son muy caros en París.",
+   "confianza": 0.8,
+   "start": 414.5,
+   "end": 442.2,
+   "seccion": "opinion"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Entiendo. Pero mucha gente dice que en el campo la vida es más sana. ¿Qué opinas?",
+   "start": 442.8,
+   "end": 449.2,
+   "seccion": "opinion"
+  },
+  {
+   "speaker": "user",
+   "text": "Es verdad, en el campo el aire es más limpio y la gente es menos estresada. Pero yo me aburro rápidamente en el campo. Quizás cuando seré mayor, voy a vivir en el campo, con un jardín.",
+   "confianza": 0.79,
+   "start": 450.5,
+   "end": 476.3,
+   "seccion": "opinion"
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y crees que el teletrabajo puede cambiar esa situación?",
+   "start": 476.9,
+   "end": 480.5,
+   "seccion": "opinion"
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, creo que sí. Con el teletrabajo, la gente puede vivir lejos de la ciudad y trabajar desde casa. Mi colega hizo eso, se mudó a Bretaña el año pasado y está muy feliz. Pero no es posible para todos los trabajos, por ejemplo los médicos o los camareros.",
+   "confianza": 0.83,
+   "start": 481.8,
+   "end": 516.0,
+   "seccion": "opinion"
+  },
+  {
+   "speaker": "teacher",
+   "text": "Muy bien, gracias. El examen ha terminado.",
+   "start": 516.6,
+   "end": 519.4,
+   "seccion": "opinion"
+  }
+ ],
+ "errores": [
+  {
+   "id": "e1",
+   "original": "que visita el barrio",
+   "correction": "que visite el barrio",
+   "explanationFr": "Après « recomendar que » : subjonctif.",
+   "category": "subjuntivo",
+   "severity": 2,
+   "turnIndex": 19
+  },
+  {
+   "id": "e2",
+   "original": "que come en",
+   "correction": "que coma en",
+   "explanationFr": "Après « recomendar que » : subjonctif.",
+   "category": "subjuntivo",
+   "severity": 2,
+   "turnIndex": 19
+  },
+  {
+   "id": "e3",
+   "original": "que no va a los lugares",
+   "correction": "que no vaya a los lugares",
+   "explanationFr": "Après « es importante que » : subjonctif.",
+   "category": "subjuntivo",
+   "severity": 2,
+   "turnIndex": 19
+  },
+  {
+   "id": "e4",
+   "original": "Si tengo un mes",
+   "correction": "Si tuviera un mes",
+   "explanationFr": "Hypothèse avec conditionnel : « si + subjonctif imparfait ».",
+   "category": "subjuntivo",
+   "severity": 2,
+   "turnIndex": 21
+  },
+  {
+   "id": "e5",
+   "original": "Ojalá puedo",
+   "correction": "Ojalá pueda",
+   "explanationFr": "Après « ojalá » : subjonctif.",
+   "category": "subjuntivo",
+   "severity": 2,
+   "turnIndex": 23
+  },
+  {
+   "id": "e6",
+   "original": "es menos estresada",
+   "correction": "está menos estresada",
+   "explanationFr": "État : « estar estresado ».",
+   "category": "ser_estar",
+   "severity": 2,
+   "turnIndex": 35
+  },
+  {
+   "id": "e7",
+   "original": "cuando seré mayor",
+   "correction": "cuando sea mayor",
+   "explanationFr": "« cuando » + futur → subjonctif présent (calque de « quand je serai »).",
+   "category": "subjuntivo",
+   "severity": 2,
+   "turnIndex": 35
+  },
+  {
+   "id": "e8",
+   "original": "Pueden hacer un descuento",
+   "correction": "¿Me pueden hacer un descuento?",
+   "explanationFr": "Il manque le bénéficiaire : « me ».",
+   "category": "pronombres",
+   "severity": 1,
+   "turnIndex": 29
+  }
+ ],
+ "metricas": {
+  "aciertos_comprension": "2/3"
+ },
+ "notas_referencia": {
+  "listening": 11.5,
+  "fluency": 12,
+  "grammar": 11,
+  "vocabulary": 12,
+  "pronunciation": 12,
+  "interaction": 12
+ },
+ "tolerancia": 2.0,
+ "nivel_esperado": "B1.1"
+}

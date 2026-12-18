@@ -65,6 +65,7 @@ class LLMClient(Protocol):
         *,
         model: str | None = None,
         options: Mapping[str, Any] | None = None,
+        think: bool | None = None,
     ) -> str:
         """Renvoie la réponse complète du modèle."""
         ...
@@ -87,6 +88,7 @@ class LLMClient(Protocol):
         model: str | None = None,
         options: Mapping[str, Any] | None = None,
         schema: Mapping[str, Any] | None = None,
+        think: bool | None = None,
     ) -> ModelT:
         """Force une sortie JSON et la renvoie validée par `output_model`."""
         ...
@@ -137,6 +139,7 @@ class OllamaClient:
         options: Mapping[str, Any] | None,
         stream: bool,
         format_: Mapping[str, Any] | None = None,
+        think: bool | None = None,
     ) -> dict[str, Any]:
         chosen = model or self.default_model
         if not chosen:
@@ -152,6 +155,10 @@ class OllamaClient:
             payload["format"] = dict(format_)
         if self.keep_alive is not None:
             payload["keep_alive"] = self.keep_alive
+        if think is not None:
+            # Modèles qui « réfléchissent » (ex. qwen3) : `think: false` coupe la réflexion. À ne
+            # pas envoyer aux autres modèles (absent = comportement par défaut d'Ollama).
+            payload["think"] = think
         return payload
 
     async def _post_chat(self, payload: dict[str, Any]) -> dict[str, Any]:
@@ -175,9 +182,10 @@ class OllamaClient:
         *,
         model: str | None = None,
         options: Mapping[str, Any] | None = None,
+        think: bool | None = None,
     ) -> str:
         data = await self._post_chat(
-            self._payload(messages, model=model, options=options, stream=False)
+            self._payload(messages, model=model, options=options, stream=False, think=think)
         )
         return data.get("message", {}).get("content", "")
 
@@ -223,12 +231,15 @@ class OllamaClient:
         model: str | None = None,
         options: Mapping[str, Any] | None = None,
         schema: Mapping[str, Any] | None = None,
+        think: bool | None = None,
     ) -> ModelT:
         """Sortie structurée. Par défaut, le schéma envoyé est celui du modèle Pydantic ;
         `schema` permet d'envoyer à la place un schéma écrit à la main (ex. celui d'un prompt)."""
         format_ = schema if schema is not None else output_model.model_json_schema()
         data = await self._post_chat(
-            self._payload(messages, model=model, options=options, stream=False, format_=format_)
+            self._payload(
+                messages, model=model, options=options, stream=False, format_=format_, think=think
+            )
         )
         return parse_json_output(data.get("message", {}).get("content", ""), output_model)
 
@@ -268,8 +279,11 @@ class FakeLLM:
         *,
         model: str | None = None,
         options: Mapping[str, Any] | None = None,
+        think: bool | None = None,
     ) -> str:
-        return self._as_text(self._next("chat", messages, model=model, options=options))
+        return self._as_text(
+            self._next("chat", messages, model=model, options=options, think=think)
+        )
 
     async def chat_stream(
         self,
@@ -294,8 +308,14 @@ class FakeLLM:
         model: str | None = None,
         options: Mapping[str, Any] | None = None,
         schema: Mapping[str, Any] | None = None,
+        think: bool | None = None,
     ) -> ModelT:
         response = self._next(
-            "chat_json", messages, model=model, options=options, output_model=output_model
+            "chat_json",
+            messages,
+            model=model,
+            options=options,
+            output_model=output_model,
+            think=think,
         )
         return parse_json_output(response, output_model)

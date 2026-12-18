@@ -1,0 +1,244 @@
+{
+ "tipo_sesion": "conversacion",
+ "nivel_objetivo": "B1.1",
+ "nivel_actual": "B1.1",
+ "historial": [
+  {
+   "listening": 12,
+   "fluency": 11.5,
+   "grammar": 10.5,
+   "vocabulary": 12,
+   "pronunciation": 12,
+   "interaction": 12.5
+  },
+  {
+   "listening": 12.5,
+   "fluency": 12,
+   "grammar": 11,
+   "vocabulary": 12,
+   "pronunciation": 12,
+   "interaction": 13
+  }
+ ],
+ "mision": "Usar el subjuntivo al menos dos veces",
+ "transcripcion": [
+  {
+   "speaker": "teacher",
+   "text": "¡Hola, Cantin! ¿Cómo te fue en el trabajo esta semana?",
+   "start": 0.6,
+   "end": 4.6
+  },
+  {
+   "speaker": "user",
+   "text": "Hola. Pues, la verdad, fue una semana bastante complicada. Tuvimos un proyecto muy importante y tenía que quedarme en la oficina hasta las nueve de la noche casi todos los días.",
+   "confianza": 0.82,
+   "start": 5.8,
+   "end": 26.9
+  },
+  {
+   "speaker": "teacher",
+   "text": "Uf, qué cansado. ¿Y de qué se trata el proyecto?",
+   "start": 27.5,
+   "end": 31.5
+  },
+  {
+   "speaker": "user",
+   "text": "Es una nueva aplicación para un cliente, una empresa de seguros. Yo soy responsable de la parte de los datos. Es interesante, pero el cliente cambia de opinión todo el tiempo y es muy molesto.",
+   "confianza": 0.81,
+   "start": 32.7,
+   "end": 56.6
+  },
+  {
+   "speaker": "teacher",
+   "text": "Me imagino. ¿Trabajas a veces desde casa?",
+   "start": 57.2,
+   "end": 60.0
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, dos días por semana. Antes de la pandemia, nunca trabajaba desde casa, pero ahora es normal. Me gusta porque no pierdo tiempo en el transporte.",
+   "confianza": 0.8,
+   "start": 61.2,
+   "end": 78.9
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y crees que es mejor trabajar desde casa o en la oficina?",
+   "start": 79.5,
+   "end": 84.3
+  },
+  {
+   "speaker": "user",
+   "text": "Depende. Para mí, en casa soy más productivo porque hay menos ruido. Pero creo que es importante que vemos a los colegas, porque si no, la comunicación es más difícil.",
+   "confianza": 0.84,
+   "start": 85.5,
+   "end": 106.0
+  },
+  {
+   "speaker": "teacher",
+   "text": "Tienes razón. ¿Hubo algún problema de comunicación en tu equipo?",
+   "start": 106.6,
+   "end": 110.6
+  },
+  {
+   "speaker": "user",
+   "text": "Sí, el mes pasado hubo un malentendido. Un colega estaba enviando un correo al cliente con informaciones falsas, porque no hemos hablado antes. Fue un poco embarazoso para todos.",
+   "confianza": 0.83,
+   "start": 111.8,
+   "end": 131.6
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Uy! ¿Y cómo lo resolvieron?",
+   "start": 132.2,
+   "end": 134.2
+  },
+  {
+   "speaker": "user",
+   "text": "Mi jefe llamó al cliente para explicar la situación. Al final, el cliente estuvo comprensivo. Después de eso, decidimos hacer una reunión corta cada mañana.",
+   "confianza": 0.82,
+   "start": 135.4,
+   "end": 152.4
+  },
+  {
+   "speaker": "teacher",
+   "text": "Muy buena idea. ¿Y qué te gustaría cambiar en tu trabajo si pudieras?",
+   "start": 153.0,
+   "end": 158.2
+  },
+  {
+   "speaker": "user",
+   "text": "Si pudiera, me gustaría tener más tiempo para aprender cosas nuevas, por ejemplo la inteligencia artificial. También quiero que mi empresa me deja trabajar tres días en casa.",
+   "confianza": 0.81,
+   "start": 159.4,
+   "end": 178.5
+  },
+  {
+   "speaker": "teacher",
+   "text": "¿Y has hablado con tu jefe de eso?",
+   "start": 179.1,
+   "end": 182.3
+  },
+  {
+   "speaker": "user",
+   "text": "Todavía no. Espero el buen momento. Él está muy estresado en este momento con el proyecto.",
+   "confianza": 0.8,
+   "start": 183.5,
+   "end": 194.4
+  },
+  {
+   "speaker": "teacher",
+   "text": "Tiene sentido esperar. Oye, ¿y qué haces para relajarte después de un día tan largo?",
+   "start": 195.0,
+   "end": 201.0
+  },
+  {
+   "speaker": "user",
+   "text": "Normalmente hago deporte, corro en el parque cerca de mi casa. O miro una serie en la tele. Ahorita estoy viendo una serie colombiana muy buena, sobre una familia de cafeteros.",
+   "confianza": 0.84,
+   "start": 202.2,
+   "end": 223.3
+  },
+  {
+   "speaker": "teacher",
+   "text": "¡Qué chévere! ¿Cómo se llama?",
+   "start": 223.9,
+   "end": 225.9
+  },
+  {
+   "speaker": "user",
+   "text": "No me acuerdo del nombre exacto... pero te lo puedo mandar después. ¿Tú ves series?",
+   "confianza": 0.83,
+   "start": 228.4,
+   "end": 239.9
+  },
+  {
+   "speaker": "teacher",
+   "text": "A veces, sí. Me gustan las series policiacas. Bueno, ¡ya es hora! Hablaste muy bien hoy.",
+   "start": 240.5,
+   "end": 246.9
+  },
+  {
+   "speaker": "user",
+   "text": "Gracias, Profe. Nos vemos el jueves.",
+   "confianza": 0.82,
+   "start": 248.1,
+   "end": 252.2
+  }
+ ],
+ "errores": [
+  {
+   "id": "e1",
+   "original": "es importante que vemos",
+   "correction": "es importante que veamos",
+   "explanationFr": "Après « es importante que » : subjonctif.",
+   "category": "subjuntivo",
+   "severity": 2,
+   "turnIndex": 7
+  },
+  {
+   "id": "e2",
+   "original": "estaba enviando un correo",
+   "correction": "envió un correo",
+   "explanationFr": "Action terminée dans le récit : prétérit « envió ».",
+   "category": "preterito_imperfecto",
+   "severity": 2,
+   "turnIndex": 9
+  },
+  {
+   "id": "e3",
+   "original": "informaciones",
+   "correction": "información",
+   "explanationFr": "« información » s'emploie au singulier (« des informations » = « información »).",
+   "category": "galicismo",
+   "severity": 1,
+   "turnIndex": 9
+  },
+  {
+   "id": "e4",
+   "original": "no hemos hablado antes",
+   "correction": "no habíamos hablado antes",
+   "explanationFr": "Antériorité dans le passé : plus-que-parfait « habíamos hablado ».",
+   "category": "conjugacion",
+   "severity": 2,
+   "turnIndex": 9
+  },
+  {
+   "id": "e5",
+   "original": "estuvo comprensivo",
+   "correction": "fue comprensivo",
+   "explanationFr": "Pour une attitude de la personne, on préfère « ser ».",
+   "category": "ser_estar",
+   "severity": 1,
+   "turnIndex": 11
+  },
+  {
+   "id": "e6",
+   "original": "me deja trabajar",
+   "correction": "me deje trabajar",
+   "explanationFr": "Après « quiero que » : subjonctif « deje ».",
+   "category": "subjuntivo",
+   "severity": 2,
+   "turnIndex": 13
+  },
+  {
+   "id": "e7",
+   "original": "Espero el buen momento",
+   "correction": "Espero el momento adecuado",
+   "explanationFr": "Calque de « le bon moment » : « el momento adecuado ».",
+   "category": "galicismo",
+   "severity": 1,
+   "turnIndex": 15
+  }
+ ],
+ "metricas": {},
+ "notas_referencia": {
+  "listening": 13,
+  "fluency": 12.5,
+  "grammar": 11,
+  "vocabulary": 12.5,
+  "pronunciation": 12,
+  "interaction": 13
+ },
+ "tolerancia": 2.0
+}
