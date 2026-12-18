@@ -289,6 +289,47 @@ async def test_languagetool_down_degrades_and_warns_once(caplog: pytest.LogCaptu
     assert caplog.text.count("mode dégradé") == 1
 
 
+async def test_languagetool_down_is_not_called_again_to_recheck() -> None:
+    llm = FakeLLM(
+        [
+            output(
+                err("yo soy muy cansado", "estaba muy cansado", "ser_estar"),
+                err("quiere que vuelvo", "quiere que vuelva", "subjuntivo"),
+            )
+        ]
+    )
+    lt = FakeLanguageTool(fail=True)
+    result = await make_service(llm, lt).analyze(SENTENCE, level="B1.1", turn_index=0)
+    assert len(result.errors) == 2
+    assert lt.calls == [SENTENCE]  # un seul appel, pas de revérification
+
+
+async def test_languagetool_failing_during_recheck_stops_rechecking() -> None:
+    calls: list[str] = []
+
+    def rules(text: str) -> list[LTMatch]:
+        calls.append(text)
+        if len(calls) > 1:
+            raise LanguageToolError("lent")
+        return []
+
+    class FlakyLT(FakeLanguageTool):
+        async def check(self, text: str) -> list[LTMatch]:
+            return list(rules(text))
+
+    llm = FakeLLM(
+        [
+            output(
+                err("yo soy muy cansado", "estaba muy cansado", "ser_estar"),
+                err("quiere que vuelvo", "quiere que vuelva", "subjuntivo"),
+            )
+        ]
+    )
+    result = await make_service(llm, FlakyLT()).analyze(SENTENCE, level="B1.1", turn_index=0)
+    assert len(result.errors) == 2 and result.doubtful == []
+    assert len(calls) == 2  # phrase + 1re revérification (échouée), pas de 2e
+
+
 async def test_llm_failure_returns_empty_result() -> None:
     llm = FakeLLM(['{"errors": "pas une liste"}'])
     result = await make_service(llm, FakeLanguageTool()).analyze(
@@ -354,6 +395,16 @@ async def test_languagetool_client_parses_matches() -> None:
 async def test_languagetool_client_errors(response: httpx.Response) -> None:
     transport = httpx.MockTransport(lambda request: response)
     async with LanguageToolClient(transport=transport) as client:
+        with pytest.raises(LanguageToolError):
+            await client.check("Hola")
+
+
+async def test_languagetool_client_timeout() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.extensions["timeout"]["read"] == 2.0  # délai par défaut
+        raise httpx.ReadTimeout("trop lent", request=request)
+
+    async with LanguageToolClient(transport=httpx.MockTransport(handler)) as client:
         with pytest.raises(LanguageToolError):
             await client.check("Hola")
 

@@ -71,7 +71,8 @@ class LanguageToolClient:
         base_url: str = "http://localhost:8010",
         *,
         language: str = "es",
-        timeout_s: float = 10.0,
+        # Court : la revérification ne doit pas retarder les cartes. Au-delà, mode dégradé.
+        timeout_s: float = 2.0,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         self.language = language

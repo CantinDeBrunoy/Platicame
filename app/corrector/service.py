@@ -217,7 +217,11 @@ class CorrectorService:
             return result
 
         result.good_points = list(output.goodPoints)
-        await self._apply_guards(output, sentence, turn_index, tracker, result)
+        # LanguageTool en panne (ou trop lent) pour la phrase : on ne le rappelle pas pour
+        # revérifier chaque correction, ce qui ralentirait l'analyse pour rien.
+        await self._apply_guards(
+            output, sentence, turn_index, tracker, result, recheck=lt_matches is not None
+        )
         result.latency_s = time.perf_counter() - started
         return result
 
@@ -228,6 +232,8 @@ class CorrectorService:
         turn_index: int,
         tracker: CallErrorTracker | None,
         result: CorrectionResult,
+        *,
+        recheck: bool = True,
     ) -> None:
         seen_in_turn: set[tuple[str, str]] = set()
         for error in output.errors:
@@ -255,7 +261,15 @@ class CorrectorService:
                 tracker.record(error.original, error.category)
             if already_seen:
                 result.duplicates.append(item)
-            elif await self._correction_is_doubtful(sentence, span, error.correction):
+                continue
+            doubtful = (
+                await self._correction_is_doubtful(sentence, span, error.correction)
+                if recheck
+                else None
+            )
+            if doubtful is None:
+                recheck = False  # LanguageTool indisponible : plus de revérification ici
+            if doubtful:
                 result.doubtful.append(item)
             else:
                 result.errors.append(item)
@@ -277,13 +291,13 @@ class CorrectorService:
 
     async def _correction_is_doubtful(
         self, sentence: str, span: tuple[int, int], correction: str
-    ) -> bool:
+    ) -> bool | None:
         """Remet la correction dans la phrase et la repasse dans LanguageTool : elle est douteuse
-        si une règle de grammaire touche le passage corrigé. Sans LanguageTool, on ne peut pas
-        vérifier : la correction est gardée."""
+        si une règle de grammaire touche le passage corrigé. Renvoie None si LanguageTool est
+        indisponible : on ne peut pas vérifier, la correction est gardée."""
         corrected = sentence[: span[0]] + correction.strip() + sentence[span[1] :]
         matches = await self._languagetool_check(corrected)
         if matches is None:
-            return False
+            return None
         start, end = span[0], span[0] + len(correction.strip())
         return any(m.overlaps(start, end) for m in matches)
