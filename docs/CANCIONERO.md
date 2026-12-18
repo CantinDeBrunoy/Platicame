@@ -83,3 +83,5 @@ Claude ne crée pas l'app et ne saisit aucun identifiant.
 **Points à vérifier par T20 avant de coder :**
 - l'adresse de retour OAuth autorisée par Spotify (adresse locale 127.0.0.1 ou HTTPS), ce qui concerne aussi T19 pour l'iPhone ;
 - les conditions d'utilisation de Spotify pour un usage personnel avec les paroles affichées à côté.
+
+Maquette (19/12) : https://claude.ai/artifact/VkH6Php3gDMtagrdaezfTP. Elle a 4 écrans iPhone : la liste des chansons dans le Parcours, la chanson où lon
