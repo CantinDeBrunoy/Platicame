@@ -13,7 +13,9 @@ Règles de comptage :
   catégorie n'entre pas dans ce critère : elle est mesurée à part (« catégorie juste ») ;
 - une erreur attendue est trouvée si au moins une erreur affichée la chevauche ;
 - les corrections « douteuses » (non affichées en direct) sont comptées à part ;
-- fausse alerte : phrase sans erreur attendue sur laquelle au moins une carte s'affiche.
+- fausse alerte : phrase sans erreur attendue sur laquelle au moins une carte s'affiche ;
+- fausse alerte « forme d'Espagne seule » : phrase dont toutes les erreurs attendues sont des
+  `variante_espana`, sur laquelle au moins une carte de vraie faute s'affiche.
 
 La carte graphique étant partagée, le script prend le verrou `<dépôt principal>/.manager/gpu.lock`
 (attente de 60 s s'il est pris), le rend au bout de 19 minutes d'affilée, puis le reprend.
@@ -174,6 +176,8 @@ class Report:
     category_pairs: int = 0
     clean_sentences: int = 0
     false_alarms: int = 0
+    spain_only_sentences: int = 0  # phrases dont les seules « erreurs » sont des formes d'Espagne
+    spain_only_false_alarms: int = 0  # ... sur lesquelles une vraie faute est affichée
     llm_failures: int = 0
     latencies: list[float] = field(default_factory=list)
     lt_latencies: list[float] = field(default_factory=list)
@@ -221,6 +225,10 @@ def score_case(case: Case, result: CorrectionResult, report: Report) -> dict:
         report.clean_sentences += 1
         if result.errors:
             report.false_alarms += 1
+    elif all(e["category"] == ErrorCategory.VARIANTE_ESPANA for e in case.expected):
+        report.spain_only_sentences += 1
+        if any(item.category != ErrorCategory.VARIANTE_ESPANA for item in result.errors):
+            report.spain_only_false_alarms += 1
     if result.llm_failed:
         report.llm_failures += 1
     return {
@@ -251,6 +259,11 @@ def fmt(value: float | None) -> str:
 def summary(report: Report) -> str:
     t = report.total
     fa_rate = report.false_alarms / report.clean_sentences if report.clean_sentences else 0.0
+    spain_rate = (
+        report.spain_only_false_alarms / report.spain_only_sentences
+        if report.spain_only_sentences
+        else 0.0
+    )
     lat = report.latencies
     lines = [
         f"## Correcteur — {report.model} "
@@ -262,6 +275,9 @@ def summary(report: Report) -> str:
         f"- **Rappel : {fmt(t.recall).strip()}** ({t.found}/{t.expected} erreurs trouvées)",
         f"- **Fausses alertes sur les phrases correctes : {fa_rate:.1%}** "
         f"({report.false_alarms}/{report.clean_sentences})",
+        f"- **Fausses alertes sur les phrases « forme d'Espagne seule » : {spain_rate:.1%}** "
+        f"({report.spain_only_false_alarms}/{report.spain_only_sentences} avec une vraie faute "
+        f"affichée)",
         f"- Catégorie juste parmi les cartes justes : "
         f"{report.category_right}/{report.category_pairs}",
         f"- Corrections douteuses (écartées par la revérification LanguageTool) : {t.doubtful}",

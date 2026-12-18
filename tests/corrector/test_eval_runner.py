@@ -88,6 +88,21 @@ def test_spain_form_presented_as_error_is_a_false_correction(runner) -> None:
     assert report.total.found == 1 and report.total.expected == 2
 
 
+def test_spain_only_false_alarm_rate(runner) -> None:
+    from app.corrector.service import CorrectionResult
+
+    case = runner.Case(
+        phrase="Mi coche es rojo.", contexte="", nivel="A2.2",
+        expected=[{"original": "coche", "correction": "carro", "category": "variante_espana"}],
+    )
+    report = runner.Report(model="m", languagetool=True)
+    runner.score_case(case, CorrectionResult(errors=[item("coche", "variante_espana")]), report)
+    runner.score_case(case, CorrectionResult(errors=[item("es rojo", "ser_estar")]), report)
+    runner.score_case(case, CorrectionResult(), report)
+    assert report.spain_only_sentences == 3 and report.spain_only_false_alarms == 1
+    assert "« forme d'Espagne seule » : 33.3%" in runner.summary(report)
+
+
 def test_gpu_lock_is_exclusive(runner, tmp_path, monkeypatch) -> None:
     path = tmp_path / ".manager" / "gpu.lock"
     lock = runner.GpuLock(path)

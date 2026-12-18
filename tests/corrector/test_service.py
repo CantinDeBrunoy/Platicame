@@ -251,6 +251,16 @@ async def test_variante_espana_is_always_severity_one() -> None:
     assert result.errors[0].category is ErrorCategory.VARIANTE_ESPANA
 
 
+async def test_spain_form_labelled_as_error_is_reclassified() -> None:
+    sentence = "¿Vosotros vais a venir a la fiesta?"
+    llm = FakeLLM([output(err("Vosotros vais", "Ustedes van", "uso_frances", severity=2))])
+    result = await make_service(llm, FakeLanguageTool()).analyze(
+        sentence, level="A2.2", turn_index=0
+    )
+    assert result.errors[0].category is ErrorCategory.VARIANTE_ESPANA
+    assert result.errors[0].severity == 1
+
+
 async def test_works_without_languagetool(caplog: pytest.LogCaptureFixture) -> None:
     llm = FakeLLM([output(err("quiere que vuelvo", "quiere que vuelva", "subjuntivo"))])
     with caplog.at_level(logging.WARNING):

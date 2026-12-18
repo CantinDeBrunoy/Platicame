@@ -22,6 +22,7 @@ from enum import StrEnum
 from app.config import Settings, get_settings
 from app.corrector.filters import filter_grammar, find_fragment, format_for_prompt, normalize
 from app.corrector.languagetool import GrammarChecker, LanguageToolError, LTMatch
+from app.corrector.spain import reclassify_spain_form
 from app.llm.ollama import ChatMessage, LLMClient, LLMError
 from app.prompts import load_block, render
 from app.shared.types import CorrectorError, CorrectorOutput, ErrorCategory, ErrorItem
@@ -230,6 +231,8 @@ class CorrectorService:
     ) -> None:
         seen_in_turn: set[tuple[str, str]] = set()
         for error in output.errors:
+            # Une forme d'Espagne n'est jamais une faute : reclassée en note, gravité 1.
+            error = reclassify_spain_form(error, sentence)
             span = find_fragment(error.original, sentence)
             if span is None:
                 result.rejected.append(Rejected(error, RejectReason.NOT_IN_SENTENCE))
@@ -260,15 +263,15 @@ class CorrectorService:
     def _to_item(
         self, error: CorrectorError, sentence: str, span: tuple[int, int], turn_index: int
     ) -> ErrorItem:
-        # `original` est repris tel qu'il figure dans la phrase transcrite.
-        severity = 1 if error.category == ErrorCategory.VARIANTE_ESPANA else error.severity
+        # `original` est repris tel qu'il figure dans la phrase transcrite. La gravité 1 des
+        # formes d'Espagne est fixée par reclassify_spain_form.
         return ErrorItem(
             id=self.id_factory(),
             original=sentence[span[0] : span[1]],
             correction=error.correction.strip(),
             explanation_fr=error.explanationFr.strip(),
             category=error.category,
-            severity=severity,
+            severity=error.severity,
             turn_index=turn_index,
         )
 

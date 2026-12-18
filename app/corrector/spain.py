@@ -1,0 +1,171 @@
+"""Garde-fou des formes d'Espagne : une forme correcte en Espagne n'est jamais une faute.
+
+Le LLM présente parfois une forme d'Espagne comme une vraie faute (« cogí » → galicismo,
+« vosotros » → uso_frances, « esta mañana he ido » → preterito_perfecto). Ce module repère,
+par lexique, les erreurs dont le SEUL changement porte sur une forme d'Espagne, et les
+reclasse en `variante_espana`, gravité 1 (simple note, sans effet sur la note de l'élève).
+
+Prudence : on ne reclasse que si tous les mots changés de `original` sont des formes
+d'Espagne ; une erreur qui corrige aussi autre chose (« ordenador es roto » → « computadora
+está rota ») reste une vraie faute. Pour le passé composé, on ne reclasse que si la
+correction est l'indefinido du même verbe ET que la phrase ne contient aucun repère d'un
+moment révolu (« ayer he visto » reste une faute dans toutes les variantes).
+"""
+
+import difflib
+import re
+
+from app.corrector.filters import normalize, strip_accents
+from app.shared.types import CorrectorError, ErrorCategory
+
+# Mots d'Espagne (forme normalisée : minuscules, sans accents).
+SPAIN_WORDS: frozenset[str] = frozenset(
+    {
+        "vosotros", "vosotras", "os", "vuestro", "vuestra", "vuestros", "vuestras", "sois",
+        "ordenador", "ordenadores", "coche", "coches", "zumo", "zumos", "movil", "moviles",
+        "piso", "pisos", "vale", "gafas", "patata", "patatas", "billete", "billetes",
+        "majo", "maja", "majos", "majas", "guay", "chaval", "chavales", "chavala",
+    }
+)
+# Familles de verbes d'Espagne (forme normalisée) : coger, conducir, aparcar, enfadarse, molar.
+SPAIN_VERB_RE = re.compile(
+    r"^(?:co[gj][eioa]\w*|condu[cjz]\w*|apar(?:c|qu)\w*|enfad\w*|mol(?:a|an|o))$"
+)
+# Terminaisons de « vosotros » : -áis, -éis, -ís (accentuées), ou -ais / -eis sans accent
+# (les accents se perdent à la transcription), sauf quelques mots courants.
+VOSOTROS_ACCENT_RE = re.compile(r"(?:áis|éis|ís)$")
+VOSOTROS_PLAIN_RE = re.compile(r"(?:ais|eis)$")
+NOT_VOSOTROS: frozenset[str] = frozenset({"seis", "dieciseis", "veintiseis", "pais", "jersey"})
+
+# Passé composé : auxiliaire « haber ».
+HABER: frozenset[str] = frozenset({"he", "has", "ha", "hemos", "habeis", "han"})
+# Repères d'un moment révolu : avec eux, le passé composé est une faute partout.
+CLOSED_PAST_RE = re.compile(
+    r"\b(?:ayer|anoche|anteayer|antier|pasad[oa]s?|hace\s+\w+\s+(?:anos|meses|semanas|dias)"
+    r"|hace\s+(?:un|una|dos|tres|mucho|poco)|en\s+(?:19|20)\d\d|el\s+otro\s+dia)\b"
+)
+# Indefinido des participes irréguliers courants : début de la forme attendue.
+IRREGULAR_PRETERITE: dict[str, tuple[str, ...]] = {
+    "ido": ("fui", "fue", "fuimos", "fueron"),
+    "sido": ("fui", "fue", "fuimos", "fueron"),
+    "visto": ("vi", "vio", "vimos", "vieron"),
+    "hecho": ("hic", "hiz"),
+    "dicho": ("dij",),
+    "puesto": ("pus",),
+    "escrito": ("escrib",),
+    "vuelto": ("volv", "volvi"),
+    "abierto": ("abr",),
+    "roto": ("romp",),
+    "muerto": ("muri", "mur"),
+    "tenido": ("tuv",),
+    "estado": ("estuv",),
+    "podido": ("pud",),
+    "querido": ("quis",),
+    "venido": ("vin",),
+    "sabido": ("sup",),
+    "traido": ("traj",),
+    "dado": ("di", "dio", "dimos", "dieron"),
+    "leido": ("lei", "leyo", "leimos", "leyeron"),
+}
+
+DEFAULT_NOTE = (
+    "En Amérique latine, on dit plutôt « {correction} » ; « {original} » est une forme "
+    "d'Espagne, pas une faute."
+)
+COGER_NOTE = " Attention : « coger » est vulgaire dans plusieurs pays d'Amérique latine."
+
+
+def _is_vosotros_verb(word: str) -> bool:
+    """Forme verbale de « vosotros » (« vais », « tenéis », « vivís »)."""
+    folded = word.casefold()
+    plain = strip_accents(folded)
+    if plain in NOT_VOSOTROS:
+        return False
+    return bool(VOSOTROS_ACCENT_RE.search(folded) or VOSOTROS_PLAIN_RE.search(plain))
+
+
+def is_spain_word(word: str) -> bool:
+    """Vrai si le mot (tel qu'il est dans la phrase) est une forme d'Espagne."""
+    plain = normalize(word)
+    return plain in SPAIN_WORDS or bool(SPAIN_VERB_RE.match(plain)) or _is_vosotros_verb(word)
+
+
+def _words(text: str) -> list[str]:
+    """Mots du texte, accents gardés (pour repérer « tenéis »), ponctuation retirée."""
+    return re.findall(r"\w+", text.casefold())
+
+
+def _changed(original: str, correction: str) -> tuple[list[str], list[str]]:
+    """Mots de `original` modifiés ou supprimés, et mots ajoutés par `correction`."""
+    before, after = _words(original), _words(correction)
+    matcher = difflib.SequenceMatcher(
+        a=[normalize(w) for w in before], b=[normalize(w) for w in after], autojunk=False
+    )
+    removed: list[str] = []
+    added: list[str] = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag != "equal":
+            removed += before[i1:i2]
+            added += after[j1:j2]
+    return removed, added
+
+
+def _is_preterite_of(participle: str, word: str) -> bool:
+    """Vrai si `word` (normalisé) est l'indefinido du verbe dont `participle` est le participe."""
+    if participle in IRREGULAR_PRETERITE:
+        return word.startswith(IRREGULAR_PRETERITE[participle])
+    if participle.endswith(("ado", "ido")) and len(participle) > 4:
+        stem = participle[:-3]
+        return word.startswith(stem) and word != participle
+    return False
+
+
+def _is_spain_perfect(removed: list[str], added: list[str], sentence: str) -> bool:
+    """« he ido » → « fui » sans repère d'un moment révolu dans la phrase."""
+    plain_removed = [normalize(w) for w in removed]
+    plain_added = [normalize(w) for w in added]
+    if not plain_removed or not plain_added or any(w in HABER for w in plain_added):
+        return False
+    if not any(w in HABER for w in plain_removed):
+        return False
+    participles = [w for w in plain_removed if w not in HABER]
+    if len(participles) != 1 or len(plain_added) != 1:
+        return False
+    if CLOSED_PAST_RE.search(normalize(sentence)):
+        return False
+    return _is_preterite_of(participles[0], plain_added[0])
+
+
+def spain_form_kind(error: CorrectorError, sentence: str) -> str | None:
+    """« lexique », « passé composé » ou None selon que l'erreur ne touche qu'une forme
+    d'Espagne."""
+    removed, added = _changed(error.original, error.correction)
+    if not removed:
+        return None
+    # La correction doit remplacer la forme d'Espagne par autre chose : « conduzo » →
+    # « conduzco » est une faute de conjugaison, pas une variante.
+    if all(is_spain_word(w) for w in removed) and not any(is_spain_word(w) for w in added):
+        return "lexique"
+    if _is_spain_perfect(removed, added, sentence):
+        return "passé composé"
+    return None
+
+
+def reclassify_spain_form(error: CorrectorError, sentence: str) -> CorrectorError:
+    """Renvoie l'erreur reclassée en `variante_espana`, gravité 1, si elle ne porte que sur une
+    forme d'Espagne ; sinon l'erreur telle quelle."""
+    if error.category == ErrorCategory.VARIANTE_ESPANA:
+        return error.model_copy(update={"severity": 1})
+    if spain_form_kind(error, sentence) is None:
+        return error
+    note = DEFAULT_NOTE.format(correction=error.correction.strip(), original=error.original)
+    if any(normalize(w).startswith(("cog", "coj")) for w in _words(error.original)):
+        note += COGER_NOTE
+    return error.model_copy(
+        update={
+            "category": ErrorCategory.VARIANTE_ESPANA,
+            "severity": 1,
+            "explanationFr": note,
+            "beyondLevel": False,
+        }
+    )

@@ -1,0 +1,89 @@
+"""Tests du garde-fou des formes d'Espagne (reclassement en variante_espana)."""
+
+import pytest
+
+from app.corrector.spain import is_spain_word, reclassify_spain_form
+from app.shared.types import CorrectorError, ErrorCategory
+
+
+def err(original: str, correction: str, category: str = "galicismo", severity: int = 2):
+    return CorrectorError(
+        original=original, correction=correction, explanationFr="Calque du français.",
+        category=category, severity=severity, beyondLevel=True,
+    )
+
+
+@pytest.mark.parametrize(
+    "word",
+    ["vosotros", "Vosotras", "os", "vuestro", "vais", "tenéis", "teneis", "vivís", "sois",
+     "hicisteis", "ordenador", "coche", "zumo", "móvil", "movil", "piso", "Vale", "cogí",
+     "coger", "cojo", "conduzco", "conducir", "aparqué", "aparcar", "majos", "gafas"],
+)
+def test_spain_words(word: str) -> None:
+    assert is_spain_word(word)
+
+
+@pytest.mark.parametrize(
+    "word", ["seis", "dieciséis", "país", "pais", "ustedes", "carro", "tomé", "fui", "casa",
+             "tienen", "crisis", "lunes", "aparecer"],
+)
+def test_not_spain_words(word: str) -> None:
+    assert not is_spain_word(word)
+
+
+@pytest.mark.parametrize(
+    ("sentence", "original", "correction", "category"),
+    [
+        ("Ayer cogí el autobús.", "Ayer cogí", "Ayer tomé", "galicismo"),
+        ("¿Vosotros vais a venir?", "Vosotros vais a venir", "Ustedes van a venir", "uso_frances"),
+        ("Vale, pero tenéis que traer algo.", "tenéis", "tienen", "conjugacion"),
+        ("Mi ordenador es muy viejo.", "Mi ordenador", "Mi computadora", "lexico_impreciso"),
+        ("Esta mañana he ido al gimnasio.", "Esta mañana he ido", "Esta mañana fui",
+         "preterito_perfecto"),
+        ("Esta tarde he visto a Laura.", "he visto", "vi", "preterito_perfecto"),
+        ("Hoy me ha contado que se casa.", "me ha contado", "me contó", "preterito_perfecto"),
+        ("Hoy he comido muy bien.", "he comido", "comí", "preterito_perfecto"),
+    ],
+)
+def test_spain_forms_are_reclassified(sentence, original, correction, category) -> None:
+    fixed = reclassify_spain_form(err(original, correction, category, severity=3), sentence)
+    assert fixed.category is ErrorCategory.VARIANTE_ESPANA
+    assert fixed.severity == 1
+    assert fixed.beyondLevel is False
+    assert "forme d'Espagne" in fixed.explanationFr
+
+
+def test_coger_note_mentions_vulgarity() -> None:
+    fixed = reclassify_spain_form(err("cogí", "tomé"), "Ayer cogí el autobús.")
+    assert "vulgaire" in fixed.explanationFr
+
+
+@pytest.mark.parametrize(
+    ("sentence", "original", "correction"),
+    [
+        # Autre chose est corrigé en même temps : vraie faute.
+        ("Mi ordenador es roto.", "ordenador es roto", "computadora está rota"),
+        # Faute de conjugaison sur un verbe d'Espagne : la correction garde le verbe.
+        ("Yo conduzo mucho.", "conduzo", "conduzco"),
+        # Passé composé avec un moment révolu : faute dans toutes les variantes.
+        ("Ayer he visto una película.", "Ayer he visto", "Ayer vi"),
+        ("En 2019 he viajado a Chile.", "he viajado", "viajé"),
+        ("El sábado pasado hemos ido a un concierto.", "hemos ido", "fuimos"),
+        ("Hace tres años he empezado a estudiar.", "he empezado", "empecé"),
+        # La correction n'est pas l'indefinido du même verbe.
+        ("Esta mañana he ido al gimnasio.", "he ido", "voy"),
+        ("Hoy he comido mucho.", "he comido", "he cenado"),
+        # Vraies fautes sans forme d'Espagne.
+        ("Hoy soy muy nervioso.", "soy muy nervioso", "estoy muy nervioso"),
+        ("Tengo seis hermanos.", "seis hermanos", "seis hermanas"),
+    ],
+)
+def test_real_errors_are_kept(sentence, original, correction) -> None:
+    error = err(original, correction, "otro")
+    assert reclassify_spain_form(error, sentence) == error
+
+
+def test_existing_variante_gets_severity_one() -> None:
+    fixed = reclassify_spain_form(err("coche", "carro", "variante_espana", 3), "Mi coche.")
+    assert fixed.severity == 1
+    assert fixed.explanationFr == "Calque du français."  # explication du LLM gardée
