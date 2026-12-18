@@ -22,11 +22,13 @@ Critère du niveau : niveau estimé final à ± 1 sous-niveau de `nivel_esperado
 2 cas sur 3.
 
 La carte graphique est partagée : le script prend le verrou `<dépôt principal>/.manager/gpu.lock`
-(création exclusive) pour chaque élève, attend 60 s s'il est pris, décharge le modèle et rend
-le verrou après chaque élève (un élève dure quelques minutes, jamais 20 d'affilée).
+(création exclusive) pour chaque élève, réessaie toutes les `--lock-wait` secondes (60 par
+défaut) s'il est pris, abandonne après `--lock-give-up` secondes si demandé, décharge le
+modèle et rend le verrou après chaque élève (un élève dure quelques minutes, jamais 20 d'affilée).
 
 Usage (Ollama lancé) :
     python evals/run_examinador.py --model gemma3:12b [--only a2 b1] [--label v1] [--no-lock]
+        [--lock-wait 2] [--lock-give-up 900]
 """
 
 import argparse
@@ -86,21 +88,40 @@ def main_repo_dir() -> Path:
         return ROOT
 
 
+class LockTimeout(RuntimeError):
+    """Le verrou de la carte graphique n'a pas pu être pris dans le délai donné."""
+
+
 @contextmanager
-def gpu_lock(path: Path, enabled: bool = True):
-    """Crée le fichier verrou de façon exclusive ; attend 60 s et réessaie s'il existe."""
+def gpu_lock(
+    path: Path,
+    enabled: bool = True,
+    wait_sec: float = LOCK_WAIT_SEC,
+    give_up_sec: float | None = None,
+):
+    """Crée le fichier verrou de façon exclusive ; s'il existe, réessaie toutes les `wait_sec`
+    secondes (60 par défaut). Lève LockTimeout après `give_up_sec` secondes d'attente."""
     if not enabled:
         yield
         return
     path.parent.mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    last_holder = None
     while True:
         try:
             fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             break
         except FileExistsError:
-            holder = path.read_text(encoding="utf-8", errors="replace").strip()
-            print(f"  carte graphique prise ({holder}) : nouvel essai dans {LOCK_WAIT_SEC} s")
-            time.sleep(LOCK_WAIT_SEC)
+            try:
+                holder = path.read_text(encoding="utf-8", errors="replace").strip()
+            except OSError:
+                holder = "?"
+            if holder != last_holder:
+                print(f"  carte graphique prise ({holder}) : nouvel essai toutes les {wait_sec} s")
+                last_holder = holder
+            if give_up_sec is not None and time.monotonic() - started > give_up_sec:
+                raise LockTimeout(f"verrou non obtenu en {give_up_sec:.0f} s ({holder})") from None
+            time.sleep(wait_sec)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(f"{TASK_ID} {datetime.now().isoformat(timespec='seconds')}\n")
     try:
@@ -363,6 +384,10 @@ async def main() -> int:
     parser.add_argument("--label", default="", help="suffixe du fichier de résultats")
     parser.add_argument("--seed", type=int, default=8)
     parser.add_argument("--no-lock", action="store_true", help="ne pas prendre le verrou")
+    parser.add_argument("--lock-wait", type=float, default=LOCK_WAIT_SEC,
+                        help="secondes entre deux essais de prise du verrou")  # fmt: skip
+    parser.add_argument("--lock-give-up", type=float, default=None,
+                        help="abandon si verrou non pris après ce délai (s)")  # fmt: skip
     args = parser.parse_args()
 
     settings = get_settings()
@@ -373,7 +398,8 @@ async def main() -> int:
     results = []
     for case in cases:
         print(f"Élève {case['id']} (simulé {case['nivel_simulado']})")
-        with gpu_lock(lock_path, enabled=not args.no_lock):
+        lock = gpu_lock(lock_path, not args.no_lock, args.lock_wait, args.lock_give_up)
+        with lock:
             async with OllamaClient(settings.ollama_url, timeout_s=settings.ollama_timeout_s) as oc:
                 client = TimedClient(oc)
                 started = time.perf_counter()
