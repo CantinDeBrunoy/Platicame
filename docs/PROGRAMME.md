@@ -1,6 +1,6 @@
 # Platícame — Le programme d'apprentissage
 
-> Sommaire à valider (T13, phase 1). Les données complètes (tout le vocabulaire avec sa traduction, les jeux de rôle détaillés, les missions) viendront en phase 2, dans `data/curriculum/`, une fois ce sommaire validé.
+> Sommaire validé par l'utilisateur le 18/12/2026 (T13). Les données complètes (tout le vocabulaire avec sa traduction, les jeux de rôle détaillés, les missions) sont dans `data/curriculum/` (un fichier JSON par sous-niveau, de A1.1 à B2.2), et le moteur qui choisit l'appel est dans `app/curriculum/`. Vérification : `python scripts/curriculum_check.py`.
 
 ## 1. Les principes
 
@@ -13,7 +13,7 @@
 7. **Les révisions sont espacées** (FSRS) à deux échelles : les mots et les erreurs reviennent dans chaque appel (`{{repasos}}`) ; les unités déjà validées reviennent sous forme d'un appel de révision, au plus 1 appel sur 4.
 8. **Pas de hasard** : à état égal, le même appel est proposé. On ne rejoue jamais deux fois de suite le même jeu de rôle.
 9. **Toute l'Amérique latine, sans cliché** : des gens ordinaires (pharmacienne, chauffeur, colocataire, cheffe d'équipe…) du Mexique, de Colombie, d'Argentine, du Pérou, du Chili, d'Équateur, de Bolivie, d'Uruguay, du Paraguay, du Costa Rica, du Guatemala, de Panamá, du Venezuela, de Porto Rico.
-10. **Toujours de l'espagnol d'Amérique latine** : ustedes (jamais vosotros), carro, celular, computadora, departamento, papa, jugo, boleto, manejar, tomar (jamais coger). Les variantes régionales sont nommées (aguacate / palta, camión / colectivo / micro). Le voseo arrive avec les personnages du Río de la Plata à partir de A2.2.
+10. **Toujours de l'espagnol d'Amérique latine** : ustedes (jamais vosotros), carro, celular, computadora, departamento, papa, jugo, boleto, manejar, tomar (jamais coger). Les variantes régionales sont nommées (aguacate / palta, camión / colectivo / micro). Le voseo arrive avec les personnages du Río de la Plata à partir de A2.2 ; avant, les personnages argentins et uruguayens disent tú (ou usted).
 
 ## 2. Le parcours, de A1.1 à B2.2
 
@@ -31,7 +31,7 @@
 | **B2.2** Nuancer et faire face | U29 Regrets et hypothèses sur le passé · U30 Le monde professionnel · U31 Identité et société · U32 L'imprévu et les démarches | Grand projet B2 : un festival de cinéma latino-américain |
 | **C1** (ébauche) | 8 unités, voir la fin de la section 2 | Grand projet C1 |
 
-Chaque unité donne, ci-dessous : l'objectif « je sais… », des exemples de mots-clés (la liste complète, de 20 à 40 mots avec leur traduction, viendra en phase 2), la grammaire, les prérequis, les jeux de rôle (lieu — personnage — but) et la mission. Les jeux de rôle marqués ★ reprennent un scénario qui existe déjà dans `GET /api/scenarios`.
+Chaque unité donne, ci-dessous : l'objectif « je sais… », des exemples de mots-clés (la liste complète, de 20 à 40 mots avec leur traduction, est dans `data/curriculum/`), la grammaire, les prérequis, les jeux de rôle (lieu — personnage — but) et la mission. Les jeux de rôle marqués ★ reprennent un scénario qui existe déjà dans `GET /api/scenarios`.
 
 ---
 
@@ -483,25 +483,27 @@ Chaque unité donne, ci-dessous : l'objectif « je sais… », des exemples de m
 
 | Sorte | Quand | Durée | Bloc du tuteur (`prompts/04_tutor.md`) | Variables remplies |
 |---|---|---|---|---|
-| **Leçon** | 1er appel d'une unité | ~8 min | `skill` (competencia = titre de l'unité, descripcion = « je sais », estructuras = grammaire) | `{{tema}}` = thème de l'unité ; vocabulaire visé (8 à 10 mots-clés, voir les questions ouvertes) ; `{{repasos}}` |
-| **Jeu de rôle** | appels suivants de l'unité | ~8 à 10 min | `roleplay` + bloc personnage | personnage, situación, meta, complicaciones ; `{{tema}}` ; `{{repasos}}` |
-| **Mission** | fin d'unité ou de projet | ~12 à 15 min | `roleplay` + bloc personnage | `{{mision}}` = les objectifs à remplir, en espagnol ; `{{tema}}` ; `{{repasos}}` |
-| **Révision d'unité** | une unité validée revient | ~6 à 8 min | `roleplay` avec un jeu de rôle de l'ancienne unité | `{{repasos}}` = mots de cette unité qui sont dus, plus les erreurs dues |
+| **Leçon** | 1er appel d'une unité | ~8 min | `skill` (competencia = titre de l'unité, descripcion = « je sais », estructuras = grammaire) | `{{tema}}` = thème de l'unité ; `{{vocabulario}}` = les 8 à 10 mots essentiels ; `{{repasos}}` |
+| **Jeu de rôle** | appels suivants de l'unité | ~8 à 10 min | `roleplay` + bloc personnage | personnage, situación, meta, complicaciones ; `{{tema}}` ; `{{vocabulario}}` = les mots visés par ce jeu de rôle ; `{{repasos}}` |
+| **Mission** | fin d'unité ou de projet | ~12 à 15 min | `roleplay` + bloc personnage | `{{mision}}` = les objectifs à remplir, en espagnol ; `{{tema}}` ; `{{vocabulario}}` ; `{{repasos}}` |
+| **Révision d'unité** | une unité validée revient | ~6 à 8 min | `roleplay` avec un jeu de rôle de l'ancienne unité (ou sa mission, si l'élève la rejoue) | `{{vocabulario}}` = mots visés de ce jeu de rôle ; `{{repasos}}` = les cartes dues (mots et erreurs) |
+
+`{{vocabulario}}` n'existe pas encore dans `prompts/04_tutor.md` : la variable y sera ajoutée en T09 (et vérifiée par les jeux de test). En attendant, le plan la fournit à part (`CallPlan.vocabulario` et `CallPlan.vocabulary`).
 
 Le mode conversation libre et la « révision express » de l'écran Révisions restent disponibles à côté du programme. Ils ne font pas avancer l'unité, mais leurs révisions sont comptées.
 
 ### La règle, dans l'ordre (la première qui s'applique gagne)
 
 1. **L'élève a choisi** (une unité ouverte, un jeu de rôle, ou « rejouer la mission ») → on fait ce qu'il a choisi.
-2. **Révision d'unité** : si au moins une unité validée a sa révision due, et qu'aucun des 3 derniers appels n'était une révision d'unité → révision de l'unité la plus en retard. Cela fait au plus 1 appel sur 4 en révision.
+2. **Révision d'unité** : si au moins une unité validée a sa révision due, et qu'aucun des 3 derniers appels n'était une révision d'unité → révision de l'unité la plus en retard. Cela fait au plus 1 appel sur 4 en révision, tant qu'il reste des unités à apprendre. Quand toutes les unités du niveau sont validées (en attendant l'examen de passage), ou à la fin du programme, il ne reste que des révisions : celle dont l'échéance est la plus proche.
 3. **Sinon, l'unité en cours avance** :
    - pas encore de leçon → **leçon** ;
    - leçon faite → **jeu de rôle** suivant ;
    - la **mission** s'ouvre quand la leçon est faite, qu'au moins 2 jeux de rôle sont faits, et que la moyenne des 2 derniers appels de l'unité atteint au moins **12/20** (le seuil « niveau maîtrisé » déjà utilisé par les notes) ;
    - si les 2 derniers appels de l'unité sont sous **10/20** → on refait une **leçon de reprise** (plus lente), puis les jeux de rôle reprennent ;
-   - garde-fou : après 6 jeux de rôle, la mission est proposée quand même, pour ne pas tourner en rond ; une mission ratée rapproche alors les révisions de l'unité.
+   - garde-fou : après 6 jeux de rôle, la mission est proposée quand même, pour ne pas tourner en rond ; elle valide alors l'unité dès 10/20, et l'unité revient très vite en révision (note AGAIN).
 4. **Mission réussie** (note ≥ 12/20, et l'évaluateur ne dit pas `mision_cumplida = false`) → l'unité est **validée** et l'unité suivante s'ouvre : la première, dans l'ordre du programme, dont les prérequis sont validés. Mission ratée → un jeu de rôle, puis une nouvelle tentative.
-5. **Projets** : pas de leçon ; les 3 scènes dans l'ordre (une scène sous 10/20 est rejouée une fois), puis la mission finale, validée comme une mission d'unité.
+5. **Projets** : pas de leçon ; les 3 scènes dans l'ordre, puis la mission finale, validée comme une mission d'unité. Une scène sous 10/20 est rejouée une fois, juste après la scène suivante ; la 3e n'est pas rejouée, la mission la reprend.
 
 **Choix du jeu de rôle** : on prend, dans l'ordre de la liste de l'unité, le moins joué, sans jamais reprendre celui de l'appel précédent (même pour une révision). Il n'y a pas de tirage au hasard : à état égal et à date égale, on obtient le même plan.
 
@@ -518,13 +520,13 @@ Avec un appel par jour et les révisions (1 sur 4 au plus), un sous-niveau (4 un
 ### Les révisions espacées : deux échelles
 
 - **Les mots et les erreurs** (ce qui existe déjà dans `app/srs`) :
-  - à la fin de la leçon, les 10 à 12 mots essentiels de l'unité deviennent des cartes de vocabulaire FSRS (`new_vocab_card`) ;
+  - à la fin de la première leçon, les 8 à 12 mots essentiels de l'unité deviennent des cartes de vocabulaire FSRS (`new_vocab_card`) ;
   - les erreurs relevées par le correcteur restent des cartes d'erreur, comme aujourd'hui ;
   - à chaque appel, `pick_for_call` choisit jusqu'à 3 cartes dues, qui vont dans `{{repasos}}` ; l'écran Révisions les montre aussi.
 - **Les unités** (nouveau) :
   - chaque unité validée reçoit une carte FSRS « unité », rangée dans la table d'avancement (pas dans la table des révisions, pour ne pas encombrer l'écran Révisions) ;
-  - la première note vient de la mission ; ensuite, après chaque révision d'unité : ≥ 14/20 → GOOD, de 10 à 14 → HARD, < 10 → AGAIN ;
-  - avec les réglages actuels de FSRS, une unité bien réussie revient après quelques jours, puis après des intervalles de plus en plus longs (semaines, puis mois). Une unité ratée revient vite.
+  - la première note vient de la mission (≥ 14/20 → GOOD, de 12 à 14 → HARD) ; ensuite, après chaque révision d'unité : ≥ 14/20 → GOOD, de 10 à 14 → HARD, < 10 → AGAIN ;
+  - la carte « unité » n'a pas d'étapes de quelques minutes : une unité revient au plus tôt le lendemain. Avec les paramètres par défaut de FSRS, une unité réussie à la mission (GOOD) revient 2 jours plus tard, puis environ 11 jours après une bonne révision, puis des semaines, puis des mois. Une unité ratée en révision revient le lendemain.
 
 ### L'élève choisit lui-même
 - **Écran Parcours** : toute unité ouverte (prérequis validés) ou déjà validée peut être lancée. Une unité ouverte reprend où elle en était ; une unité validée lance une révision d'unité, avec un jeu de rôle au choix.
@@ -539,13 +541,13 @@ Avec un appel par jour et les révisions (1 sur 4 au plus), un sous-niveau (4 un
 | 3 | U01, jeu de rôle 2 (cours de salsa à Cali) |
 | 4 | U01, mission (école de langues à Oaxaca) → U01 validée |
 | 5 | U02, leçon |
-| 6 | U02, jeu de rôle 1 (Doña Gloria à Medellín) |
-| 7 | révision de U01 (jeu de rôle 3 : coworking à Ciudad de México) |
-| 8 | U02, jeu de rôle 2 |
+| 6 | révision de U01, due 2 jours après la mission (jeu de rôle 3 : coworking à Ciudad de México) |
+| 7 | U02, jeu de rôle 1 (Doña Gloria à Medellín) |
+| 8 | U02, jeu de rôle 2 (Josefa à Santiago) |
 | 9 | U02, mission (l'album photo à Arequipa) → U02 validée |
 | 10 | U03, leçon |
 
-(`scripts/curriculum_check.py`, en phase 2, affichera ces simulations calculées par le vrai code, pour un bon élève et pour un élève en difficulté.)
+Ce tableau est calculé par le vrai code : `python scripts/curriculum_check.py` affiche les 10 premiers appels d'un bon élève et d'un élève en difficulté.
 
 ## 4. Les liens avec l'existant
 
@@ -561,9 +563,18 @@ Rien n'est modifié par T13. Voici ce que propose le programme ; le branchement 
 | **`app/srs`** (FSRS, `pick_for_call`, `repasos`, `recurrent_errors`) | **Réutilisé** : vocabulaire des unités en cartes FSRS, `{{repasos}}` et `{{errores_recurrentes}}` comme aujourd'hui. Seule nouveauté : la carte « unité », rangée à part. |
 | **Mission du jour** (`dailyMission` du profil, `mision_cumplida` de l'évaluateur) | La mission du jour devient la prochaine mission ou le prochain objectif du programme (« Valider l'unité U04 : les fruits et le marché »). |
 
-### Questions ouvertes pour la validation
-1. **Le rythme** : 4 unités par sous-niveau, et 4 à 5 appels par unité pour un bon élève. Trop lent, trop rapide ?
-2. **L'ordre** : gustar dès A1 (U03 « me duele », U04 et U05 « me gusta ») au lieu de A2 dans le parcours actuel ; le passé (U12) en A2.1. Est-ce que ça te va ?
-3. **Le voseo** (Argentine, Uruguay) n'arrive qu'à partir de A2.2, pour ne pas mélanger deux conjugaisons au début. D'accord ?
-4. **Les révisions d'unité** : au plus 1 appel sur 4. Plus, ou moins ?
-5. **Le vocabulaire visé de la leçon** n'a pas encore de variable dans le prompt du tuteur. En T09, soit on ajoute une variable `{{vocabulario}}` (changement de prompt, donc vérifié par les jeux de test), soit on le glisse dans `{{tema}}`.
+### Décisions prises à la validation (18/12/2026)
+1. **Le rythme** convient : 4 unités par sous-niveau, 4 à 5 appels par unité.
+2. **L'ordre** convient : gustar dès A1, le passé en A2.1.
+3. **Le voseo** à partir de A2.2 ; avant, les personnages argentins et uruguayens disent tú.
+4. **Les révisions d'unité** : au plus 1 appel sur 4.
+5. **Le vocabulaire visé** est un champ séparé du plan (`vocabulario`, une chaîne prête pour le prompt, plus la liste) ; la variable `{{vocabulario}}` sera ajoutée au prompt du tuteur en T09.
+6. **Le type de session** (`SessionMode`, gelé) ne change pas : le plan porte sa propre sorte d'appel (`lesson`, `roleplay`, `mission`, `unit_review`). Correspondance proposée, à trancher en T09 : la leçon utilise le bloc `skill` du tuteur, tout le reste le bloc `roleplay` (et `SessionMode` « roleplay »).
+
+## 5. Le code (pour T09)
+
+- `data/curriculum/a1_1.json` … `b2_2.json` : les unités, chacune avec son vocabulaire (espagnol, français, mots essentiels avec un exemple), ses jeux de rôle complets (personnage, situation, but, complications, mots visés) et sa mission (objectifs). Les jeux de rôle marqués ★ reprennent un scénario du catalogue (`scenario_id`).
+- `app/curriculum/validation.py` : `load_curriculum()` lit et valide tout (prérequis sans cycle, identifiants uniques, au moins 3 jeux de rôle, mots visés existants, voix connues, voseo pas avant A2.2, aucune forme d'Espagne). `python -m app.curriculum.validation` affiche les problèmes.
+- `app/curriculum/planner.py` : `plan_next_call(state, now, choice=None) -> CallPlan` (pur et déterministe) et `record_call(state, plan, grade20, now, mission_done=…) -> CallUpdate` ; `apply_placement` après l'examen de départ ; `exam_ready` pour la condition « Compétences du parcours validées ».
+- `app/curriculum/store.py` : lecture et écriture de l'avancement (migration V3 : tables `curriculum_calls` et `curriculum_units`).
+- `app/curriculum/bridge.py` : les unités en `SkillNode` (parcours) et les jeux de rôle en `Scenario`, sans changer le contrat d'API.
