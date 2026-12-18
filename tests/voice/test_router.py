@@ -38,7 +38,8 @@ def test_session_from_request_data() -> None:
 
 
 @pytest.mark.parametrize(
-    "data", [{"level": "Z9"}, {"mode": "exam"}, {"mode": "debate"}]  # debate sans `tema`
+    "data",
+    [{"level": "Z9"}, {"mode": "exam"}, {"mode": "debate"}],  # debate sans `tema`
 )
 def test_session_rejects_bad_request_data(data: dict) -> None:
     with pytest.raises(HTTPException) as exc:

@@ -192,6 +192,7 @@ class PlaticameWhisperSTT(WhisperSTTService):
             yield ErrorFrame("Modèle Whisper indisponible")
             return
         turn, voice = self._turn, self._voice
+        generation = turn.generation
         voiced = turn.add(np.frombuffer(audio, dtype=np.int16))
         previous_window = turn.window_text  # vide si la fenêtre vient d'être figée
         prompt = self._prompt
@@ -201,6 +202,12 @@ class PlaticameWhisperSTT(WhisperSTTService):
         await self.start_processing_metrics()
         text, logprob = await asyncio.to_thread(self._transcribe, turn.window_audio(), prompt)
         await self.stop_processing_metrics()
+        if turn.generation != generation:
+            # Pipecat a clos le tour pendant la transcription (Whisper plus lent que le
+            # délai de sécurité) : ce texte mêle l'ancien tour et ne doit pas ouvrir le
+            # suivant (texte en double, réponse de trop).
+            logger.warning(f"Transcription arrivée après la fin du tour, jetée : [{text}]")
+            return
         text = clean_transcript(text)
 
         if turn.is_single_segment and is_ghost(

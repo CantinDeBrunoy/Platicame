@@ -57,5 +57,7 @@ def test_drop_last_and_reset() -> None:
     assert turn.segments == [] and len(turn.window_audio()) == 0
     turn.add(tone(0.4))
     turn.window_text = "Hola"
+    generation = turn.generation
     turn.reset()
     assert turn.text == "" and turn.segments == []
+    assert turn.generation == generation + 1

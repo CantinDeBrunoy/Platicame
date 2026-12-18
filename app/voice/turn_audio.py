@@ -44,6 +44,9 @@ class TurnAudio:
     segments: list[np.ndarray] = field(default_factory=list)
     committed_text: str = ""
     window_text: str = ""  # transcription de la fenêtre courante (segments gardés)
+    # Numéro du tour, incrémenté à chaque `reset()` : une transcription lancée avant la fin
+    # du tour et terminée après ne doit pas déborder sur le tour suivant.
+    generation: int = 0
 
     @property
     def window_secs(self) -> float:
@@ -84,3 +87,4 @@ class TurnAudio:
         self.segments = []
         self.committed_text = ""
         self.window_text = ""
+        self.generation += 1

@@ -201,3 +201,19 @@ async def test_turn_end_waits_for_the_whole_turn_transcription(make_stt) -> None
     # Le délai de sécurité couvre la retranscription du tour entier (défaut Pipecat : 1 s).
     stt, _ = make_stt([])
     assert stt.service_metadata_frame().ttfs_p99_latency == 2.5
+
+
+async def test_transcription_finished_after_the_turn_ended_is_dropped(make_stt) -> None:
+    # Relecture : si Pipecat clôt le tour pendant que Whisper transcrit, le résultat
+    # (ancien tour + segment) ne doit pas ouvrir le tour suivant.
+    stt, fake = make_stt([("Me gusta mucho.", -0.1), ("Me gusta mucho la comida.", -0.1)])
+    await transcribe(stt, speech(1.0))
+    original = fake.transcribe
+
+    def slow_transcribe(audio, **kwargs):
+        stt._turn.reset()  # fin du tour pendant la transcription
+        return original(audio, **kwargs)
+
+    fake.transcribe = slow_transcribe
+    assert await transcribe(stt, speech(1.0)) == []
+    assert stt._turn.text == "" and stt._turn.segments == []
